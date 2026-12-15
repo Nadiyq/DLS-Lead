@@ -14,7 +14,7 @@ import {
   FILTER_NUMERIC_CONDITIONS,
   FILTER_STATUS_OPTIONS,
   FILTER_USERS,
-} from '../_fixtures';
+} from '../internal';
 
 const meta = {
   title: 'Components/FilterChip',

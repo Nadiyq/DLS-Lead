@@ -6,7 +6,7 @@ import {
 import { Avatar } from '../Avatar';
 import { Button } from '../Button';
 import { Checkbox } from '../checkbox/Checkbox';
-import { TABLE_ROWS } from '../_fixtures';
+import { TABLE_ROWS } from '../internal';
 import { Table } from './Table';
 import { TableCell } from '../table-cell/TableCell';
 import {

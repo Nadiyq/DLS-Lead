@@ -9,7 +9,7 @@ import { Badge } from '../Badge';
 import { Button } from '../Button';
 import { Card } from '../card/Card';
 import { Checkbox } from '../checkbox/Checkbox';
-import { SAMPLE_USERS } from '../_fixtures';
+import { SAMPLE_USERS } from '../internal';
 import { Tabs } from '../tabs/Tabs';
 import { Table } from './Table';
 import { TableCell } from '../table-cell/TableCell';

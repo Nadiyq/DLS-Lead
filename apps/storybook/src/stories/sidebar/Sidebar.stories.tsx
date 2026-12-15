@@ -15,7 +15,7 @@ import { Sidebar, SidebarGroup, SidebarDivider } from './Sidebar';
 import { SidebarItem } from '../sidebar-item/SidebarItem';
 import { Submenu } from '../submenu/Submenu';
 import { IconShape } from '../icon-shape/IconShape';
-import { SIDEBAR_ACCOUNT_USER, SIDEBAR_WORKSPACE } from '../_fixtures';
+import { SIDEBAR_ACCOUNT_USER, SIDEBAR_WORKSPACE } from '../internal';
 
 const meta = {
   title: 'Components/Sidebar',

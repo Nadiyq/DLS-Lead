@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TableColumn } from './TableColumn';
 import type { TableColumnType, TableColumnRow } from './TableColumn';
-import { TABLE_COLUMN_ROWS } from '../_fixtures';
+import { TABLE_COLUMN_ROWS } from '../internal';
 import '../table/table.css';
 
 const meta = {

@@ -88,6 +88,114 @@ Reusable prompt library for DLS-safe agent workflows in `prompts/`.
 - [prompts/messaging-ui.md](prompts/messaging-ui.md): Build messaging UI
 - [prompts/token-addition.md](prompts/token-addition.md): Add new tokens
 
+## Components
+
+Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spec links go to `specs/components/`; manifests live in `specs/components/manifests/`.
+
+- [Accordion](specs/components/accordion.md): `Accordion` from `apps/storybook/src/stories/Accordion.tsx`; also exports `AccordionItem`
+- [Alert](specs/components/alert.md): `Alert` from `apps/storybook/src/stories/Alert.tsx`; also exports `InfoIcon`, `CheckCircleIcon`, `AlertTriangleIcon`, `XCircleIcon`
+- [AlertDialog](specs/components/alert-dialog.md): `AlertDialog` from `apps/storybook/src/stories/AlertDialog.tsx`; also exports `InfoIcon`, `CheckCircleIcon`, `AlertTriangleIcon`, `XCircleIcon`
+- [Avatar](specs/components/avatar.md): `Avatar` from `apps/storybook/src/stories/Avatar.tsx`; also exports `UserIcon`
+- [AvatarStack](specs/components/avatar-stack.md): `AvatarStack` from `apps/storybook/src/stories/AvatarStack.tsx`
+- [Badge](specs/components/badge.md): `Badge` from `apps/storybook/src/stories/Badge.tsx`
+- [BadgeIndicator](specs/components/badge-indicator.md): `BadgeIndicator` from `apps/storybook/src/stories/badge/indicator/BadgeIndicator.tsx`
+- [BadgeNumber](specs/components/badge-number.md): `BadgeNumber` from `apps/storybook/src/stories/badge/number/BadgeNumber.tsx`
+- Bar: `Bar` from `apps/storybook/src/stories/bar/Bar.tsx`; also exports `BAR_COUNTS`
+- BarChart: `BarChart` from `apps/storybook/src/stories/bar-chart/BarChart.tsx`; also exports `BAR_CHART_TYPES`
+- BarChartItem: `BarChartItem` from `apps/storybook/src/stories/bar-chart-item/BarChartItem.tsx`; also exports `BAR_CHART_ITEM_TYPES`
+- BookServiceForm: `BookServiceForm` from `apps/storybook/src/stories/book-service-form/BookServiceForm.tsx`
+- [Breadcrumbs](specs/components/breadcrumbs.md): `Breadcrumbs` from `apps/storybook/src/stories/breadcrumbs/Breadcrumbs.tsx`; also exports `Slash`
+- [Button](specs/components/button.md): `Button` from `apps/storybook/src/stories/Button.tsx`; also exports `PlusIcon`
+- [ButtonGroup](specs/components/button-group.md): `ButtonGroup` from `apps/storybook/src/stories/button-group/ButtonGroup.tsx`
+- [ButtonInputGroup](specs/components/button-input-group.md): `ButtonInputGroup` from `apps/storybook/src/stories/button-input-group/ButtonInputGroup.tsx`
+- [Calendar](specs/components/calendar.md): `Calendar` from `apps/storybook/src/stories/calendar/Calendar.tsx`
+- CalendarDay: `CalendarDay` from `apps/storybook/src/stories/calendar/CalendarDay.tsx`
+- [CalendarPeriods](specs/components/calendar-periods.md): `CalendarPeriods` from `apps/storybook/src/stories/calendar/CalendarPeriods.tsx`
+- [CalendarRange](specs/components/calendar-range.md): `CalendarRange` from `apps/storybook/src/stories/calendar/CalendarRange.tsx`
+- [Card](specs/components/card.md): `Card` from `apps/storybook/src/stories/card/Card.tsx`
+- [Carousel](specs/components/carousel.md): `Carousel` from `apps/storybook/src/stories/carousel/Carousel.tsx`
+- CarouselArrow: `CarouselArrow` from `apps/storybook/src/stories/carousel/CarouselArrow.tsx`
+- CarouselDots: `CarouselDots` from `apps/storybook/src/stories/carousel/CarouselDots.tsx`
+- CarouselItem: `CarouselItem` from `apps/storybook/src/stories/carousel/CarouselItem.tsx`
+- [Checkbox](specs/components/checkbox.md): `Checkbox` from `apps/storybook/src/stories/checkbox/Checkbox.tsx`
+- [CheckboxBox](specs/components/checkbox-box.md): `CheckboxBox` from `apps/storybook/src/stories/checkbox/CheckboxBox.tsx`
+- [Checkmark](specs/components/checkmark.md): `Checkmark` from `apps/storybook/src/stories/checkmark/Checkmark.tsx`
+- [Chip](specs/components/chip.md): `Chip` from `apps/storybook/src/stories/chip/Chip.tsx`
+- [ChipInput](specs/components/chip-input.md): `ChipInput` from `apps/storybook/src/stories/chip-input/ChipInput.tsx`
+- [ChipRegular](specs/components/chip-regular.md): `ChipRegular` from `apps/storybook/src/stories/chip/ChipRegular.tsx`
+- ContactForm: `ContactForm` from `apps/storybook/src/stories/contact-form/ContactForm.tsx`
+- [ContextMenu](specs/components/context-menu.md): `ContextMenu` from `apps/storybook/src/stories/context-menu/ContextMenu.tsx`; also exports `ContextMenuItem`, `ContextMenuSubmenu`, `ContextMenuDivider`, `ContextMenuLabel`
+- [DateInput](specs/components/date-input.md): `DateInput` from `apps/storybook/src/stories/date-input/DateInput.tsx`
+- [DateRangeInput](specs/components/date-range-input.md): `DateRangeInput` from `apps/storybook/src/stories/date-range-input/DateRangeInput.tsx`
+- [Dialog](specs/components/dialog.md): `Dialog` from `apps/storybook/src/stories/dialog/Dialog.tsx`
+- DonutChart: `DonutChart` from `apps/storybook/src/stories/donut-chart/DonutChart.tsx`; also exports `DONUT_CHART_SEGMENT_IDS`, `DONUT_CHART_LEGEND_ITEMS`
+- Dot: `Dot` from `apps/storybook/src/stories/dot/Dot.tsx`; also exports `DOT_SIZES`, `DOT_INTENTS`
+- [Dropdown](specs/components/dropdown.md): `Dropdown` from `apps/storybook/src/stories/dropdown/Dropdown.tsx`
+- [DropdownAccount](specs/components/dropdown-account.md): `DropdownAccount` from `apps/storybook/src/stories/dropdown-account/DropdownAccount.tsx`
+- [DropdownAutocomplete](specs/components/dropdown-autocomplete.md): `DropdownAutocomplete` from `apps/storybook/src/stories/dropdown-autocomplete/DropdownAutocomplete.tsx`
+- [DropdownColumnActions](specs/components/dropdown-column-actions.md): `DropdownColumnActions` from `apps/storybook/src/stories/dropdown-column-actions/DropdownColumnActions.tsx`
+- [DropdownColumns](specs/components/dropdown-columns.md): `DropdownColumns` from `apps/storybook/src/stories/dropdown-columns/DropdownColumns.tsx`
+- [DropdownExport](specs/components/dropdown-export.md): `DropdownExport` from `apps/storybook/src/stories/dropdown-export/DropdownExport.tsx`
+- [DropdownFilters](specs/components/dropdown-filters.md): `DropdownFilters` from `apps/storybook/src/stories/dropdown-filters/DropdownFilters.tsx`
+- [DropdownOptions](specs/components/dropdown-options.md): `DropdownOptions` from `apps/storybook/src/stories/dropdown-options/DropdownOptions.tsx`
+- [DropdownSorting](specs/components/dropdown-sorting.md): `DropdownSorting` from `apps/storybook/src/stories/dropdown-sorting/DropdownSorting.tsx`
+- [EmptyState](specs/components/empty-state.md): `EmptyState` from `apps/storybook/src/stories/empty-state/EmptyState.tsx`
+- [FilterChip](specs/components/filter-chip.md): `FilterChip` from `apps/storybook/src/stories/filter-chip/FilterChip.tsx`
+- [Filters](specs/components/filters.md): `Filters` from `apps/storybook/src/stories/filters/Filters.tsx`
+- [FormField](specs/components/form-field.md): `FormField` from `apps/storybook/src/stories/form-field/FormField.tsx`
+- Grid: `Grid` from `apps/storybook/src/stories/grid/Grid.tsx`
+- [IconShape](specs/components/icon-shape.md): `IconShape` from `apps/storybook/src/stories/icon-shape/IconShape.tsx`
+- [InputField](specs/components/input-field.md): `InputField` from `apps/storybook/src/stories/input-field/InputField.tsx`
+- [Item](specs/components/item.md): `Item` from `apps/storybook/src/stories/item/Item.tsx`
+- [Kbd](specs/components/kbd.md): `Kbd` from `apps/storybook/src/stories/kbd/Kbd.tsx`; also exports `KbdGroup`
+- LegendGroup: `LegendGroup` from `apps/storybook/src/stories/legend-group/LegendGroup.tsx`; also exports `LEGEND_GROUP_DEFAULT_ITEMS`
+- LegendItem: `LegendItem` from `apps/storybook/src/stories/legend-item/LegendItem.tsx`; also exports `LEGEND_ITEM_COLORS`, `LEGEND_ITEM_TONES`
+- [List](specs/components/list.md): `List` from `apps/storybook/src/stories/list-item/List.tsx`
+- [ListItem](specs/components/list-item.md): `ListItem` from `apps/storybook/src/stories/list-item/ListItem.tsx`
+- LoginForm: `LoginForm` from `apps/storybook/src/stories/login-form/LoginForm.tsx`
+- [MessageComposer](specs/components/message-composer.md): `MessageComposer` from `apps/storybook/src/stories/message-composer/MessageComposer.tsx`
+- OtpForm: `OtpForm` from `apps/storybook/src/stories/otp-form/OtpForm.tsx`
+- [OtpInput](specs/components/otp-input.md): `OtpInput` from `apps/storybook/src/stories/otp-input/OtpInput.tsx`
+- [Pagination](specs/components/pagination.md): `Pagination` from `apps/storybook/src/stories/pagination/Pagination.tsx`; also exports `PageButton`, `ItemsPerPage`
+- [PhoneInput](specs/components/phone-input.md): `PhoneInput` from `apps/storybook/src/stories/phone-input/PhoneInput.tsx`
+- Pie: `Pie` from `apps/storybook/src/stories/pie/Pie.tsx`; also exports `PIE_SEGMENT_IDS`, `PIE_SEGMENTS`, `PIE_SEGMENT_PATHS`
+- PieChart: `PieChart` from `apps/storybook/src/stories/pie-chart/PieChart.tsx`; also exports `PIE_CHART_LEGEND_ITEMS`
+- PieChartLabels: `PieChartLabels` from `apps/storybook/src/stories/pie-chart-labels/PieChartLabels.tsx`; also exports `PIE_CHART_LABEL_SLOTS`, `PIE_CHART_LABEL_COLORS`, `PIE_CHART_LABEL_TONES`, `PIE_CHART_LABELS_DEFAULT_ITEMS`
+- [ProgressBar](specs/components/progress-bar.md): `ProgressBar` from `apps/storybook/src/stories/progress-bar/ProgressBar.tsx`
+- [Radiobutton](specs/components/radiobutton.md): `Radiobutton` from `apps/storybook/src/stories/radiobutton/Radiobutton.tsx`
+- [RadiobuttonBox](specs/components/radiobutton-box.md): `RadiobuttonBox` from `apps/storybook/src/stories/radiobutton/RadiobuttonBox.tsx`
+- [Resizable](specs/components/resizable.md): `Resizable` from `apps/storybook/src/stories/resizable/Resizable.tsx`
+- [Scroll](specs/components/scroll.md): `Scroll` from `apps/storybook/src/stories/scroll/Scroll.tsx`
+- [SearchField](specs/components/search-field.md): `SearchField` from `apps/storybook/src/stories/search-field/SearchField.tsx`
+- [Separator](specs/components/separator.md): `Separator` from `apps/storybook/src/stories/separator/Separator.tsx`
+- [Sidebar](specs/components/sidebar.md): `Sidebar` from `apps/storybook/src/stories/sidebar/Sidebar.tsx`; also exports `SidebarGroup`, `SidebarDivider`
+- [SidebarItem](specs/components/sidebar-item.md): `SidebarItem` from `apps/storybook/src/stories/sidebar-item/SidebarItem.tsx`
+- SignupForm: `SignupForm` from `apps/storybook/src/stories/signup-form/SignupForm.tsx`
+- [Skeleton](specs/components/skeleton.md): `Skeleton` from `apps/storybook/src/stories/skeleton/Skeleton.tsx`
+- [Slider](specs/components/slider.md): `Slider` from `apps/storybook/src/stories/slider/Slider.tsx`
+- [SliderItem](specs/components/slider-item.md): `SliderItem` from `apps/storybook/src/stories/slider-item/SliderItem.tsx`
+- [SlotInput](specs/components/slot-input.md): `SlotInput` from `apps/storybook/src/stories/slot-input/SlotInput.tsx`
+- [Spinner](specs/components/spinner.md): `Spinner` from `apps/storybook/src/stories/spinner/Spinner.tsx`
+- [Submenu](specs/components/submenu.md): `Submenu` from `apps/storybook/src/stories/submenu/Submenu.tsx`
+- SummaryItem: `SummaryItem` from `apps/storybook/src/stories/summary-item/SummaryItem.tsx`
+- [Switcher](specs/components/switcher.md): `Switcher` from `apps/storybook/src/stories/switcher/Switcher.tsx`
+- [SwitcherBox](specs/components/switcher-box.md): `SwitcherBox` from `apps/storybook/src/stories/switcher/SwitcherBox.tsx`
+- [Table](specs/components/table.md): `Table` from `apps/storybook/src/stories/table/Table.tsx`
+- [TableCell](specs/components/table-cell.md): `TableCell` from `apps/storybook/src/stories/table-cell/TableCell.tsx`
+- [TableColumn](specs/components/table-column.md): `TableColumn` from `apps/storybook/src/stories/table-column/TableColumn.tsx`
+- [TableHeaderCell](specs/components/table-header-cell.md): `TableHeaderCell` from `apps/storybook/src/stories/table-header-cell/TableHeaderCell.tsx`
+- [TableTopBar](specs/components/table-top-bar.md): `TableTopBar` from `apps/storybook/src/stories/table-top-bar/TableTopBar.tsx`
+- [Tabs](specs/components/tabs.md): `Tabs` from `apps/storybook/src/stories/tabs/Tabs.tsx`
+- [Text](specs/components/text.md): `Text` from `apps/storybook/src/stories/text/Text.tsx`
+- [Textarea](specs/components/textarea.md): `Textarea` from `apps/storybook/src/stories/textarea/Textarea.tsx`
+- [Toolbar](specs/components/toolbar.md): `Toolbar` from `apps/storybook/src/stories/toolbar/Toolbar.tsx`; also exports `ToolbarGroup`
+- [Tooltip](specs/components/tooltip.md): `Tooltip` from `apps/storybook/src/stories/tooltip/Tooltip.tsx`
+- TooltipGroup: `TooltipGroup` from `apps/storybook/src/stories/tooltip-group/TooltipGroup.tsx`; also exports `TOOLTIP_GROUP_POINTER_PLACEMENTS`, `TOOLTIP_GROUP_DEFAULT_ITEMS`
+- TooltipItem: `TooltipItem` from `apps/storybook/src/stories/tooltip-item/TooltipItem.tsx`
+- [TopBar](specs/components/top-bar.md): `TopBar` from `apps/storybook/src/stories/top-bar/TopBar.tsx`
+- TrendChart: `TrendChart` from `apps/storybook/src/stories/trend-chart/TrendChart.tsx`; also exports `TREND_CHART_TYPES`
+- UploadFileForm: `UploadFileForm` from `apps/storybook/src/stories/upload-file-form/UploadFileForm.tsx`
+
 ## Critical Rules
 
 1. **Zero custom CSS** — all classes must be `.dls-*`. No `.my-*`, `.custom-*`, `.wrapper`.

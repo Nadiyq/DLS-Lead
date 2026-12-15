@@ -10,7 +10,7 @@ import { Avatar } from '../Avatar';
 import { AvatarStack } from '../AvatarStack';
 import { SummaryItem } from '../summary-item/SummaryItem';
 import { mastercardLogo } from '../assets/brand-logos';
-import { SAMPLE_USERS } from '../_fixtures';
+import { SAMPLE_USERS } from '../internal';
 import '../table/table.css';
 
 const meta = {

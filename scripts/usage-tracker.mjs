@@ -145,7 +145,7 @@ async function buildDependencyGraph() {
 
     for (const imp of imports) {
       if (!imp.importPath.startsWith('../') && !imp.importPath.startsWith('./')) continue;
-      if (imp.importPath.includes('_helpers') || imp.importPath.includes('_fixtures') || imp.importPath.includes('assets/')) continue;
+      if (imp.importPath.includes('_helpers') || imp.importPath.includes('_fixtures') || imp.importPath.includes('/internal') || imp.importPath.includes('assets/')) continue;
 
       for (const name of imp.names) {
         const node = graph.nodes.get(name);
