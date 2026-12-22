@@ -105,7 +105,7 @@ Project-scoped config and setup examples live in `.mcp.json`, `.cursor/mcp.json`
 
 ```
 tokens/              → tokens.json (source), generated .css/.scss/.ts, figma-sync-4layer.js
-apps/storybook/      → React components + stories (Vite + Storybook 10)
+apps/storybook/      → React components + stories (Vite + Storybook 11)
 specs/               → LLM-readable design-system specs for foundations, tokens, patterns, and core components
 prompts/             → Copy-paste prompt library for DLS-safe agent workflows
 .claude/skills/      → Detailed instructions per domain

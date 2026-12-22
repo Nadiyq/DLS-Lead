@@ -51,10 +51,10 @@ format template.
 
 If the `dls-lead-storybook` MCP server is available:
 
-- `list-all-documentation`
-- `get-documentation` for the component
-- `get-documentation-for-story` for each story variant
-- `get-storybook-story-instructions` if stories need updating
+- `docs-list`
+- `docs-show` for the component
+- `docs-show-story` for each story variant
+- `npx storybook skills write-stories --mcp` (from `apps/storybook`) if stories need updating
 
 ## What to extract automatically (from code)
 

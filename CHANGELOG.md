@@ -19,6 +19,10 @@ migrate consuming code.
 
 ### Changed
 
+- Storybook upgraded from 10.2 to 11.1. It needs Node.js 22.12 or higher.
+- Agent docs and prompts use the Storybook 11 MCP tool names: `docs-list`,
+  `docs-show`, `docs-show-story` and `test-run`. The story-writing guidance is
+  now `npx storybook skills write-stories --mcp`.
 - The barrel resolves duplicate type names: `DotIntent` comes from `Dot`,
   `SortDirection` comes from `TableHeaderCell`, and the `DropdownSorting`
   version is exported as `DropdownSortDirection`.

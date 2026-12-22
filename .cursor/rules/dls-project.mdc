@@ -57,7 +57,7 @@ Uses the **official Figma MCP** (authenticated via Figma MCP Auth). Key tools: `
 
 ```
 tokens/              → tokens.json (source), generated .css/.scss/.ts, figma-sync-4layer.js
-apps/storybook/      → React components + stories (Vite + Storybook 10)
+apps/storybook/      → React components + stories (Vite + Storybook 11)
 specs/               → LLM-readable foundation, token, pattern, and component specs
 prompts/             → Copy-paste prompt library for DLS-safe agent workflows
 .claude/skills/      → Detailed instructions per domain (read these for deep guidance)

@@ -58,10 +58,10 @@ Use Storybook MCP before relying on component behavior:
 1. Start Storybook if needed: `npm run storybook`.
 2. Use the `dls-lead-storybook` MCP endpoint
    `http://127.0.0.1:6006/mcp`.
-3. Run `list-all-documentation`.
-4. Run `get-documentation` for this component.
-5. Run `get-documentation-for-story` for relevant stories.
-6. Run `get-storybook-story-instructions` before creating or editing
+3. Run `docs-list`.
+4. Run `docs-show` for this component.
+5. Run `docs-show-story` for relevant stories.
+6. Run `npx storybook skills write-stories --mcp` from `apps/storybook` before creating or editing
    stories.
 
 Phase 1 - Figma description:

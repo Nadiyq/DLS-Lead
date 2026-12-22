@@ -81,11 +81,14 @@ function ThemedDocsContainer(props: PropsWithChildren<DocsContainerProps>) {
 }
 
 const preview: Preview = {
+  initialGlobals: {
+    theme: 'light',
+    surface: 'canvas',
+  },
   globalTypes: {
     theme: {
       name: 'Theme',
       description: 'Preview components against DLS token themes.',
-      defaultValue: 'light',
       toolbar: {
         icon: 'mirror',
         dynamicTitle: true,
@@ -98,7 +101,6 @@ const preview: Preview = {
     surface: {
       name: 'Surface',
       description: 'Preview canvas background.',
-      defaultValue: 'canvas',
       toolbar: {
         icon: 'paintbrush',
         dynamicTitle: true,
@@ -133,15 +135,6 @@ const preview: Preview = {
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/i,
-      },
-    },
-    options: {
-      storySort: {
-        order: [
-          'Foundations',
-          'Components',
-          'Debug',
-        ],
       },
     },
     docs: {
