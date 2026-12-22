@@ -73,7 +73,7 @@ export interface TableColumnRow {
    Cell renderer by column type
    --------------------------------------------------------------------------- */
 
-const renderCell = (type: TableColumnType, row: TableColumnRow, idx: number) => {
+const renderCell = (type: TableColumnType, row: TableColumnRow, idx: number, label: string) => {
   switch (type) {
     case 'text':
     case 'date':
@@ -85,7 +85,7 @@ const renderCell = (type: TableColumnType, row: TableColumnRow, idx: number) => 
     case 'checkbox':
       return (
         <TableCell key={idx} type="slot" align="center">
-          <Checkbox checked={row.checked} />
+          <Checkbox checked={row.checked} aria-label={label} />
         </TableCell>
       );
 
@@ -180,7 +180,7 @@ const renderCell = (type: TableColumnType, row: TableColumnRow, idx: number) => 
 const defaultHeaders: Record<TableColumnType, string> = {
   text: 'Text',
   number: 'Number',
-  checkbox: '',
+  checkbox: 'Select',
   date: 'Date',
   badge: 'Badge',
   user: 'User',
@@ -229,20 +229,28 @@ export const TableColumn = React.forwardRef<HTMLDivElement, TableColumnProps>(
       <div
         ref={ref}
         className={['dls-table-column', className].filter(Boolean).join(' ')}
+        role="table"
+        aria-label={headerText}
       >
-        {type === 'checkbox' ? (
-          <TableHeaderCell type="control">
-            <Checkbox />
-          </TableHeaderCell>
-        ) : (
-          <TableHeaderCell
-            text={headerText}
-            align={align}
-            sortable={sortable}
-          />
-        )}
+        <div className="dls-table-column__row" role="row">
+          {type === 'checkbox' ? (
+            <TableHeaderCell type="control" aria-label={headerText}>
+              <Checkbox aria-label="Select all rows" />
+            </TableHeaderCell>
+          ) : (
+            <TableHeaderCell
+              text={headerText}
+              align={align}
+              sortable={sortable}
+            />
+          )}
+        </div>
 
-        {rows.map((row, i) => renderCell(type, row, i))}
+        {rows.map((row, i) => (
+          <div key={i} className="dls-table-column__row" role="row">
+            {renderCell(type, row, i, `Select row ${i + 1}`)}
+          </div>
+        ))}
       </div>
     );
   },

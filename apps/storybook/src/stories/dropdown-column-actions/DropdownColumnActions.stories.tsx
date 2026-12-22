@@ -3,6 +3,7 @@ import React from 'react';
 import { DropdownColumnActions } from './DropdownColumnActions';
 import type { SortState } from './DropdownColumnActions';
 import { TableHeaderCell } from '../table-header-cell/TableHeaderCell';
+import { TableContext } from '../_helpers/TableContext';
 
 const meta = {
   title: 'Components/DropdownColumnActions',
@@ -179,12 +180,14 @@ export const InContext: Story = {
 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
-        <TableHeaderCell
-          text="Name"
-          sortable
-          sortDirection={sortState}
-          onSort={() => setOpen(v => !v)}
-        />
+        <TableContext>
+          <TableHeaderCell
+            text="Name"
+            sortable
+            sortDirection={sortState}
+            onSort={() => setOpen(v => !v)}
+          />
+        </TableContext>
         {open && (
           <DropdownColumnActions
             sortState={sortState}

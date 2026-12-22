@@ -150,11 +150,12 @@ export const ItemsPerPage = React.forwardRef<HTMLDivElement, ItemsPerPageProps>(
           </span>
         </button>
         {open && (
-          <List className="dls-items-per-page__dropdown">
+          <List className="dls-items-per-page__dropdown" role="listbox" aria-label="Items per page">
             {options.map((opt) => (
               <ListItem
                 key={opt}
                 type="text"
+                role="option"
                 text={String(opt)}
                 selected={opt === value}
                 onClick={() => handleSelect(opt)}
@@ -194,6 +195,8 @@ export interface PaginationProps {
   /** Page size change handler */
   onPageSizeChange?: (size: number) => void;
   className?: string;
+  /** Landmark name. Set a unique one when a page has several paginations. */
+  'aria-label'?: string;
 }
 
 function getPageNumbers(current: number, total: number): (number | 'more')[] {
@@ -228,6 +231,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       onPageChange,
       onPageSizeChange,
       className,
+      'aria-label': ariaLabel = 'Pagination',
     },
     ref,
   ) => {
@@ -238,7 +242,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
         ref={ref}
         className={['dls-pagination', className].filter(Boolean).join(' ')}
         data-variant={variant}
-        aria-label="Pagination"
+        aria-label={ariaLabel}
       >
         {totalItems !== undefined && pageSize !== undefined && (
           <ItemsPerPage

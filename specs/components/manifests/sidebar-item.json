@@ -120,7 +120,7 @@
     "rationale": "Normal state has transparent surface — uses overlay tokens for hover. Active state uses filled neutral base but suppresses hover.",
     "available": [
       ":hover:not(:disabled):not([data-disabled]):not([data-active])",
-      ":focus-visible",
+      ":has(.dls-sidebar-item__main:focus-visible)",
       "[data-active]",
       "[data-disabled]",
       "[data-collapsed]",
@@ -138,12 +138,12 @@
     "minItems": 0
   },
   "accessibility": {
-    "semanticElement": "div[role=menuitem]",
-    "requiredAria": ["aria-current", "aria-disabled"],
+    "semanticElement": "div wrapping a main button, plus sibling buttons for toggle and action",
+    "requiredAria": ["aria-current", "aria-expanded (expandable types)", "aria-label (collapsed)"],
     "keyboard": {
       "Enter": "Activates the item (calls onClick)",
       "Space": "Activates the item (calls onClick)",
-      "Tab": "Moves focus between sidebar items"
+      "Tab": "Moves focus between sidebar items and their toggle and action buttons"
     },
     "respectsReducedMotion": true,
     "focusManagement": "natural tab order"

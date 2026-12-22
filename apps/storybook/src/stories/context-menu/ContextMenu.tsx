@@ -71,6 +71,7 @@ export const ContextMenuItem = React.forwardRef<HTMLButtonElement, ContextMenuIt
       <ListItem
         ref={ref as React.Ref<HTMLDivElement>}
         type="with-slots"
+        role="menuitem"
         text={label}
         iconStart={icon}
         slotRight={shortcutSlot}
@@ -136,6 +137,7 @@ export const ContextMenuSubmenu: React.FC<ContextMenuSubmenuProps> = ({
     >
       <ListItem
         type="with-slots"
+        role="menuitem"
         text={label}
         iconStart={icon}
         iconEnd={<ChevronRightIcon />}
@@ -159,7 +161,7 @@ ContextMenuSubmenu.displayName = 'ContextMenuSubmenu';
    --------------------------------------------------------------------------- */
 
 export const ContextMenuDivider: React.FC = () => (
-  <ListItem type="divider" />
+  <ListItem type="divider" role="separator" />
 );
 
 ContextMenuDivider.displayName = 'ContextMenuDivider';

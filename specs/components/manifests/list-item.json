@@ -131,7 +131,8 @@
   "accessibility": {
     "semanticElement": "button (interactive types) | div (non-interactive types)",
     "requiredAria": [
-      "aria-selected (when selected)"
+      "aria-current (selected native button)",
+      "aria-selected (selected row with role=option)"
     ],
     "keyboard": {
       "Tab": "Focus item",

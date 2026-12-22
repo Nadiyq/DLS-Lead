@@ -33,6 +33,8 @@ export interface TableHeaderCellProps {
   floatingMenu?: React.ReactNode;
   /** Column resize handle */
   resizeHandle?: React.ReactNode;
+  /** Accessible column name when there is no visible text (control type) */
+  'aria-label'?: string;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -57,6 +59,7 @@ export const TableHeaderCell = React.forwardRef<HTMLDivElement, TableHeaderCellP
       resizeHandle,
       className,
       style,
+      'aria-label': ariaLabel,
     },
     ref,
   ) => {
@@ -75,6 +78,8 @@ export const TableHeaderCell = React.forwardRef<HTMLDivElement, TableHeaderCellP
       e.stopPropagation();
     };
 
+    // A header cell with no content labels nothing, so it is exposed as a cell.
+    const isEmpty = type === 'empty' || (type === 'text' && !text);
     const isActive = sortDirection !== 'none';
 
     const SortGlyph =
@@ -99,7 +104,8 @@ export const TableHeaderCell = React.forwardRef<HTMLDivElement, TableHeaderCellP
         data-align={align}
         data-padding={padding ? undefined : 'false'}
         data-sortable={sortable ? '' : undefined}
-        role="columnheader"
+        role={isEmpty ? 'cell' : 'columnheader'}
+        aria-label={ariaLabel}
         aria-sort={
           sortDirection === 'asc' ? 'ascending' :
           sortDirection === 'desc' ? 'descending' :

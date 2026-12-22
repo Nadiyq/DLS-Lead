@@ -103,7 +103,7 @@
       "[data-locked]",
       "[data-disabled]",
       "[aria-disabled]",
-      "[aria-selected]",
+      "[aria-current]",
       ":hover:not(:disabled)",
       ":focus-visible"
     ],
@@ -116,7 +116,7 @@
     "maxDepth": 1
   },
   "accessibility": {
-    "semanticElement": "div[role=listbox]",
+    "semanticElement": "div[role=group] with aria-label",
     "requiredAria": [],
     "keyboard": {
       "Tab": "Move focus to the next action row",
@@ -125,7 +125,7 @@
       "Space": "Same as Enter for native buttons"
     },
     "respectsReducedMotion": true,
-    "focusManagement": "Each action row is a <ListItem type=\"with-slots\"> rendered as a native <button> (the with-slots variant is auto-interactive). Lucide icons inside are aria-hidden via the ListItem icon slot. Sort-active and pinned rows expose aria-selected=\"true\" via the ListItem selected prop. Disabled Move rows carry aria-disabled=\"true\" + data-disabled=\"\" — they remain focusable so AT announces them as disabled, but their onClick is omitted (no activation). The visual treatment uses --dls-color-text-disabled + not-allowed cursor + suppressed hover overlay."
+    "focusManagement": "Each action row is a <ListItem type=\"with-slots\"> rendered as a native <button> (the with-slots variant is auto-interactive). Lucide icons inside are aria-hidden via the ListItem icon slot. Sort-active and pinned rows expose aria-current=\"true\" via the ListItem selected prop. Disabled Move rows carry aria-disabled=\"true\" + data-disabled=\"\" — they remain focusable so AT announces them as disabled, but their onClick is omitted (no activation). The visual treatment uses --dls-color-text-disabled + not-allowed cursor + suppressed hover overlay."
   },
   "figma": {
     "nodeId": "6123:16882",

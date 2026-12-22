@@ -20,7 +20,7 @@ Use `SwitcherBox` for card-style toggle selections — a bordered box wrapping a
 
 ## Anatomy
 
-- Root (role="switch")
+- Root (role="group"; the embedded native input is the control)
 - Embedded Switcher
 - Text block: label + description
 

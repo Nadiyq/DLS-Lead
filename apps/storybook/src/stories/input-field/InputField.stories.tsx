@@ -55,19 +55,19 @@ export const AllStates: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: 364 }}>
       <Section title="Normal (empty)">
-        <InputField placeholder="Type..." />
+        <InputField aria-label="Normal (empty)" placeholder="Type..." />
       </Section>
       <Section title="Filled">
-        <InputField placeholder="Type..." value="Some text" readOnly />
+        <InputField aria-label="Filled" placeholder="Type..." value="Some text" readOnly />
       </Section>
       <Section title="Disabled (empty)">
-        <InputField placeholder="Type..." disabled />
+        <InputField aria-label="Disabled (empty)" placeholder="Type..." disabled />
       </Section>
       <Section title="Disabled (filled)">
-        <InputField placeholder="Type..." value="Text" disabled />
+        <InputField aria-label="Disabled (filled)" placeholder="Type..." value="Text" disabled />
       </Section>
       <Section title="Error">
-        <InputField placeholder="Type..." value="Text" error="Error message" readOnly />
+        <InputField aria-label="Error" placeholder="Type..." value="Text" error="Error message" readOnly />
       </Section>
     </div>
   ),

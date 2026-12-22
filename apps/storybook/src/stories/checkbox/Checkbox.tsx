@@ -30,6 +30,10 @@ export interface CheckboxProps {
   value?: string;
   /** Accessible label when no visible label is rendered */
   'aria-label'?: string;
+  /** Id of the element that labels the control */
+  'aria-labelledby'?: string;
+  /** Id of the element that describes the control */
+  'aria-describedby'?: string;
 }
 
 /* ---------------------------------------------------------------------------
@@ -50,6 +54,8 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       name,
       value,
       'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledby,
+      'aria-describedby': ariaDescribedby,
     },
     ref,
   ) => {
@@ -82,6 +88,8 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           name={name}
           value={value}
           aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={ariaDescribedby}
         />
         <span className="dls-checkbox__box-wrapper">
           <span className="dls-checkbox__box">

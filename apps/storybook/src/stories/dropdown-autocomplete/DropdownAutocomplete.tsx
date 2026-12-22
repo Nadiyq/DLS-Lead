@@ -43,6 +43,8 @@ export interface DropdownAutocompleteProps {
   disabled?: boolean;
   className?: string;
   id?: string;
+  /** Accessible name when no visible label is rendered */
+  'aria-label'?: string;
 }
 
 export const DropdownAutocomplete = React.forwardRef<HTMLDivElement, DropdownAutocompleteProps>(
@@ -59,6 +61,7 @@ export const DropdownAutocomplete = React.forwardRef<HTMLDivElement, DropdownAut
       disabled = false,
       className,
       id,
+      'aria-label': ariaLabel,
     },
     ref,
   ) => {
@@ -200,6 +203,7 @@ export const DropdownAutocomplete = React.forwardRef<HTMLDivElement, DropdownAut
             placeholder={selected ? selected.label : placeholder}
             onChange={(e) => { setSearch(e.target.value); setHighlightedIdx(0); if (!isOpen) setIsOpen(true); }}
             onFocus={() => !isOpen && open()}
+            aria-label={ariaLabel}
             aria-autocomplete="list"
             aria-controls={isOpen ? listboxId : undefined}
             aria-expanded={isOpen}
@@ -229,7 +233,7 @@ export const DropdownAutocomplete = React.forwardRef<HTMLDivElement, DropdownAut
           id={listboxId}
           className="dls-dropdown-autocomplete__listbox"
           role="listbox"
-          aria-label={label || 'Options'}
+          aria-label={label || ariaLabel || 'Options'}
         >
           {filtered.map((opt, i) => {
             const avatarSlot = opt.avatarSrc || opt.avatarInitials ? (

@@ -112,8 +112,8 @@ export const WithoutLabel: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-      <Radiobutton />
-      <Radiobutton checked />
+      <Radiobutton aria-label="Unselected" />
+      <Radiobutton checked aria-label="Selected" />
     </div>
   ),
 };

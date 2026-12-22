@@ -62,10 +62,10 @@ export const VariousSizes: Story = {
         <Placeholder color="#6941C6" label="100×100" />
       </CarouselItem>
       <CarouselItem width={132} height={132}>
-        <Placeholder color="#2E90FA" label="132×132" />
+        <Placeholder color="#175CD3" label="132×132" />
       </CarouselItem>
       <CarouselItem width={200} height={132}>
-        <Placeholder color="#12B76A" label="200×132" />
+        <Placeholder color="#027A48" label="200×132" />
       </CarouselItem>
     </div>
   ),

@@ -84,16 +84,16 @@ export const AllStates: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: 364 }}>
       <Section title="Normal (empty)">
-        <DropdownAutocomplete options={textOptions} placeholder="Select" />
+        <DropdownAutocomplete aria-label="Normal (empty)" options={textOptions} placeholder="Select" />
       </Section>
       <Section title="Filled">
-        <DropdownAutocomplete options={textOptions} value="opt1" />
+        <DropdownAutocomplete aria-label="Filled" options={textOptions} value="opt1" />
       </Section>
       <Section title="Disabled">
-        <DropdownAutocomplete options={textOptions} value="opt1" disabled />
+        <DropdownAutocomplete aria-label="Disabled" options={textOptions} value="opt1" disabled />
       </Section>
       <Section title="Error">
-        <DropdownAutocomplete options={textOptions} value="opt1" error="Please select a valid option." />
+        <DropdownAutocomplete aria-label="Error" options={textOptions} value="opt1" error="Please select a valid option." />
       </Section>
     </div>
   ),

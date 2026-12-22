@@ -26,6 +26,12 @@
   display: contents;
 }
 
+/* Rows exist for assistive technology only. A column is exposed as a
+   one-column table, and its rows never affect the layout. */
+.dls-table-column__row {
+  display: contents;
+}
+
 /* ---------------------------------------------------------------------------
    Avatar override (uses shared Avatar component)
    Stacked avatars now use the DLS AvatarStack component directly — no custom

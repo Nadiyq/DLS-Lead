@@ -21,7 +21,7 @@ Use `DropdownAccount` for account-level actions — profile menu, switching betw
 
 ## Anatomy
 
-- Root (role="listbox")
+- Root (role="group", labelled)
 - User header (avatar + name + email)
 - Action items (ListItem rows)
 - Account/company list (for switch types)

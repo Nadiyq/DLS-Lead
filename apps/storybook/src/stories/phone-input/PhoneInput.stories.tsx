@@ -62,16 +62,16 @@ export const AllStates: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: 364 }}>
       <Section title="Normal (empty)">
-        <PhoneInput placeholder="000-000-0000" />
+        <PhoneInput aria-label="Normal (empty)" placeholder="000-000-0000" />
       </Section>
       <Section title="Filled">
-        <PhoneInput placeholder="000-000-0000" value="202-111-1111" readOnly />
+        <PhoneInput aria-label="Filled" placeholder="000-000-0000" value="202-111-1111" readOnly />
       </Section>
       <Section title="Disabled">
-        <PhoneInput placeholder="000-000-0000" value="202-111-1111" disabled />
+        <PhoneInput aria-label="Disabled" placeholder="000-000-0000" value="202-111-1111" disabled />
       </Section>
       <Section title="Error">
-        <PhoneInput placeholder="000-000-0000" value="202-111-1111" error="Error message" readOnly />
+        <PhoneInput aria-label="Error" placeholder="000-000-0000" value="202-111-1111" error="Error message" readOnly />
       </Section>
     </div>
   ),
