@@ -93,8 +93,8 @@
   "relations": ["LegendItem"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-06-04T13:30:00.000Z",
+    "generatedAt": "2026-12-22T18:39:05.655Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "2ee196eb27a0034c"
+    "sourceHash": "f959eb03ab3b2cb9"
   }
 }

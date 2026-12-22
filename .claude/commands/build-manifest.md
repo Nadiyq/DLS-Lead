@@ -126,15 +126,20 @@ Format:
 - `_meta` block populated:
     - `generatedAt`: current ISO timestamp
     - `generator`: `"claude-code-manual@1.0.0"`
-    - `sourceHash`: sha256 of (TSX + stories + CSS + spec +
-      tokens.json), first 16 hex chars
+    - `sourceHash`: never write this by hand. Use sixteen zeros in a new
+      manifest, then record the real value with `--stamp` (see below)
 
 ## Validate before declaring done
 
 Run, in order:
 
-1. JSON Schema validation against `specs/schemas/component.v1.json`
-   (use `ajv` or equivalent). Must pass with zero errors.
+1. `node scripts/build-manifest.mjs --component <component-name>` —
+   checks the manifest against `specs/schemas/component.v1.json`, the
+   TSX, the CSS, and `tokens.json`. The only warning left should be
+   "Source changed since the manifest was reviewed".
+   Then run it again with `--stamp` to record `sourceHash`. It refuses
+   while any other issue is open. When a component changes later, re-read
+   the manifest against the change before stamping again.
 2. `node .claude/hooks/lint-tokens.mjs` on the component CSS —
    the manifest does not change CSS, but if the CSS is dirty the
    manifest is documenting a broken component. Report violations

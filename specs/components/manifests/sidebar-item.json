@@ -113,7 +113,17 @@
     "--dls-color-text-disabled",
     "--dls-color-surface-base",
     "--dls-state-hover-overlay",
-    "--dls-state-focus-ring-color"
+    "--dls-state-focus-ring-color",
+    "--dls-font-family",
+    "--dls-font-weight-medium",
+    "--dls-font-weight-normal",
+    "--dls-spacing-1",
+    "--dls-spacing-2",
+    "--dls-spacing-2-5",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height"
   ],
   "states": {
     "implementation": "overlay",
@@ -227,8 +237,8 @@
   "relations": ["Sidebar", "Submenu", "BadgeNumber", "BadgeIndicator", "IconShape"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-06-04T12:00:00.000Z",
+    "generatedAt": "2026-12-22T18:39:07.212Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "7ea9c67e4877b542"
+    "sourceHash": "2b040ebfc5092cba"
   }
 }

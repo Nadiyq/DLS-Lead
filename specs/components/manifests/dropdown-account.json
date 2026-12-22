@@ -96,7 +96,8 @@
     "--dls-radius-component-sidebar-item",
     "--dls-text-xs-font-size",
     "--dls-font-weight-semibold",
-    "--dls-color-text-secondary"
+    "--dls-color-text-secondary",
+    "--dls-font-family"
   ],
   "states": {
     "implementation": "none",
@@ -146,8 +147,8 @@
   "relations": ["Dropdown", "ListItem", "List", "Avatar", "Sidebar"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-06-04T12:30:00.000Z",
+    "generatedAt": "2026-12-22T18:39:04.118Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "42efbcf32161668e"
+    "sourceHash": "1726d41c0ca11ca0"
   }
 }

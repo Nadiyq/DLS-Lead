@@ -66,10 +66,6 @@
   ],
   "tokens": [
     "--dls-radius-component-pagination",
-    "--dls-color-component-pagination-fg-base",
-    "--dls-color-component-pagination-fg-disabled",
-    "--dls-color-component-pagination-bg-base",
-    "--dls-color-component-pagination-bg-active",
     "--dls-color-surface-base",
     "--dls-color-surface-disabled",
     "--dls-color-intent-neutral-text",
@@ -175,11 +171,16 @@
       "area": "figma-coverage",
       "description": "Figma 'page' component set only covers PageButton. ItemsPerPage and Pagination bar are code-only compositions.",
       "severity": "low"
+    },
+    {
+      "area": "token-layer",
+      "description": "L4 pagination color tokens (--dls-color-component-pagination-*) exist in tokens.json, but the CSS uses semantic surface, text, and intent tokens directly.",
+      "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-02T14:00:00Z",
+    "generatedAt": "2026-12-22T18:39:06.199Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "386cfcbf9c369f3f"
+    "sourceHash": "54437fb03dc3cfca"
   }
 }

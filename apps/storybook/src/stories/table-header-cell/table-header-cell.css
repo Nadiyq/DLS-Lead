@@ -196,3 +196,11 @@
 .dls-table-header-cell[data-type="empty"] {
   padding: var(--dls-spacing-3) 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .dls-table-header-cell__resize .dls-resizable,
+  .dls-table-header-cell__menu-trigger,
+  .dls-table-header-cell__sort {
+    transition: none;
+  }
+}

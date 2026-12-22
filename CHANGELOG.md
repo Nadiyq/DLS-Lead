@@ -16,12 +16,25 @@ migrate consuming code.
   component module.
 - Component index in `llms.txt` and `specs/components/README.md` listing every
   public export with its source file and spec.
+- Manifest for `Table`, and `tokens.json` entries for the seven Accordion Item
+  tokens that existed only in the generated outputs.
+- `build-manifest.mjs --stamp` records a manifest's source hash after review.
 
 ### Changed
 
+- `build-manifest.mjs` validates sub-components and the full manifest schema, and
+  no longer warns about inherited props, `type`-based variants, or composite
+  typography tokens.
+- Manifests now list every token their component uses. The chart manifests
+  describe their keyboard and focus behavior.
 - The barrel resolves duplicate type names: `DotIntent` comes from `Dot`,
   `SortDirection` comes from `TableHeaderCell`, and the `DropdownSorting`
   version is exported as `DropdownSortDirection`.
+
+### Fixed
+
+- `Table`, `TableHeaderCell`, `TopBar`, `Filters`, and `AvatarStack` turn off
+  transitions when the user prefers reduced motion.
 
 ## [0.1.0] - 2026-06-11
 

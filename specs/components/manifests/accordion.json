@@ -19,8 +19,8 @@
     {
       "name": "children",
       "type": "React.ReactNode",
-      "required": false,
-      "description": "Collapsible content shown when expanded. On Accordion (group), one or more AccordionItem elements. (Both)"
+      "required": true,
+      "description": "Collapsible content shown when expanded. On Accordion (group), one or more AccordionItem elements. (Both; optional on AccordionItem)"
     },
     {
       "name": "defaultOpen",
@@ -51,7 +51,15 @@
     "--dls-color-component-accordion-item-bg-pressed",
     "--dls-shadow-component-accordion-item-focus-ring",
     "--dls-state-component-accordion-item-disabled-opacity",
-    "--dls-radius-component-accordion"
+    "--dls-color-surface-base",
+    "--dls-font-family",
+    "--dls-font-weight-medium",
+    "--dls-font-weight-normal",
+    "--dls-spacing-1-5",
+    "--dls-spacing-2",
+    "--dls-spacing-3",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height"
   ],
   "states": {
     "implementation": "overlay",
@@ -193,8 +201,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-05-26T12:00:00.000Z",
+    "generatedAt": "2026-12-22T18:39:01.274Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "9a16badeac11043c"
+    "sourceHash": "f4bfc864db9e983b"
   }
 }

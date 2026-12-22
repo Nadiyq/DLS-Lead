@@ -70,15 +70,15 @@
     "--dls-spacing-6",
     "--dls-spacing-8",
     "--dls-spacing-10",
-    "--dls-spacing-12",
     "--dls-spacing-16",
     "--dls-text-paragraph-s-font-size",
     "--dls-text-paragraph-s-line-height",
     "--dls-text-paragraph-s-medium-font-weight",
-    "--dls-font-family"
+    "--dls-font-family",
+    "--dls-spacing-3"
   ],
   "states": {
-    "implementation": "data attributes",
+    "implementation": "none",
     "rationale": "Passive data-display component. Count and orientation control layout; no interactive states.",
     "available": [
       "[data-bars]",
@@ -121,8 +121,8 @@
         "figmaProperty": "horizontal?",
         "reactProp": "horizontal",
         "valueMapping": {
-          "false": false,
-          "true": true
+          "false": "false",
+          "true": "true"
         }
       }
     ]

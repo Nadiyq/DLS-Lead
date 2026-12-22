@@ -61,7 +61,8 @@
     "--dls-color-text-primary",
     "--dls-text-paragraph-s-font-size",
     "--dls-text-paragraph-s-line-height",
-    "--dls-text-paragraph-s-light-font-weight"
+    "--dls-text-paragraph-s-light-font-weight",
+    "--dls-font-family"
   ],
   "states": {
     "implementation": "none",
@@ -116,8 +117,8 @@
   "relations": ["TooltipGroup", "LegendItem", "BadgeIndicator"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-06-04T15:00:00.000Z",
+    "generatedAt": "2026-12-22T18:39:04.034Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "dfc7cdabf2eb13b2"
+    "sourceHash": "0e47763ad6e0e0ec"
   }
 }

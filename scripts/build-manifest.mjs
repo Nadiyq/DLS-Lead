@@ -9,10 +9,11 @@
  *   node scripts/build-manifest.mjs --all              # Validate all manifests
  *   node scripts/build-manifest.mjs --component badge   # Validate one manifest
  *   node scripts/build-manifest.mjs --component badge --emit  # Scaffold stub manifest
+ *   node scripts/build-manifest.mjs --component badge --stamp # Record a reviewed manifest's source hash
  *   node scripts/build-manifest.mjs --all --ci          # CI mode: exit 1 on any error
  */
 
-import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, basename, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 
@@ -33,14 +34,42 @@ function normalizeTokenKey(key) {
     .toLowerCase();
 }
 
-function flattenTokens(obj, prefix = '--dls-') {
-  const keys = [];
-  for (const [k, v] of Object.entries(obj)) {
-    const normalized = normalizeTokenKey(k);
-    if (v.$value !== undefined) keys.push(prefix + normalized);
-    else if (typeof v === 'object' && v !== null) keys.push(...flattenTokens(v, prefix + normalized + '-'));
+/**
+ * CSS custom properties generated from one tokens.json leaf.
+ *
+ * Most leaves map 1:1. Two shapes in tokens.css do not:
+ * - composite typography (`text.paragraph.s.light`) expands to one property per
+ *   field. Size, line height and letter spacing are shared by all weights, so
+ *   the weight segment only stays on font-weight.
+ * - themed overlays (`state.overlay.hover.{light,dark}`) collapse to a single
+ *   property that switches value with the theme.
+ */
+function cssNamesForLeaf(path, value) {
+  const name = '--dls-' + path.map(normalizeTokenKey).join('-');
+
+  if (path[0] === 'state' && path[1] === 'overlay' && ['light', 'dark'].includes(path[3])) {
+    return [`--dls-state-${path[2]}-overlay`];
   }
-  return keys;
+
+  if (typeof value === 'object' && value !== null && value.fontSize !== undefined) {
+    const hasWeight = ['light', 'medium', 'heavy'].includes(path.at(-1));
+    const shared = hasWeight ? '--dls-' + path.slice(0, -1).map(normalizeTokenKey).join('-') : name;
+    const names = [`${shared}-font-size`, `${shared}-line-height`, `${name}-font-weight`];
+    if (value.letterSpacing !== undefined) names.push(`${shared}-letter-spacing`);
+    return names;
+  }
+
+  return [name];
+}
+
+function flattenTokens(obj, path = []) {
+  const names = [];
+  for (const [k, v] of Object.entries(obj)) {
+    if (typeof v !== 'object' || v === null) continue;
+    if (v.$value !== undefined) names.push(...cssNamesForLeaf([...path, k], v.$value));
+    else names.push(...flattenTokens(v, [...path, k]));
+  }
+  return names;
 }
 
 async function loadTokenSet() {
@@ -52,58 +81,39 @@ async function loadTokenSet() {
 // Component discovery
 // ---------------------------------------------------------------------------
 
-function kebabToPascal(s) {
-  return s.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
-}
+// Not library components: Storybook's demo pages.
+const DEMO_FILES = new Set(['Header', 'Page']);
+const SKIPPED_DIRS = new Set(['assets', 'foundations', 'dls-smoke', 'internal']);
 
 function pascalToKebab(s) {
   return s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 }
 
-async function discoverComponents() {
-  const components = new Map();
-
-  const entries = await readdir(STORIES_DIR, { withFileTypes: true });
+/** Every PascalCase .tsx file is a component, including siblings such as list-item/List.tsx. */
+async function discoverComponents(dir = STORIES_DIR, components = new Map()) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = new Set(entries.filter(e => e.isFile()).map(e => e.name));
 
   for (const entry of entries) {
-    const full = join(STORIES_DIR, entry.name);
-
     if (entry.isDirectory()) {
-      if (entry.name.startsWith('_') || entry.name === 'assets' || entry.name === 'foundations' || entry.name === 'dls-smoke') continue;
-      const kebab = entry.name;
-      const pascal = kebabToPascal(kebab);
-      const subEntries = await readdir(full);
-      const tsx = subEntries.find(f => f === `${pascal}.tsx`);
-      const stories = subEntries.find(f => f === `${pascal}.stories.tsx`);
-      const css = subEntries.find(f => f === `${kebab}.css`);
-
-      if (tsx) {
-        components.set(kebab, {
-          name: pascal,
-          kebabName: kebab,
-          tsxPath: join(full, tsx),
-          storiesPath: stories ? join(full, stories) : null,
-          cssPath: css ? join(full, css) : null,
-        });
+      if (!entry.name.startsWith('_') && !SKIPPED_DIRS.has(entry.name)) {
+        await discoverComponents(join(dir, entry.name), components);
       }
-    } else if (entry.name.endsWith('.tsx') && !entry.name.endsWith('.stories.tsx')) {
-      if (['Header.tsx', 'Page.tsx'].includes(entry.name)) continue;
-      const pascal = basename(entry.name, '.tsx');
-      const kebab = pascalToKebab(pascal);
-      const storiesFile = `${pascal}.stories.tsx`;
-      const cssFile = `${kebab}.css`;
-
-      const storiesPath = entries.find(e => e.name === storiesFile) ? join(STORIES_DIR, storiesFile) : null;
-      const cssPath = entries.find(e => e.name === cssFile) ? join(STORIES_DIR, cssFile) : null;
-
-      components.set(kebab, {
-        name: pascal,
-        kebabName: kebab,
-        tsxPath: full,
-        storiesPath,
-        cssPath,
-      });
+      continue;
     }
+
+    const match = entry.name.match(/^([A-Z][A-Za-z0-9]*)\.tsx$/);
+    if (!match || DEMO_FILES.has(match[1])) continue;
+
+    const name = match[1];
+    const kebabName = pascalToKebab(name);
+    components.set(kebabName, {
+      name,
+      kebabName,
+      tsxPath: join(dir, entry.name),
+      storiesPath: files.has(`${name}.stories.tsx`) ? join(dir, `${name}.stories.tsx`) : null,
+      cssPath: files.has(`${kebabName}.css`) ? join(dir, `${kebabName}.css`) : null,
+    });
   }
 
   return components;
@@ -113,7 +123,32 @@ async function discoverComponents() {
 // TSX prop extraction
 // ---------------------------------------------------------------------------
 
-function extractProps(tsxContent, componentName) {
+/** String values of a union alias, including the `(typeof VALUES)[number]` form. */
+function resolveEnum(type, tsxContent) {
+  const literals = text => text.match(/'([^']+)'/g)?.map(v => v.replace(/'/g, '')) ?? null;
+
+  const constRef = type.match(/^\(typeof\s+(\w+)\)\[number\]$/);
+  if (constRef) {
+    const values = tsxContent.match(new RegExp(`const\\s+${constRef[1]}\\s*=\\s*\\[([^\\]]*)\\]`));
+    return values ? literals(values[1]) : null;
+  }
+
+  if (/^\w+$/.test(type)) {
+    const alias = tsxContent.match(new RegExp(`type\\s+${type}\\s*=\\s*([^;]+);`));
+    return alias ? resolveEnum(alias[1].trim(), tsxContent) : null;
+  }
+
+  return /^(\|?\s*'[^']+'\s*)+$/.test(type) ? literals(type) : null;
+}
+
+async function withImportedTypes(tsx, tsxPath) {
+  const paths = [...tsx.matchAll(/from\s+'(\.[^']*\/[A-Z]\w*)'/g)].map(m => `${join(dirname(tsxPath), m[1])}.tsx`);
+  const imported = await Promise.all(paths.map(path => readFile(path, 'utf8')));
+  return [tsx, ...imported].join('\n');
+}
+
+/** `typeContext` is searched for type aliases: this file plus the siblings it imports types from. */
+function extractProps(tsxContent, componentName, typeContext = tsxContent) {
   const props = [];
 
   const interfaceRe = new RegExp(
@@ -124,11 +159,12 @@ function extractProps(tsxContent, componentName) {
   if (!match) return props;
 
   const body = match[1];
-  const propRe = /(?:\/\*\*\s*([\s\S]*?)\s*\*\/\s*)?([\w]+)(\?)?:\s*([^;]+);/g;
+  const propRe = /(?:\/\*\*\s*([\s\S]*?)\s*\*\/\s*)?(\w+|'[\w-]+')(\?)?:\s*([^;]+);/g;
   let m;
 
   while ((m = propRe.exec(body)) !== null) {
-    const [, jsdoc, name, optional, rawType] = m;
+    const [, jsdoc, rawName, optional, rawType] = m;
+    const name = rawName.replace(/'/g, '');
     if (name === 'children' && rawType.includes('ReactNode')) {
       props.push({ name, type: 'React.ReactNode', required: !optional, description: jsdoc?.trim() || undefined });
       continue;
@@ -139,10 +175,8 @@ function extractProps(tsxContent, componentName) {
 
     if (jsdoc) prop.description = jsdoc.replace(/\s+/g, ' ').trim();
 
-    const unionMatch = type.match(/^'([^']+)'(?:\s*\|\s*'([^']+)')+$/);
-    if (unionMatch) {
-      prop.enum = type.split(/\s*\|\s*/).map(s => s.replace(/'/g, ''));
-    }
+    const values = resolveEnum(type, typeContext);
+    if (values) prop.enum = values;
 
     props.push(prop);
   }
@@ -152,7 +186,7 @@ function extractProps(tsxContent, componentName) {
   const destructMatch = tsxContent.match(destructRe);
   if (destructMatch) {
     const assignments = destructMatch[1];
-    const defaultRe = /(\w+)\s*=\s*(?:'([^']*)'|"([^"]*)"|(\d+(?:\.\d+)?)|(\w+))/g;
+    const defaultRe = /(\w+)\s*=\s*(?:'([^']*)'|"([^"]*)"|(\d+(?:\.\d+)?)|(true|false)\b)/g;
     let dm;
     while ((dm = defaultRe.exec(assignments)) !== null) {
       const propName = dm[1];
@@ -161,27 +195,34 @@ function extractProps(tsxContent, componentName) {
       if (prop && val !== undefined) {
         if (val === 'true') prop.default = true;
         else if (val === 'false') prop.default = false;
-        else if (val === 'undefined' || val === 'null') { /* skip */ }
-        else if (/^\d+$/.test(val)) prop.default = val;
         else prop.default = val;
       }
     }
   }
 
-  // Resolve type aliases to enums
-  for (const prop of props) {
-    if (prop.enum || !prop.type || /[^a-zA-Z0-9_]/.test(prop.type)) continue;
-    const aliasRe = new RegExp(`type\\s+${prop.type}\\s*=\\s*([^;]+);`);
-    const aliasMatch = tsxContent.match(aliasRe);
-    if (aliasMatch) {
-      const vals = aliasMatch[1].match(/'([^']+)'/g);
-      if (vals) {
-        prop.enum = vals.map(v => v.replace(/'/g, ''));
-      }
-    }
-  }
-
   return props;
+}
+
+const GLOBAL_HTML_ATTRS = ['className', 'id', 'style', 'title', 'role', 'tabIndex', 'children', 'onClick'];
+const INPUT_HTML_ATTRS = ['value', 'defaultValue', 'placeholder', 'disabled', 'readOnly', 'required', 'name', 'type', 'checked', 'maxLength'];
+
+/** Whether the component's interface inherits `prop` from a React *HTMLAttributes type. */
+function isInheritedProp(tsxContent, componentName, prop) {
+  const match = tsxContent.match(new RegExp(`interface\\s+${componentName}Props\\s+extends\\s+([^{]+)\\{`));
+  if (!match || !/HTMLAttributes/.test(match[1])) return false;
+  if (match[1].includes(`'${prop}'`)) return false; // removed with Omit<>
+  if (prop.startsWith('aria-') || GLOBAL_HTML_ATTRS.includes(prop)) return true;
+  return /(Input|Textarea|Button|Select)HTMLAttributes/.test(match[1]) && INPUT_HTML_ATTRS.includes(prop);
+}
+
+/**
+ * Manifests list data-variant / data-intent / data-size values, but the React
+ * prop is not always called that (Tabs uses `type`, Chip's intent is `dot`).
+ * Fall back to the one enum prop that holds every documented value.
+ */
+function sourceValuesFor(direct, manifestValues, props) {
+  if (direct.length > 0 || manifestValues.length === 0) return direct;
+  return props.find(p => p.enum && manifestValues.every(v => p.enum.includes(v)))?.enum ?? [];
 }
 
 function extractVariantsIntentsSizes(props) {
@@ -223,14 +264,32 @@ function extractFromStories(storiesContent) {
 // CSS token extraction
 // ---------------------------------------------------------------------------
 
+const stripComments = css => css.replace(/\/\*[\s\S]*?\*\//g, '');
+
 function extractCssTokens(cssContent) {
+  const names = [...stripComments(cssContent).matchAll(/var\(\s*(--dls-[\w-]+)/g)].map(m => m[1]);
+  return [...new Set(names)].sort();
+}
+
+/** Token names in this component and everything it imports, e.g. the List inside a dropdown. */
+async function collectReachableTokens(tsxPath, seen = new Set()) {
   const tokens = new Set();
-  const re = /var\(--dls-([^),]+)/g;
-  let m;
-  while ((m = re.exec(cssContent)) !== null) {
-    tokens.add('--dls-' + m[1]);
+  if (seen.has(tsxPath)) return tokens;
+  seen.add(tsxPath);
+
+  const tsx = await readFile(tsxPath, 'utf8');
+  for (const t of tsx.match(/--dls-[\w-]+/g) ?? []) tokens.add(t);
+
+  for (const [, spec] of tsx.matchAll(/(?:from|import)\s+'(\.[^']+)'/g)) {
+    const target = join(dirname(tsxPath), spec);
+    if (spec.endsWith('.css')) {
+      for (const t of extractCssTokens(await readFile(target, 'utf8'))) tokens.add(t);
+    } else if (/^[A-Z]\w*$/.test(basename(target))) {
+      for (const t of await collectReachableTokens(`${target}.tsx`, seen)) tokens.add(t);
+    }
   }
-  return [...tokens].sort();
+
+  return tokens;
 }
 
 // ---------------------------------------------------------------------------
@@ -246,7 +305,7 @@ function computeSourceHash(tsx, stories, css) {
 }
 
 // ---------------------------------------------------------------------------
-// Schema validation (lightweight — checks required fields + patterns)
+// Schema validation (the JSON Schema keywords component.v1.json uses)
 // ---------------------------------------------------------------------------
 
 async function loadSchema() {
@@ -254,60 +313,42 @@ async function loadSchema() {
   return JSON.parse(raw);
 }
 
-function validateManifestSchema(manifest, schema) {
+function jsonType(value) {
+  if (value === null) return 'null';
+  if (Array.isArray(value)) return 'array';
+  return typeof value;
+}
+
+function validateAgainstSchema(value, node, root, path = 'manifest') {
+  if (node.$ref) {
+    return validateAgainstSchema(value, root.$defs[node.$ref.replace('#/$defs/', '')], root, path);
+  }
+
+  const type = jsonType(value);
+  if (node.type) {
+    const allowed = [node.type].flat();
+    if (!allowed.includes(type) && !(allowed.includes('integer') && Number.isInteger(value))) {
+      return [`${path}: expected ${allowed.join(' or ')}, got ${type}`];
+    }
+  }
+
   const errors = [];
+  if (node.enum && !node.enum.includes(value)) errors.push(`${path}: "${value}" is not one of ${node.enum.join(', ')}`);
+  if (node.pattern && !new RegExp(node.pattern).test(value)) errors.push(`${path}: "${value}" doesn't match ${node.pattern}`);
+  if (node.minimum !== undefined && value < node.minimum) errors.push(`${path}: ${value} is below ${node.minimum}`);
 
-  for (const field of schema.required || []) {
-    if (manifest[field] === undefined) {
-      errors.push(`Missing required field: ${field}`);
-    }
+  if (type === 'array' && node.items) {
+    value.forEach((item, i) => errors.push(...validateAgainstSchema(item, node.items, root, `${path}[${i}]`)));
   }
 
-  if (manifest.kebabName && !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(manifest.kebabName)) {
-    errors.push(`kebabName "${manifest.kebabName}" doesn't match pattern ^[a-z][a-z0-9]*(-[a-z0-9]+)*$`);
-  }
-
-  if (manifest._meta) {
-    for (const field of ['generatedAt', 'generator', 'sourceHash']) {
-      if (manifest._meta[field] === undefined) {
-        errors.push(`Missing _meta.${field}`);
-      }
+  if (type === 'object') {
+    for (const field of node.required ?? []) {
+      if (value[field] === undefined) errors.push(`${path}: missing required field "${field}"`);
     }
-    if (manifest._meta.sourceHash && !/^[0-9a-f]{16}$/.test(manifest._meta.sourceHash)) {
-      errors.push(`_meta.sourceHash "${manifest._meta.sourceHash}" doesn't match ^[0-9a-f]{16}$`);
-    }
-  }
-
-  if (manifest.tokens) {
-    for (const token of manifest.tokens) {
-      if (!token.startsWith('--dls-')) {
-        errors.push(`Token "${token}" doesn't start with --dls-`);
-      }
-    }
-  }
-
-  if (manifest.props) {
-    for (const prop of manifest.props) {
-      if (!prop.name || prop.required === undefined) {
-        errors.push(`Prop missing required fields: ${JSON.stringify(prop)}`);
-      }
-    }
-  }
-
-  if (manifest.knownDeviations) {
-    for (const dev of manifest.knownDeviations) {
-      if (typeof dev === 'string') {
-        errors.push(`knownDeviation is a plain string, expected {area, description}: "${dev}"`);
-      } else if (!dev.area || !dev.description) {
-        errors.push(`knownDeviation missing area or description: ${JSON.stringify(dev)}`);
-      }
-    }
-  }
-
-  const allowed = new Set(Object.keys(schema.properties || {}));
-  for (const key of Object.keys(manifest)) {
-    if (!allowed.has(key)) {
-      errors.push(`Unknown field: ${key}`);
+    for (const [key, child] of Object.entries(value)) {
+      const childSchema = node.properties?.[key] ?? node.additionalProperties;
+      if (childSchema === false) errors.push(`${path}: unknown field "${key}"`);
+      else if (typeof childSchema === 'object') errors.push(...validateAgainstSchema(child, childSchema, root, `${path}.${key}`));
     }
   }
 
@@ -362,23 +403,37 @@ function detectPropDrift(sourceProps, manifestProps) {
   return drift;
 }
 
-function detectTokenDrift(cssTokens, manifestTokens, allTokens) {
+function detectTokenDrift(cssTokens, manifestTokens, allTokens, reachableTokens) {
   const drift = [];
   const manifestSet = new Set(manifestTokens);
 
   for (const token of cssTokens) {
-    if (!manifestSet.has(token)) {
+    // Names outside tokens.json here are private layout variables set by the component.
+    if (allTokens.has(token) && !manifestSet.has(token)) {
       drift.push({ type: 'token-missing-in-manifest', token });
     }
   }
 
   for (const token of manifestTokens) {
-    if (!allTokens.has(token)) {
-      drift.push({ type: 'token-not-in-tokens-json', token });
-    }
+    if (!allTokens.has(token)) drift.push({ type: 'token-not-in-tokens-json', token });
+    else if (!reachableTokens.has(token)) drift.push({ type: 'token-unused', token });
   }
 
   return drift;
+}
+
+/** `var(--dls-x)` with no fallback, where nothing defines --dls-x. */
+function findUndefinedTokens(css, tsx, allTokens) {
+  const source = stripComments(css);
+  const names = [...source.matchAll(/var\(\s*(--dls-[\w-]+)\s*\)/g)].map(m => m[1]);
+  return [...new Set(names)].filter(name =>
+    !allTokens.has(name) && !new RegExp(`${name}['"]?\\s*:`).test(source + tsx));
+}
+
+/** CSS animates but never handles prefers-reduced-motion. */
+function lacksReducedMotion(css) {
+  const source = stripComments(css);
+  return /(^|[\s;{])(transition|animation)(-[a-z]+)?\s*:/.test(source) && !source.includes('prefers-reduced-motion');
 }
 
 // ---------------------------------------------------------------------------
@@ -423,7 +478,26 @@ function generateStub(component, sourceProps, vis, cssTokens) {
 // Main
 // ---------------------------------------------------------------------------
 
-async function processComponent(component, allTokens, schema, { emit = false } = {}) {
+/** Replace only the two _meta values, so stamping never reformats a hand-edited manifest. */
+function stampMeta(raw, meta) {
+  return raw
+    .replace(/("sourceHash":\s*)"[^"]*"/, `$1"${meta.sourceHash}"`)
+    .replace(/("generatedAt":\s*)"[^"]*"/, `$1"${meta.generatedAt}"`);
+}
+
+/** Manifests with no matching component, and the parts other manifests already document. */
+async function readManifestIndex(components) {
+  const orphans = [];
+  const documentedParts = new Set();
+  for (const file of (await readdir(MANIFESTS_DIR)).filter(f => f.endsWith('.json'))) {
+    if (!components.has(basename(file, '.json'))) orphans.push(file);
+    const { subComponents = [] } = JSON.parse(await readFile(join(MANIFESTS_DIR, file), 'utf8'));
+    subComponents.forEach(name => documentedParts.add(name));
+  }
+  return { orphans, documentedParts };
+}
+
+async function processComponent(component, allTokens, schema, { emit = false, stamp = false, documentedParts = new Set() } = {}) {
   const report = { name: component.name, kebab: component.kebabName, errors: [], warnings: [], info: [] };
 
   // Read source files
@@ -432,7 +506,7 @@ async function processComponent(component, allTokens, schema, { emit = false } =
   const css = component.cssPath ? await readFile(component.cssPath, 'utf8') : null;
 
   // Extract from source
-  const sourceProps = extractProps(tsx, component.name);
+  const sourceProps = extractProps(tsx, component.name, await withImportedTypes(tsx, component.tsxPath));
   const vis = extractVariantsIntentsSizes(sourceProps);
   const storiesData = stories ? extractFromStories(stories) : null;
   const cssTokens = css ? extractCssTokens(css) : [];
@@ -452,12 +526,21 @@ async function processComponent(component, allTokens, schema, { emit = false } =
     }
   }
 
+  if (css) {
+    for (const t of findUndefinedTokens(css, tsx, allTokens)) report.warnings.push(`CSS uses undefined token "${t}"`);
+    if (lacksReducedMotion(css)) report.warnings.push('CSS animates without a prefers-reduced-motion rule');
+  }
+
   // Check manifest
   const manifestPath = join(MANIFESTS_DIR, `${component.kebabName}.json`);
   let manifest = null;
   try {
     manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
-  } catch {
+  } catch (err) {
+    if (err.code !== 'ENOENT') {
+      report.errors.push(`Manifest can't be read: ${err.message}`);
+      return report;
+    }
     if (emit) {
       const stub = generateStub(component, sourceProps, vis, cssTokens);
       stub._meta.sourceHash = sourceHash;
@@ -465,20 +548,23 @@ async function processComponent(component, allTokens, schema, { emit = false } =
       report.info.push(`Emitted stub manifest → ${manifestPath}`);
       return report;
     }
-    report.info.push('No manifest found (use --emit to scaffold)');
+    if (documentedParts.has(component.name)) report.info.push("Documented in its parent's manifest");
+    else report.warnings.push('No manifest found (use --emit to scaffold)');
     return report;
   }
 
   // Schema validation
-  const schemaErrors = validateManifestSchema(manifest, schema);
-  report.errors.push(...schemaErrors);
+  report.errors.push(...validateAgainstSchema(manifest, schema, schema));
 
   // Prop drift
   if (sourceProps.length > 0 && manifest.props) {
-    const propDrift = detectPropDrift(sourceProps, manifest.props);
+    // A manifest may also describe props of parts exported from the same file (AccordionItem).
+    const partProps = new Set((manifest.subComponents ?? []).flatMap(part => extractProps(tsx, part).map(p => p.name)));
+    const propDrift = detectPropDrift(sourceProps, manifest.props).filter(d => d.type !== 'missing-in-source'
+      || !(partProps.has(d.prop) || isInheritedProp(tsx, component.name, d.prop)));
     for (const d of propDrift) {
       if (d.type === 'missing-in-manifest') report.errors.push(`Prop "${d.prop}" in TSX but missing from manifest`);
-      else if (d.type === 'missing-in-source') report.warnings.push(`Prop "${d.prop}" in manifest but not in TSX (may be from extended interface)`);
+      else if (d.type === 'missing-in-source') report.warnings.push(`Prop "${d.prop}" in manifest but not in TSX`);
       else if (d.type === 'required-mismatch') report.warnings.push(`Prop "${d.prop}" required: TSX=${d.source}, manifest=${d.manifest}`);
       else if (d.type === 'default-mismatch') report.warnings.push(`Prop "${d.prop}" default: TSX="${d.source}", manifest="${d.manifest}"`);
       else if (d.type === 'enum-missing-in-manifest') report.warnings.push(`Prop "${d.prop}" enum value "${d.value}" in TSX but not in manifest`);
@@ -487,17 +573,20 @@ async function processComponent(component, allTokens, schema, { emit = false } =
   }
 
   // Token drift
-  if (cssTokens.length > 0 && manifest.tokens) {
-    const tokenDrift = detectTokenDrift(cssTokens, manifest.tokens, allTokens);
+  if (manifest.tokens) {
+    const reachableTokens = await collectReachableTokens(component.tsxPath);
+    const tokenDrift = detectTokenDrift(cssTokens, manifest.tokens, allTokens, reachableTokens);
     for (const d of tokenDrift) {
       if (d.type === 'token-missing-in-manifest') report.warnings.push(`CSS token "${d.token}" not listed in manifest`);
       else if (d.type === 'token-not-in-tokens-json') report.warnings.push(`Manifest token "${d.token}" not found in tokens.json`);
+      else if (d.type === 'token-unused') report.warnings.push(`Manifest token "${d.token}" not used by the component or its parts`);
     }
   }
 
   // Variants/intents/sizes drift
-  for (const [key, sourceVals] of [['variants', vis.variants], ['intents', vis.intents], ['sizes', vis.sizes]]) {
+  for (const key of ['variants', 'intents', 'sizes']) {
     const manifestVals = manifest[key] || [];
+    const sourceVals = sourceValuesFor(vis[key], manifestVals, sourceProps);
     const srcSet = new Set(sourceVals);
     const manSet = new Set(manifestVals);
     for (const v of srcSet) {
@@ -509,9 +598,15 @@ async function processComponent(component, allTokens, schema, { emit = false } =
   }
 
   // Source hash staleness
-  if (manifest._meta?.sourceHash && /^[0-9a-f]{16}$/.test(manifest._meta.sourceHash)) {
-    if (manifest._meta.sourceHash !== sourceHash) {
-      report.info.push(`Source hash changed (manifest: ${manifest._meta.sourceHash}, current: ${sourceHash})`);
+  if (manifest._meta?.sourceHash !== sourceHash) {
+    if (stamp && report.errors.length === 0 && report.warnings.length === 0) {
+      manifest._meta.sourceHash = sourceHash;
+      manifest._meta.generatedAt = new Date().toISOString();
+      await writeFile(manifestPath, stampMeta(await readFile(manifestPath, 'utf8'), manifest._meta));
+      report.info.push(`Stamped source hash ${sourceHash}`);
+    } else {
+      report.warnings.push(`Source changed since the manifest was reviewed (manifest: ${manifest._meta?.sourceHash}, current: ${sourceHash})`);
+      if (stamp) report.info.push('Not stamped: fix the issues above first');
     }
   }
 
@@ -523,6 +618,7 @@ async function main() {
   const all = args.includes('--all');
   const ci = args.includes('--ci');
   const emit = args.includes('--emit');
+  const stamp = args.includes('--stamp');
   const componentIdx = args.indexOf('--component');
   const targetKebab = componentIdx >= 0 ? args[componentIdx + 1] : null;
 
@@ -530,7 +626,8 @@ async function main() {
     console.log('Usage:');
     console.log('  node scripts/build-manifest.mjs --all              # Validate all');
     console.log('  node scripts/build-manifest.mjs --component badge  # Validate one');
-    console.log('  node scripts/build-manifest.mjs --component badge --emit  # Scaffold stub');
+    console.log('  node scripts/build-manifest.mjs --component badge --emit   # Scaffold stub');
+    console.log('  node scripts/build-manifest.mjs --component badge --stamp  # Record source hash after review');
     console.log('  node scripts/build-manifest.mjs --all --ci         # CI mode (exit 1 on errors)');
     process.exit(0);
   }
@@ -548,11 +645,23 @@ async function main() {
     process.exit(1);
   }
 
+  if (stamp && all) {
+    console.error('--stamp records that one manifest was reviewed; use it with --component <name>');
+    process.exit(1);
+  }
+
+  const { orphans, documentedParts } = await readManifestIndex(components);
+
   let totalErrors = 0;
   let totalWarnings = 0;
 
+  if (all) {
+    for (const file of orphans) console.log(`\n✗ ${file}\n  ERROR: Manifest has no matching component`);
+    totalErrors += orphans.length;
+  }
+
   for (const component of targets) {
-    const report = await processComponent(component, allTokens, schema, { emit });
+    const report = await processComponent(component, allTokens, schema, { emit, stamp, documentedParts });
 
     const hasIssues = report.errors.length > 0 || report.warnings.length > 0;
     if (!hasIssues && !report.info.length && all) continue;

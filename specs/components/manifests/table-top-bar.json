@@ -40,7 +40,6 @@
     }
   ],
   "tokens": [
-    "--dls-color-surface-base",
     "--dls-color-border-subtle",
     "--dls-spacing-2",
     "--dls-spacing-3",
@@ -169,8 +168,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-03T11:18:43.156Z",
+    "generatedAt": "2026-12-22T18:39:08.387Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "f3059f34939dbf6b"
+    "sourceHash": "21ad20e82576f379"
   }
 }

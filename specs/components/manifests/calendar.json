@@ -103,6 +103,7 @@
     "rationale": "Day cells are transparent surfaces. Hover uses overlay tokens. Selected uses neutral-base fill. Today uses primary-subtle.",
     "available": [
       ":hover:not(:disabled):not([data-selected])",
+      ":active:not(:disabled)",
       ":focus-visible",
       "[data-today]",
       "[data-selected]",
@@ -209,8 +210,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-02T17:00:00Z",
+    "generatedAt": "2026-12-22T18:39:02.624Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "a269ee8a3d05a38c"
+    "sourceHash": "b029b09decee0240"
   }
 }

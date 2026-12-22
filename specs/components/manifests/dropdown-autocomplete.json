@@ -90,7 +90,26 @@
     "--dls-radius-component-input",
     "--dls-color-component-dropdown-bg",
     "--dls-color-component-dropdown-border",
-    "--dls-radius-component-dropdown"
+    "--dls-radius-component-dropdown",
+    "--dls-color-intent-danger-border",
+    "--dls-color-intent-danger-subtle",
+    "--dls-color-intent-danger-text",
+    "--dls-color-text-disabled",
+    "--dls-color-text-primary",
+    "--dls-color-text-secondary",
+    "--dls-font-family",
+    "--dls-font-weight-normal",
+    "--dls-shadow-overlay",
+    "--dls-spacing-1",
+    "--dls-spacing-1-5",
+    "--dls-spacing-2",
+    "--dls-spacing-3",
+    "--dls-state-focus-ring-color",
+    "--dls-state-hover-overlay",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height"
   ],
   "states": {
     "implementation": "none",
@@ -221,8 +240,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-05-27T14:00:00.000Z",
+    "generatedAt": "2026-12-22T18:39:04.197Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "c70bb76e26444ec4"
+    "sourceHash": "8c2f47f80821f92c"
   }
 }

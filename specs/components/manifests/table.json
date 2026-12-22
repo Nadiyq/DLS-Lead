@@ -1,0 +1,261 @@
+{
+  "name": "Table",
+  "kebabName": "table",
+  "category": "data display",
+  "description": "Layout shell for dense, structured, multi-row data. Stacks an optional top bar, a horizontally scrollable grid of TableColumn children, an optional compact mobile row list, and Pagination.",
+  "subComponents": [],
+  "variants": [],
+  "intents": [],
+  "sizes": [],
+  "props": [
+    {
+      "name": "topBar",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Top bar content (TableTopBar or custom toolbar)"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Column children — TableColumn components (no wrapper divs needed)"
+    },
+    {
+      "name": "columns",
+      "type": "string",
+      "required": false,
+      "description": "Grid column sizes (CSS grid-template-columns value, e.g. \"40px 2fr 1fr 100px\")"
+    },
+    {
+      "name": "layout",
+      "type": "'columns' | 'rows'",
+      "required": false,
+      "default": "columns",
+      "description": "Layout mode for the columns area",
+      "enum": [
+        "columns",
+        "rows"
+      ]
+    },
+    {
+      "name": "rowCount",
+      "type": "number",
+      "required": false,
+      "description": "Number of data rows per column (used to set grid-template-rows)"
+    },
+    {
+      "name": "mobileRows",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Compact mobile row list rendered below the desktop/tablet table"
+    },
+    {
+      "name": "showPagination",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Whether to show pagination"
+    },
+    {
+      "name": "totalItems",
+      "type": "number",
+      "required": false,
+      "default": 500,
+      "description": "Total number of items"
+    },
+    {
+      "name": "itemsPerPage",
+      "type": "number",
+      "required": false,
+      "default": 10,
+      "description": "Items per page"
+    },
+    {
+      "name": "itemsPerPageOptions",
+      "type": "number[]",
+      "required": false,
+      "description": "Items-per-page options. Defaults to [10, 25, 50, 100]."
+    },
+    {
+      "name": "currentPage",
+      "type": "number",
+      "required": false,
+      "default": 1,
+      "description": "Current page (1-based)"
+    },
+    {
+      "name": "totalPages",
+      "type": "number",
+      "required": false,
+      "default": 10,
+      "description": "Total pages"
+    },
+    {
+      "name": "onPageChange",
+      "type": "(page: number) => void",
+      "required": false,
+      "description": "Called when page changes"
+    },
+    {
+      "name": "onItemsPerPageChange",
+      "type": "(count: number) => void",
+      "required": false,
+      "description": "Called when items-per-page changes"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "tokens": [
+    "--dls-spacing-10",
+    "--dls-spacing-4",
+    "--dls-color-border-base",
+    "--dls-radius-component-table",
+    "--dls-font-family",
+    "--dls-color-surface-base",
+    "--dls-state-focus-ring-color",
+    "--dls-color-border-subtle",
+    "--dls-spacing-6",
+    "--dls-spacing-2",
+    "--dls-color-text-secondary",
+    "--dls-text-paragraph-m-font-size",
+    "--dls-text-paragraph-m-line-height",
+    "--dls-text-heading-h4-font-size",
+    "--dls-text-heading-h4-line-height",
+    "--dls-font-weight-medium",
+    "--dls-color-text-primary",
+    "--dls-spacing-3",
+    "--dls-spacing-1",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height",
+    "--dls-spacing-8",
+    "--dls-radius-component-input",
+    "--dls-radius-component-pagination",
+    "--dls-state-hover-overlay",
+    "--dls-color-intent-neutral-base",
+    "--dls-color-intent-neutral-on-base",
+    "--dls-color-text-disabled"
+  ],
+  "states": {
+    "implementation": "none",
+    "rationale": "Table is a layout shell. Sorting, selection, and hover live on the composed TableHeaderCell, TableCell, and Pagination. Its own only interactive surface is the scroll region, which shows a focus ring.",
+    "available": [
+      ":focus-visible (scroll region)",
+      "[data-layout=\"columns\"]",
+      "[data-layout=\"rows\"]",
+      "[data-has-mobile-rows]"
+    ],
+    "tokens": [
+      "--dls-state-focus-ring-color"
+    ]
+  },
+  "composition": {
+    "allowedChildren": [
+      "TableColumn",
+      "TableCell",
+      "TableHeaderCell"
+    ],
+    "forbiddenChildren": [
+      "Table",
+      "Dialog",
+      "AlertDialog"
+    ],
+    "forbiddenParents": [
+      "Button",
+      "ListItem",
+      "TableCell"
+    ],
+    "maxDepth": 1
+  },
+  "accessibility": {
+    "semanticElement": "div",
+    "requiredAria": [
+      "aria-label"
+    ],
+    "keyboard": {
+      "Tab": "Focus the scroll region, then interactive content in the top bar, headers, cells, and pagination",
+      "ArrowLeft / ArrowRight": "Scroll horizontally while the scroll region is focused (native)"
+    },
+    "respectsReducedMotion": true,
+    "focusManagement": "Natural tab order. The scroll region is a focusable div[role=region] labelled \"Table columns\". With layout=\"rows\" the inner grid is div[role=table] labelled \"Data table\"; the consumer supplies role=\"row\". Mobile rows sit in div[role=list] labelled \"Table rows\"."
+  },
+  "figma": {
+    "nodeId": "6634:5091",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6634-5091",
+    "propertyMapping": [
+      {
+        "figmaProperty": "(top-bar instance)",
+        "reactProp": "topBar",
+        "note": "table-top-bar component set → TableTopBar."
+      },
+      {
+        "figmaProperty": "(columns frame)",
+        "reactProp": "children",
+        "note": "table-columns instances → TableColumn children."
+      },
+      {
+        "figmaProperty": "(columns frame widths)",
+        "reactProp": "columns",
+        "note": "Column widths are set by hand in Figma; in code they are one grid-template-columns value."
+      },
+      {
+        "figmaProperty": "(pagination-full instance)",
+        "reactProp": "showPagination",
+        "note": "Shown in every Figma example; in code it can be turned off."
+      }
+    ]
+  },
+  "useWhen": [
+    "Showing multi-row, multi-column records that people scan, compare, sort, or act on",
+    "Tables that need a toolbar, filters, or pagination around the grid"
+  ],
+  "doNotUseFor": [
+    "Page layout",
+    "Short key/value lists — use List",
+    "A single record summary — use Card"
+  ],
+  "relations": [
+    "TableColumn",
+    "TableCell",
+    "TableHeaderCell",
+    "TableTopBar",
+    "Pagination",
+    "Filters"
+  ],
+  "knownDeviations": [
+    {
+      "area": "figma-coverage",
+      "description": "Figma has no Table component set. The Table page publishes the parts, and the full table exists only as an assembled frame on the playground, which this manifest links to. Figma properties are therefore structural, not real component properties.",
+      "severity": "low"
+    },
+    {
+      "area": "accessibility-semantics",
+      "description": "role=\"table\" is set only for layout=\"rows\". The default layout=\"columns\" renders cells column by column inside a plain grid, so assistive technology gets no row relationships.",
+      "severity": "medium"
+    },
+    {
+      "area": "accessibility-labels",
+      "description": "The scroll region, table, and mobile list labels are fixed strings. Consumers cannot name an individual table through props.",
+      "severity": "medium"
+    },
+    {
+      "area": "token-layer",
+      "description": "L4 table color tokens (row and header) exist in tokens.json, but the CSS uses semantic surface, border, and text tokens directly. Only --dls-radius-component-table is component-scoped.",
+      "severity": "low"
+    },
+    {
+      "area": "legacy-css",
+      "description": "table.css still contains page-button and page-size styles (.dls-table__page*, .dls-table__pagination-left) from before Table composed Pagination. No component renders them.",
+      "severity": "low"
+    }
+  ],
+  "_meta": {
+    "generatedAt": "2026-12-22T18:39:08.475Z",
+    "generator": "claude-code-manual@1.0.0",
+    "sourceHash": "b34fe1d70511bd1b"
+  }
+}

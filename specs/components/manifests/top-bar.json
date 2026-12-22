@@ -136,7 +136,12 @@
     "--dls-state-focus-ring-color",
     "--dls-color-border-base",
     "--dls-color-border-strong",
-    "--dls-color-component-input-fg-placeholder"
+    "--dls-color-component-input-fg-placeholder",
+    "--dls-font-family",
+    "--dls-font-weight-medium",
+    "--dls-spacing-1-5",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height"
   ],
   "states": {
     "implementation": "overlay",
@@ -228,8 +233,8 @@
   "relations": ["Sidebar", "Avatar", "Button", "SearchField"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-06-04T13:00:00.000Z",
+    "generatedAt": "2026-12-22T18:39:09.100Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "b7b570604e74d607"
+    "sourceHash": "f9b7636c1289b1be"
   }
 }

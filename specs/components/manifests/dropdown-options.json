@@ -70,11 +70,9 @@
   ],
   "tokens": [
     "--dls-color-surface-base",
-    "--dls-color-border-subtle",
-    "--dls-radius-component-list",
-    "--dls-shadow-surface-md",
     "--dls-spacing-2",
-    "--dls-font-family"
+    "--dls-font-family",
+    "--dls-spacing-1"
   ],
   "states": {
     "implementation": "none",
@@ -140,7 +138,7 @@
   "knownDeviations": [
     {
       "area": "token-layer",
-      "description": "Spec mentions --dls-color-component-dropdown-options-* and --dls-radius-component-dropdown-options tokens but they do not exist in tokens.json. CSS uses semantic surface/border tokens directly and reuses --dls-radius-component-list for the panel radius.",
+      "description": "Spec mentions --dls-color-component-dropdown-options-* and --dls-radius-component-dropdown-options tokens but they do not exist in tokens.json. The component CSS only positions the panel; its surface, border, radius, and shadow come from the <List> passed as children.",
       "severity": "low"
     },
     {
@@ -150,8 +148,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-03T12:33:53.005Z",
+    "generatedAt": "2026-12-22T18:39:04.608Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "680c6cba88e24bde"
+    "sourceHash": "0947b479bb2ad2a9"
   }
 }

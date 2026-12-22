@@ -53,7 +53,7 @@ DLS-Lead is a design system built on a 4-layer token model (Primitives → Seman
 
 ### Component Manifests (machine-readable)
 
-95 component manifests in `specs/components/manifests/`. Each manifest contains: name, props, tokens, states, composition rules, accessibility contract, Figma mapping, usage guidance, and known deviations.
+96 component manifests in `specs/components/manifests/`. Each manifest contains: name, props, tokens, states, composition rules, accessibility contract, Figma mapping, usage guidance, and known deviations.
 
 ### Component Specs (human-readable)
 

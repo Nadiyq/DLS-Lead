@@ -52,7 +52,8 @@
     "--dls-shadow-surface-md",
     "--dls-radius-component-list",
     "--dls-spacing-2",
-    "--dls-font-family"
+    "--dls-font-family",
+    "--dls-spacing-4"
   ],
   "states": {
     "implementation": "none",
@@ -121,8 +122,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-04T05:23:55.245Z",
+    "generatedAt": "2026-12-22T18:39:04.686Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "9a04f2fa1252348f"
+    "sourceHash": "2b3ef9bf3caadafd"
   }
 }

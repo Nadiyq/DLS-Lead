@@ -55,7 +55,11 @@
   ],
   "tokens": [
     "--dls-spacing-2",
-    "--dls-font-family"
+    "--dls-font-family",
+    "--dls-color-text-primary",
+    "--dls-color-text-secondary",
+    "--dls-spacing-1",
+    "--dls-text-m-font-size"
   ],
   "states": {
     "implementation": "none",
@@ -211,8 +215,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-04T05:57:53.862Z",
+    "generatedAt": "2026-12-22T18:39:08.228Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "7bc05b17da1b6979"
+    "sourceHash": "adb1ae8f3ed62661"
   }
 }
