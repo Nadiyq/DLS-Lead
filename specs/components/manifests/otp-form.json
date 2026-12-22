@@ -1,0 +1,238 @@
+{
+  "name": "OtpForm",
+  "kebabName": "otp-form",
+  "category": "form / template",
+  "description": "Ready-made verification card with a one-time code input, a verify button, a resend action, and four layouts.",
+  "variants": [],
+  "intents": [],
+  "sizes": [],
+  "props": [
+    {
+      "name": "type",
+      "type": "\"1\" | \"2\" | \"3\" | \"4\"",
+      "required": false,
+      "default": "1",
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "description": "Layout type"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Enter verification code",
+      "description": "Form title"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "default": "We sent a 6-digit code to your email.",
+      "description": "Form subtitle"
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "required": false,
+      "default": 6,
+      "description": "Number of OTP digits"
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "default": "Enter the 6-digit code sent to your email.",
+      "description": "OTP input hint text"
+    },
+    {
+      "name": "buttonLabel",
+      "type": "string",
+      "required": false,
+      "default": "Verify",
+      "description": "Button label"
+    },
+    {
+      "name": "resendText",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Resend text"
+    },
+    {
+      "name": "logo",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Logo slot (types 3 & 4)"
+    },
+    {
+      "name": "image",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Image slot (types 2 & 4)"
+    },
+    {
+      "name": "termsText",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Terms text (types 3 & 4)"
+    },
+    {
+      "name": "slotContent",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Extra slot content"
+    },
+    {
+      "name": "onVerify",
+      "type": "(code: string) => void",
+      "required": false,
+      "description": "Called when verify is clicked"
+    },
+    {
+      "name": "onResend",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when resend is clicked"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "tokens": [
+    "--dls-color-border-subtle",
+    "--dls-color-surface-base",
+    "--dls-color-surface-muted",
+    "--dls-color-text-placeholder",
+    "--dls-color-text-primary",
+    "--dls-color-text-secondary",
+    "--dls-font-family",
+    "--dls-font-weight-medium",
+    "--dls-font-weight-normal",
+    "--dls-font-weight-semibold",
+    "--dls-radius-component-card",
+    "--dls-shadow-surface-md",
+    "--dls-spacing-10",
+    "--dls-spacing-2",
+    "--dls-spacing-4",
+    "--dls-spacing-6",
+    "--dls-spacing-8",
+    "--dls-text-2xl-font-size",
+    "--dls-text-2xl-line-height",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size"
+  ],
+  "states": {
+    "implementation": "none",
+    "rationale": "The card is a static surface. Interactive states belong to the composed OtpInput and Button.",
+    "available": [
+      "[data-type=1]",
+      "[data-type=2]",
+      "[data-type=3]",
+      "[data-type=4]"
+    ],
+    "tokens": []
+  },
+  "composition": {
+    "allowedChildren": [
+      "OtpInput",
+      "Button"
+    ],
+    "forbiddenChildren": [
+      "LoginForm",
+      "SignupForm",
+      "OtpForm",
+      "ContactForm",
+      "BookServiceForm",
+      "UploadFileForm",
+      "Dialog",
+      "AlertDialog"
+    ],
+    "maxDepth": 1
+  },
+  "accessibility": {
+    "semanticElement": "div",
+    "requiredAria": [],
+    "keyboard": {
+      "Tab": "Moves through the code cells, verify button and resend button",
+      "Enter / Space": "Activates the focused button"
+    },
+    "respectsReducedMotion": true,
+    "focusManagement": "Natural tab order. The form does not move or trap focus."
+  },
+  "figma": {
+    "nodeId": "6891:2791",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6891-2791",
+    "propertyMapping": [
+      {
+        "figmaProperty": "type",
+        "reactProp": "type",
+        "valueMapping": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        }
+      },
+      {
+        "figmaProperty": "header",
+        "reactProp": "title"
+      },
+      {
+        "figmaProperty": "description",
+        "reactProp": "subtitle"
+      },
+      {
+        "figmaProperty": "slot",
+        "reactProp": "slotContent",
+        "note": "The Figma slot wraps the whole body (fields and footer). In code the fields and footer are built in, and slotContent adds content between them."
+      }
+    ]
+  },
+  "useWhen": [
+    "Verifying an email address or phone number with a one-time code",
+    "A second step after LoginForm or SignupForm"
+  ],
+  "doNotUseFor": [
+    "Entering a password → use LoginForm",
+    "A code input inside a larger form → use OtpInput"
+  ],
+  "relations": [
+    "OtpInput",
+    "LoginForm",
+    "SignupForm",
+    "Button"
+  ],
+  "knownDeviations": [
+    {
+      "area": "accessibility",
+      "description": "The built-in Resend button resets all styles and has no :focus-visible treatment, so keyboard users cannot see when it is focused.",
+      "severity": "high"
+    },
+    {
+      "area": "figma-parity",
+      "description": "Types 1 and 3 render a 360px card and type 4 a 760px card, while Figma draws them at 416px and 832px. Type 2 matches at 760px.",
+      "severity": "low"
+    },
+    {
+      "area": "content",
+      "description": "The default subtitle and hint always say \"6-digit\". Pass both when length is not 6.",
+      "severity": "low"
+    },
+    {
+      "area": "responsive",
+      "description": "The card has a fixed width (360px, or 760px with an image) and does not adapt to narrow viewports.",
+      "severity": "medium"
+    }
+  ],
+  "_meta": {
+    "generatedAt": "2026-12-22T18:36:26.000Z",
+    "generator": "claude-code-manual@1.0.0",
+    "sourceHash": "9ca77df2445d1f39"
+  }
+}

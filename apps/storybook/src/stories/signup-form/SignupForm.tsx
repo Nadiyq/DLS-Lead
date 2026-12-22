@@ -12,6 +12,13 @@ export type SignupFormType = '1' | '2' | '3' | '4';
 
 type StrengthLevel = 'none' | 'weak' | 'fair' | 'good' | 'strong';
 
+export interface SignupFormData {
+  fullName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
+
 export interface SignupFormProps {
   /** Layout type */
   type?: SignupFormType;
@@ -42,7 +49,7 @@ export interface SignupFormProps {
   /** Extra slot */
   slotContent?: React.ReactNode;
   /** Submit handler */
-  onSubmit?: (data: { fullName: string; email: string; password: string; confirmPassword: string }) => void;
+  onSubmit?: (data: SignupFormData) => void;
   className?: string;
 }
 

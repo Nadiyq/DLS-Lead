@@ -16,7 +16,7 @@
   border-radius: var(--dls-radius-component-card);
   background: var(--dls-color-surface-base);
   border: 1px solid var(--dls-color-border-subtle);
-  box-shadow: var(--dls-shadow-dropdown);
+  box-shadow: var(--dls-shadow-surface-md);
   width: 516px;
   font-family: var(--dls-font-family);
 }
@@ -270,4 +270,12 @@
   line-height: var(--dls-text-s-line-height);
   font-weight: var(--dls-font-weight-medium);
   color: var(--dls-color-text-primary);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dls-upload-file-form__dropzone,
+  .dls-upload-file-form__progress-fill {
+    transition: none;
+  }
 }

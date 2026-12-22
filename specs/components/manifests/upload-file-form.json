@@ -1,0 +1,219 @@
+{
+  "name": "UploadFileForm",
+  "kebabName": "upload-file-form",
+  "category": "form / template",
+  "description": "Ready-made upload card with a drag-and-drop zone, a browse button, and a file list showing progress, status and remove actions.",
+  "variants": [],
+  "intents": [],
+  "sizes": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Upload files",
+      "description": "Form title"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "default": "Fill out the form below to schedule your appointment.",
+      "description": "Form subtitle"
+    },
+    {
+      "name": "dropzoneTitle",
+      "type": "string",
+      "required": false,
+      "default": "Drag & drop or browse files",
+      "description": "Drop zone title"
+    },
+    {
+      "name": "dropzoneDescription",
+      "type": "string",
+      "required": false,
+      "default": "jpeg, png, pdf, up to 500 MB",
+      "description": "Drop zone description"
+    },
+    {
+      "name": "uploadLabel",
+      "type": "string",
+      "required": false,
+      "default": "Upload",
+      "description": "Upload button label"
+    },
+    {
+      "name": "files",
+      "type": "FileItem[]",
+      "required": false,
+      "description": "List of files"
+    },
+    {
+      "name": "slotContent",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Extra slot content"
+    },
+    {
+      "name": "onFilesAdded",
+      "type": "(files: FileList) => void",
+      "required": false,
+      "description": "Called when files are dropped or selected"
+    },
+    {
+      "name": "onFileRemove",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": "Called when a file is removed"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "tokens": [
+    "--dls-color-border-base",
+    "--dls-color-border-subtle",
+    "--dls-color-intent-danger-subtle",
+    "--dls-color-intent-danger-text",
+    "--dls-color-intent-info-border",
+    "--dls-color-intent-info-strong",
+    "--dls-color-intent-info-subtle",
+    "--dls-color-intent-info-text",
+    "--dls-color-intent-success-base",
+    "--dls-color-intent-success-subtle",
+    "--dls-color-intent-success-text",
+    "--dls-color-surface-base",
+    "--dls-color-surface-muted",
+    "--dls-color-text-primary",
+    "--dls-color-text-secondary",
+    "--dls-font-family",
+    "--dls-font-weight-medium",
+    "--dls-font-weight-normal",
+    "--dls-font-weight-semibold",
+    "--dls-radius-component-badge",
+    "--dls-radius-component-card",
+    "--dls-radius-component-item",
+    "--dls-radius-component-progress-bar",
+    "--dls-shadow-surface-md",
+    "--dls-spacing-1",
+    "--dls-spacing-10",
+    "--dls-spacing-2",
+    "--dls-spacing-3",
+    "--dls-spacing-4",
+    "--dls-spacing-6",
+    "--dls-text-2xl-font-size",
+    "--dls-text-2xl-line-height",
+    "--dls-text-l-font-size",
+    "--dls-text-l-line-height",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height"
+  ],
+  "states": {
+    "implementation": "none",
+    "rationale": "The drop zone changes its border while files are dragged over it. Button states belong to the composed Button.",
+    "available": [
+      "[data-drag-over] (drop zone)",
+      "[data-status=complete] (file badge)",
+      "[data-status=error] (file badge)"
+    ],
+    "tokens": []
+  },
+  "composition": {
+    "allowedChildren": [
+      "Button"
+    ],
+    "forbiddenChildren": [
+      "LoginForm",
+      "SignupForm",
+      "OtpForm",
+      "ContactForm",
+      "BookServiceForm",
+      "UploadFileForm",
+      "Dialog",
+      "AlertDialog"
+    ],
+    "maxDepth": 1
+  },
+  "accessibility": {
+    "semanticElement": "div",
+    "requiredAria": [
+      "aria-label (remove button)"
+    ],
+    "keyboard": {
+      "Tab": "Moves through the upload button and each remove button",
+      "Enter / Space": "Opens the file picker, or removes the focused file"
+    },
+    "respectsReducedMotion": true,
+    "focusManagement": "Natural tab order. The form does not move or trap focus."
+  },
+  "figma": {
+    "nodeId": "6891:10107",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6891-10107",
+    "propertyMapping": [
+      {
+        "figmaProperty": "header",
+        "reactProp": "title"
+      },
+      {
+        "figmaProperty": "description",
+        "reactProp": "subtitle"
+      },
+      {
+        "figmaProperty": "slot",
+        "reactProp": "slotContent",
+        "note": "The Figma slot wraps the whole body (drop zone and file list). In code both are built in, and slotContent adds content between them."
+      }
+    ]
+  },
+  "useWhen": [
+    "Uploading one or more files with visible progress",
+    "Attaching documents to a request"
+  ],
+  "doNotUseFor": [
+    "Attaching a file in a message → use MessageComposer actions",
+    "Showing a single progress value → use ProgressBar"
+  ],
+  "relations": [
+    "Button",
+    "ProgressBar",
+    "Badge",
+    "IconShape",
+    "Item"
+  ],
+  "knownDeviations": [
+    {
+      "area": "accessibility",
+      "description": "The upload progress has no progressbar role, and status changes are not announced to screen readers.",
+      "severity": "medium"
+    },
+    {
+      "area": "composition",
+      "description": "The status badge, progress bar and file icon are hand-built, while Figma uses the badge, progress-bar and icon-shape components.",
+      "severity": "medium"
+    },
+    {
+      "area": "validation",
+      "description": "The drop zone description is text only. The form does not limit file type or size; the consumer must check files in onFilesAdded.",
+      "severity": "medium"
+    },
+    {
+      "area": "content",
+      "description": "The default subtitle is about scheduling an appointment, in both Figma and code. Pass subtitle for real use.",
+      "severity": "low"
+    },
+    {
+      "area": "responsive",
+      "description": "The card has a fixed width (516px) and does not adapt to narrow viewports.",
+      "severity": "medium"
+    }
+  ],
+  "_meta": {
+    "generatedAt": "2026-12-22T18:36:26.000Z",
+    "generator": "claude-code-manual@1.0.0",
+    "sourceHash": "a7bb32b765d82485"
+  }
+}
