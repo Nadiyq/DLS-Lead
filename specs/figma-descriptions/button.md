@@ -1,19 +1,18 @@
-# Button / button-outline
+# Button / button
 
 Category: action
-Figma component set: button-outline
-React: <Button variant="outline">
+Figma component set: button
+React: <Button>
 Spec: specs/components/button.md
 TSX: apps/storybook/src/stories/Button.tsx
 Storybook: https://storybook.dlslead.com/?path=/docs/components-button--docs
-Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=46-2087
+Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=46-1829
 
 --------------------------------------------
 ## State implementation contract (applies to all DLS components)
 
-Figma shows hover/pressed as opacity overlays. This is a
-SIMULATION of code behavior for some surfaces, and the exact code
-implementation for transparent surfaces.
+Figma shows hover/pressed as opacity overlays — this is a
+SIMULATION of the code behavior, not always the implementation.
 
 In code, pick the mechanism by surface type:
 - Base fill present (filled, soft, any tinted bg)
@@ -22,93 +21,91 @@ In code, pick the mechanism by surface type:
   ghost-surface components like Accordion, ListItem, MenuItem)
   -> overlay tokens.
 
-This Figma component set uses: OUTLINE BUTTON.
-Code mapping is fixed to `variant="outline"`, so hover/pressed
-use overlay tokens in code.
+This component uses: HYBRID.
+- filled and soft -> OKLCH L-shift
+- outline, dotted, ghost, link -> overlay tokens
+
+One Figma component set covers all six variants. The Figma
+`variant` property is the React `variant` prop.
 
 See: specs/foundations/motion.md, specs/tokens/motion-tokens.md.
 --------------------------------------------
 
 ## Purpose
-Secondary direct action control with transparent background,
-intent-colored border, and intent-colored label/icon. The outline
-variant is the secondary-action treatment, regardless of intent.
+Direct action control for CTAs, row actions, toolbar actions,
+dialog actions, and compact inline actions.
 
 ## Use when
-- The action should be visible but lower emphasis than a filled CTA.
-- The action is secondary in its row, group, dialog footer, or toolbar.
-- Pairing with a filled primary action, such as
-  `Do something` + `Cancel`.
-- The surface behind the button should remain visible.
-- You need a bordered action in a toolbar, table row, form footer, or
-  dense control cluster.
-- You need optional leading or trailing icons with the normal Button API.
+- filled: the primary action in its row, group, or dialog footer.
+- outline: the secondary action next to a filled button.
+- soft: tonal supporting, contextual, or repeated actions.
+- dotted: optional, additive, or placeholder-like actions.
+- ghost: tertiary, toolbar, or inline actions without a container.
+- link: inline text-style actions that are not navigation.
+- An optional leading or trailing icon helps to read the action.
 
 ## Do NOT use for
-- Primary CTAs when the action must dominate the view -> use filled.
-- Rows where another outline button already represents the secondary
-  action and one action is meant to be primary. Do not create
-  outline + outline primary/secondary pairs.
+- Secondary actions in a primary/secondary row -> use outline.
+- Rows where another filled button already represents the primary
+  action. Do not create filled + filled action pairs.
 - Rows where both actions have equal hierarchy but one action is
   clearly primary and the other is secondary; express the hierarchy
   with filled + outline.
-- Subtle tertiary actions -> use ghost or link.
-- Passive status, labels, or tags -> use Badge or a text label.
+- Actions with only an icon -> use the icon-button set in Figma,
+  Button with iconOnly in code.
+- Passive status, labels, or tags -> use Badge or text label.
 - Navigation lists -> use SidebarItem, Tabs, Breadcrumbs, or links.
+- Form fields -> use InputField, ButtonInputGroup, or related form components.
 - Menu rows -> use ListItem inside the relevant dropdown/menu component.
 
 ## Figma -> Code mapping
 | Figma property | React prop | Values |
 |----------------|------------|--------|
+| variant | variant | filled / outline / soft / dotted / ghost / link |
 | size | size | M -> m, S -> s |
 | intent | intent | neutral / primary / info / success / warning / danger |
-| state | (native CSS) | normal / hover / focus / pressed |
-| disabled | disabled | false / true |
+| state | (native CSS), disabled | normal / hover / focus / pressed / disabled |
 | icon-left | icon | false -> omitted, true -> ReactNode |
 | change-left | icon | icon instance, default Plus |
 | icon-right | iconEnd | false -> omitted, true -> ReactNode |
-| change-right | iconEnd | icon instance, default ChevronDown |
+| change-right | iconEnd | icon instance |
 | text | children | string / ReactNode |
-| component set | variant | fixed: outline |
 
 Notes:
 - `state` in Figma is visual only. In code, states come from
-  native pseudo-classes and the disabled attribute.
-- `intent` maps directly to React `intent`.
+  native pseudo-classes. `state=disabled` is the `disabled` prop.
 - `icon-left` and `icon-right` are visibility toggles. `change-*`
   selects the actual nested icon instance.
-- This Figma component set covers outline buttons only.
-- Icon-only buttons should use the icon-only Figma set and must set
-  an accessible name in code with `aria-label` or `aria-labelledby`.
+- Icon-only buttons must set an accessible name on the button
+  with `aria-label` or `aria-labelledby`.
 - Icons come from lucide-react and inherit size/color from the
   Button slot; do not draw custom SVGs in the component.
 
 ## Anatomy
-1. Root button - native <button>, inline-flex.
-2. Leading icon slot - optional, lucide-react icon.
-3. Label content - visible text or ReactNode.
-4. Trailing icon slot - optional, lucide-react icon.
-5. Border - intent-colored outline.
+1. Root button — native <button>, inline-flex.
+2. Leading icon slot — optional, lucide-react icon.
+3. Label content — hidden only when iconOnly=true.
+4. Trailing icon slot — optional, lucide-react icon.
 
 ## Props / API
-- variant  fixed for this set: outline.
+- variant  optional. Default: filled.
 - intent   optional. Default: neutral.
 - size     optional. Default: m.
 - icon     optional. ReactNode leading icon.
 - iconEnd  optional. ReactNode trailing icon.
-- iconOnly supported in code, but represented by the dedicated
-  icon-only Figma sets.
+- iconOnly optional. Default: false. Requires accessible name.
 - children optional. Visible label unless iconOnly=true.
 - disabled and other standard button HTML attributes.
 
 ## Tokens used
 - --dls-radius-component-button
-- --dls-color-intent-*-base
-- --dls-color-intent-*-text
+- --dls-color-intent-*
+- --dls-state-l-delta-hover
+- --dls-state-l-delta-pressed
 - --dls-state-hover-overlay
 - --dls-state-pressed-overlay
 - --dls-state-focus-ring-color
-- --dls-color-surface-base
+- --dls-color-surface-disabled
 - --dls-color-text-disabled
 - --dls-color-border-disabled
 - --dls-spacing-*
@@ -120,15 +117,15 @@ Never reference L1 primitive colors or radii in component CSS.
 ## States
 
 ### Figma representation
-Figma uses opacity overlays for hover and pressed states.
-For outline buttons, this matches the code-side state model.
+Figma may use overlay layers for hover and pressed states. This
+is only a tooling-compatible representation.
 
 ### Code implementation
-- normal -> transparent background, intent text/icon, intent border.
-- hover -> state hover overlay.
-- pressed -> state pressed overlay.
-- focus-visible -> surface base background plus focus ring.
-- disabled -> native disabled attribute plus disabled text/border tokens.
+- filled -> background and border shift with OKLCH L-delta tokens.
+- soft -> background shifts with OKLCH L-delta tokens.
+- outline / dotted / ghost / link -> overlay tokens.
+- focus-visible -> box-shadow ring with focus-ring color.
+- disabled -> disabled semantic colors and native disabled attribute.
 
 ### Per-state behavior
 - normal -> variant, intent, and size define the visual surface.
@@ -141,7 +138,8 @@ For outline buttons, this matches the code-side state model.
 - Root MUST be a native <button>.
 - Button text provides the accessible name for normal buttons.
 - Icon-only buttons MUST provide aria-label or aria-labelledby.
-- Decorative icons inside the button are hidden from assistive tech.
+- Decorative icons inside the button should be hidden from AT by
+  their icon component or slot treatment.
 - Keyboard: Enter and Space activate the native button.
 - Focus: visible focus ring via :focus-visible and DLS tokens.
 - prefers-reduced-motion disables Button transitions.
@@ -154,6 +152,7 @@ For outline buttons, this matches the code-side state model.
   primary and the other is secondary.
 - Intent communicates semantic meaning; variant communicates hierarchy.
 - Do not place interactive descendants inside Button.
+- Do not use iconOnly without an accessible name.
 - Do not pass inline size or color to lucide icons; the slot owns
   icon dimensions and color.
 - Use ButtonGroup when buttons form a segmented set.
@@ -165,17 +164,12 @@ Known Figma/code naming deviations:
   `icon` / `iconEnd` are provided.
 - Figma properties `change-left` / `change-right` map to the
   actual icon slots, not standalone React props.
-- Figma `state` maps to native CSS states, not a React prop.
-
-Known token-layer deviation:
-- Button CSS still uses L2 intent tokens directly. L4 Button color
-  tokens exist in tokens.json but do not yet cover every variant and
-  intent combination.
+- Figma `state` maps to native CSS states, and its `disabled`
+  option maps to the React `disabled` prop.
 
 Resolved code deviations after Phase 2 cleanup:
-- prefers-reduced-motion media query is present.
-- Button icon slots are hidden from assistive tech.
-- Storybook icon-only examples include accessible names.
+- prefers-reduced-motion media query added.
+- Storybook icon-only examples now include accessible names.
 
 ## Code example
 <div role="group" aria-label="Form actions">
@@ -188,20 +182,20 @@ Resolved code deviations after Phase 2 cleanup:
 </div>
 
 <Button
-  variant="outline"
+  variant="ghost"
   intent="neutral"
   size="s"
-  icon={<PlusIcon />}
->
-  Add
-</Button>
+  icon={<SettingsIcon />}
+  iconOnly
+  aria-label="Settings"
+/>
 
 ## Cross-references
-- specs/figma-descriptions/button-filled.md
-- specs/figma-descriptions/button-icon-filled.md
 - specs/foundations/motion.md
 - specs/foundations/accessibility.md
 - specs/tokens/motion-tokens.md
-- specs/components/button.md
+- specs/patterns/component-selection.md
 - specs/components/button-group.md
 - specs/components/button-input-group.md
+- specs/components/badge.md
+- specs/components/chip.md

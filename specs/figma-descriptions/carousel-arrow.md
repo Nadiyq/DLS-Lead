@@ -56,7 +56,7 @@ within a carousel or as standalone directional buttons.
 | aria-label       | string, auto-set to "Go {direction}". |
 
 Notes:
-- Figma shows the arrow as a wrapper around an icon-soft
+- Figma shows the arrow as a wrapper around an icon-button `soft`
   button instance. In code, CarouselArrow is a standalone
   native <button> with a lucide-react icon.
 - Figma uses Icon / ArrowRight, ArrowLeft, ArrowUp, ArrowDown.

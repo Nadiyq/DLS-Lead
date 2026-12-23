@@ -117,7 +117,7 @@ L2/L3 semantic tokens:
 
 ### Figma representation (button-input)
 No state property on the component. Location and size
-only. Button states inherit from button-soft styling.
+only. Button states inherit from the button `variant=soft` styling.
 
 ### Code implementation
 - Button :hover:not(:disabled) — overlay hover bg.

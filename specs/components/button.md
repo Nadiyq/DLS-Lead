@@ -37,7 +37,7 @@ Do not use it for passive status, tags, or filter summaries.
   that should stay available without adding a visible container at rest.
 - Use `variant="link"` for inline text-style actions that should read
   like links while still triggering a button action. Link buttons must
-  keep a visible text label; there is no Figma icon-only link set.
+  keep a visible text label; the Figma `icon-button` set has no `link` variant.
 - Filled and outline buttons may sit together as a primary/secondary
   pair, such as `Do something` + `Cancel`.
 - Do not use two filled buttons or two outline buttons for a
@@ -88,6 +88,12 @@ Do not use it for passive status, tags, or filter summaries.
 - `iconEnd`
 - `iconOnly`
 - standard button HTML attributes
+
+## Figma
+
+- `button` has every variant, size, intent and state, plus `icon-left`, `icon-right` and `text`.
+- `icon-button` is `Button` with `iconOnly`. It has every variant except `link`.
+- `state=disabled` in Figma is the `disabled` prop in code.
 
 ## States
 
