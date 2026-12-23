@@ -72,6 +72,7 @@ Use for text and icons.
 | `--dls-color-border-focus` | Focused input border |
 | `--dls-color-border-disabled` | Disabled borders |
 | `--dls-color-border-inverse` | Borders on inverse surfaces |
+| `--dls-color-border-on-filled` | Lines on filled surfaces, such as dividers in a filled button group |
 
 ### Intent
 

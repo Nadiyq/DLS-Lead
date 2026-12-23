@@ -90,6 +90,7 @@ Use the full primitive values in `tokens/tokens.css` only when editing token def
 - `--dls-color-border-focus`
 - `--dls-color-border-disabled`
 - `--dls-color-border-inverse`
+- `--dls-color-border-on-filled`
 
 ### Intent
 

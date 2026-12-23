@@ -152,6 +152,7 @@
   --dls-color-border-focus: var(--dls-color-neutral-700);
   --dls-color-border-disabled: var(--dls-color-neutral-200);
   --dls-color-border-inverse: var(--dls-color-neutral-0);
+  --dls-color-border-on-filled: var(--dls-color-scrim-light-medium);
 
   --dls-color-intent-primary-base: var(--dls-color-primary-700);
   --dls-color-intent-primary-on-base: var(--dls-color-neutral-0);
@@ -770,6 +771,7 @@
   --dls-color-border-focus: var(--dls-color-neutral-100);
   --dls-color-border-disabled: var(--dls-color-neutral-700);
   --dls-color-border-inverse: var(--dls-color-neutral-950);
+  --dls-color-border-on-filled: var(--dls-color-scrim-dark-medium);
 
   /* Intent primary */
   --dls-color-intent-primary-base: var(--dls-color-primary-600);

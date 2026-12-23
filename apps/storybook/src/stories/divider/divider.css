@@ -29,5 +29,5 @@
 /* Light — on filled surfaces */
 
 .dls-divider[data-variant="light"] {
-  background: var(--dls-color-scrim-light-medium);
+  background: var(--dls-color-border-on-filled);
 }

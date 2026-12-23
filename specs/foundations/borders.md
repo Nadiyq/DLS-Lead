@@ -28,6 +28,7 @@ Borders communicate structure, interaction state, and emphasis. DLS-Lead separat
 | `--dls-color-border-focus` | Focused inputs when a border change is part of the component |
 | `--dls-color-border-disabled` | Disabled controls |
 | `--dls-color-border-inverse` | Borders on inverse surfaces |
+| `--dls-color-border-on-filled` | Lines on filled surfaces, such as dividers in a filled button group |
 
 Intent borders use the closed pattern `--dls-color-intent-{intent}-border`.
 

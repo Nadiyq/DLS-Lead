@@ -205,6 +205,7 @@ $dls-color-scrim-dark-subtle: rgba(10, 13, 18, 0.2);
 $dls-color-scrim-light-strong: rgba(255, 255, 255, 0.7);
 $dls-color-scrim-light-medium: rgba(255, 255, 255, 0.5);
 $dls-color-scrim-light-subtle: rgba(255, 255, 255, 0.2);
+$dls-color-border-on-filled: $dls-color-scrim-light-medium;
 
 // Effect — backdrop-filter tokens (Figma GLASS effect; not expressible as Figma variables)
 $dls-effect-backdrop-blur: 8px;
@@ -238,6 +239,7 @@ $dls-semantic-border: (
   focus:    $dls-color-border-focus,
   disabled: $dls-color-border-disabled,
   inverse:  $dls-color-border-inverse,
+  on-filled: $dls-color-border-on-filled,
 );
 
 $dls-semantic-intent: (

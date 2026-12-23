@@ -64,7 +64,7 @@ Notes:
 ## Tokens used
 L2 semantic tokens:
 - --dls-color-border-base (line color, default)
-- --dls-color-scrim-light-medium (line color, light)
+- --dls-color-border-on-filled (line color, light)
 
 No L4 component tokens exist for divider in tokens.json.
 

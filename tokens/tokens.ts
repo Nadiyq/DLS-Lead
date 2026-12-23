@@ -134,6 +134,7 @@ export const semantic = {
       focus:    color.neutral[700],
       disabled: color.neutral[200],
       inverse:  color.neutral[0],
+      onFilled: "rgba(255, 255, 255, 0.5)",
     },
     intent: {
       primary: { base: color.primary[700], onBase: color.neutral[0], subtle: color.primary[50], strong: color.primary[800], text: color.primary[900], border: color.primary[200] },
@@ -179,6 +180,7 @@ export const semantic = {
       focus:    color.neutral[100],
       disabled: color.neutral[700],
       inverse:  color.neutral[950],
+      onFilled: "rgba(10, 13, 18, 0.5)",
     },
     intent: {
       primary: { base: color.primary[600], onBase: color.neutral[0], subtle: color.primary[900], strong: color.primary[600], text: color.primary[300], border: color.primary[600] },

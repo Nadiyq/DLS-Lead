@@ -40,8 +40,7 @@
 .dls-button-group[data-variant="filled"] {
   background: var(--dls-color-intent-neutral-base);
   gap: 1px;
-  /* Same as scrim-light-medium in the light theme, and visible in the dark theme too */
-  --_divider: color-mix(in srgb, var(--dls-color-intent-neutral-on-base) 50%, transparent);
+  --_divider: var(--dls-color-border-on-filled);
 }
 .dls-button-group[data-variant="outline"] {
   --_divider: var(--dls-color-intent-neutral-base);

@@ -27,7 +27,7 @@ Use `Divider` for visual dividers between content sections, list items, or toolb
 ## Tokens Used
 
 - `--dls-color-border-base` (default)
-- `--dls-color-scrim-light-medium` (light)
+- `--dls-color-border-on-filled` (light)
 
 ## Props / API
 

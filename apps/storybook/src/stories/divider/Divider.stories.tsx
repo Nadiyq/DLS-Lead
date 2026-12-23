@@ -144,7 +144,7 @@ export const InToolbar: Story = {
 
 export const Light: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: 300, padding: 16, background: 'var(--dls-color-neutral-800)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: 300, padding: 16, background: 'var(--dls-color-intent-neutral-base)' }}>
       <Divider variant="light" />
       <div style={{ display: 'flex', height: 24 }}>
         <Divider variant="light" orientation="vertical" />

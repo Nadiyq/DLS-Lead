@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-23T14:21:46.821Z",
+  "capturedAt": "2026-12-23T14:28:43.994Z",
   "page": "Divider",
   "sets": [
     {
       "name": "divider",
       "nodeId": "6597:19415",
       "key": "c36863f769f0eaa0bcb1dedebcf6118392fe6721",
-      "look": "f0748821d5cc99ca",
+      "look": "64651535735878ea",
       "properties": [
         {
           "name": "orientation",

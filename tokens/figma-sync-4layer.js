@@ -128,6 +128,12 @@ const OVERLAY_VARS = [
     darkRgba:    { r: 1, g: 1, b: 1, a: 0.2 },
   },
   {
+    name: 'border/on-filled',
+    desc: 'Lines on filled surfaces, such as dividers in a filled button group.',
+    defaultRgba: { r: 1, g: 1, b: 1, a: 0.5 },
+    darkRgba:    { r: 10 / 255, g: 13 / 255, b: 18 / 255, a: 0.5 },
+  },
+  {
     name: 'state/hover-overlay',
     desc: 'Opacity overlay for hover state. Apply as second fill layer in Figma.',
     defaultRgba: { r: 0, g: 0, b: 0, a: 0.05 },

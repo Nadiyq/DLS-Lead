@@ -71,7 +71,7 @@ Notes:
 
 ### Variant anatomy
 - **Filled**: group gets neutral-base background. Dividers
-  use color-mix(neutral-on-base 50%, transparent).
+  use border-on-filled.
 - **Outline**: group gets 1px neutral-base border. Dividers
   use neutral-base border.
 - **Soft**: group gets neutral-subtle background + base
@@ -95,8 +95,7 @@ L4 component tokens:
 
 L2 semantic / intent tokens:
 - --dls-color-intent-neutral-base (filled bg, outline border)
-- --dls-color-intent-neutral-on-base (filled divider via
-  color-mix)
+- --dls-color-border-on-filled (filled divider)
 - --dls-color-intent-neutral-subtle (soft bg)
 - --dls-color-border-base (soft border, soft divider)
 
@@ -138,10 +137,6 @@ have their own state property.
 ## Known deviations
 - Figma uses item-3/item-4/item-5 booleans for button
   count. In code, children determine count. Severity: low.
-- In dark mode the light divider of the filled group is
-  white on near-white in Figma. In code it uses on-base
-  at 50%, which is visible in both themes.
-  Severity: medium.
 
 ## Code example
 <ButtonGroup variant="outline" orientation="horizontal" size="m">

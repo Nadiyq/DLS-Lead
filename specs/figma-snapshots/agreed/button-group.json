@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-23T14:23:12.183Z",
+  "agreedAt": "2026-12-23T14:28:55.931Z",
   "figma": {
     "6464:794 name": "button-group",
     "6464:794 look": "aba7cf7e5234bf37",
@@ -81,6 +81,6 @@
       "enum": null
     },
     "component code": "64ae7649ff5da18a",
-    "styles": "e66b4a68556b87c5"
+    "styles": "589e3e8ecba082c1"
   }
 }

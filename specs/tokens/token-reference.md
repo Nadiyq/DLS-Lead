@@ -58,6 +58,7 @@ This is the everyday token map for AI agents. For exhaustive canonical definitio
 - `--dls-color-border-focus`
 - `--dls-color-border-disabled`
 - `--dls-color-border-inverse`
+- `--dls-color-border-on-filled`
 
 ### Intent Pattern
 

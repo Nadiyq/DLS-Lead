@@ -48,7 +48,7 @@
   "tokens": [
     "--dls-radius-component-button",
     "--dls-color-intent-neutral-base",
-    "--dls-color-intent-neutral-on-base",
+    "--dls-color-border-on-filled",
     "--dls-color-intent-neutral-subtle",
     "--dls-color-border-base"
   ],
@@ -142,16 +142,11 @@
       "area": "figma-item-toggles",
       "description": "Figma uses item-3/item-4/item-5 booleans to control visible button count. In code, the number of buttons is determined by children. Always starts with 2 buttons visible in Figma.",
       "severity": "low"
-    },
-    {
-      "area": "figma-filled-divider-dark",
-      "description": "In dark mode the light divider of the filled group is white on near-white in Figma. In code it uses on-base at 50%, visible in both themes.",
-      "severity": "medium"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T14:22:16.893Z",
+    "generatedAt": "2026-12-23T14:26:57.423Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "2d762eb4f2120298"
+    "sourceHash": "b654f8efd78dd01a"
   }
 }
