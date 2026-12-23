@@ -1,0 +1,247 @@
+{
+  "name": "ContactForm",
+  "kebabName": "contact-form",
+  "category": "form / template",
+  "description": "Ready-made contact card with name, email, topic and message fields, an optional opt-in checkbox, and cancel and submit actions.",
+  "variants": [],
+  "intents": [],
+  "sizes": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Contact us",
+      "description": "Form title"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "default": "Have a question or feedback? Fill out the form below and we'll get back to you.",
+      "description": "Form subtitle"
+    },
+    {
+      "name": "nameLabel",
+      "type": "string",
+      "required": false,
+      "default": "Full name",
+      "description": "Full name field label"
+    },
+    {
+      "name": "emailLabel",
+      "type": "string",
+      "required": false,
+      "default": "Email",
+      "description": "Email field label"
+    },
+    {
+      "name": "topicLabel",
+      "type": "string",
+      "required": false,
+      "default": "Topic",
+      "description": "Topic field label"
+    },
+    {
+      "name": "topicOptions",
+      "type": "string[]",
+      "required": false,
+      "description": "Topic options"
+    },
+    {
+      "name": "messageLabel",
+      "type": "string",
+      "required": false,
+      "default": "Message",
+      "description": "Message field label"
+    },
+    {
+      "name": "messagePlaceholder",
+      "type": "string",
+      "required": false,
+      "default": "Type your message here...",
+      "description": "Message placeholder"
+    },
+    {
+      "name": "checkboxLabel",
+      "type": "string",
+      "required": false,
+      "default": "I'd like to receive updates about products and promotions.",
+      "description": "Checkbox label"
+    },
+    {
+      "name": "showCheckbox",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Show checkbox"
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "required": false,
+      "default": "Cancel",
+      "description": "Cancel button label"
+    },
+    {
+      "name": "submitLabel",
+      "type": "string",
+      "required": false,
+      "default": "Submit",
+      "description": "Submit button label"
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "required": false,
+      "description": "Called on cancel"
+    },
+    {
+      "name": "onSubmit",
+      "type": "(data: ContactFormData) => void",
+      "required": false,
+      "description": "Called on submit"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "tokens": [
+    "--dls-color-border-base",
+    "--dls-color-border-strong",
+    "--dls-color-border-subtle",
+    "--dls-color-surface-base",
+    "--dls-color-text-primary",
+    "--dls-color-text-secondary",
+    "--dls-font-family",
+    "--dls-font-weight-normal",
+    "--dls-font-weight-semibold",
+    "--dls-radius-component-card",
+    "--dls-radius-component-input",
+    "--dls-shadow-surface-md",
+    "--dls-spacing-1-5",
+    "--dls-spacing-10",
+    "--dls-spacing-2",
+    "--dls-spacing-3",
+    "--dls-spacing-4",
+    "--dls-spacing-6",
+    "--dls-spacing-8",
+    "--dls-state-focus-ring-color",
+    "--dls-text-2xl-font-size",
+    "--dls-text-2xl-line-height",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height"
+  ],
+  "states": {
+    "implementation": "none",
+    "rationale": "The card is a static surface. The native topic select has its own focus ring; other states belong to the composed fields and buttons.",
+    "available": [
+      ":focus-visible (topic select)"
+    ],
+    "tokens": [
+      "--dls-state-focus-ring-color"
+    ]
+  },
+  "composition": {
+    "allowedChildren": [
+      "InputField",
+      "Textarea",
+      "Checkbox",
+      "Button"
+    ],
+    "forbiddenChildren": [
+      "LoginForm",
+      "SignupForm",
+      "OtpForm",
+      "ContactForm",
+      "BookServiceForm",
+      "UploadFileForm",
+      "Dialog",
+      "AlertDialog"
+    ],
+    "maxDepth": 1
+  },
+  "accessibility": {
+    "semanticElement": "div",
+    "requiredAria": [],
+    "keyboard": {
+      "Tab": "Moves through the fields, topic select, checkbox, cancel and submit in visual order",
+      "Arrow keys": "Change the topic (native select behavior)",
+      "Space": "Toggles the focused checkbox"
+    },
+    "respectsReducedMotion": true,
+    "focusManagement": "Natural tab order. The form does not move or trap focus."
+  },
+  "figma": {
+    "nodeId": "6891:4036",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6891-4036",
+    "propertyMapping": [
+      {
+        "figmaProperty": "header",
+        "reactProp": "title"
+      },
+      {
+        "figmaProperty": "description",
+        "reactProp": "subtitle"
+      },
+      {
+        "figmaProperty": "slot",
+        "reactProp": null,
+        "note": "The Figma slot wraps the whole body. ContactForm builds the fields and footer in and exposes no slot prop."
+      }
+    ]
+  },
+  "useWhen": [
+    "A contact, support or feedback page",
+    "Messages that should be routed by topic"
+  ],
+  "doNotUseFor": [
+    "Booking a date → use BookServiceForm",
+    "Chat or inbox replies → use MessageComposer",
+    "A form in a modal → compose the fields in Dialog"
+  ],
+  "relations": [
+    "BookServiceForm",
+    "InputField",
+    "Textarea",
+    "Checkbox",
+    "Dropdown",
+    "Button"
+  ],
+  "knownDeviations": [
+    {
+      "area": "semantics",
+      "description": "The fields are not wrapped in a <form>, so Enter does not submit and native validation does not run.",
+      "severity": "medium"
+    },
+    {
+      "area": "composition",
+      "description": "The topic field is a native select styled by the form, not the DLS Dropdown.",
+      "severity": "medium"
+    },
+    {
+      "area": "figma-parity",
+      "description": "The Figma component has a slot, but the React component has no slotContent prop.",
+      "severity": "low"
+    },
+    {
+      "area": "figma-parity",
+      "description": "The default subtitle differs from the Figma text (\"Fill out the form below and we'll get back to you as soon as possible.\").",
+      "severity": "low"
+    },
+    {
+      "area": "responsive",
+      "description": "The card has a fixed width (416px) and does not adapt to narrow viewports.",
+      "severity": "medium"
+    }
+  ],
+  "_meta": {
+    "generatedAt": "2026-12-22T18:36:26.000Z",
+    "generator": "claude-code-manual@1.0.0",
+    "sourceHash": "17c2a8f78be98576"
+  }
+}

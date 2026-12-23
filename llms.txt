@@ -103,7 +103,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - Bar: `Bar` from `apps/storybook/src/stories/bar/Bar.tsx`; also exports `BAR_COUNTS`
 - BarChart: `BarChart` from `apps/storybook/src/stories/bar-chart/BarChart.tsx`; also exports `BAR_CHART_TYPES`
 - BarChartItem: `BarChartItem` from `apps/storybook/src/stories/bar-chart-item/BarChartItem.tsx`; also exports `BAR_CHART_ITEM_TYPES`
-- BookServiceForm: `BookServiceForm` from `apps/storybook/src/stories/book-service-form/BookServiceForm.tsx`
+- [BookServiceForm](specs/components/book-service-form.md): `BookServiceForm` from `apps/storybook/src/stories/book-service-form/BookServiceForm.tsx`
 - [Breadcrumbs](specs/components/breadcrumbs.md): `Breadcrumbs` from `apps/storybook/src/stories/breadcrumbs/Breadcrumbs.tsx`; also exports `Slash`
 - [Button](specs/components/button.md): `Button` from `apps/storybook/src/stories/Button.tsx`; also exports `PlusIcon`
 - [ButtonGroup](specs/components/button-group.md): `ButtonGroup` from `apps/storybook/src/stories/button-group/ButtonGroup.tsx`
@@ -123,7 +123,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - [Chip](specs/components/chip.md): `Chip` from `apps/storybook/src/stories/chip/Chip.tsx`
 - [ChipInput](specs/components/chip-input.md): `ChipInput` from `apps/storybook/src/stories/chip-input/ChipInput.tsx`
 - [ChipRegular](specs/components/chip-regular.md): `ChipRegular` from `apps/storybook/src/stories/chip/ChipRegular.tsx`
-- ContactForm: `ContactForm` from `apps/storybook/src/stories/contact-form/ContactForm.tsx`
+- [ContactForm](specs/components/contact-form.md): `ContactForm` from `apps/storybook/src/stories/contact-form/ContactForm.tsx`
 - [ContextMenu](specs/components/context-menu.md): `ContextMenu` from `apps/storybook/src/stories/context-menu/ContextMenu.tsx`; also exports `ContextMenuItem`, `ContextMenuSubmenu`, `ContextMenuDivider`, `ContextMenuLabel`
 - [DateInput](specs/components/date-input.md): `DateInput` from `apps/storybook/src/stories/date-input/DateInput.tsx`
 - [DateRangeInput](specs/components/date-range-input.md): `DateRangeInput` from `apps/storybook/src/stories/date-range-input/DateRangeInput.tsx`
@@ -152,9 +152,9 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - LegendItem: `LegendItem` from `apps/storybook/src/stories/legend-item/LegendItem.tsx`; also exports `LEGEND_ITEM_COLORS`, `LEGEND_ITEM_TONES`
 - [List](specs/components/list.md): `List` from `apps/storybook/src/stories/list-item/List.tsx`
 - [ListItem](specs/components/list-item.md): `ListItem` from `apps/storybook/src/stories/list-item/ListItem.tsx`
-- LoginForm: `LoginForm` from `apps/storybook/src/stories/login-form/LoginForm.tsx`
+- [LoginForm](specs/components/login-form.md): `LoginForm` from `apps/storybook/src/stories/login-form/LoginForm.tsx`
 - [MessageComposer](specs/components/message-composer.md): `MessageComposer` from `apps/storybook/src/stories/message-composer/MessageComposer.tsx`
-- OtpForm: `OtpForm` from `apps/storybook/src/stories/otp-form/OtpForm.tsx`
+- [OtpForm](specs/components/otp-form.md): `OtpForm` from `apps/storybook/src/stories/otp-form/OtpForm.tsx`
 - [OtpInput](specs/components/otp-input.md): `OtpInput` from `apps/storybook/src/stories/otp-input/OtpInput.tsx`
 - [Pagination](specs/components/pagination.md): `Pagination` from `apps/storybook/src/stories/pagination/Pagination.tsx`; also exports `PageButton`, `ItemsPerPage`
 - [PhoneInput](specs/components/phone-input.md): `PhoneInput` from `apps/storybook/src/stories/phone-input/PhoneInput.tsx`
@@ -170,7 +170,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - [Separator](specs/components/separator.md): `Separator` from `apps/storybook/src/stories/separator/Separator.tsx`
 - [Sidebar](specs/components/sidebar.md): `Sidebar` from `apps/storybook/src/stories/sidebar/Sidebar.tsx`; also exports `SidebarGroup`, `SidebarDivider`
 - [SidebarItem](specs/components/sidebar-item.md): `SidebarItem` from `apps/storybook/src/stories/sidebar-item/SidebarItem.tsx`
-- SignupForm: `SignupForm` from `apps/storybook/src/stories/signup-form/SignupForm.tsx`
+- [SignupForm](specs/components/signup-form.md): `SignupForm` from `apps/storybook/src/stories/signup-form/SignupForm.tsx`
 - [Skeleton](specs/components/skeleton.md): `Skeleton` from `apps/storybook/src/stories/skeleton/Skeleton.tsx`
 - [Slider](specs/components/slider.md): `Slider` from `apps/storybook/src/stories/slider/Slider.tsx`
 - [SliderItem](specs/components/slider-item.md): `SliderItem` from `apps/storybook/src/stories/slider-item/SliderItem.tsx`
@@ -194,7 +194,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - TooltipItem: `TooltipItem` from `apps/storybook/src/stories/tooltip-item/TooltipItem.tsx`
 - [TopBar](specs/components/top-bar.md): `TopBar` from `apps/storybook/src/stories/top-bar/TopBar.tsx`
 - TrendChart: `TrendChart` from `apps/storybook/src/stories/trend-chart/TrendChart.tsx`; also exports `TREND_CHART_TYPES`
-- UploadFileForm: `UploadFileForm` from `apps/storybook/src/stories/upload-file-form/UploadFileForm.tsx`
+- [UploadFileForm](specs/components/upload-file-form.md): `UploadFileForm` from `apps/storybook/src/stories/upload-file-form/UploadFileForm.tsx`
 
 ## Critical Rules
 

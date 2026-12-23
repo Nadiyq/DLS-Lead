@@ -33,7 +33,7 @@
   border-radius: var(--dls-radius-component-card);
   background: var(--dls-color-surface-base);
   border: 1px solid var(--dls-color-border-subtle);
-  box-shadow: var(--dls-shadow-dropdown);
+  box-shadow: var(--dls-shadow-surface-md);
   width: 416px;
 }
 
@@ -274,4 +274,11 @@
 
 .dls-signup[data-type="4"] .dls-signup__terms {
   max-width: 832px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dls-signup__strength-segment {
+    transition: none;
+  }
 }

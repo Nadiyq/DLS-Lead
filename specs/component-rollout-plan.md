@@ -97,6 +97,12 @@ applied to every component in the system — both Figma and code side.
 | Eighty-sixth manifest (BarChart) | DONE | `specs/components/manifests/bar-chart.json` |
 | Eighty-seventh manifest (PieChart) | DONE | `specs/components/manifests/pie-chart.json` |
 | Eighty-eighth manifest (DonutChart) | DONE | `specs/components/manifests/donut-chart.json` |
+| Eighty-ninth manifest (LoginForm) | DONE | `specs/components/manifests/login-form.json` |
+| Ninetieth manifest (SignupForm) | DONE | `specs/components/manifests/signup-form.json` |
+| Ninety-first manifest (OtpForm) | DONE | `specs/components/manifests/otp-form.json` |
+| Ninety-second manifest (ContactForm) | DONE | `specs/components/manifests/contact-form.json` |
+| Ninety-third manifest (BookServiceForm) | DONE | `specs/components/manifests/book-service-form.json` |
+| Ninety-fourth manifest (UploadFileForm) | DONE | `specs/components/manifests/upload-file-form.json` |
 | Figma description template | DONE | Accordion as reference: `specs/figma-descriptions/accordion-item.md` |
 | `llms.txt` | DONE | `llms.txt` at repo root |
 | Build script + CI hook | DONE | `scripts/build-manifest.mjs` + `.github/workflows/ci.yml` |

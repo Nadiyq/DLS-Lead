@@ -1,0 +1,280 @@
+{
+  "name": "BookServiceForm",
+  "kebabName": "book-service-form",
+  "category": "form / template",
+  "description": "Ready-made booking card with name, email, service and date fields, an optional terms checkbox, and cancel and book actions.",
+  "variants": [],
+  "intents": [],
+  "sizes": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Book a service",
+      "description": "Form title"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "default": "Fill out the form below to schedule your appointment.",
+      "description": "Form subtitle"
+    },
+    {
+      "name": "nameLabel",
+      "type": "string",
+      "required": false,
+      "default": "Name",
+      "description": "Name field label"
+    },
+    {
+      "name": "namePlaceholder",
+      "type": "string",
+      "required": false,
+      "default": "Enter your full name",
+      "description": "Name field placeholder"
+    },
+    {
+      "name": "emailLabel",
+      "type": "string",
+      "required": false,
+      "default": "Email",
+      "description": "Email field label"
+    },
+    {
+      "name": "emailPlaceholder",
+      "type": "string",
+      "required": false,
+      "default": "my@example.com",
+      "description": "Email field placeholder"
+    },
+    {
+      "name": "serviceLabel",
+      "type": "string",
+      "required": false,
+      "default": "Service",
+      "description": "Service field label"
+    },
+    {
+      "name": "serviceOptions",
+      "type": "string[]",
+      "required": false,
+      "description": "Service options"
+    },
+    {
+      "name": "servicePlaceholder",
+      "type": "string",
+      "required": false,
+      "default": "Select a service",
+      "description": "Service placeholder"
+    },
+    {
+      "name": "dateLabel",
+      "type": "string",
+      "required": false,
+      "default": "Date",
+      "description": "Date field label"
+    },
+    {
+      "name": "checkboxLabel",
+      "type": "string",
+      "required": false,
+      "default": "I agree to the terms and conditions",
+      "description": "Checkbox label"
+    },
+    {
+      "name": "showCheckbox",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Show checkbox"
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "required": false,
+      "default": "Cancel",
+      "description": "Cancel button label"
+    },
+    {
+      "name": "submitLabel",
+      "type": "string",
+      "required": false,
+      "default": "Book now",
+      "description": "Submit button label"
+    },
+    {
+      "name": "slotContent",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Extra slot content between form and footer"
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "required": false,
+      "description": "Called on cancel"
+    },
+    {
+      "name": "onSubmit",
+      "type": "(data: BookServiceFormData) => void",
+      "required": false,
+      "description": "Called on submit"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "tokens": [
+    "--dls-color-border-base",
+    "--dls-color-border-strong",
+    "--dls-color-border-subtle",
+    "--dls-color-surface-base",
+    "--dls-color-text-placeholder",
+    "--dls-color-text-primary",
+    "--dls-color-text-secondary",
+    "--dls-font-family",
+    "--dls-font-weight-normal",
+    "--dls-font-weight-semibold",
+    "--dls-radius-component-card",
+    "--dls-radius-component-input",
+    "--dls-shadow-surface-md",
+    "--dls-spacing-1",
+    "--dls-spacing-1-5",
+    "--dls-spacing-10",
+    "--dls-spacing-2",
+    "--dls-spacing-3",
+    "--dls-spacing-4",
+    "--dls-spacing-6",
+    "--dls-spacing-8",
+    "--dls-state-focus-ring-color",
+    "--dls-text-2xl-font-size",
+    "--dls-text-2xl-line-height",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height"
+  ],
+  "states": {
+    "implementation": "none",
+    "rationale": "The card is a static surface. The service select has its own hover, focus and open styling; other states belong to the composed fields and buttons.",
+    "available": [
+      ":hover (service select)",
+      ":focus-visible (service select)",
+      "[data-placeholder] (service select)",
+      "[data-open] (service chevron)"
+    ],
+    "tokens": [
+      "--dls-state-focus-ring-color"
+    ]
+  },
+  "composition": {
+    "allowedChildren": [
+      "InputField",
+      "DateInput",
+      "Checkbox",
+      "List",
+      "ListItem",
+      "Button"
+    ],
+    "forbiddenChildren": [
+      "LoginForm",
+      "SignupForm",
+      "OtpForm",
+      "ContactForm",
+      "BookServiceForm",
+      "UploadFileForm",
+      "Dialog",
+      "AlertDialog"
+    ],
+    "maxDepth": 1
+  },
+  "accessibility": {
+    "semanticElement": "div",
+    "requiredAria": [
+      "aria-haspopup",
+      "aria-expanded",
+      "aria-labelledby"
+    ],
+    "keyboard": {
+      "Tab": "Moves through the fields, service select, date, checkbox, cancel and book in visual order",
+      "Enter / Space": "Opens the service list, or picks the focused service",
+      "Escape": "Closes the service list"
+    },
+    "respectsReducedMotion": true,
+    "focusManagement": "Natural tab order. The form does not move or trap focus."
+  },
+  "figma": {
+    "nodeId": "6891:4810",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6891-4810",
+    "propertyMapping": [
+      {
+        "figmaProperty": "header",
+        "reactProp": "title"
+      },
+      {
+        "figmaProperty": "description",
+        "reactProp": "subtitle"
+      },
+      {
+        "figmaProperty": "slot",
+        "reactProp": "slotContent",
+        "note": "The Figma slot wraps the whole body (fields and footer). In code the fields and footer are built in, and slotContent adds content between them."
+      }
+    ]
+  },
+  "useWhen": [
+    "Booking an appointment for one service on one date",
+    "A short reservation request"
+  ],
+  "doNotUseFor": [
+    "General questions → use ContactForm",
+    "Date ranges → compose DateRangeInput with InputField and Button",
+    "Time slots → DateInput picks a day only"
+  ],
+  "relations": [
+    "ContactForm",
+    "InputField",
+    "DateInput",
+    "Dropdown",
+    "Checkbox",
+    "List",
+    "ListItem",
+    "Button"
+  ],
+  "knownDeviations": [
+    {
+      "area": "data",
+      "description": "onSubmit formats the chosen day with toISOString(), which converts local midnight to UTC. In time zones ahead of UTC, such as Kyiv, the submitted date is one day early.",
+      "severity": "high"
+    },
+    {
+      "area": "semantics",
+      "description": "The fields are not wrapped in a <form>, so Enter does not submit and native validation does not run.",
+      "severity": "medium"
+    },
+    {
+      "area": "composition",
+      "description": "The service field is a hand-built select that opens List and ListItem, not the DLS Dropdown.",
+      "severity": "medium"
+    },
+    {
+      "area": "keyboard",
+      "description": "The service list has no arrow-key navigation. Options are reached with Tab.",
+      "severity": "medium"
+    },
+    {
+      "area": "responsive",
+      "description": "The card has a fixed width (416px) and does not adapt to narrow viewports.",
+      "severity": "medium"
+    }
+  ],
+  "_meta": {
+    "generatedAt": "2026-12-22T18:36:26.000Z",
+    "generator": "claude-code-manual@1.0.0",
+    "sourceHash": "6fbaa0fd45eb932c"
+  }
+}

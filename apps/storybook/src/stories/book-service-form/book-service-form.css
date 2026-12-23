@@ -16,7 +16,7 @@
   border-radius: var(--dls-radius-component-card);
   background: var(--dls-color-surface-base);
   border: 1px solid var(--dls-color-border-subtle);
-  box-shadow: var(--dls-shadow-dropdown);
+  box-shadow: var(--dls-shadow-surface-md);
   width: 416px;
   font-family: var(--dls-font-family);
 }
@@ -179,3 +179,10 @@
 }
 
 /* Buttons use DLS Button component — no custom styles needed */
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dls-book-service-form__select-chevron {
+    transition: none;
+  }
+}

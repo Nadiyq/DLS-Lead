@@ -59,6 +59,17 @@ These files document the DLS components that agents should reach for first. Stor
 | Numeric slider | [slider.md](slider.md) |
 | Form field wrapper | [form-field.md](form-field.md) |
 
+## Form Templates
+
+| Need | Spec |
+|---|---|
+| Sign-in page | [login-form.md](login-form.md) |
+| Registration page | [signup-form.md](signup-form.md) |
+| Verification code page | [otp-form.md](otp-form.md) |
+| Contact or feedback page | [contact-form.md](contact-form.md) |
+| Appointment booking | [book-service-form.md](book-service-form.md) |
+| File upload with progress | [upload-file-form.md](upload-file-form.md) |
+
 ## Feedback
 
 | Need | Spec |
@@ -146,7 +157,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - Bar: `Bar` from `apps/storybook/src/stories/bar/Bar.tsx`; also exports `BAR_COUNTS`
 - BarChart: `BarChart` from `apps/storybook/src/stories/bar-chart/BarChart.tsx`; also exports `BAR_CHART_TYPES`
 - BarChartItem: `BarChartItem` from `apps/storybook/src/stories/bar-chart-item/BarChartItem.tsx`; also exports `BAR_CHART_ITEM_TYPES`
-- BookServiceForm: `BookServiceForm` from `apps/storybook/src/stories/book-service-form/BookServiceForm.tsx`
+- [BookServiceForm](book-service-form.md): `BookServiceForm` from `apps/storybook/src/stories/book-service-form/BookServiceForm.tsx`
 - [Breadcrumbs](breadcrumbs.md): `Breadcrumbs` from `apps/storybook/src/stories/breadcrumbs/Breadcrumbs.tsx`; also exports `Slash`
 - [Button](button.md): `Button` from `apps/storybook/src/stories/Button.tsx`; also exports `PlusIcon`
 - [ButtonGroup](button-group.md): `ButtonGroup` from `apps/storybook/src/stories/button-group/ButtonGroup.tsx`
@@ -166,7 +177,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [Chip](chip.md): `Chip` from `apps/storybook/src/stories/chip/Chip.tsx`
 - [ChipInput](chip-input.md): `ChipInput` from `apps/storybook/src/stories/chip-input/ChipInput.tsx`
 - [ChipRegular](chip-regular.md): `ChipRegular` from `apps/storybook/src/stories/chip/ChipRegular.tsx`
-- ContactForm: `ContactForm` from `apps/storybook/src/stories/contact-form/ContactForm.tsx`
+- [ContactForm](contact-form.md): `ContactForm` from `apps/storybook/src/stories/contact-form/ContactForm.tsx`
 - [ContextMenu](context-menu.md): `ContextMenu` from `apps/storybook/src/stories/context-menu/ContextMenu.tsx`; also exports `ContextMenuItem`, `ContextMenuSubmenu`, `ContextMenuDivider`, `ContextMenuLabel`
 - [DateInput](date-input.md): `DateInput` from `apps/storybook/src/stories/date-input/DateInput.tsx`
 - [DateRangeInput](date-range-input.md): `DateRangeInput` from `apps/storybook/src/stories/date-range-input/DateRangeInput.tsx`
@@ -195,9 +206,9 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - LegendItem: `LegendItem` from `apps/storybook/src/stories/legend-item/LegendItem.tsx`; also exports `LEGEND_ITEM_COLORS`, `LEGEND_ITEM_TONES`
 - [List](list.md): `List` from `apps/storybook/src/stories/list-item/List.tsx`
 - [ListItem](list-item.md): `ListItem` from `apps/storybook/src/stories/list-item/ListItem.tsx`
-- LoginForm: `LoginForm` from `apps/storybook/src/stories/login-form/LoginForm.tsx`
+- [LoginForm](login-form.md): `LoginForm` from `apps/storybook/src/stories/login-form/LoginForm.tsx`
 - [MessageComposer](message-composer.md): `MessageComposer` from `apps/storybook/src/stories/message-composer/MessageComposer.tsx`
-- OtpForm: `OtpForm` from `apps/storybook/src/stories/otp-form/OtpForm.tsx`
+- [OtpForm](otp-form.md): `OtpForm` from `apps/storybook/src/stories/otp-form/OtpForm.tsx`
 - [OtpInput](otp-input.md): `OtpInput` from `apps/storybook/src/stories/otp-input/OtpInput.tsx`
 - [Pagination](pagination.md): `Pagination` from `apps/storybook/src/stories/pagination/Pagination.tsx`; also exports `PageButton`, `ItemsPerPage`
 - [PhoneInput](phone-input.md): `PhoneInput` from `apps/storybook/src/stories/phone-input/PhoneInput.tsx`
@@ -213,7 +224,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [Separator](separator.md): `Separator` from `apps/storybook/src/stories/separator/Separator.tsx`
 - [Sidebar](sidebar.md): `Sidebar` from `apps/storybook/src/stories/sidebar/Sidebar.tsx`; also exports `SidebarGroup`, `SidebarDivider`
 - [SidebarItem](sidebar-item.md): `SidebarItem` from `apps/storybook/src/stories/sidebar-item/SidebarItem.tsx`
-- SignupForm: `SignupForm` from `apps/storybook/src/stories/signup-form/SignupForm.tsx`
+- [SignupForm](signup-form.md): `SignupForm` from `apps/storybook/src/stories/signup-form/SignupForm.tsx`
 - [Skeleton](skeleton.md): `Skeleton` from `apps/storybook/src/stories/skeleton/Skeleton.tsx`
 - [Slider](slider.md): `Slider` from `apps/storybook/src/stories/slider/Slider.tsx`
 - [SliderItem](slider-item.md): `SliderItem` from `apps/storybook/src/stories/slider-item/SliderItem.tsx`
@@ -237,7 +248,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - TooltipItem: `TooltipItem` from `apps/storybook/src/stories/tooltip-item/TooltipItem.tsx`
 - [TopBar](top-bar.md): `TopBar` from `apps/storybook/src/stories/top-bar/TopBar.tsx`
 - TrendChart: `TrendChart` from `apps/storybook/src/stories/trend-chart/TrendChart.tsx`; also exports `TREND_CHART_TYPES`
-- UploadFileForm: `UploadFileForm` from `apps/storybook/src/stories/upload-file-form/UploadFileForm.tsx`
+- [UploadFileForm](upload-file-form.md): `UploadFileForm` from `apps/storybook/src/stories/upload-file-form/UploadFileForm.tsx`
 
 ## Storybook-First Rule
 

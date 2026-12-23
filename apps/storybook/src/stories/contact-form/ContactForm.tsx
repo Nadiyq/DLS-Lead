@@ -9,6 +9,14 @@ import { Checkbox } from '../checkbox/Checkbox';
    Types
    --------------------------------------------------------------------------- */
 
+export interface ContactFormData {
+  name: string;
+  email: string;
+  topic: string;
+  message: string;
+  optIn: boolean;
+}
+
 export interface ContactFormProps {
   /** Form title */
   title?: string;
@@ -37,13 +45,7 @@ export interface ContactFormProps {
   /** Called on cancel */
   onCancel?: () => void;
   /** Called on submit */
-  onSubmit?: (data: {
-    name: string;
-    email: string;
-    topic: string;
-    message: string;
-    optIn: boolean;
-  }) => void;
+  onSubmit?: (data: ContactFormData) => void;
   className?: string;
 }
 

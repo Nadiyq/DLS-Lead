@@ -16,6 +16,11 @@ migrate consuming code.
   component module.
 - Component index in `llms.txt` and `specs/components/README.md` listing every
   public export with its source file and spec.
+- Specs, manifests, and Figma description files for the six form templates:
+  `LoginForm`, `SignupForm`, `OtpForm`, `ContactForm`, `BookServiceForm`, and
+  `UploadFileForm`.
+- Exported types `SignupFormData`, `ContactFormData`, and `BookServiceFormData`
+  for the `onSubmit` payloads.
 
 ### Changed
 
@@ -35,6 +40,15 @@ migrate consuming code.
 - `SidebarItem` renders native buttons instead of `role="menuitem"`. Its toggle
   and action buttons are reachable by keyboard.
 - `TableColumn` exposes itself as a one-column table.
+
+### Fixed
+
+- Form template cards use `--dls-shadow-surface-md`. They referenced
+  `--dls-shadow-dropdown`, which does not exist, so no shadow rendered.
+- `SignupForm`, `BookServiceForm`, and `UploadFileForm` honor
+  `prefers-reduced-motion`.
+- The `ContactForm` topic select and `BookServiceForm` service select have
+  accessible names, and the image placeholder text meets contrast.
 
 ## [0.1.0] - 2026-06-11
 
