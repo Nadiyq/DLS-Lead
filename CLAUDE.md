@@ -8,6 +8,7 @@ DLS-Lead — token-driven design system for SaaS products. React + Storybook + C
 npm start                                    # Token reference site :3000
 cd apps/storybook && npm run storybook       # Storybook :6006, MCP :6006/mcp
 cd apps/storybook && npx tsc -b              # TypeScript check
+cd apps/storybook && npm run test-storybook  # Story + accessibility tests (first: npx playwright install chromium)
 node .claude/hooks/lint-tokens.mjs --all     # Lint ALL component CSS
 node .claude/hooks/lint-tokens.mjs <file>    # Lint single CSS file
 node scripts/build-manifest.mjs --all --ci   # Validate all manifests (CI mode)
@@ -17,7 +18,7 @@ node scripts/build-manifest.mjs --component <name>  # Validate single manifest
 /fix-component <name>                        # Fix violations using Figma as source of truth
 ```
 
-No test suite yet. Generated outputs (`tokens.css`, `.scss`, `.ts`) are maintained alongside `tokens.json`.
+`npm run test-storybook` renders every story in Chromium, runs its interaction tests, and fails on accessibility violations. CI runs it on every pull request. Generated outputs (`tokens.css`, `.scss`, `.ts`) are maintained alongside `tokens.json`.
 
 ## Source of Truth
 

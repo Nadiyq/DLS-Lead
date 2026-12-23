@@ -222,6 +222,13 @@ const renderSwitchCompany = (props: DropdownAccountProps) => {
   );
 };
 
+const GROUP_LABELS: Record<DropdownAccountType, string> = {
+  menu: 'Account',
+  'switch-account': 'Switch account',
+  'log-out': 'Log out',
+  'switch-company': 'Switch company',
+};
+
 /* ---------------------------------------------------------------------------
    Component
    --------------------------------------------------------------------------- */
@@ -250,7 +257,8 @@ export const DropdownAccount = React.forwardRef<HTMLDivElement, DropdownAccountP
       <div
         ref={ref}
         className={['dls-dropdown-account', className].filter(Boolean).join(' ')}
-        role="listbox"
+        role="group"
+        aria-label={GROUP_LABELS[type]}
       >
         {content}
       </div>

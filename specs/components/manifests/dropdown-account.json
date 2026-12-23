@@ -110,7 +110,7 @@
     "recommendedItems": 4
   },
   "accessibility": {
-    "semanticElement": "div[role=listbox]",
+    "semanticElement": "div[role=group] with aria-label",
     "requiredAria": [],
     "keyboard": {},
     "respectsReducedMotion": true,

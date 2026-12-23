@@ -65,16 +65,16 @@ export const AllStates: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: 364 }}>
       <Section title="Normal (empty)">
-        <SlotInput iconStart={<SearchIcon />} placeholder="Type..." />
+        <SlotInput aria-label="Normal (empty)" iconStart={<SearchIcon />} placeholder="Type..." />
       </Section>
       <Section title="Filled">
-        <SlotInput iconStart={<SearchIcon />} value="Hello world" readOnly />
+        <SlotInput aria-label="Filled" iconStart={<SearchIcon />} value="Hello world" readOnly />
       </Section>
       <Section title="Disabled">
-        <SlotInput iconStart={<SearchIcon />} value="Hello world" disabled />
+        <SlotInput aria-label="Disabled" iconStart={<SearchIcon />} value="Hello world" disabled />
       </Section>
       <Section title="Error">
-        <SlotInput iconStart={<MailIcon />} value="invalid" error="Invalid email address." readOnly />
+        <SlotInput aria-label="Error" iconStart={<MailIcon />} value="invalid" error="Invalid email address." readOnly />
       </Section>
     </div>
   ),

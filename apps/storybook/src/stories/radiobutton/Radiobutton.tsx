@@ -25,6 +25,12 @@ export interface RadiobuttonProps {
   name?: string;
   /** Native value attribute */
   value?: string;
+  /** Accessible label when no visible label is rendered */
+  'aria-label'?: string;
+  /** Id of the element that labels the control */
+  'aria-labelledby'?: string;
+  /** Id of the element that describes the control */
+  'aria-describedby'?: string;
 }
 
 /* ---------------------------------------------------------------------------
@@ -43,6 +49,9 @@ export const Radiobutton = React.forwardRef<HTMLInputElement, RadiobuttonProps>(
       className,
       name,
       value,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledby,
+      'aria-describedby': ariaDescribedby,
     },
     ref,
   ) => {
@@ -64,6 +73,9 @@ export const Radiobutton = React.forwardRef<HTMLInputElement, RadiobuttonProps>(
           onChange={handleChange}
           name={name}
           value={value}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={ariaDescribedby}
         />
         <span className="dls-radiobutton__circle-wrapper">
           <span className="dls-radiobutton__circle">

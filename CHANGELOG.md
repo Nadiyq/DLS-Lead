@@ -22,6 +22,15 @@ migrate consuming code.
 - The barrel resolves duplicate type names: `DotIntent` comes from `Dot`,
   `SortDirection` comes from `TableHeaderCell`, and the `DropdownSorting`
   version is exported as `DropdownSortDirection`.
+- CI runs the Storybook interaction and accessibility tests on every pull request.
+- `List`, `DropdownAccount`, `DropdownColumns`, and `DropdownColumnActions` use
+  `role="group"` instead of `role="listbox"`. Selected `ListItem` buttons expose
+  `aria-current`; `aria-selected` is kept for `role="option"` rows.
+- `CheckboxBox`, `RadiobuttonBox`, and `SwitcherBox` expose their native input as
+  the only control. Enter no longer toggles them; Space does.
+- `SidebarItem` renders native buttons instead of `role="menuitem"`. Its toggle
+  and action buttons are reachable by keyboard.
+- `TableColumn` exposes itself as a one-column table.
 
 ## [0.1.0] - 2026-06-11
 

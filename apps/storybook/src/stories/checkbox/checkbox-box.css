@@ -60,6 +60,11 @@
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
 }
 
+/* The box shows the focus ring, so the inner control does not repeat it. */
+.dls-checkbox-box .dls-checkbox__input:focus-visible + .dls-checkbox__box-wrapper .dls-checkbox__box {
+  box-shadow: none;
+}
+
 /* ---------------------------------------------------------------------------
    Disabled
    --------------------------------------------------------------------------- */

@@ -46,6 +46,10 @@ export interface ListItemProps extends Omit<React.HTMLAttributes<HTMLElement>, '
   interactive?: boolean;
 }
 
+/* Roles that support aria-selected. Elsewhere a selected row is exposed with
+   aria-current, which is valid on native buttons. */
+const SELECTABLE_ROLES = ['option', 'tab', 'treeitem', 'row', 'gridcell'];
+
 /* ---------------------------------------------------------------------------
    Component
    --------------------------------------------------------------------------- */
@@ -73,6 +77,15 @@ export const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
     const autoInteractive = type === 'text' || type === 'with-slots' || type === 'two-line' || type === 'two-line-slots';
     const isInteractive = interactive ?? autoInteractive;
     const Tag = isInteractive ? 'button' : 'div';
+
+    // A static row without a role gets no selection attribute: the control inside
+    // it (e.g. a Radiobutton) already announces its own state.
+    let selectionAttrs: React.AriaAttributes = {};
+    if (rest.role && SELECTABLE_ROLES.includes(rest.role)) {
+      selectionAttrs = { 'aria-selected': selected ?? rest['aria-selected'] };
+    } else if (selected && isInteractive && !rest.role) {
+      selectionAttrs = { 'aria-current': true };
+    }
 
     const renderContent = () => {
       switch (type) {
@@ -144,7 +157,7 @@ export const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
         className={['dls-list-item', className].filter(Boolean).join(' ')}
         data-type={type}
         data-selected={selected || undefined}
-        aria-selected={selected || undefined}
+        {...selectionAttrs}
         onClick={onClick}
         type={isInteractive ? 'button' : undefined}
       >

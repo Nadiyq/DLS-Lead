@@ -40,7 +40,7 @@
     "minItems": 1
   },
   "accessibility": {
-    "semanticElement": "div[role=listbox]",
+    "semanticElement": "div[role=group] by default; pass role=listbox only when every row is role=option",
     "requiredAria": [],
     "keyboard": {},
     "respectsReducedMotion": true,

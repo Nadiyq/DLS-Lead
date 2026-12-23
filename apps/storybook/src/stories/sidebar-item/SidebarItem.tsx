@@ -78,109 +78,109 @@ export const SidebarItem = React.forwardRef<HTMLDivElement, SidebarItemProps>(
     // Icon is optional — submenu children typically have no icon
     const iconSlot = icon ?? null;
 
+    const isExpandable = type === 'tree' || type === 'collapsible';
+
+    // With onToggle the chevron is its own button. Without it the chevron is
+    // decorative and the main button carries the expanded state.
+    const chevron = onToggle ? (
+      <button
+        type="button"
+        className="dls-sidebar-item__chevron"
+        onClick={onToggle}
+        disabled={disabled}
+        aria-label={`${expanded ? 'Collapse' : 'Expand'} ${text}`}
+        aria-expanded={expanded}
+      >
+        <ChevronIcon />
+      </button>
+    ) : (
+      <span className="dls-sidebar-item__chevron" aria-hidden="true">
+        <ChevronIcon />
+      </span>
+    );
+
     return (
       <div
         ref={ref}
         className={['dls-sidebar-item', className].filter(Boolean).join(' ')}
-        role="menuitem"
-        tabIndex={disabled ? -1 : 0}
-        aria-disabled={disabled || undefined}
-        aria-current={active ? 'page' : undefined}
-        onClick={disabled ? undefined : onClick}
-        onKeyDown={(e) => {
-          if (disabled) return;
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onClick?.();
-          }
-        }}
         {...attrs}
       >
         {/* Tree type: leading chevron */}
-        {type === 'tree' && !collapsed && (
-          <span
-            className="dls-sidebar-item__chevron"
-            onClick={(e) => { e.stopPropagation(); onToggle?.(); }}
-            role="button"
-            tabIndex={-1}
-            aria-label={expanded ? 'Collapse' : 'Expand'}
-          >
-            <ChevronIcon />
-          </span>
-        )}
+        {type === 'tree' && !collapsed && chevron}
 
-        {/* Icon or media — only render if we have content */}
-        {type === 'big-icon' ? (
-          (media || iconSlot) && (
-            <span className="dls-sidebar-item__media">
-              {media || iconSlot}
+        {/* Main control — its ::after covers the whole row as the hit area */}
+        <button
+          type="button"
+          className="dls-sidebar-item__main"
+          onClick={onClick}
+          disabled={disabled}
+          aria-current={active ? 'page' : undefined}
+          aria-expanded={isExpandable && !collapsed && !onToggle ? expanded : undefined}
+          aria-label={collapsed ? text : undefined}
+        >
+          {/* Icon or media — only render if we have content */}
+          {type === 'big-icon' ? (
+            (media || iconSlot) && (
+              <span className="dls-sidebar-item__media">
+                {media || iconSlot}
+              </span>
+            )
+          ) : (
+            iconSlot && (
+              <span className="dls-sidebar-item__icon">
+                {iconSlot}
+              </span>
+            )
+          )}
+
+          {/* Indicator dot */}
+          {showIndicator && (
+            <BadgeIndicator
+              size="xs"
+              intent="danger"
+              className="dls-sidebar-item__indicator"
+            />
+          )}
+
+          {/* Text content */}
+          {type === 'big-icon' ? (
+            <span className="dls-sidebar-item__text-group">
+              <span className="dls-sidebar-item__primary-text">{text}</span>
+              {secondaryText && (
+                <span className="dls-sidebar-item__secondary-text">{secondaryText}</span>
+              )}
             </span>
-          )
-        ) : (
-          iconSlot && (
-            <span className="dls-sidebar-item__icon">
-              {iconSlot}
-            </span>
-          )
-        )}
+          ) : (
+            <span className="dls-sidebar-item__text">{text}</span>
+          )}
 
-        {/* Indicator dot */}
-        {showIndicator && (
-          <BadgeIndicator
-            size="xs"
-            intent="danger"
-            className="dls-sidebar-item__indicator"
-          />
-        )}
-
-        {/* Text content */}
-        {type === 'big-icon' ? (
-          <span className="dls-sidebar-item__text-group">
-            <span className="dls-sidebar-item__primary-text">{text}</span>
-            {secondaryText && (
-              <span className="dls-sidebar-item__secondary-text">{secondaryText}</span>
-            )}
-          </span>
-        ) : (
-          <span className="dls-sidebar-item__text">{text}</span>
-        )}
-
-        {/* Number badge */}
-        {badgeCount !== undefined && badgeCount > 0 && (
-          <BadgeNumber
-            value={badgeCount}
-            variant="soft"
-            intent="neutral"
-            size="s"
-            className="dls-sidebar-item__badge"
-          />
-        )}
+          {/* Number badge */}
+          {badgeCount !== undefined && badgeCount > 0 && (
+            <BadgeNumber
+              value={badgeCount}
+              variant="soft"
+              intent="neutral"
+              size="s"
+              className="dls-sidebar-item__badge"
+            />
+          )}
+        </button>
 
         {/* Option type: ellipsis action */}
         {type === 'option' && !collapsed && (
-          <span
+          <button
+            type="button"
             className="dls-sidebar-item__action"
-            onClick={(e) => { e.stopPropagation(); onAction?.(); }}
-            role="button"
-            tabIndex={-1}
-            aria-label="More options"
+            onClick={onAction}
+            disabled={disabled}
+            aria-label={`More options for ${text}`}
           >
             <EllipsisIcon />
-          </span>
+          </button>
         )}
 
         {/* Collapsible / big-icon: trailing chevron */}
-        {(type === 'collapsible' || type === 'big-icon') && !collapsed && (
-          <span
-            className="dls-sidebar-item__chevron"
-            onClick={(e) => { e.stopPropagation(); onToggle?.(); }}
-            role="button"
-            tabIndex={-1}
-            aria-label={expanded ? 'Collapse' : 'Expand'}
-          >
-            <ChevronIcon />
-          </span>
-        )}
+        {(type === 'collapsible' || type === 'big-icon') && !collapsed && chevron}
       </div>
     );
   },

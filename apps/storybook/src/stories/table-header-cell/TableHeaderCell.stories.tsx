@@ -3,6 +3,7 @@ import React from 'react';
 import { TableHeaderCell } from './TableHeaderCell';
 import type { SortDirection } from './TableHeaderCell';
 import { Checkbox } from '../checkbox/Checkbox';
+import { TableContext } from '../_helpers/TableContext';
 
 const meta = {
   title: 'Components/TableHeaderCell',
@@ -30,7 +31,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
     <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600, fontFamily: 'var(--dls-font-family)', color: 'var(--dls-color-text-primary)' }}>
       {title}
     </h3>
-    {children}
+    <TableContext gap={4}>{children}</TableContext>
   </div>
 );
 
@@ -41,6 +42,11 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 // ---------------------------------------------------------------------------
 
 export const Playground: Story = {
+  render: (args) => (
+    <TableContext>
+      <TableHeaderCell {...args} />
+    </TableContext>
+  ),
   args: {
     type: 'text',
     align: 'left',
@@ -58,11 +64,11 @@ export const Playground: Story = {
 export const Alignment: Story = {
   args: { text: 'Column' },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 0, width: 200 }}>
+    <TableContext width={200}>
       <TableHeaderCell text="Left aligned" align="left" />
       <TableHeaderCell text="Center aligned" align="center" />
       <TableHeaderCell text="Right aligned" align="right" />
-    </div>
+    </TableContext>
   ),
 };
 
@@ -112,11 +118,11 @@ export const RightAlignedSort: Story = {
 export const Control: Story = {
   args: { text: 'Column' },
   render: () => (
-    <div style={{ width: 50 }}>
-      <TableHeaderCell type="control">
-        <Checkbox />
+    <TableContext width={50}>
+      <TableHeaderCell type="control" aria-label="Select">
+        <Checkbox aria-label="Select all rows" />
       </TableHeaderCell>
-    </div>
+    </TableContext>
   ),
 };
 
@@ -127,9 +133,9 @@ export const Control: Story = {
 export const Empty: Story = {
   args: { text: 'Column' },
   render: () => (
-    <div style={{ width: 50 }}>
+    <TableContext width={50}>
       <TableHeaderCell type="empty" />
-    </div>
+    </TableContext>
   ),
 };
 
@@ -177,11 +183,11 @@ export const InteractiveSorting: Story = {
     };
 
     return (
-      <div style={{ width: 500 }}>
-        <div style={{ display: 'flex' }}>
+      <div style={{ width: 500 }} role="table" aria-label="Example">
+        <div style={{ display: 'flex' }} role="row">
           <div style={{ flex: '0 0 40px' }}>
-            <TableHeaderCell type="control">
-              <Checkbox />
+            <TableHeaderCell type="control" aria-label="Select">
+              <Checkbox aria-label="Select all rows" />
             </TableHeaderCell>
           </div>
           <div style={{ flex: 2 }}>

@@ -129,6 +129,9 @@ export const InContext: Story = {
         <div
           ref={contentRef}
           onScroll={handleScroll}
+          role="region"
+          aria-label="Scrollable content"
+          tabIndex={0}
           style={{
             flex: 1,
             overflow: 'auto',

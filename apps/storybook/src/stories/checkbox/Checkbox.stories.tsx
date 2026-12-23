@@ -117,9 +117,9 @@ export const WithoutLabel: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-      <Checkbox />
-      <Checkbox checked />
-      <Checkbox indeterminate />
+      <Checkbox aria-label="Unselected" />
+      <Checkbox checked aria-label="Selected" />
+      <Checkbox indeterminate aria-label="Indeterminate" />
     </div>
   ),
 };

@@ -21,7 +21,7 @@ Use `TableHeaderCell` for column headers in a table grid. Supports sortable colu
 
 ## Anatomy
 
-- Root (role="columnheader")
+- Root (role="columnheader", or role="cell" when it has no content)
 - Sort icon (ArrowUp / ArrowDown / ArrowUpDown)
 - Header text
 - Slot (control type for checkboxes etc.)

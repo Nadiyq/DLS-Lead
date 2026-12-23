@@ -65,7 +65,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--dls-color-text-disabled);
+  color: var(--dls-color-text-placeholder);
   font-size: var(--dls-text-s-font-size);
 }
 

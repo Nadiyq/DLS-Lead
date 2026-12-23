@@ -60,6 +60,11 @@
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
 }
 
+/* The box shows the focus ring, so the inner control does not repeat it. */
+.dls-switcher-box .dls-switcher__input:focus-visible + .dls-switcher__track-wrapper .dls-switcher__track {
+  box-shadow: none;
+}
+
 /* ---------------------------------------------------------------------------
    Disabled
    --------------------------------------------------------------------------- */

@@ -125,7 +125,7 @@ export const FullPagination: PBStory = {
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
           <Section layout="flat" size="s" title="Bordered (default) — with items-per-page">
-            <Pagination
+            <Pagination aria-label="Pagination: bordered (default) — with items-per-page"
               currentPage={page}
               totalPages={totalPages}
               totalItems={totalItems}
@@ -139,7 +139,7 @@ export const FullPagination: PBStory = {
           </Section>
 
           <Section layout="flat" size="s" title="Bordered — pages only">
-            <Pagination
+            <Pagination aria-label="Pagination: bordered — pages only"
               currentPage={page}
               totalPages={totalPages}
               onPageChange={setPage}
@@ -147,7 +147,7 @@ export const FullPagination: PBStory = {
           </Section>
 
           <Section layout="flat" size="s" title="Borderless variant">
-            <Pagination
+            <Pagination aria-label="Pagination: borderless variant"
               variant="borderless"
               currentPage={page}
               totalPages={totalPages}
@@ -162,7 +162,7 @@ export const FullPagination: PBStory = {
           </Section>
 
           <Section layout="flat" size="s" title="Few pages (no ellipsis)">
-            <Pagination
+            <Pagination aria-label="Pagination: few pages (no ellipsis)"
               currentPage={Math.min(page, 5)}
               totalPages={5}
               onPageChange={setPage}
@@ -184,16 +184,16 @@ export const EdgeCases: PBStory = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Section layout="flat" size="s" title="First page (Previous disabled)">
-        <Pagination currentPage={1} totalPages={20} />
+        <Pagination aria-label="Pagination: first page (previous disabled)" currentPage={1} totalPages={20} />
       </Section>
       <Section layout="flat" size="s" title="Last page (Next disabled)">
-        <Pagination currentPage={20} totalPages={20} />
+        <Pagination aria-label="Pagination: last page (next disabled)" currentPage={20} totalPages={20} />
       </Section>
       <Section layout="flat" size="s" title="Middle page (ellipsis both sides)">
-        <Pagination currentPage={10} totalPages={20} />
+        <Pagination aria-label="Pagination: middle page (ellipsis both sides)" currentPage={10} totalPages={20} />
       </Section>
       <Section layout="flat" size="s" title="Single page">
-        <Pagination currentPage={1} totalPages={1} />
+        <Pagination aria-label="Pagination: single page" currentPage={1} totalPages={1} />
       </Section>
     </div>
   ),

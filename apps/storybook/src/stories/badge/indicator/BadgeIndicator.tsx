@@ -40,6 +40,7 @@ export const BadgeIndicator = React.forwardRef<HTMLSpanElement, BadgeIndicatorPr
         className={['dls-badge-indicator', className].filter(Boolean).join(' ')}
         data-intent={intent}
         data-size={size}
+        role={props['aria-label'] ? 'img' : undefined}
         {...props}
       >
         {display}

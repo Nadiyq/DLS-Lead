@@ -59,19 +59,19 @@ export const AllStates: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: 364 }}>
       <Section title="Normal (empty)">
-        <Textarea placeholder="Type..." maxLength={280} value="" readOnly />
+        <Textarea aria-label="Normal (empty)" placeholder="Type..." maxLength={280} value="" readOnly />
       </Section>
       <Section title="Filled">
-        <Textarea placeholder="Type..." maxLength={280} value="Some text content" readOnly />
+        <Textarea aria-label="Filled" placeholder="Type..." maxLength={280} value="Some text content" readOnly />
       </Section>
       <Section title="Disabled (empty)">
-        <Textarea placeholder="Type..." maxLength={280} value="" disabled />
+        <Textarea aria-label="Disabled (empty)" placeholder="Type..." maxLength={280} value="" disabled />
       </Section>
       <Section title="Disabled (filled)">
-        <Textarea placeholder="Type..." maxLength={280} value="Cannot edit this" disabled />
+        <Textarea aria-label="Disabled (filled)" placeholder="Type..." maxLength={280} value="Cannot edit this" disabled />
       </Section>
       <Section title="Error">
-        <Textarea placeholder="Type..." maxLength={280} value="Invalid content" error="Error message" readOnly />
+        <Textarea aria-label="Error" placeholder="Type..." maxLength={280} value="Invalid content" error="Error message" readOnly />
       </Section>
     </div>
   ),

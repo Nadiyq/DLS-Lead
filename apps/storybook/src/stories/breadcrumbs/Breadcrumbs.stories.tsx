@@ -120,14 +120,14 @@ export const AllItemTypes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
       <Section title="Simple path">
-        <Breadcrumbs items={[
+        <Breadcrumbs aria-label="Breadcrumb: simple path" items={[
           { label: 'Home', href: '#' },
           { label: 'Settings', href: '#' },
           { type: 'current', label: 'Profile' },
         ]} />
       </Section>
       <Section title="With more (collapsed)">
-        <Breadcrumbs items={[
+        <Breadcrumbs aria-label="Breadcrumb: with more (collapsed)" items={[
           { label: 'Home', href: '#' },
           { type: 'more' },
           { label: 'Settings', href: '#' },
@@ -135,20 +135,20 @@ export const AllItemTypes: Story = {
         ]} />
       </Section>
       <Section title="With dropdown">
-        <Breadcrumbs items={[
+        <Breadcrumbs aria-label="Breadcrumb: with dropdown" items={[
           { label: 'Home', href: '#' },
           { type: 'dropdown', label: 'Workspace', href: '#' },
           { type: 'current', label: 'Dashboard' },
         ]} />
       </Section>
       <Section title="Two items only">
-        <Breadcrumbs items={[
+        <Breadcrumbs aria-label="Breadcrumb: two items only" items={[
           { label: 'Home', href: '#' },
           { type: 'current', label: 'Page' },
         ]} />
       </Section>
       <Section title="Custom separator (slash)">
-        <Breadcrumbs separator={<Slash />} items={[
+        <Breadcrumbs aria-label="Breadcrumb: custom separator (slash)" separator={<Slash />} items={[
           { label: 'Home', href: '#' },
           { label: 'Products', href: '#' },
           { type: 'current', label: 'Detail' },

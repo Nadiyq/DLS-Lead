@@ -20,7 +20,7 @@ Use `DropdownColumns` for the column visibility/reorder panel in a table. Users 
 
 ## Anatomy
 
-- Root (role="listbox")
+- Root (role="group", labelled)
 - Title: "Show columns"
 - Shown section: draggable rows with pin toggle
 - Hidden section: rows that can be re-shown

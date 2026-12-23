@@ -138,8 +138,9 @@
     "maxDepth": 1
   },
   "accessibility": {
-    "semanticElement": "div[role=columnheader]",
-    "requiredAria": ["aria-sort (when sortable)"],
+    "semanticElement": "div[role=columnheader]; div[role=cell] when it has no content",
+    "requiredAria": ["aria-sort (when sortable)",
+      "aria-label (control type)"],
     "keyboard": {
       "Tab": "Move focus to the header cell when sortable=true",
       "Enter": "Toggle sort (when sortable=true)",

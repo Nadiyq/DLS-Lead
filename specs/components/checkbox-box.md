@@ -20,7 +20,7 @@ Use `CheckboxBox` for card-style checkbox selections — a bordered box wrapping
 
 ## Anatomy
 
-- Root (role="checkbox")
+- Root (role="group"; the embedded native input is the control)
 - Embedded Checkbox
 - Text block: label + description
 

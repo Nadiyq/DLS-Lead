@@ -317,7 +317,8 @@ export const DropdownColumns = React.forwardRef<HTMLDivElement, DropdownColumnsP
           else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
         }}
         className={['dls-dropdown-columns', className].filter(Boolean).join(' ')}
-        role="listbox"
+        role="group"
+        aria-label="Show columns"
       >
         {/* Title */}
         <ListItem type="label" text="Show columns" />

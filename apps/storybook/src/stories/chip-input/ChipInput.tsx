@@ -37,6 +37,8 @@ export interface ChipInputProps {
   disabled?: boolean;
   className?: string;
   id?: string;
+  /** Accessible name when no visible label is rendered */
+  'aria-label'?: string;
 }
 
 /* ---------------------------------------------------------------------------
@@ -57,6 +59,7 @@ export const ChipInput = React.forwardRef<HTMLInputElement, ChipInputProps>(
       disabled = false,
       className,
       id,
+      'aria-label': ariaLabel,
     },
     ref,
   ) => {
@@ -232,6 +235,7 @@ export const ChipInput = React.forwardRef<HTMLInputElement, ChipInputProps>(
                 placeholder={hasChips ? '' : placeholder}
                 disabled={disabled}
                 role={hasOptions ? 'combobox' : undefined}
+                aria-label={ariaLabel}
                 aria-autocomplete={hasOptions ? 'list' : undefined}
                 aria-controls={showListbox ? listboxId : undefined}
                 aria-expanded={hasOptions ? isOpen : undefined}
@@ -246,7 +250,7 @@ export const ChipInput = React.forwardRef<HTMLInputElement, ChipInputProps>(
               id={listboxId}
               className="dls-chip-input__listbox"
               role="listbox"
-              aria-label={label || 'Options'}
+              aria-label={label || ariaLabel || 'Options'}
               aria-multiselectable="true"
             >
               {filtered.map((opt, i) => {

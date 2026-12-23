@@ -204,7 +204,7 @@ const DlsSettingsSmoke = () => {
       <Sidebar
         variant="2"
         slotTop={
-          <div className="dls-settings-smoke__sidebar-menu" role="menu" aria-label="Workspace">
+          <div className="dls-settings-smoke__sidebar-menu" role="group" aria-label="Workspace">
             <SidebarItem
               type="big-icon"
               text="DLS Lead"
@@ -214,7 +214,7 @@ const DlsSettingsSmoke = () => {
           </div>
         }
         slotBottom={
-          <div className="dls-settings-smoke__sidebar-menu" role="menu" aria-label="Account">
+          <div className="dls-settings-smoke__sidebar-menu" role="group" aria-label="Account">
             <SidebarItem
               type="big-icon"
               text="Nadia"
@@ -224,7 +224,7 @@ const DlsSettingsSmoke = () => {
           </div>
         }
       >
-        <div className="dls-settings-smoke__sidebar-menu" role="menu" aria-label="Settings sections">
+        <div className="dls-settings-smoke__sidebar-menu" role="group" aria-label="Settings sections">
           <SidebarItem
             type="simple"
             text="Profile"

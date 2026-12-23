@@ -20,7 +20,7 @@ Use `DropdownColumnActions` for the per-column action menu in a table header —
 
 ## Anatomy
 
-- Root (role="listbox")
+- Root (role="group", labelled)
 - Sort section: ascending, descending, filter
 - Divider
 - Column management: pin/unpin, move left, move right
