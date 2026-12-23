@@ -27,7 +27,7 @@ Do not use it for unrelated actions or mixed variants; use standalone Buttons fo
 
 - Root container
 - Button children (adjacent, no gaps)
-- Border and dividers, drawn on top of the buttons: a group is as tall as its buttons, 32px (`m`) or 24px (`s`)
+- Border and dividers, drawn on top of the buttons: a group is as tall as its buttons, 32px (`m`) or 24px (`s`). The `filled` group has a 1px gap for its dividers.
 
 ## Tokens Used
 
@@ -37,9 +37,9 @@ Do not use it for unrelated actions or mixed variants; use standalone Buttons fo
 
 ## Props / API
 
-- `variant`
-- `orientation`
-- `size`
+- `variant` — default `filled`
+- `orientation` — default `horizontal`
+- `size` — default `m`
 - `children` — Button elements
 - `aria-label` and other `div` attributes
 
@@ -53,14 +53,13 @@ Do not use it for unrelated actions or mixed variants; use standalone Buttons fo
 
 ```tsx
 <ButtonGroup variant="outline" size="m" aria-label="View">
-  <Button aria-pressed="true">List</Button>
-  <Button variant="ghost" aria-pressed="false">Board</Button>
-  <Button variant="ghost" aria-pressed="false">Calendar</Button>
+  <Button variant="filled" aria-pressed="true">List</Button>
+  <Button aria-pressed="false">Board</Button>
+  <Button aria-pressed="false">Calendar</Button>
 </ButtonGroup>
 ```
 
-- `variant` and `size` are not passed down. Give the buttons the same `size` as the group.
-- In `outline`, `soft` and `ghost` groups the buttons are `variant="ghost"`. In a `filled` group they are `variant="filled"`.
+- Set `variant` and `size` on the group only. Every `Button` inside it follows, unless it sets its own.
 - To mark the option that is on in an `outline` group, make that button `filled` and set `aria-pressed`.
 
 ## Cross-References

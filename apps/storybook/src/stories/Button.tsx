@@ -7,11 +7,11 @@ export type ButtonIntent = 'neutral' | 'primary' | 'info' | 'success' | 'warning
 export type ButtonSize = 'm' | 's';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Visual treatment for the action. */
+  /** Visual treatment for the action. Defaults to `filled`, or to the variant of the ButtonGroup around it. */
   variant?: ButtonVariant;
   /** Semantic intent that controls color tokens. */
   intent?: ButtonIntent;
-  /** Button height, typography, padding, and icon slot size. */
+  /** Button height, typography, padding, and icon slot size. Defaults to `m`, or to the size of the ButtonGroup around it. */
   size?: ButtonSize;
   /** Optional leading icon. Use lucide-react icons. */
   icon?: React.ReactNode;
@@ -27,12 +27,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   className?: string;
 }
 
+/** Lets a ButtonGroup set the variant and size of the buttons inside it. */
+export const ButtonGroupContext = React.createContext<Pick<ButtonProps, 'variant' | 'size'> | null>(null);
+
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
-      variant = 'filled',
+      variant,
       intent = 'neutral',
-      size = 'm',
+      size,
       icon,
       iconEnd,
       iconOnly = false,
@@ -43,14 +46,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
+    const group = React.useContext(ButtonGroupContext);
     return (
       <button
         ref={ref}
         type="button"
         className={['dls-button', className].filter(Boolean).join(' ')}
-        data-variant={variant}
+        data-variant={variant ?? group?.variant ?? 'filled'}
         data-intent={intent}
-        data-size={size}
+        data-size={size ?? group?.size ?? 'm'}
         data-icon-only={iconOnly || undefined}
         disabled={disabled}
         {...props}

@@ -76,7 +76,7 @@
           "vertical": "vertical",
           "horizontal": "horizontal"
         },
-        "note": "Figma uses 'type'; code uses 'orientation' for consistency with Separator."
+        "note": "Figma uses 'type'; code uses 'orientation' for consistency with Divider."
       }
     ]
   },
@@ -91,7 +91,7 @@
     "Navigation — use Tabs, Sidebar, or Pagination"
   ],
   "relations": [
-    "Separator",
+    "Divider",
     "Resizable",
     "ProgressBar"
   ],

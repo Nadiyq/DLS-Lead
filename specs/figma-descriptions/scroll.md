@@ -54,7 +54,7 @@ sync thumbPosition with the actual scroll position.
 
 Notes:
 - Figma uses `type` as the property name. Code uses
-  `orientation` for consistency with Separator.
+  `orientation` for consistency with Divider.
 - Figma shows static thumb at fixed position. Code accepts
   dynamic thumbSize and thumbPosition for runtime updates.
 - Figma refers to the thumb as "track" in the node name.
@@ -144,6 +144,6 @@ Spacing:
 </div>
 
 ## Cross-references
-- Separator (visual divider)
+- Divider (visual divider)
 - Resizable (drag-handle divider)
 - specs/components/scroll.md

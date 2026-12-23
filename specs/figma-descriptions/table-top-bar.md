@@ -150,7 +150,7 @@ own motion contracts.
     Dropdown when there are more.
 - **Filters row** — the canonical pattern is:
   1. Sort chip (label + chevron, opens `DropdownSorting`).
-  2. Separator between sort and filters.
+  2. Divider between sort and filters.
   3. One or more `FilterChip`s. Each chip has a label part
      (filter parameter, usually the column name) and a value part
      with chevron that opens a `Dropdown` of possible values.

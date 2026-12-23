@@ -59,7 +59,7 @@
       "ButtonGroup",
       "FilterChip",
       "ChipRegular",
-      "Separator",
+      "Divider",
       "Dropdown",
       "DropdownOptions",
       "DropdownSorting",

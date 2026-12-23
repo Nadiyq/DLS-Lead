@@ -1,16 +1,16 @@
-# Separator
+# Divider
 
 Category: layout / visual divider
-React: <Separator>
-Spec: specs/components/separator.md
-TSX: apps/storybook/src/stories/separator/Separator.tsx
-Storybook: https://storybook.dlslead.com/?path=/docs/components-separator--docs
+React: <Divider>
+Spec: specs/components/divider.md
+TSX: apps/storybook/src/stories/divider/Divider.tsx
+Storybook: https://storybook.dlslead.com/?path=/docs/components-divider--docs
 Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6597-19415
 
 --------------------------------------------
 ## State implementation contract
 
-No interactive states. Separator is a static visual
+No interactive states. Divider is a static visual
 divider line. No hover, pressed, focus, disabled,
 transitions, or animations.
 --------------------------------------------
@@ -33,44 +33,46 @@ border color. Supports horizontal and vertical orientations.
 
 ## Figma → Code mapping
 
-### Figma component set: separator (6597:19415)
+### Figma component set: divider (6597:19415)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
-| vertical       | orientation      | false → "horizontal" (default), true → "vertical". |
+| orientation    | orientation      | horizontal (default), vertical. Direct mapping. |
+| variant        | variant          | default, light. Direct mapping. |
 
 ### Code-only props
 | React prop       | Notes |
 |------------------|-------|
-| orientation      | SeparatorOrientation, default "horizontal". |
 | className        | string, optional. |
 
 Notes:
-- Figma uses a boolean `vertical` property. Code uses a
-  string `orientation` prop with "horizontal" | "vertical".
 - Figma wraps the 1px line in a container div for layout.
   Code renders the line directly as the root element.
 
 ## Anatomy
-1. Root — <div class="dls-separator" role="separator"
+1. Root — <div class="dls-divider" role="separator"
    aria-orientation="...">, the 1px line itself.
    data-orientation controls direction.
 
 ## Props / API
-- orientation      SeparatorOrientation, default "horizontal".
+- orientation      DividerOrientation, default "horizontal".
                    "horizontal" | "vertical".
+- variant          DividerVariant, default "default".
+                   "default" | "light" (on filled surfaces).
 - className        string, optional.
 - Ref forwarded to root <div>.
 
 ## Tokens used
 L2 semantic tokens:
-- --dls-color-border-base (line color)
+- --dls-color-border-base (line color, default)
+- --dls-color-scrim-light-medium (line color, light)
 
-No L4 component tokens exist for separator in tokens.json.
+No L4 component tokens exist for divider in tokens.json.
 
 ## States
 
-### Figma representation (separator 6597:19415)
-- vertical: false / true
+### Figma representation (divider 6597:19415)
+- orientation: horizontal / vertical
+- variant: default / light
 - No state variations.
 
 ### Code implementation
@@ -85,7 +87,7 @@ No L4 component tokens exist for separator in tokens.json.
 - No motion to guard.
 
 ## Composition rules
-- Separator is self-contained. No children.
+- Divider is self-contained. No children.
 - Horizontal: place between vertical content sections.
   Width stretches to 100% of parent.
 - Vertical: place between horizontal items (toolbars,
@@ -99,24 +101,24 @@ No L4 component tokens exist for separator in tokens.json.
 
 ## Code example
 <!-- Horizontal (default) -->
-<Separator />
+<Divider />
 
 <!-- Vertical in toolbar -->
 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
   <Button>Bold</Button>
   <Button>Italic</Button>
-  <Separator orientation="vertical" />
+  <Divider orientation="vertical" />
   <Button>Left</Button>
   <Button>Center</Button>
 </div>
 
 <!-- Between list items -->
 <ListItem label="Item one" />
-<Separator />
+<Divider />
 <ListItem label="Item two" />
 
 ## Cross-references
 - Resizable (drag-handle divider)
 - List / ListItem (list context)
 - Toolbar (toolbar context)
-- specs/components/separator.md
+- specs/components/divider.md

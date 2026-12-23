@@ -12,9 +12,9 @@
       "name": "variant",
       "type": "\"filled\" | \"outline\" | \"soft\" | \"ghost\"",
       "required": false,
-      "default": "outline",
+      "default": "filled",
       "enum": ["filled", "outline", "soft", "ghost"],
-      "description": "Visual style of the group container and dividers."
+      "description": "Visual style of the group. Child buttons follow it unless they set their own."
     },
     {
       "name": "orientation",
@@ -30,7 +30,7 @@
       "required": false,
       "default": "m",
       "enum": ["m", "s"],
-      "description": "Size of the group (passed to child buttons)."
+      "description": "Size of the group. Child buttons follow it unless they set their own."
     },
     {
       "name": "children",
@@ -93,13 +93,9 @@
         "note": "Direct mapping."
       },
       {
-        "figmaProperty": "horizontal?",
+        "figmaProperty": "orientation",
         "reactProp": "orientation",
-        "valueMapping": {
-          "true": "horizontal",
-          "false": "vertical"
-        },
-        "note": "Figma true/false. In code, orientation prop with 'horizontal' | 'vertical' values."
+        "note": "Direct mapping."
       },
       {
         "figmaProperty": "size",
@@ -138,6 +134,7 @@
   ],
   "relations": [
     "Button",
+    "Divider",
     "ButtonInputGroup"
   ],
   "knownDeviations": [
@@ -147,14 +144,14 @@
       "severity": "low"
     },
     {
-      "area": "figma-orientation",
-      "description": "Figma uses a 'horizontal?' property (true/false). In code, orientation prop uses string values 'horizontal' | 'vertical'.",
-      "severity": "low"
+      "area": "figma-filled-divider-dark",
+      "description": "In dark mode the light divider of the filled group is white on near-white in Figma. In code it uses on-base at 50%, visible in both themes.",
+      "severity": "medium"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T13:25:18.834Z",
+    "generatedAt": "2026-12-23T14:22:16.893Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "b4d163ce457b3123"
+    "sourceHash": "2d762eb4f2120298"
   }
 }

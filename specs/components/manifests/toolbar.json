@@ -43,7 +43,7 @@
     "tokens": []
   },
   "composition": {
-    "allowedChildren": ["Button", "ToolbarGroup", "Separator", "DropdownOptions"],
+    "allowedChildren": ["Button", "ToolbarGroup", "Divider", "DropdownOptions"],
     "forbiddenChildren": ["Toolbar"],
     "maxDepth": 1
   },
@@ -92,7 +92,7 @@
     "A single action → use Button directly",
     "Dropdown menus → use Dropdown (Toolbar may contain a trigger that opens a Dropdown for overflow actions)"
   ],
-  "relations": ["Button", "Separator", "MessageComposer", "Dropdown", "DropdownOptions", "List", "ListItem"],
+  "relations": ["Button", "Divider", "MessageComposer", "Dropdown", "DropdownOptions", "List", "ListItem"],
   "knownDeviations": [
     {
       "area": "token-layer",
@@ -101,8 +101,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:08.790Z",
+    "generatedAt": "2026-12-23T14:21:56.706Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "75edfd7c1845349e"
+    "sourceHash": "5eff7ac9e9750728"
   }
 }

@@ -54,4 +54,4 @@ Use `Resizable` as a drag handle between resizable panels. Supports pointer drag
 
 ## Cross-References
 
-- [separator.md](separator.md)
+- [divider.md](divider.md)

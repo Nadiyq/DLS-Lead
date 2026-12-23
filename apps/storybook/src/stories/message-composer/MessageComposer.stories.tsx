@@ -23,7 +23,7 @@ import { MessageComposer } from './MessageComposer';
 import { Toolbar, ToolbarGroup } from '../toolbar/Toolbar';
 import { Button } from '../Button';
 import { ButtonGroup } from '../button-group/ButtonGroup';
-import { Separator } from '../separator/Separator';
+import { Divider } from '../divider/Divider';
 import { Tabs } from '../tabs/Tabs';
 import { ChipRegular } from '../chip/ChipRegular';
 import { ChipInput, type ChipInputOption } from '../chip-input/ChipInput';
@@ -234,19 +234,19 @@ const FormattingToolbar = ({
       {markBtn('bold',      'Bold',      BoldIcon,      '**')}
       {markBtn('italic',    'Italic',    ItalicIcon,    '*')}
       {markBtn('underline', 'Underline', UnderlineIcon, '__')}
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <ToolbarGroup>
         {alignBtn('left',   'Align left',   AlignLeftIcon)}
         {alignBtn('center', 'Align center', AlignCenterIcon)}
         {alignBtn('right',  'Align right',  AlignRightIcon)}
       </ToolbarGroup>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <ToolbarGroup>
         {listBtn('Bulleted list', ListBulletIcon, '- ')}
         {listBtn('Numbered list', ListNumberedIcon, (i: number) => `${i + 1}. `)}
         {listBtn('Checklist',     ListCheckIcon,    '- [ ] ')}
       </ToolbarGroup>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Button
         variant="ghost"
         intent="neutral"
@@ -261,7 +261,7 @@ const FormattingToolbar = ({
           wrapSelection(textareaRef.current, '[', `](${url})`, onValueChange);
         }}
       />
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       {overflow}
     </Toolbar>
   );

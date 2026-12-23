@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { Separator } from './Separator';
+import { Divider } from './Divider';
 
 const meta = {
-  title: 'Components/Separator',
-  component: Separator,
+  title: 'Components/Divider',
+  component: Divider,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
-} satisfies Meta<typeof Separator>;
+} satisfies Meta<typeof Divider>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -42,6 +42,7 @@ const TextLine = ({ children }: { children: React.ReactNode }) => (
 export const Playground: Story = {
   args: {
     orientation: 'horizontal',
+    variant: 'default',
   },
   decorators: [
     (Story) => (
@@ -60,10 +61,10 @@ export const Horizontal: Story = {
   args: { orientation: 'horizontal' },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: 300 }}>
-      <Section title="Horizontal separator">
+      <Section title="Horizontal divider">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <TextLine>Content above</TextLine>
-          <Separator />
+          <Divider />
           <TextLine>Content below</TextLine>
         </div>
       </Section>
@@ -78,10 +79,10 @@ export const Horizontal: Story = {
 export const Vertical: Story = {
   args: { orientation: 'vertical' },
   render: () => (
-    <Section title="Vertical separator">
+    <Section title="Vertical divider">
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, height: 40 }}>
         <TextLine>Left</TextLine>
-        <Separator orientation="vertical" />
+        <Divider orientation="vertical" />
         <TextLine>Right</TextLine>
       </div>
     </Section>
@@ -107,7 +108,7 @@ export const InList: Story = {
             }}>
               {item}
             </div>
-            {i < arr.length - 1 && <Separator />}
+            {i < arr.length - 1 && <Divider />}
           </React.Fragment>
         ))}
       </div>
@@ -126,13 +127,28 @@ export const InToolbar: Story = {
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 32 }}>
         <TextLine>Bold</TextLine>
         <TextLine>Italic</TextLine>
-        <Separator orientation="vertical" />
+        <Divider orientation="vertical" />
         <TextLine>Left</TextLine>
         <TextLine>Center</TextLine>
         <TextLine>Right</TextLine>
-        <Separator orientation="vertical" />
+        <Divider orientation="vertical" />
         <TextLine>List</TextLine>
       </div>
     </Section>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Light, on a filled surface
+// ---------------------------------------------------------------------------
+
+export const Light: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: 300, padding: 16, background: 'var(--dls-color-neutral-800)' }}>
+      <Divider variant="light" />
+      <div style={{ display: 'flex', height: 24 }}>
+        <Divider variant="light" orientation="vertical" />
+      </div>
+    </div>
   ),
 };

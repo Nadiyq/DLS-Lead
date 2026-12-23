@@ -1,9 +1,9 @@
 {
-  "name": "Separator",
-  "kebabName": "separator",
+  "name": "Divider",
+  "kebabName": "divider",
   "category": "layout / visual divider",
   "description": "Visual divider line between content sections, list items, or toolbar groups. Horizontal or vertical.",
-  "variants": [],
+  "variants": ["default", "light"],
   "intents": [],
   "sizes": [],
   "props": [
@@ -13,7 +13,15 @@
       "required": false,
       "default": "horizontal",
       "enum": ["horizontal", "vertical"],
-      "description": "Orientation of the separator"
+      "description": "Orientation of the divider"
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"light\"",
+      "required": false,
+      "default": "default",
+      "enum": ["default", "light"],
+      "description": "light is for filled surfaces, such as a filled button group"
     },
     {
       "name": "className",
@@ -22,12 +30,13 @@
     }
   ],
   "tokens": [
-    "--dls-color-border-base"
+    "--dls-color-border-base",
+    "--dls-color-scrim-light-medium"
   ],
   "states": {
     "implementation": "none",
-    "rationale": "Separator is a static visual divider with no interactive states, transitions, or animations.",
-    "available": []
+    "rationale": "Divider is a static visual divider with no interactive states, transitions, or animations.",
+    "available": ["[data-variant=\"light\"]"]
   },
   "composition": {
     "forbiddenChildren": [],
@@ -44,18 +53,11 @@
     "focusManagement": "not focusable"
   },
   "figma": {
-    "nodeId": "6597-19415",
+    "nodeId": "6597:19415",
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6597-19415",
     "propertyMapping": [
-      {
-        "figmaProperty": "vertical",
-        "reactProp": "orientation",
-        "valueMapping": {
-          "false": "horizontal",
-          "true": "vertical"
-        },
-        "note": "Figma uses boolean vertical; code uses string orientation."
-      }
+      { "figmaProperty": "orientation", "reactProp": "orientation", "note": "Direct mapping." },
+      { "figmaProperty": "variant", "reactProp": "variant", "note": "Direct mapping." }
     ]
   },
   "useWhen": [
@@ -70,6 +72,7 @@
     "Content grouping with headings — use section headings"
   ],
   "relations": [
+    "ButtonGroup",
     "Resizable",
     "List",
     "ListItem",
@@ -83,8 +86,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:07.114Z",
+    "generatedAt": "2026-12-23T14:21:56.628Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "f0b83968a31336c8"
+    "sourceHash": "317813506fd41171"
   }
 }

@@ -135,12 +135,12 @@
     "Multi-column layouts with adjustable proportions"
   ],
   "doNotUseFor": [
-    "Static visual dividers — use Separator",
+    "Static visual dividers — use Divider",
     "Scroll position — use Scroll",
     "Form slider input — use Slider"
   ],
   "relations": [
-    "Separator",
+    "Divider",
     "Scroll",
     "Slider"
   ],

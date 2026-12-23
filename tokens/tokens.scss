@@ -198,6 +198,14 @@ $dls-color-intent-neutral-border: $dls-color-neutral-200;
 $dls-color-overlay-scrim: rgba(0, 0, 0, 0.5);
 $dls-color-overlay-backdrop: rgba(255, 255, 255, 0.56);
 
+// Scrim — transparent layers, the same in both themes
+$dls-color-scrim-dark-strong: rgba(10, 13, 18, 0.7);
+$dls-color-scrim-dark-medium: rgba(10, 13, 18, 0.5);
+$dls-color-scrim-dark-subtle: rgba(10, 13, 18, 0.2);
+$dls-color-scrim-light-strong: rgba(255, 255, 255, 0.7);
+$dls-color-scrim-light-medium: rgba(255, 255, 255, 0.5);
+$dls-color-scrim-light-subtle: rgba(255, 255, 255, 0.2);
+
 // Effect — backdrop-filter tokens (Figma GLASS effect; not expressible as Figma variables)
 $dls-effect-backdrop-blur: 8px;
 $dls-effect-backdrop-saturate: 180%;

@@ -74,7 +74,7 @@ export * from './radiobutton/RadiobuttonBox';
 export * from './resizable/Resizable';
 export * from './scroll/Scroll';
 export * from './search-field/SearchField';
-export * from './separator/Separator';
+export * from './divider/Divider';
 export * from './sidebar-item/SidebarItem';
 export * from './sidebar/Sidebar';
 export * from './signup-form/SignupForm';

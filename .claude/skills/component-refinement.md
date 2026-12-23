@@ -68,6 +68,8 @@ Names:
 - A toggle is named after the part: `icon-left`. The property that swaps an icon is `change-icon-left`, or `change-icon` when there is only one. No `-content` for icons, because nothing but an icon goes there.
 - Slots add `-content` to the name of their toggle: `slot-left` and `slot-left-content` **(proposed)**.
 - Options are lowercase: `m`, `s`, `on`, `off`.
+- Direction is `orientation` with `horizontal` and `vertical`, in every component. No `horizontal?` or `vertical` true/false.
+- The button family (`button`, `icon-button`, `button-group`) starts on `filled`.
 - The default option is the same as the default in code.
 
 Matrix:

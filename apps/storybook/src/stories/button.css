@@ -71,29 +71,29 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Sizes
+   Sizes — the 1px border is part of the size, as in Figma: 32px (m), 24px (s)
    --------------------------------------------------------------------------- */
 
 .dls-button[data-size="m"] {
   font-size: var(--dls-text-m-font-size);
   line-height: var(--dls-text-m-line-height);
-  padding: var(--dls-spacing-1-5) var(--dls-spacing-2-5);
+  padding: calc(var(--dls-spacing-1-5) - 1px) calc(var(--dls-spacing-2-5) - 1px);
   min-height: 32px;
 }
 .dls-button[data-size="s"] {
   font-size: var(--dls-text-s-font-size);
   line-height: var(--dls-text-s-line-height);
-  padding: var(--dls-spacing-1) var(--dls-spacing-2);
+  padding: calc(var(--dls-spacing-1) - 1px) calc(var(--dls-spacing-2) - 1px);
   min-height: 24px;
   gap: var(--dls-spacing-1);
 }
 
 /* Icon-only: square padding */
 .dls-button[data-icon-only][data-size="m"] {
-  padding: var(--dls-spacing-2);
+  padding: calc(var(--dls-spacing-2) - 1px);
 }
 .dls-button[data-icon-only][data-size="s"] {
-  padding: var(--dls-spacing-1-5);
+  padding: calc(var(--dls-spacing-1-5) - 1px);
 }
 
 /* Icon sizing */

@@ -35,7 +35,7 @@ code-only.
 - Multi-column layouts with adjustable proportions.
 
 ## Do NOT use for
-- Static visual dividers → use Separator.
+- Static visual dividers → use Divider.
 - Scroll position → use Scroll.
 - Form slider input → use Slider.
 
@@ -167,7 +167,7 @@ Spacing:
 </div>
 
 ## Cross-references
-- Separator (static visual divider)
+- Divider (static visual divider)
 - Scroll (scroll position indicator)
 - Slider (form value input)
 - specs/components/resizable.md

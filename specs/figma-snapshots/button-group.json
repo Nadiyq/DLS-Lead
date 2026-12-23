@@ -1,0 +1,65 @@
+{
+  "capturedAt": "2026-12-23T14:21:46.380Z",
+  "page": "Button Group",
+  "sets": [
+    {
+      "name": "button-group",
+      "nodeId": "6464:794",
+      "key": "69e0357cf6917dae9adc777f3411f9f9dd41e76f",
+      "look": "aba7cf7e5234bf37",
+      "properties": [
+        {
+          "name": "item-3",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "item-4",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "item-5",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "options": [
+            "filled",
+            "outline",
+            "soft",
+            "ghost"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "m",
+            "s"
+          ],
+          "default": "m"
+        },
+        {
+          "name": "orientation",
+          "type": "VARIANT",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        }
+      ],
+      "matrix": {
+        "expected": 16,
+        "actual": 16,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

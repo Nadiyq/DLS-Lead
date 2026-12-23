@@ -37,11 +37,11 @@ dividers between them.
 
 ## Figma → Code mapping
 
-### Figma component set: button-button-group (6464:794)
+### Figma component set: button-group (6464:794)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
 | variant          | variant          | filled, outline, soft, ghost. Direct mapping. |
-| horizontal?      | orientation      | Figma true/false. true→"horizontal", false→"vertical". |
+| orientation      | orientation      | horizontal, vertical. Direct mapping. |
 | size             | size             | m, s. Direct mapping. |
 | item-3           | (none)           | Figma boolean. In code, controlled by children count. |
 | item-4           | (none)           | Figma boolean. In code, controlled by children count. |
@@ -58,8 +58,6 @@ Notes:
   visibility of 3rd through 5th buttons. In code, the
   number of buttons is controlled by the children prop.
   Figma always shows at least 2 buttons.
-- Figma uses a "horizontal?" property. In code, orientation
-  uses string values "horizontal" | "vertical".
 
 ## Anatomy
 1. Root wrapper — <div class="dls-button-group"
@@ -73,7 +71,7 @@ Notes:
 
 ### Variant anatomy
 - **Filled**: group gets neutral-base background. Dividers
-  use color-mix(neutral-on-base 20%, transparent).
+  use color-mix(neutral-on-base 50%, transparent).
 - **Outline**: group gets 1px neutral-base border. Dividers
   use neutral-base border.
 - **Soft**: group gets neutral-subtle background + base
@@ -82,7 +80,7 @@ Notes:
 
 ## Props / API
 - variant       "filled" | "outline" | "soft" | "ghost",
-                 default "outline".
+                 default "filled".
 - orientation   "horizontal" | "vertical",
                  default "horizontal".
 - size          "m" | "s", default "m".
@@ -104,7 +102,7 @@ L2 semantic / intent tokens:
 
 ## States
 
-### Figma representation (button-button-group)
+### Figma representation (button-group)
 No state property on the group itself. Child buttons
 have their own state property.
 
@@ -113,8 +111,7 @@ have their own state property.
 - data-variant controls background, border, and divider
   styling.
 - data-orientation controls flex-direction.
-- data-size passed for context (child buttons read their
-  own size prop).
+- variant and size reach the buttons through context.
 - Child .dls-button elements get border: none, and
   square inner corners except in ghost groups.
 - No transitions on the container — no reduced-motion
@@ -131,31 +128,31 @@ have their own state property.
 
 ## Composition rules
 - ButtonGroup wraps only Button components as children.
-- All children should share the same variant and size
-  as the group for visual consistency.
-- For filled variant, use variant="filled" on both group
-  and child buttons.
-- For outline/soft/ghost, use variant="ghost" on child
-  buttons (group handles the container styling).
+- Set variant and size on the group. Buttons follow
+  through ButtonGroupContext, unless they set their own.
+- To mark the option that is on in an outline group, set
+  variant="filled" and aria-pressed on that button.
 - Do not nest ButtonGroup inside ButtonGroup.
 - For button + input combinations, use ButtonInputGroup.
 
 ## Known deviations
 - Figma uses item-3/item-4/item-5 booleans for button
   count. In code, children determine count. Severity: low.
-- Figma uses a "horizontal?" property. In code, orientation
-  uses string values. Severity: low.
+- In dark mode the light divider of the filled group is
+  white on near-white in Figma. In code it uses on-base
+  at 50%, which is visible in both themes.
+  Severity: medium.
 
 ## Code example
 <ButtonGroup variant="outline" orientation="horizontal" size="m">
-  <Button variant="ghost" intent="neutral" size="m">One</Button>
-  <Button variant="ghost" intent="neutral" size="m">Two</Button>
-  <Button variant="ghost" intent="neutral" size="m">Three</Button>
+  <Button>One</Button>
+  <Button>Two</Button>
+  <Button>Three</Button>
 </ButtonGroup>
 
 <ButtonGroup variant="filled" orientation="vertical" size="s">
-  <Button variant="filled" intent="neutral" size="s" icon={<PlusIcon />} iconOnly />
-  <Button variant="filled" intent="neutral" size="s" icon={<MinusIcon />} iconOnly />
+  <Button icon={<PlusIcon />} iconOnly />
+  <Button icon={<MinusIcon />} iconOnly />
 </ButtonGroup>
 
 ## Cross-references

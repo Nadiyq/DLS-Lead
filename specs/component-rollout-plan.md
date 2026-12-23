@@ -40,7 +40,7 @@ applied to every component in the system — both Figma and code side.
 | Twenty-ninth manifest (SwitcherBox) | DONE | `specs/components/manifests/switcher-box.json` |
 | Thirtieth manifest (Spinner) | DONE | `specs/components/manifests/spinner.json` |
 | Thirty-first manifest (Skeleton) | DONE | `specs/components/manifests/skeleton.json` |
-| Thirty-second manifest (Separator) | DONE | `specs/components/manifests/separator.json` |
+| Thirty-second manifest (Divider) | DONE | `specs/components/manifests/divider.json` |
 | Thirty-third manifest (SliderItem) | DONE | `specs/components/manifests/slider-item.json` |
 | Thirty-fourth manifest (Slider) | DONE | `specs/components/manifests/slider.json` |
 | Thirty-fifth manifest (Scroll) | DONE | `specs/components/manifests/scroll.json` |
@@ -182,7 +182,7 @@ prevents cascading issues.
 | 6 | **Text** | text.md | No | No | No |
 | 7 | **Badge** | badge.md | No | No | Yes |
 | 8 | **Avatar** | avatar.md | No | No | Yes |
-| 9 | **Separator** | separator.md | No | No | No |
+| 9 | **Divider** | divider.md | No | No | No |
 | 10 | **Spinner** | spinner.md | FIXED | FIXED | No |
 
 ### Tier 2 — Interactive primitives

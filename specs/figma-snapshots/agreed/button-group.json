@@ -1,0 +1,86 @@
+{
+  "agreedAt": "2026-12-23T14:23:12.183Z",
+  "figma": {
+    "6464:794 name": "button-group",
+    "6464:794 look": "aba7cf7e5234bf37",
+    "6464:794 matrix": "16 of 16 variants",
+    "6464:794 property \"item-3\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6464:794 property \"item-4\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6464:794 property \"item-5\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6464:794 property \"variant\"": {
+      "type": "VARIANT",
+      "options": [
+        "filled",
+        "outline",
+        "soft",
+        "ghost"
+      ],
+      "default": "filled"
+    },
+    "6464:794 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "m",
+        "s"
+      ],
+      "default": "m"
+    },
+    "6464:794 property \"orientation\"": {
+      "type": "VARIANT",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    }
+  },
+  "code": {
+    "prop \"variant\"": {
+      "type": "\"filled\" | \"outline\" | \"soft\" | \"ghost\"",
+      "default": "filled",
+      "enum": [
+        "filled",
+        "outline",
+        "soft",
+        "ghost"
+      ]
+    },
+    "prop \"orientation\"": {
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "horizontal",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "prop \"size\"": {
+      "type": "\"m\" | \"s\"",
+      "default": "m",
+      "enum": [
+        "m",
+        "s"
+      ]
+    },
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "64ae7649ff5da18a",
+    "styles": "e66b4a68556b87c5"
+  }
+}

@@ -89,7 +89,7 @@ These files document the DLS components that agents should reach for first. Stor
 | Modal overlay | [dialog.md](dialog.md) |
 | Collapsible section | [accordion.md](accordion.md) |
 | Empty or zero state | [empty-state.md](empty-state.md) |
-| Visual divider | [separator.md](separator.md) |
+| Visual divider | [divider.md](divider.md) |
 | Drag resize handle | [resizable.md](resizable.md) |
 | Scrollbar indicator | [scroll.md](scroll.md) |
 | Content slider | [carousel.md](carousel.md) |
@@ -221,7 +221,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [Resizable](resizable.md): `Resizable` from `apps/storybook/src/stories/resizable/Resizable.tsx`
 - [Scroll](scroll.md): `Scroll` from `apps/storybook/src/stories/scroll/Scroll.tsx`
 - [SearchField](search-field.md): `SearchField` from `apps/storybook/src/stories/search-field/SearchField.tsx`
-- [Separator](separator.md): `Separator` from `apps/storybook/src/stories/separator/Separator.tsx`
+- [Divider](divider.md): `Divider` from `apps/storybook/src/stories/divider/Divider.tsx`
 - [Sidebar](sidebar.md): `Sidebar` from `apps/storybook/src/stories/sidebar/Sidebar.tsx`; also exports `SidebarGroup`, `SidebarDivider`
 - [SidebarItem](sidebar-item.md): `SidebarItem` from `apps/storybook/src/stories/sidebar-item/SidebarItem.tsx`
 - [SignupForm](signup-form.md): `SignupForm` from `apps/storybook/src/stories/signup-form/SignupForm.tsx`

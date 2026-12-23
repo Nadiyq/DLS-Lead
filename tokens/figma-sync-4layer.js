@@ -92,6 +92,42 @@ const OVERLAY_VARS = [
     darkRgba:    { r: 0, g: 0, b: 0, a: 0.3 },
   },
   {
+    name: 'scrim/dark-strong',
+    desc: 'neutral/950 at 70%.',
+    defaultRgba: { r: 10 / 255, g: 13 / 255, b: 18 / 255, a: 0.7 },
+    darkRgba:    { r: 10 / 255, g: 13 / 255, b: 18 / 255, a: 0.7 },
+  },
+  {
+    name: 'scrim/dark-medium',
+    desc: 'neutral/950 at 50%.',
+    defaultRgba: { r: 10 / 255, g: 13 / 255, b: 18 / 255, a: 0.5 },
+    darkRgba:    { r: 10 / 255, g: 13 / 255, b: 18 / 255, a: 0.5 },
+  },
+  {
+    name: 'scrim/dark-subtle',
+    desc: 'neutral/950 at 20%.',
+    defaultRgba: { r: 10 / 255, g: 13 / 255, b: 18 / 255, a: 0.2 },
+    darkRgba:    { r: 10 / 255, g: 13 / 255, b: 18 / 255, a: 0.2 },
+  },
+  {
+    name: 'scrim/light-strong',
+    desc: 'neutral/0 at 70%.',
+    defaultRgba: { r: 1, g: 1, b: 1, a: 0.7 },
+    darkRgba:    { r: 1, g: 1, b: 1, a: 0.7 },
+  },
+  {
+    name: 'scrim/light-medium',
+    desc: 'neutral/0 at 50%.',
+    defaultRgba: { r: 1, g: 1, b: 1, a: 0.5 },
+    darkRgba:    { r: 1, g: 1, b: 1, a: 0.5 },
+  },
+  {
+    name: 'scrim/light-subtle',
+    desc: 'neutral/0 at 20%.',
+    defaultRgba: { r: 1, g: 1, b: 1, a: 0.2 },
+    darkRgba:    { r: 1, g: 1, b: 1, a: 0.2 },
+  },
+  {
     name: 'state/hover-overlay',
     desc: 'Opacity overlay for hover state. Apply as second fill layer in Figma.',
     defaultRgba: { r: 0, g: 0, b: 0, a: 0.05 },

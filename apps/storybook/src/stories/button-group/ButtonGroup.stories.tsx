@@ -33,7 +33,7 @@ const meta = {
     size:        { control: 'select', options: ['m', 's'] },
   },
   args: {
-    variant: 'outline',
+    variant: 'filled',
     orientation: 'horizontal',
     size: 'm',
   },
@@ -69,9 +69,9 @@ export const Playground: Story = {
   args: {
     children: (
       <>
-        <Button variant="ghost" intent="neutral" size="m">First</Button>
-        <Button variant="ghost" intent="neutral" size="m">Second</Button>
-        <Button variant="ghost" intent="neutral" size="m">Third</Button>
+        <Button>First</Button>
+        <Button>Second</Button>
+        <Button>Third</Button>
       </>
     ),
   },
@@ -89,11 +89,11 @@ export const AllVariants: Story = {
         <Section key={variant} title={variant.charAt(0).toUpperCase() + variant.slice(1)}>
           <Row>
             <ButtonGroup variant={variant} orientation="horizontal" size="m">
-              <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m">One</Button>
-              <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m">Two</Button>
-              <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m">Three</Button>
-              <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m">Four</Button>
-              <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
+              <Button>One</Button>
+              <Button>Two</Button>
+              <Button>Three</Button>
+              <Button>Four</Button>
+              <Button icon={<PlusIcon />} iconOnly aria-label="Add" />
             </ButtonGroup>
           </Row>
         </Section>
@@ -113,9 +113,9 @@ export const Vertical: Story = {
       {variants.map((variant) => (
         <Section key={variant} title={`${variant.charAt(0).toUpperCase() + variant.slice(1)} — Vertical`}>
           <ButtonGroup variant={variant} orientation="vertical" size="m">
-            <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m">One</Button>
-            <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m">Two</Button>
-            <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m">Three</Button>
+            <Button>One</Button>
+            <Button>Two</Button>
+            <Button>Three</Button>
           </ButtonGroup>
         </Section>
       ))}
@@ -133,16 +133,16 @@ export const Sizes: Story = {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
       <Section title="Size M">
         <ButtonGroup variant="outline" size="m">
-          <Button variant="ghost" intent="neutral" size="m">One</Button>
-          <Button variant="ghost" intent="neutral" size="m">Two</Button>
-          <Button variant="ghost" intent="neutral" size="m">Three</Button>
+          <Button>One</Button>
+          <Button>Two</Button>
+          <Button>Three</Button>
         </ButtonGroup>
       </Section>
       <Section title="Size S">
         <ButtonGroup variant="outline" size="s">
-          <Button variant="ghost" intent="neutral" size="s">One</Button>
-          <Button variant="ghost" intent="neutral" size="s">Two</Button>
-          <Button variant="ghost" intent="neutral" size="s">Three</Button>
+          <Button>One</Button>
+          <Button>Two</Button>
+          <Button>Three</Button>
         </ButtonGroup>
       </Section>
     </div>
@@ -159,14 +159,14 @@ export const WithIcons: Story = {
     <Section title="Icon-only group">
       <Row>
         <ButtonGroup variant="outline" size="m">
-          <Button variant="ghost" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
-          <Button variant="ghost" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
-          <Button variant="ghost" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
+          <Button icon={<PlusIcon />} iconOnly aria-label="Add" />
+          <Button icon={<PlusIcon />} iconOnly aria-label="Add" />
+          <Button icon={<PlusIcon />} iconOnly aria-label="Add" />
         </ButtonGroup>
         <ButtonGroup variant="filled" size="m">
-          <Button variant="filled" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
-          <Button variant="filled" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
-          <Button variant="filled" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
+          <Button icon={<PlusIcon />} iconOnly aria-label="Add" />
+          <Button icon={<PlusIcon />} iconOnly aria-label="Add" />
+          <Button icon={<PlusIcon />} iconOnly aria-label="Add" />
         </ButtonGroup>
       </Row>
     </Section>
@@ -187,9 +187,9 @@ export const UseCases: Story = {
       <Card type="outline" title="Split action" description="The main action first, related options behind the arrow.">
         <div style={spread}>
           <Text title="Invoices" description="24 in December" />
-          <ButtonGroup aria-label="Export invoices">
-            <Button variant="ghost" icon={<DownloadIcon />}>Export CSV</Button>
-            <Button variant="ghost" icon={<ChevronDownIcon />} iconOnly aria-label="More export options" />
+          <ButtonGroup variant="outline" aria-label="Export invoices">
+            <Button icon={<DownloadIcon />}>Export CSV</Button>
+            <Button icon={<ChevronDownIcon />} iconOnly aria-label="More export options" />
           </ButtonGroup>
         </div>
       </Card>
@@ -197,10 +197,10 @@ export const UseCases: Story = {
       <Card type="outline" title="Switch the view" description="One choice from a few. Filled marks the view that is on.">
         <div style={spread}>
           <Text title="Website redesign" description="18 open tasks" />
-          <ButtonGroup aria-label="View">
-            <Button icon={<ListIcon />} aria-pressed="true">List</Button>
-            <Button variant="ghost" icon={<KanbanIcon />} aria-pressed="false">Board</Button>
-            <Button variant="ghost" icon={<CalendarIcon />} aria-pressed="false">Calendar</Button>
+          <ButtonGroup variant="outline" aria-label="View">
+            <Button variant="filled" icon={<ListIcon />} aria-pressed="true">List</Button>
+            <Button icon={<KanbanIcon />} aria-pressed="false">Board</Button>
+            <Button icon={<CalendarIcon />} aria-pressed="false">Calendar</Button>
           </ButtonGroup>
         </div>
       </Card>
@@ -208,11 +208,11 @@ export const UseCases: Story = {
       <Card type="outline" title="Pick a time range" description="Small size next to a chart title.">
         <div style={spread}>
           <Text title="$48,250.00" description="Revenue, last 30 days" />
-          <ButtonGroup size="s" aria-label="Time range">
-            <Button variant="ghost" size="s" aria-pressed="false">7D</Button>
-            <Button size="s" aria-pressed="true">30D</Button>
-            <Button variant="ghost" size="s" aria-pressed="false">90D</Button>
-            <Button variant="ghost" size="s" aria-pressed="false">12M</Button>
+          <ButtonGroup variant="outline" size="s" aria-label="Time range">
+            <Button aria-pressed="false">7D</Button>
+            <Button variant="filled" aria-pressed="true">30D</Button>
+            <Button aria-pressed="false">90D</Button>
+            <Button aria-pressed="false">12M</Button>
           </ButtonGroup>
         </div>
       </Card>
@@ -221,19 +221,19 @@ export const UseCases: Story = {
         <div style={spread}>
           <Text title="INV-1042" description="3 of 24 invoices" />
           <ButtonGroup variant="soft" aria-label="Invoice navigation">
-            <Button variant="ghost" icon={<ArrowLeftIcon />} iconOnly aria-label="Previous invoice" />
-            <Button variant="ghost" icon={<ArrowRightIcon />} iconOnly aria-label="Next invoice" />
+            <Button icon={<ArrowLeftIcon />} iconOnly aria-label="Previous invoice" />
+            <Button icon={<ArrowRightIcon />} iconOnly aria-label="Next invoice" />
           </ButtonGroup>
         </div>
       </Card>
 
       <Card type="outline" title="Format text" description="Icons alone, for actions people know by sight.">
-        <ButtonGroup aria-label="Text formatting">
-          <Button icon={<BoldIcon />} iconOnly aria-label="Bold" aria-pressed="true" />
-          <Button variant="ghost" icon={<ItalicIcon />} iconOnly aria-label="Italic" aria-pressed="false" />
-          <Button variant="ghost" icon={<UnderlineIcon />} iconOnly aria-label="Underline" aria-pressed="false" />
-          <Button variant="ghost" icon={<ListIcon />} iconOnly aria-label="Bulleted list" aria-pressed="false" />
-          <Button variant="ghost" icon={<LinkIcon />} iconOnly aria-label="Insert link" />
+        <ButtonGroup variant="outline" aria-label="Text formatting">
+          <Button variant="filled" icon={<BoldIcon />} iconOnly aria-label="Bold" aria-pressed="true" />
+          <Button icon={<ItalicIcon />} iconOnly aria-label="Italic" aria-pressed="false" />
+          <Button icon={<UnderlineIcon />} iconOnly aria-label="Underline" aria-pressed="false" />
+          <Button icon={<ListIcon />} iconOnly aria-label="Bulleted list" aria-pressed="false" />
+          <Button icon={<LinkIcon />} iconOnly aria-label="Insert link" />
         </ButtonGroup>
       </Card>
 
@@ -241,9 +241,9 @@ export const UseCases: Story = {
         <div style={spread}>
           <Text title="Northwind Traders" description="INV-1042, $1,250.00" />
           <ButtonGroup variant="ghost" size="s" aria-label="Actions for INV-1042">
-            <Button variant="ghost" size="s" icon={<EyeIcon />} iconOnly aria-label="View INV-1042" />
-            <Button variant="ghost" size="s" icon={<DownloadIcon />} iconOnly aria-label="Download INV-1042" />
-            <Button variant="ghost" size="s" icon={<ArchiveIcon />} iconOnly aria-label="Archive INV-1042" />
+            <Button icon={<EyeIcon />} iconOnly aria-label="View INV-1042" />
+            <Button icon={<DownloadIcon />} iconOnly aria-label="Download INV-1042" />
+            <Button icon={<ArchiveIcon />} iconOnly aria-label="Archive INV-1042" />
           </ButtonGroup>
         </div>
       </Card>
@@ -252,8 +252,8 @@ export const UseCases: Story = {
         <div style={spread}>
           <Text title="Warehouse, Rotterdam" description="Zoom 100%" />
           <ButtonGroup variant="soft" orientation="vertical" aria-label="Map zoom">
-            <Button variant="ghost" icon={<PlusIcon />} iconOnly aria-label="Zoom in" />
-            <Button variant="ghost" icon={<MinusIcon />} iconOnly aria-label="Zoom out" />
+            <Button icon={<PlusIcon />} iconOnly aria-label="Zoom in" />
+            <Button icon={<MinusIcon />} iconOnly aria-label="Zoom out" />
           </ButtonGroup>
         </div>
       </Card>
@@ -261,10 +261,10 @@ export const UseCases: Story = {
       <Card type="outline" title="Long labels" description="Go vertical when the labels do not fit in one row.">
         <div style={spread}>
           <Text title="Time off request" description="Olivia Hart, 12 to 16 January" />
-          <ButtonGroup orientation="vertical" aria-label="Answer the request">
-            <Button variant="ghost">Approve and notify the team</Button>
-            <Button variant="ghost">Approve without a message</Button>
-            <Button variant="ghost">Ask for other dates</Button>
+          <ButtonGroup variant="outline" orientation="vertical" aria-label="Answer the request">
+            <Button>Approve and notify the team</Button>
+            <Button>Approve without a message</Button>
+            <Button>Ask for other dates</Button>
           </ButtonGroup>
         </div>
       </Card>
@@ -278,12 +278,13 @@ export const UseCases: Story = {
 
 export const FocusRing: Story = {
   args: {
+    variant: 'outline',
     'aria-label': 'Period',
     children: (
       <>
-        <Button variant="ghost">Day</Button>
-        <Button variant="ghost">Week</Button>
-        <Button variant="ghost">Month</Button>
+        <Button>Day</Button>
+        <Button>Week</Button>
+        <Button>Month</Button>
       </>
     ),
   },
@@ -293,5 +294,30 @@ export const FocusRing: Story = {
     await expect(canvas.getByRole('button', { name: 'Day' })).toHaveFocus();
     await expect(getComputedStyle(group).overflow).toBe('visible');
     await expect(group.offsetHeight).toBe(canvas.getByRole('button', { name: 'Day' }).offsetHeight);
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Buttons follow the variant and size of the group, unless they set their own
+// ---------------------------------------------------------------------------
+
+export const ButtonsFollowGroup: Story = {
+  args: {
+    variant: 'soft',
+    size: 's',
+    'aria-label': 'Period',
+    children: (
+      <>
+        <Button>Day</Button>
+        <Button variant="filled">Week</Button>
+      </>
+    ),
+  },
+  play: async ({ canvas }) => {
+    const day = canvas.getByRole('button', { name: 'Day' });
+    await expect(day).toHaveAttribute('data-variant', 'soft');
+    await expect(day).toHaveAttribute('data-size', 's');
+    await expect(day.offsetHeight).toBe(24);
+    await expect(canvas.getByRole('button', { name: 'Week' })).toHaveAttribute('data-variant', 'filled');
   },
 };

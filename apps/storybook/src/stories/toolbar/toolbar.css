@@ -2,7 +2,7 @@
    DLS Toolbar — button bar for comment/input fields
    Variants: sticky (flat, no radius) | default (rounded, shadow)
    Buttons: uses DLS Button (ghost, icon-only)
-   Separators: uses DLS Separator (vertical)
+   Dividers: uses DLS Divider (vertical)
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -36,10 +36,10 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Separator override — constrain height within toolbar
+   Divider override — constrain height within toolbar
    --------------------------------------------------------------------------- */
 
-.dls-toolbar > .dls-separator[data-orientation="vertical"] {
+.dls-toolbar > .dls-divider[data-orientation="vertical"] {
   height: 24px;
   align-self: center;
 }

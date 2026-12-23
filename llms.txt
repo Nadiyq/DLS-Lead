@@ -167,7 +167,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - [Resizable](specs/components/resizable.md): `Resizable` from `apps/storybook/src/stories/resizable/Resizable.tsx`
 - [Scroll](specs/components/scroll.md): `Scroll` from `apps/storybook/src/stories/scroll/Scroll.tsx`
 - [SearchField](specs/components/search-field.md): `SearchField` from `apps/storybook/src/stories/search-field/SearchField.tsx`
-- [Separator](specs/components/separator.md): `Separator` from `apps/storybook/src/stories/separator/Separator.tsx`
+- [Divider](specs/components/divider.md): `Divider` from `apps/storybook/src/stories/divider/Divider.tsx`
 - [Sidebar](specs/components/sidebar.md): `Sidebar` from `apps/storybook/src/stories/sidebar/Sidebar.tsx`; also exports `SidebarGroup`, `SidebarDivider`
 - [SidebarItem](specs/components/sidebar-item.md): `SidebarItem` from `apps/storybook/src/stories/sidebar-item/SidebarItem.tsx`
 - [SignupForm](specs/components/signup-form.md): `SignupForm` from `apps/storybook/src/stories/signup-form/SignupForm.tsx`

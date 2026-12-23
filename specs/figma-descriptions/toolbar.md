@@ -55,7 +55,7 @@ sticky page header).
 |----------------|-------------|------------------------------|
 | sticky         | sticky      | false (default) / true       |
 | options        | —           | Figma-only structural toggle for the trailing overflow dropdown. In code, consumers attach a `<DropdownOptions>` (or any dropdown) as the final child of `<Toolbar>`. |
-| (slot)         | children    | ReactNode (Button / ToolbarGroup / Separator / DropdownOptions) |
+| (slot)         | children    | ReactNode (Button / ToolbarGroup / Divider / DropdownOptions) |
 | —              | className   | string                       |
 
 `ToolbarGroup` is a code-only helper that has no separate Figma
@@ -77,7 +77,7 @@ slot above the input and the selection-aware floating slot. See the
 - Children (composition):
   - Ghost icon-only `Button`s (formatting actions)
   - `ToolbarGroup` — cluster of buttons without inter-button gap
-  - `Separator` (orientation="vertical")
+  - `Divider` (orientation="vertical")
 - Active button state — `[data-active]` + `aria-pressed="true"`
   on child Buttons; toolbar applies a subtle background.
 
@@ -129,17 +129,17 @@ Color transitions on child Buttons live in the Button component.
   child Button).
 - Toggle buttons use `aria-pressed="true|false"` on the child
   Button, paired with `data-active` for the visual state.
-- The vertical Separator is decorative inside the toolbar; the
-  Separator component sets `role="separator"` and
+- The vertical Divider is decorative inside the toolbar; the
+  Divider component sets `role="separator"` and
   `aria-orientation="vertical"`.
 
 ## Composition rules
 
 - Children must be one of: `Button` (ghost variant strongly preferred),
-  `ToolbarGroup`, `Separator`, `DropdownOptions`.
+  `ToolbarGroup`, `Divider`, `DropdownOptions`.
 - Use `ToolbarGroup` to cluster related buttons without gaps
   (e.g. alignment trio, list trio).
-- Use `Separator` between groups for visual breathing room.
+- Use `Divider` between groups for visual breathing room.
 - Do not nest Toolbar inside Toolbar.
 - The overflow action ("more") should be the final child. Replace
   the plain Ellipsis Button with a `<DropdownOptions triggerIcon={<Ellipsis/>}>`
@@ -195,7 +195,7 @@ this rollout.)
 ```tsx
 import { Toolbar, ToolbarGroup } from './toolbar/Toolbar';
 import { Button } from './Button';
-import { Separator } from './separator/Separator';
+import { Divider } from './divider/Divider';
 import {
   Bold as BoldIcon,
   Italic as ItalicIcon,
@@ -211,15 +211,15 @@ import {
   <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<BoldIcon />} aria-label="Bold" aria-pressed={isBold} data-active={isBold ? '' : undefined} />
   <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ItalicIcon />} aria-label="Italic" />
   <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<UnderlineIcon />} aria-label="Underline" />
-  <Separator orientation="vertical" />
+  <Divider orientation="vertical" />
   <ToolbarGroup>
     <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignLeftIcon />} aria-label="Align left" />
     <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignCenterIcon />} aria-label="Align center" />
     <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignRightIcon />} aria-label="Align right" />
   </ToolbarGroup>
-  <Separator orientation="vertical" />
+  <Divider orientation="vertical" />
   <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<LinkIcon />} aria-label="Link" />
-  <Separator orientation="vertical" />
+  <Divider orientation="vertical" />
   <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<MoreIcon />} aria-label="More" />
 </Toolbar>
 ```
@@ -227,7 +227,7 @@ import {
 ## Cross-references
 
 - [button.md](../components/button.md)
-- [separator.md](../components/separator.md)
+- [divider.md](../components/divider.md)
 - [message-composer.md](../components/message-composer.md)
 - [dropdown.md](../components/dropdown.md)
 - [../foundations/accessibility.md](../foundations/accessibility.md)

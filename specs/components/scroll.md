@@ -47,4 +47,4 @@ Use `Scroll` as a display-only scrollbar indicator. It renders a thumb at a give
 
 ## Cross-References
 
-- [separator.md](separator.md)
+- [divider.md](divider.md)

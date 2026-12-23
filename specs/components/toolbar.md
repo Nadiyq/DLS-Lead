@@ -22,7 +22,7 @@ Use `Toolbar` for a horizontal row of action buttons — text formatting, editor
 
 - Root (role="toolbar")
 - Button children
-- Separator elements between groups
+- Divider elements between groups
 - `ToolbarGroup` — clusters buttons without gaps
 
 ## Tokens Used
@@ -53,7 +53,7 @@ ToolbarGroup:
     <Button variant="ghost" icon={<BoldIcon />} iconOnly aria-label="Bold" />
     <Button variant="ghost" icon={<ItalicIcon />} iconOnly aria-label="Italic" />
   </ToolbarGroup>
-  <Separator orientation="vertical" />
+  <Divider orientation="vertical" />
   <Button variant="ghost" icon={<LinkIcon />} iconOnly aria-label="Link" />
 </Toolbar>
 ```

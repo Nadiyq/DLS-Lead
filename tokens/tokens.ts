@@ -147,6 +147,14 @@ export const semantic = {
       scrim:   "rgba(0, 0, 0, 0.5)",
       backdrop: "rgba(255, 255, 255, 0.56)",
     },
+    scrim: {
+      darkStrong: "rgba(10, 13, 18, 0.7)",
+      darkMedium: "rgba(10, 13, 18, 0.5)",
+      darkSubtle: "rgba(10, 13, 18, 0.2)",
+      lightStrong: "rgba(255, 255, 255, 0.7)",
+      lightMedium: "rgba(255, 255, 255, 0.5)",
+      lightSubtle: "rgba(255, 255, 255, 0.2)",
+    },
   },
   dark: {
     surface: {
@@ -183,6 +191,14 @@ export const semantic = {
     overlay: {
       scrim:   "rgba(0, 0, 0, 0.5)",
       backdrop: "rgba(0, 0, 0, 0.3)",
+    },
+    scrim: {
+      darkStrong: "rgba(10, 13, 18, 0.7)",
+      darkMedium: "rgba(10, 13, 18, 0.5)",
+      darkSubtle: "rgba(10, 13, 18, 0.2)",
+      lightStrong: "rgba(255, 255, 255, 0.7)",
+      lightMedium: "rgba(255, 255, 255, 0.5)",
+      lightSubtle: "rgba(255, 255, 255, 0.2)",
     },
   },
 } as const;

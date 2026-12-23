@@ -431,7 +431,7 @@ const ICO={
 let tokens=null;
 let primitiveMap={};
 let semanticRefMap={};
-const COMPONENTS=['Accordion','Alert','Alert Dialog','Avatar','Avatar Stack','Badge','Badge Indicator','Badge Number','Breadcrumbs','Button','Button Group','Calendar','Card','Carousel','Checkbox','Checkmark','Chip','Comment','Context Menu','Dialog','Dropdown','Empty State','Form Field','Icon Shape','Input Field','Item','Kbd','List Item','Pagination','Progress Bar','Radiobutton','Resizable','Scroll','Search Field','Separator','Sidebar','Skeleton','Slider','Spinner','Switcher','Table','Tabs','Text','Textarea','Toolbar','Tooltip','Top Bar'];
+const COMPONENTS=['Accordion','Alert','Alert Dialog','Avatar','Avatar Stack','Badge','Badge Indicator','Badge Number','Breadcrumbs','Button','Button Group','Calendar','Card','Carousel','Checkbox','Checkmark','Chip','Comment','Context Menu','Dialog','Divider','Dropdown','Empty State','Form Field','Icon Shape','Input Field','Item','Kbd','List Item','Pagination','Progress Bar','Radiobutton','Resizable','Scroll','Search Field','Sidebar','Skeleton','Slider','Spinner','Switcher','Table','Tabs','Text','Textarea','Toolbar','Tooltip','Top Bar'];
 
 /* ═══════ Component Registry ═════════════════════════════ */
 const COMP_DATA={
@@ -551,9 +551,9 @@ code:`import { ButtonGroup } from './button-group/ButtonGroup'
 import { Button } from './Button'
 
 <ButtonGroup variant="outline">
-  <Button variant="ghost">Left</Button>
-  <Button variant="ghost">Center</Button>
-  <Button variant="ghost">Right</Button>
+  <Button>Left</Button>
+  <Button>Center</Button>
+  <Button>Right</Button>
 </ButtonGroup>`},
 
 'calendar':{desc:'Date picker with month/year navigation, range selection, and view modes.',
@@ -824,12 +824,12 @@ code:`import { SearchField } from './search-field/SearchField'
   onClear={() => setQuery('')}
 />`},
 
-'separator':{desc:'Horizontal or vertical dividing line for content sections.',
-storybook:'components-separator',
-code:`import { Separator } from './separator/Separator'
+'divider':{desc:'Horizontal or vertical dividing line for content sections. The light variant is for filled surfaces.',
+storybook:'components-divider',
+code:`import { Divider } from './divider/Divider'
 
-<Separator />
-<Separator orientation="vertical" />`},
+<Divider />
+<Divider orientation="vertical" />`},
 
 'sidebar':{desc:'Vertical navigation sidebar with collapsible groups and top/bottom slots.',
 storybook:'templates-sidebar',

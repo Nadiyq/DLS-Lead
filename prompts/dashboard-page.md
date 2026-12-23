@@ -21,7 +21,7 @@ Before implementing:
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/typography.md`, `specs/foundations/grid.md`, `specs/foundations/accessibility.md`, and `specs/patterns/composition.md`.
 - Use the `dls-lead-storybook` MCP server:
   - run `docs-list`
-  - run `docs-show` for `Card`, `Text`, `Badge`, `Button`, `Tabs`, `ProgressBar`, `Spinner`, `Skeleton`, `IconShape`, `Avatar`, `AvatarStack`, `Separator`, and any other component you plan to use
+  - run `docs-show` for `Card`, `Text`, `Badge`, `Button`, `Tabs`, `ProgressBar`, `Spinner`, `Skeleton`, `IconShape`, `Avatar`, `AvatarStack`, `Divider`, and any other component you plan to use
   - if a component is not documented, stop and ask before substituting
 
 Screen requirements:
@@ -32,7 +32,7 @@ Screen requirements:
 - Use `ProgressBar` for completion or quota indicators.
 - Use `Skeleton` for loading states instead of custom shimmer.
 - Use `Tabs` for switching between dashboard views when multiple perspectives exist.
-- Use `Separator` between logical sections, not custom borders.
+- Use `Divider` between logical sections, not custom borders.
 - Use `lucide-react` icons only, aliased with an `Icon` suffix.
 - Chart containers should be empty slots with correct spacing; do not fabricate chart markup.
 

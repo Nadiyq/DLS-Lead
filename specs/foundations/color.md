@@ -104,6 +104,13 @@ Use overlays for modal and frosted treatments:
 - `--dls-color-overlay-scrim`
 - `--dls-color-overlay-backdrop`
 
+## Scrim
+
+Transparent layers of neutral 950 (dark) or neutral 0 (light). They do not change with the theme:
+
+- `--dls-color-scrim-dark-strong | -medium | -subtle` (70%, 50%, 20%)
+- `--dls-color-scrim-light-strong | -medium | -subtle` (70%, 50%, 20%)
+
 ## Color Rules
 
 - Filled components use `intent.*.base` plus `intent.*.on-base`.

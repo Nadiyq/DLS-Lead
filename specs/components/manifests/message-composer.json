@@ -151,7 +151,7 @@
       "ListItem",
       "Button",
       "ButtonGroup",
-      "Separator"
+      "Divider"
     ],
     "forbiddenChildren": ["MessageComposer", "Dialog", "AlertDialog"],
     "maxDepth": 1
@@ -232,8 +232,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:06.019Z",
+    "generatedAt": "2026-12-23T14:22:16.971Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "0a6bb01da8750a5a"
+    "sourceHash": "9094eaa7f26ebf05"
   }
 }

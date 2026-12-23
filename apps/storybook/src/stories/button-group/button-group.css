@@ -4,9 +4,10 @@
    Orientation: horizontal | vertical
    Sizes:       m | s
 
-   The group border and the dividers are drawn on top of the buttons, so the
-   group is exactly as tall as its buttons (32px / 24px, as in Figma). The group
-   does not clip its content, so the focus ring of a button stays visible.
+   The group border and the outline and soft dividers are drawn on top of the
+   buttons, so the group is exactly as tall as its buttons (32px / 24px). The
+   filled group has a 1px gap for its dividers, as in Figma. The group does not
+   clip its content, so the focus ring of a button stays visible.
    ========================================================================== */
 
 .dls-button-group {
@@ -38,7 +39,9 @@
 
 .dls-button-group[data-variant="filled"] {
   background: var(--dls-color-intent-neutral-base);
-  --_divider: color-mix(in srgb, var(--dls-color-intent-neutral-on-base) 20%, transparent);
+  gap: 1px;
+  /* Same as scrim-light-medium in the light theme, and visible in the dark theme too */
+  --_divider: color-mix(in srgb, var(--dls-color-intent-neutral-on-base) 50%, transparent);
 }
 .dls-button-group[data-variant="outline"] {
   --_divider: var(--dls-color-intent-neutral-base);
@@ -67,8 +70,8 @@
    corners are round. Ghost buttons stand alone and keep their own radius.
    --------------------------------------------------------------------------- */
 
-.dls-button-group > .dls-button {
-  border: none;
+.dls-button-group[data-variant] > .dls-button[data-variant] {
+  border-color: transparent;
 }
 .dls-button-group > .dls-button:focus-visible {
   z-index: 1;
@@ -94,7 +97,7 @@
   border-bottom-right-radius: var(--dls-radius-component-button);
 }
 
-/* Dividers */
+/* Dividers. Offsets start inside the 1px transparent border of the button. */
 .dls-button-group > .dls-button + .dls-button::before {
   content: '';
   position: absolute;
@@ -102,10 +105,16 @@
   pointer-events: none;
 }
 .dls-button-group[data-orientation="horizontal"] > .dls-button + .dls-button::before {
-  inset: 0 auto 0 0;
+  inset: -1px auto -1px -1px;
   width: 1px;
 }
 .dls-button-group[data-orientation="vertical"] > .dls-button + .dls-button::before {
-  inset: 0 0 auto 0;
+  inset: -1px -1px auto -1px;
   height: 1px;
+}
+.dls-button-group[data-variant="filled"][data-orientation="horizontal"] > .dls-button + .dls-button::before {
+  left: -2px;
+}
+.dls-button-group[data-variant="filled"][data-orientation="vertical"] > .dls-button + .dls-button::before {
+  top: -2px;
 }

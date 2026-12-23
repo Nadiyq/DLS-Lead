@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { Toolbar, ToolbarGroup } from './Toolbar';
 import { Button } from '../Button';
-import { Separator } from '../separator/Separator';
+import { Divider } from '../divider/Divider';
 
 const meta = {
   title: 'Components/Toolbar',
@@ -43,21 +43,21 @@ export const Playground: Story = {
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<BoldIcon />} aria-label="Bold" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ItalicIcon />} aria-label="Italic" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<UnderlineIcon />} aria-label="Underline" />
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <ToolbarGroup>
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignLeftIcon />} aria-label="Align left" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignCenterIcon />} aria-label="Align center" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignRightIcon />} aria-label="Align right" />
       </ToolbarGroup>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <ToolbarGroup>
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ListBulletIcon />} aria-label="Bulleted list" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ListNumberedIcon />} aria-label="Numbered list" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ListCheckIcon />} aria-label="Checklist" />
       </ToolbarGroup>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<LinkIcon />} aria-label="Link" />
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<MoreIcon />} aria-label="More" />
     </Toolbar>
   ),
@@ -77,21 +77,21 @@ export const MessageComposerToolbar: Story = {
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<BoldIcon />} aria-label="Bold" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ItalicIcon />} aria-label="Italic" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<UnderlineIcon />} aria-label="Underline" />
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <ToolbarGroup>
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignLeftIcon />} aria-label="Align left" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignCenterIcon />} aria-label="Align center" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignRightIcon />} aria-label="Align right" />
       </ToolbarGroup>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <ToolbarGroup>
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ListBulletIcon />} aria-label="Bulleted list" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ListNumberedIcon />} aria-label="Numbered list" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ListCheckIcon />} aria-label="Checklist" />
       </ToolbarGroup>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<LinkIcon />} aria-label="Link" />
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<MoreIcon />} aria-label="More" />
     </Toolbar>
   ),
@@ -111,21 +111,21 @@ export const Sticky: Story = {
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<BoldIcon />} aria-label="Bold" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ItalicIcon />} aria-label="Italic" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<UnderlineIcon />} aria-label="Underline" />
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <ToolbarGroup>
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignLeftIcon />} aria-label="Align left" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignCenterIcon />} aria-label="Align center" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<AlignRightIcon />} aria-label="Align right" />
       </ToolbarGroup>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <ToolbarGroup>
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ListBulletIcon />} aria-label="Bulleted list" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ListNumberedIcon />} aria-label="Numbered list" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ListCheckIcon />} aria-label="Checklist" />
       </ToolbarGroup>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<LinkIcon />} aria-label="Link" />
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<MoreIcon />} aria-label="More" />
     </Toolbar>
   ),
@@ -156,7 +156,7 @@ export const WithActiveButtons: Story = {
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<BoldIcon />} aria-label="Bold" aria-pressed={active.bold} data-active={active.bold ? '' : undefined} onClick={() => toggle('bold')} />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ItalicIcon />} aria-label="Italic" aria-pressed={active.italic} data-active={active.italic ? '' : undefined} onClick={() => toggle('italic')} />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<UnderlineIcon />} aria-label="Underline" aria-pressed={active.underline} data-active={active.underline ? '' : undefined} onClick={() => toggle('underline')} />
-        <Separator orientation="vertical" />
+        <Divider orientation="vertical" />
         <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<LinkIcon />} aria-label="Link" />
       </Toolbar>
     );
@@ -176,11 +176,11 @@ export const WithTextButton: Story = {
     <Toolbar>
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<BoldIcon />} aria-label="Bold" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<ItalicIcon />} aria-label="Italic" />
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Button variant="ghost" intent="neutral" size="m" icon={<HeadingIcon />} iconEnd={<ChevronDownIcon />}>
         Heading
       </Button>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Button variant="ghost" intent="neutral" size="m" iconOnly icon={<LinkIcon />} aria-label="Link" />
     </Toolbar>
   ),

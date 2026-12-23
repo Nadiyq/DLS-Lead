@@ -1,0 +1,49 @@
+{
+  "agreedAt": "2026-12-23T14:23:12.362Z",
+  "figma": {
+    "6597:19415 name": "divider",
+    "6597:19415 look": "f0748821d5cc99ca",
+    "6597:19415 matrix": "4 of 4 variants",
+    "6597:19415 property \"orientation\"": {
+      "type": "VARIANT",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    "6597:19415 property \"variant\"": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "light"
+      ],
+      "default": "default"
+    }
+  },
+  "code": {
+    "prop \"orientation\"": {
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "horizontal",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "prop \"variant\"": {
+      "type": "\"default\" | \"light\"",
+      "default": "default",
+      "enum": [
+        "default",
+        "light"
+      ]
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "54fc38ab9d2870ea",
+    "styles": "d99bfc73a0127589"
+  }
+}

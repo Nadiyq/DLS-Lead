@@ -73,7 +73,7 @@ Root (.dls-calendar-periods)
     |       +-- Grid (.dls-calendar-periods__grid)
     |           +-- CalendarDay x 42
     +-- Footer (.dls-calendar-periods__footer) [optional]
-        +-- Separator
+        +-- Divider
         +-- Actions area (consumer-provided via footer prop)
 ```
 

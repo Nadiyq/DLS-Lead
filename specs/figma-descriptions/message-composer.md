@@ -204,7 +204,7 @@ const [mode, setMode] = useState<'pinned' | 'floating'>('pinned');
 const formattingToolbar = (
   <Toolbar sticky={mode === 'pinned'}>
     {/* … B I U + alignment + lists + link … */}
-    <Separator orientation="vertical" />
+    <Divider orientation="vertical" />
     <DropdownOptions triggerIcon={<EllipsisIcon />} triggerLabel="Toolbar options">
       <List>
         <ListItem
@@ -259,7 +259,7 @@ import { MessageComposer } from './message-composer/MessageComposer';
 import { Toolbar, ToolbarGroup } from './toolbar/Toolbar';
 import { Button } from './Button';
 import { ButtonGroup } from './button-group/ButtonGroup';
-import { Separator } from './separator/Separator';
+import { Divider } from './divider/Divider';
 import { Tabs } from './tabs/Tabs';
 import { ChipRegular } from './chip/ChipRegular';
 import { Alert } from './Alert';
