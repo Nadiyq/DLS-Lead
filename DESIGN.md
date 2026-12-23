@@ -148,7 +148,7 @@ Do not:
 
 ## Typography
 
-Font family: `Inter`
+Font family: `JetBrains Mono`
 
 Weights:
 

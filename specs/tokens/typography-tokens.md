@@ -17,7 +17,7 @@ source_of_truth:
 
 | Token | Value |
 |---|---|
-| `--dls-font-family` | `"Inter", sans-serif` |
+| `--dls-font-family` | `"JetBrains Mono", monospace` |
 
 ## Font Weights
 
