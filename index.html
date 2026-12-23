@@ -127,12 +127,12 @@ ul,ol{list-style:none}
 
 /* ── Alert preview ────────────────────────────────────── */
 .alert-preview{display:flex;flex-direction:column;gap:12px;padding:24px}
-.alert-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px}
+.alert-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:14px}
 .alert-row .alert-icon{width:20px;height:20px;flex-shrink:0}
 .alert-row .alert-content{flex:1}
 .alert-row .alert-title{font-weight:600;line-height:20px}
 .alert-row .alert-desc{font-weight:400;color:inherit;opacity:.8;line-height:20px}
-.alert-row .alert-btn{padding:6px 14px;border-radius:6px;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;border:none;cursor:pointer;color:#fff}
+.alert-row .alert-btn{padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;border:none;cursor:pointer;color:#fff}
 
 /* ── Token tables (reused) ────────────────────────────── */
 .section-heading{font-size:32px;font-weight:700;line-height:40px;margin:0;color:#1C1D1F}
@@ -1243,7 +1243,7 @@ function renderGuides(inner){
   docBlock(card,'How colors are structured','Color Primitives \u2014 raw hex values (color.neutral.0, color.primary.700). Not used directly in UI.\nSemantic Colors \u2014 meaning-based tokens (surface.base, text.primary, border.base, intent.primary.base, state.focus.ring.color). Referenced by components.\nYou can remap DLS-Lead by updating primitives or remapping semantic tokens, without touching components.');
   docBlock(card,'How to change the main brand colors','Option A \u2014 Replace primitive values (recommended):\n1. Open Variables \u2192 Color Primitives\n2. Find your main palette (primary, neutral, info)\n3. Replace the colors with your own\n4. Components update automatically through semantic mapping\n\nOption B \u2014 Remap semantic tokens (advanced):\n1. Open Variables \u2192 color-semantic\n2. Find tokens like surface.base, text.primary, border.base, intent.primary.base\n3. Change their mapping to different primitives');
   docBlock(card,'How to add a new theme','DLS-Lead ships with Light and Dark.\nYou can add more: High Contrast, Brand Theme, Client A, Client B.\n\nSteps:\n1. Open Variables\n2. Select the color-semantic collection\n3. Add a new mode (example: High Contrast)\n4. For each semantic token, define values for the new mode');
-  docBlock(card,'How to change font family','1. Go to Variables \u2192 Font\n2. Find the Font Family token \u2192 Font.Family.Inter\n3. Replace it with your font (e.g. SF Pro, Roboto, IBM Plex Sans)');
+  docBlock(card,'How to change font family','1. Go to Variables \u2192 Font\n2. Find the Font Family token \u2192 family\n3. Replace it with your font (e.g. SF Pro, Roboto, IBM Plex Sans)');
   docBlock(card,'Best practices','\u2022 Change values in variables, not inside components\n\u2022 Avoid detaching components\n\u2022 Keep semantic token naming consistent\n\u2022 Add new tokens only when they represent a reusable rule\n\u2022 Prefer adding new semantic tokens instead of hardcoded primitives\n\u2022 When adding a new theme, update semantic tokens first');
 
   /* ── Components guide ───────────────── */
@@ -1318,7 +1318,7 @@ function renderTechnicalDocs(inner){
 
   /* ── Typography & Extension ─────────── */
   docSection(card,'Typography & Extension','technical');
-  docBlock(card,'Font Stack','Font family: Inter\nWeights: normal (400), medium (500), semibold (600), bold (800), black (900)');
+  docBlock(card,'Font Stack','Font family: JetBrains Mono\nWeights: normal (400), medium (500), semibold (600), bold (800), black (900)');
   docBlock(card,'Primitive Text Scale','xs: 10/14, s: 12/16, m: 14/20, l: 16/24, xl: 18/28, 2xl: 24/32, 3xl: 32/40, hero: 36/46\n\nFormat: fontSize/lineHeight in pixels');
   docBlock(card,'Semantic Categories','Heading: hero, h1\u2013h6\nParagraph: m \u2014 light/medium/heavy\nButton: 1/m/xs (xl weight 500)\nLink: 1/m/xs \u2014 light/medium/heavy\nUpper: 1/m/xs (uppercase, 2% letter-spacing)\nItalic: 1/m/xs (font-style: italic)\nAvatar: 2xl through 5xs (line-height = font-size)');
   docBlock(card,'Extension Guide','Adding a New Component:\n1. Define radius: radius.component.{name}\n2. Define colors: color.component.{name}.bg/fg/border.{state}\n3. Regenerate outputs (CSS, SCSS, TS)\n4. Create component CSS with all reset patterns\n5. Add Storybook story\n\nAdding a New Intent:\n1. Add color.{name}.{numeral} (even) (a-step: 100/300/500/700)\n2. For intent use: promote to full 11-stop scale\n3. Add data-intent support to components\n4. Regenerate all output files');
@@ -1728,7 +1728,7 @@ function renderTokensTypography(){
       const def=tokens.text[name];if(!def)continue;
       const fs=def.fontSize?.$value||def['font-size']?.$value;const lh=def.lineHeight?.$value||def['line-height']?.$value;
       if(!fs||!lh)continue;
-      textBody.appendChild(h('tr',{},h('td',{class:'mono'},'text.'+name),h('td',{},fs),h('td',{},lh),h('td',{},h('span',{style:{fontSize:fs,lineHeight:lh,fontFamily:'"Inter",sans-serif'}},'The quick brown fox \u2014 '+name))));
+      textBody.appendChild(h('tr',{},h('td',{class:'mono'},'text.'+name),h('td',{},fs),h('td',{},lh),h('td',{},h('span',{style:{fontSize:fs,lineHeight:lh,fontFamily:'"JetBrains Mono",monospace'}},'The quick brown fox \u2014 '+name))));
     }
     textTable.appendChild(textBody);textGroup.appendChild(wrapTable(textTable));section.appendChild(textGroup);
     card.appendChild(section);

@@ -38,7 +38,7 @@ const systemPillars = [
       },
       {
         title: 'Typography',
-        description: 'Headings and body copy follow the Inter-based DLS type scale.',
+        description: 'Headings and body copy follow the JetBrains Mono DLS type scale.',
       },
     ],
   },

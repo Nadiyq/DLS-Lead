@@ -91,7 +91,7 @@ Notes:
 - `--dls-text-s-line-height` — label line height (16px)
 - `--dls-font-weight-medium` — primary axis label weight (500)
 - `--dls-font-weight-normal` — secondary axis label weight (400)
-- `--dls-font-family` — font family (Inter)
+- `--dls-font-family` — font family (JetBrains Mono)
 
 ## States
 
