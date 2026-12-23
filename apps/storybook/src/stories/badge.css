@@ -53,23 +53,23 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Sizes
+   Sizes (padding leaves room for the 1px border, so m=24, s=20, xs=18)
    --------------------------------------------------------------------------- */
 
 .dls-badge[data-size="m"] {
-  padding: var(--dls-spacing-0-5) var(--dls-spacing-2);
+  padding: calc(var(--dls-spacing-0-5) - 1px) calc(var(--dls-spacing-2) - 1px);
   gap: var(--dls-spacing-1-5);
   font-size: var(--dls-text-m-font-size);
   line-height: var(--dls-text-m-line-height);
 }
 .dls-badge[data-size="s"] {
-  padding: var(--dls-spacing-0-5) var(--dls-spacing-1-5);
+  padding: calc(var(--dls-spacing-0-5) - 1px) calc(var(--dls-spacing-1-5) - 1px);
   gap: var(--dls-spacing-1);
   font-size: var(--dls-text-s-font-size);
   line-height: var(--dls-text-s-line-height);
 }
 .dls-badge[data-size="xs"] {
-  padding: var(--dls-spacing-0-5) var(--dls-spacing-1);
+  padding: calc(var(--dls-spacing-0-5) - 1px) calc(var(--dls-spacing-1) - 1px);
   gap: var(--dls-spacing-1);
   font-size: var(--dls-text-xs-font-size);
   line-height: var(--dls-text-xs-line-height);
@@ -166,4 +166,9 @@
   border-radius: var(--dls-radius-component-badge);
   background: var(--_base);
   flex-shrink: 0;
+}
+.dls-badge[data-size="s"] .dls-badge__dot,
+.dls-badge[data-size="xs"] .dls-badge__dot {
+  width: 6px;
+  height: 6px;
 }

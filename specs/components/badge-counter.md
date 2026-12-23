@@ -1,28 +1,28 @@
 ---
-name: BadgeNumber
+name: BadgeCounter
 category: component
 status: active
 source_of_truth:
-  - apps/storybook/src/stories/badge/number/BadgeNumber.tsx
+  - apps/storybook/src/stories/badge/counter/BadgeCounter.tsx
   - tokens/tokens.json
 ---
 
-# BadgeNumber
+# BadgeCounter
 
 ## Metadata
 
 - Category: status / metadata
-- Variants: `filled | soft | outline | text`
-- Intents: `neutral | primary | info | success | warning | danger`
-- Sizes: `m | s | xs`
+- Variants: `filled | soft | ghost`
+- Intents: `neutral | info | success | warning | danger`
+- One size: 20px high, grows with the number
 
 ## Overview
 
-Use `BadgeNumber` for compact numeric counters in navigation, tabs,
-sidebar menu items, notification indicators, and data-total summaries.
+Use `BadgeCounter` for compact numeric counters in navigation, tabs,
+sidebar menu items, and data-total summaries.
 
 Do not use it for passive text labels, editable filters, or status text.
-Use `Badge` for labels, `BadgeIndicator` for dot-only status, and
+Use `Badge` for labels, `BadgeNotification` for unread marks on icons and avatars, and
 `ChipRegular` or `FilterChip` for interactive pills.
 
 ## Anatomy
@@ -34,7 +34,7 @@ Use `Badge` for labels, `BadgeIndicator` for dot-only status, and
 
 - `color.component.badge.*`
 - `--dls-color-intent-*`
-- `--dls-radius-component-badge-number`
+- `--dls-radius-component-badge-counter`
 - `--dls-spacing-*`
 - `--dls-text-*`
 - `--dls-font-*`
@@ -45,7 +45,6 @@ Use `Badge` for labels, `BadgeIndicator` for dot-only status, and
 - `max`
 - `variant`
 - `intent`
-- `size`
 - `className`
 - Standard span attributes such as `aria-label`, `title`, and `aria-live`
 
@@ -54,20 +53,16 @@ Use `Badge` for labels, `BadgeIndicator` for dot-only status, and
 - default
 - visual variant state
 
-`BadgeNumber` is informational; it does not define hover, pressed,
+`BadgeCounter` is informational; it does not define hover, pressed,
 disabled, selected, or focus states.
 
 ## Figma Mapping
 
-- `intent` maps to `intent`.
-- Figma `style` maps to React `variant`.
-- Figma `style=text` maps to React `variant="text"`.
+- The Figma set is `badge-counter`.
+- `variant` maps to `variant`, `intent` maps to `intent`.
 - Figma `text` maps to React `value`.
 - React `max` has no Figma counterpart; it controls overflow display
   such as `99+`.
-
-The current Figma node shows the 20px number badge. In React, use
-`size="s"` for that footprint.
 
 ## Accessibility
 
@@ -81,23 +76,22 @@ The current Figma node shows the 20px number badge. In React, use
 ## Code Example
 
 ```tsx
-<BadgeNumber value={5} intent="danger" variant="filled" size="s" />
+<BadgeCounter value={5} intent="danger" variant="filled" />
 ```
 
 ```tsx
-<BadgeNumber
+<BadgeCounter
   value={128}
   max={99}
   intent="info"
-  variant="text"
-  size="s"
+  variant="ghost"
   aria-label="99 or more unread updates"
 />
 ```
 
 ## Cross-References
 
-- [badge-indicator.md](badge-indicator.md)
+- [badge-notification.md](badge-notification.md)
 - [badge.md](badge.md)
 - [sidebar-item.md](sidebar-item.md)
 - [tabs.md](tabs.md)

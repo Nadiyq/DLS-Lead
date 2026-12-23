@@ -55,7 +55,7 @@
     "--dls-color-intent-warning-base",
     "--dls-color-intent-danger-base",
     "--dls-color-surface-base",
-    "--dls-radius-component-badge",
+    "--dls-radius-component-avatar-dot",
     "--dls-shadow-surface-sm",
     "--dls-shadow-surface-md",
     "--dls-color-text-primary",
@@ -110,15 +110,15 @@
     "Showing a value label above a chart data point on hover"
   ],
   "doNotUseFor": [
-    "Status indicators — use BadgeIndicator",
+    "Status indicators — use BadgeNotification",
     "Legend swatches — use LegendItem",
-    "Notification dots — use BadgeIndicator"
+    "Notification dots — use BadgeNotification"
   ],
-  "relations": ["TooltipGroup", "LegendItem", "BadgeIndicator"],
+  "relations": ["TooltipGroup", "LegendItem", "BadgeNotification"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:04.034Z",
+    "generatedAt": "2026-12-23T15:28:22.117Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "0e47763ad6e0e0ec"
+    "sourceHash": "e05738636faca2ac"
   }
 }

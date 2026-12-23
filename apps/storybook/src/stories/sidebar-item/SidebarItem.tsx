@@ -1,8 +1,8 @@
 import React from 'react';
 import { ChevronDown as ChevronIcon, MoreHorizontal as EllipsisIcon } from 'lucide-react';
 import './sidebar-item.css';
-import { BadgeNumber } from '../badge/number/BadgeNumber';
-import { BadgeIndicator } from '../badge/indicator/BadgeIndicator';
+import { BadgeCounter } from '../badge/counter/BadgeCounter';
+import { BadgeNotification } from '../badge/notification/BadgeNotification';
 
 /* ---------------------------------------------------------------------------
    Types
@@ -135,9 +135,8 @@ export const SidebarItem = React.forwardRef<HTMLDivElement, SidebarItemProps>(
 
           {/* Indicator dot */}
           {showIndicator && (
-            <BadgeIndicator
+            <BadgeNotification
               size="xs"
-              intent="danger"
               className="dls-sidebar-item__indicator"
             />
           )}
@@ -156,11 +155,10 @@ export const SidebarItem = React.forwardRef<HTMLDivElement, SidebarItemProps>(
 
           {/* Number badge */}
           {badgeCount !== undefined && badgeCount > 0 && (
-            <BadgeNumber
+            <BadgeCounter
               value={badgeCount}
               variant="soft"
               intent="neutral"
-              size="s"
               className="dls-sidebar-item__badge"
             />
           )}

@@ -169,57 +169,20 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=45-1503",
     "propertyMapping": [
       {
-        "figmaProperty": "size",
-        "reactProp": "size",
-        "valueMapping": {
-          "M": "m",
-          "S": "s",
-          "XS": "xs"
-        }
+        "figmaProperty": "variant",
+        "reactProp": "variant"
       },
       {
-        "figmaProperty": "type",
-        "reactProp": "variant",
-        "valueMapping": {
-          "outline": "outline",
-          "soft": "soft",
-          "filled": "filled",
-          "ghost": "ghost"
-        },
-        "note": "Figma property 'type' is the React Badge variant."
+        "figmaProperty": "size",
+        "reactProp": "size"
       },
       {
         "figmaProperty": "intent",
-        "reactProp": "intent",
-        "valueMapping": {
-          "neutral": "neutral",
-          "info": "info",
-          "success": "success",
-          "warning": "warning",
-          "danger": "danger"
-        }
+        "reactProp": "intent"
       },
       {
         "figmaProperty": "text",
         "reactProp": "children"
-      },
-      {
-        "figmaProperty": "iconLeft",
-        "reactProp": "iconStart",
-        "valueMapping": {
-          "false": "undefined",
-          "true": "ReactNode"
-        },
-        "note": "Visibility toggle for the leading decorative icon slot."
-      },
-      {
-        "figmaProperty": "iconRight",
-        "reactProp": "iconEnd",
-        "valueMapping": {
-          "false": "undefined",
-          "true": "ReactNode"
-        },
-        "note": "Visibility toggle for the trailing decorative icon slot."
       },
       {
         "figmaProperty": "dot",
@@ -229,55 +192,57 @@
           "true": "true"
         },
         "note": "Only applies to variant=\"ghost\". Use dot={false} for dense table statuses where colored text is enough."
+      },
+      {
+        "figmaProperty": "icon-left",
+        "reactProp": "iconStart",
+        "valueMapping": {
+          "false": "undefined",
+          "true": "ReactNode"
+        },
+        "note": "Visibility toggle for the leading decorative icon."
+      },
+      {
+        "figmaProperty": "change-icon-left",
+        "reactProp": "iconStart",
+        "note": "Icon selector. In React, pass the matching lucide-react node to iconStart."
+      },
+      {
+        "figmaProperty": "icon-right",
+        "reactProp": "iconEnd",
+        "valueMapping": {
+          "false": "undefined",
+          "true": "ReactNode"
+        },
+        "note": "Visibility toggle for the trailing decorative icon."
+      },
+      {
+        "figmaProperty": "change-icon-right",
+        "reactProp": "iconEnd",
+        "note": "Icon selector. In React, pass the matching lucide-react node to iconEnd."
       }
     ],
     "componentSets": [
       {
-        "name": "regular",
+        "name": "badge",
         "nodeId": "45:1503",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=45-1503",
         "propertyMapping": [
           {
-            "figmaProperty": "size",
-            "reactProp": "size",
-            "valueMapping": {
-              "M": "m",
-              "S": "s",
-              "XS": "xs"
-            }
+            "figmaProperty": "variant",
+            "reactProp": "variant"
           },
           {
-            "figmaProperty": "type",
-            "reactProp": "variant",
-            "valueMapping": {
-              "outline": "outline",
-              "soft": "soft",
-              "filled": "filled",
-              "ghost": "ghost"
-            }
+            "figmaProperty": "size",
+            "reactProp": "size"
           },
           {
             "figmaProperty": "intent",
-            "reactProp": "intent",
-            "valueMapping": {
-              "neutral": "neutral",
-              "info": "info",
-              "success": "success",
-              "warning": "warning",
-              "danger": "danger"
-            }
+            "reactProp": "intent"
           },
           {
             "figmaProperty": "text",
             "reactProp": "children"
-          },
-          {
-            "figmaProperty": "iconLeft",
-            "reactProp": "iconStart"
-          },
-          {
-            "figmaProperty": "iconRight",
-            "reactProp": "iconEnd"
           },
           {
             "figmaProperty": "dot",
@@ -286,7 +251,35 @@
               "false": "false",
               "true": "true"
             },
-            "note": "Only applies to variant=\"ghost\"."
+            "note": "Only applies to variant=\"ghost\". Use dot={false} for dense table statuses where colored text is enough."
+          },
+          {
+            "figmaProperty": "icon-left",
+            "reactProp": "iconStart",
+            "valueMapping": {
+              "false": "undefined",
+              "true": "ReactNode"
+            },
+            "note": "Visibility toggle for the leading decorative icon."
+          },
+          {
+            "figmaProperty": "change-icon-left",
+            "reactProp": "iconStart",
+            "note": "Icon selector. In React, pass the matching lucide-react node to iconStart."
+          },
+          {
+            "figmaProperty": "icon-right",
+            "reactProp": "iconEnd",
+            "valueMapping": {
+              "false": "undefined",
+              "true": "ReactNode"
+            },
+            "note": "Visibility toggle for the trailing decorative icon."
+          },
+          {
+            "figmaProperty": "change-icon-right",
+            "reactProp": "iconEnd",
+            "note": "Icon selector. In React, pass the matching lucide-react node to iconEnd."
           }
         ]
       }
@@ -302,13 +295,13 @@
   "doNotUseFor": [
     "Actions or toggles — use Button, ChipRegular, or FilterChip",
     "Editable filters — use FilterChip or DropdownFilters",
-    "Notification counts — use BadgeNumber",
-    "Dot-only status — use BadgeIndicator",
+    "Notification counts — use BadgeCounter",
+    "Dot-only status — use BadgeNotification",
     "Long body text or sentence-level messages — use Text or Alert"
   ],
   "relations": [
-    "BadgeIndicator",
-    "BadgeNumber",
+    "BadgeNotification",
+    "BadgeCounter",
     "ChipRegular",
     "FilterChip",
     "TableCell",
@@ -316,8 +309,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:01.818Z",
+    "generatedAt": "2026-12-23T15:28:21.872Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "b4dab5eed6c9c226"
+    "sourceHash": "4e4b43acfa15b2c1"
   }
 }

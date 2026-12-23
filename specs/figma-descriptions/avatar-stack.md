@@ -35,7 +35,7 @@ avatars, with optional overflow count and inspectable hidden users.
 
 ## Do NOT use for
 - A single identity -> use Avatar.
-- Dot-only status -> use BadgeIndicator.
+- Dot-only status -> use BadgeNotification.
 - Passive status labels -> use Badge.
 - Full people management or comparison workflows -> use a List or Table.
 - Arbitrary icon clusters -> use IconShape or purpose-built controls.

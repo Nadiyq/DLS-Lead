@@ -34,7 +34,7 @@ image, initials, or placeholder icon.
 
 ## Do NOT use for
 - Decorative icon containers -> use IconShape.
-- Dot-only status -> use BadgeIndicator.
+- Dot-only status -> use BadgeNotification.
 - Passive status text -> use Badge.
 - Multiple overlapping avatars -> use AvatarStack.
 - Primary actions or navigation triggers -> wrap adjacent text/control

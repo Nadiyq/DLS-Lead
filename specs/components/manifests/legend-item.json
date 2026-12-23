@@ -137,7 +137,7 @@
     "Labeling chart data series with color-coded categories"
   ],
   "doNotUseFor": [
-    "Badge indicators — use BadgeIndicator",
+    "Badge indicators — use BadgeNotification",
     "Status dots — use Badge with intent",
     "List items — use ListItem"
   ],

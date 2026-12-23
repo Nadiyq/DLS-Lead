@@ -668,8 +668,8 @@
   --dls-radius-component-avatar-dot: var(--dls-radius-full);
   --dls-radius-component-avatar-remove-btn: var(--dls-radius-full);
   --dls-radius-component-alert: var(--dls-radius-l);
-  --dls-radius-component-badge: var(--dls-radius-full);
-  --dls-radius-component-badge-number: var(--dls-radius-m);
+  --dls-radius-component-badge: var(--dls-radius-l);
+  --dls-radius-component-badge-counter: var(--dls-radius-m);
   --dls-radius-component-bar-chart-item: var(--dls-radius-m);
   --dls-radius-component-breadcrumb: var(--dls-radius-s);
   --dls-radius-component-button: var(--dls-radius-m);

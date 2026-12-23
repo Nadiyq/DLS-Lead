@@ -1,7 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Check, X } from 'lucide-react';
+import {
+  Bell as BellIcon,
+  Check,
+  CircleCheck as CircleCheckIcon,
+  Clock as ClockIcon,
+  X,
+} from 'lucide-react';
 import React from 'react';
+import { Avatar } from './Avatar';
 import { Badge } from './Badge';
+import { BadgeCounter } from './badge/counter/BadgeCounter';
+import { BadgeNotification } from './badge/notification/BadgeNotification';
+import { Button } from './Button';
+import { Card } from './card/Card';
+import { Tabs } from './tabs/Tabs';
+import { Text } from './text/Text';
 import { Section } from './_helpers/StoryLayout';
 
 const meta = {
@@ -143,5 +156,96 @@ export const TableStatus: Story = {
         </tbody>
       </table>
     </Section>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Use cases (same content as the Figma playground)
+// ---------------------------------------------------------------------------
+
+const spread = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 } as const;
+const overlay = { position: 'relative', display: 'inline-flex' } as const;
+
+const Entry = ({ title, description, children }: { title: string; description: string; children: React.ReactNode }) => (
+  <div style={spread}>
+    <Text title={title} description={description} />
+    {children}
+  </div>
+);
+
+const Count = ({ label, children }: { label: string; children: React.ReactNode }) => (
+  <div style={spread}>
+    <Text description={label} />
+    {children}
+  </div>
+);
+
+export const UseCases: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
+      <Card type="outline" title="Status in a table" description="Soft, one word, the same size in every row.">
+        <Entry title="INV-1042" description="Northwind Traders, $1,250.00"><Badge variant="soft" intent="success">Paid</Badge></Entry>
+        <Entry title="INV-1043" description="Lakeside Studio, $480.00"><Badge variant="soft" intent="warning">Pending</Badge></Entry>
+        <Entry title="INV-1044" description="Harbor Foods, $2,310.00"><Badge variant="soft" intent="danger">Overdue</Badge></Entry>
+      </Card>
+
+      <Card type="outline" title="Quiet status" description="Ghost with a dot when many statuses sit together.">
+        <Entry title="Public API" description="Updated 2 minutes ago"><Badge variant="ghost" intent="success">Operational</Badge></Entry>
+        <Entry title="Webhooks" description="Updated 5 minutes ago"><Badge variant="ghost" intent="warning">Delayed</Badge></Entry>
+        <Entry title="File exports" description="Updated 1 minute ago"><Badge variant="ghost" intent="danger">Down</Badge></Entry>
+      </Card>
+
+      <Card type="outline" title="Menu counts" description="Soft for totals, filled for what needs attention.">
+        <Count label="Inbox"><BadgeCounter variant="soft" intent="info" value={12} /></Count>
+        <Count label="Drafts"><BadgeCounter variant="soft" value={3} /></Count>
+        <Count label="Failed payments"><BadgeCounter intent="danger" value={128} /></Count>
+      </Card>
+
+      <Card type="outline" title="Plan or category" description="Neutral outline for a label that is not a status.">
+        <Entry title="Northwind Traders" description="12 members"><Badge>Pro plan</Badge></Entry>
+      </Card>
+
+      <Card type="outline" title="The one status that matters" description="Filled with an icon, once per screen.">
+        <Entry title="Deployment 318" description="Main branch, 2 minutes ago">
+          <Badge variant="filled" intent="success" iconStart={<CircleCheckIcon />}>Passed</Badge>
+        </Entry>
+      </Card>
+
+      <Card type="outline" title="Long label" description="Stays on one line, so keep it to a few words.">
+        <Entry title="Contract renewal" description="Harbor Foods">
+          <Badge intent="warning" iconStart={<ClockIcon />}>Waiting for legal approval</Badge>
+        </Entry>
+      </Card>
+
+      <Card type="outline" title="Tab counts" description="A quiet number after the tab label.">
+        <Tabs
+          value="all"
+          items={[
+            { value: 'all', label: 'All', slotContent: <BadgeCounter variant="soft" value={24} /> },
+            { value: 'open', label: 'Open', slotContent: <BadgeCounter variant="soft" value={8} /> },
+            { value: 'overdue', label: 'Overdue', slotContent: <BadgeCounter variant="soft" intent="danger" value={3} /> },
+          ]}
+        />
+      </Card>
+
+      <Card type="outline" title="Something new" description="The dot alone when the number does not matter.">
+        <Entry title="Notifications" description="New activity since yesterday">
+          <span style={overlay}>
+            <Button variant="ghost" icon={<BellIcon />} iconOnly aria-label="Notifications, new activity" />
+            <BadgeNotification style={{ position: 'absolute', top: 4, right: 4, pointerEvents: 'none' }} />
+          </span>
+        </Entry>
+      </Card>
+
+      <Card type="outline" title="Unread count" description="A number on an avatar or icon.">
+        <Entry title="Olivia Hart" description="Sent you 3 messages">
+          <span style={overlay}>
+            <Avatar size="40" circle initials="OH" />
+            <BadgeNotification size="s" value={3} style={{ position: 'absolute', top: -4, right: -4 }} />
+          </span>
+        </Entry>
+      </Card>
+    </div>
   ),
 };

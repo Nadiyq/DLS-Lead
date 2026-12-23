@@ -21,7 +21,7 @@ Before implementing:
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/typography.md`, `specs/foundations/accessibility.md`, and `specs/foundations/motion.md`.
 - Use the `dls-lead-storybook` MCP server:
   - run `docs-list`
-  - run `docs-show` for `MessageComposer`, `Toolbar`, `Textarea`, `Button`, `ChipInput`, `Tabs`, `Avatar`, `Badge`, `BadgeIndicator`, `List`, `ListItem`, `Item`, `Alert`, `Divider`, and `EmptyState`
+  - run `docs-show` for `MessageComposer`, `Toolbar`, `Textarea`, `Button`, `ChipInput`, `Tabs`, `Avatar`, `Badge`, `BadgeNotification`, `List`, `ListItem`, `Item`, `Alert`, `Divider`, and `EmptyState`
   - run `docs-show-story` for MessageComposer SMS and Email variants
   - if a component is not documented, stop and ask before substituting
 
@@ -33,7 +33,7 @@ Screen requirements:
 - Use `List` + `ListItem` for message threads, inbox rows, or notification lists.
 - Use `Item` for standalone message or notification cards.
 - Use `Avatar` for sender/recipient images.
-- Use `Badge` or `BadgeIndicator` for unread counts.
+- Use `BadgeNotification` for unread marks on icons and avatars, and `BadgeCounter` for counts in lists and tabs.
 - Use `Alert` for delivery status or error banners.
 - Use `EmptyState` for empty inbox or empty search results.
 - Use `Tabs` for switching between inbox categories (e.g., "All", "Unread", "Sent").

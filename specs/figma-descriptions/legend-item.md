@@ -30,7 +30,7 @@ LegendGroup to describe chart data series.
 
 ## Do NOT use for
 
-- Badge indicators → use BadgeIndicator.
+- Badge indicators → use BadgeNotification.
 - Status dots → use Badge with intent.
 - List items → use ListItem.
 

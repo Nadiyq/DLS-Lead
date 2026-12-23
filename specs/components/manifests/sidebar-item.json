@@ -142,7 +142,7 @@
     ]
   },
   "composition": {
-    "allowedChildren": ["BadgeNumber", "BadgeIndicator"],
+    "allowedChildren": ["BadgeCounter", "BadgeNotification"],
     "forbiddenChildren": ["SidebarItem"],
     "maxDepth": 1,
     "minItems": 0
@@ -234,11 +234,11 @@
     "Breadcrumb links — use Breadcrumbs",
     "Standalone buttons — use Button"
   ],
-  "relations": ["Sidebar", "Submenu", "BadgeNumber", "BadgeIndicator", "IconShape"],
+  "relations": ["Sidebar", "Submenu", "BadgeCounter", "BadgeNotification", "IconShape"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:25.267Z",
+    "generatedAt": "2026-12-23T15:28:22.199Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "46070785e0532acd"
+    "sourceHash": "c1c69852d9d53cbb"
   }
 }

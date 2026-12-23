@@ -132,7 +132,7 @@ own motion contracts.
   - Filter icon-`Button` (icon-only, `aria-label="Show filters"`,
     `aria-pressed={showFilters}` if it controls the row).
   - **Filters-active indicator** — when at least one filter is
-    active, the Filter icon-Button gets a tiny red `BadgeIndicator`
+    active, the Filter icon-Button gets a tiny red `BadgeNotification`
     (`size="xs"`, `intent="danger"` — an 8px dot) positioned at the
     top-right corner (`top: 2px; right: 2px`). Wrap the Button in a
     `position: relative` span and absolute-position the indicator

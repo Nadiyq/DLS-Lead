@@ -18,7 +18,8 @@ source_of_truth:
 
 ## Overview
 
-Use `Badge` for compact status, counts, and categorical labels.
+Use `Badge` for compact status and categorical labels. Use `BadgeCounter`
+for counts and `BadgeNotification` for unread marks.
 Use `dot={false}` on ghost badges when color-coded status text is
 enough on its own, especially in dense table cells.
 
@@ -55,6 +56,14 @@ Do not use it as a button replacement or as a full filter editor trigger.
 
 `Badge` is informational; it does not define the richer interaction states of `Button`.
 
+## Figma Mapping
+
+- The Figma set is `badge`.
+- `variant`, `size`, `intent`, and `dot` map to the props of the same name.
+- `text` maps to `children`.
+- `icon-left` and `change-icon-left` map to `iconStart`.
+- `icon-right` and `change-icon-right` map to `iconEnd`.
+
 ## Code Example
 
 ```tsx
@@ -71,7 +80,7 @@ Do not use it as a button replacement or as a full filter editor trigger.
 
 ## Cross-References
 
-- [badge-indicator.md](badge-indicator.md)
-- [badge-number.md](badge-number.md)
+- [badge-notification.md](badge-notification.md)
+- [badge-counter.md](badge-counter.md)
 - [button.md](button.md)
 - [filter-chip.md](filter-chip.md)

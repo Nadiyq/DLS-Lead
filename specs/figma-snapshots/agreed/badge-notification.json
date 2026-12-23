@@ -1,0 +1,51 @@
+{
+  "agreedAt": "2026-12-23T15:31:13.037Z",
+  "figma": {
+    "6478:4120 name": "badge-notification",
+    "6478:4120 look": "cb822b71b5c7147b",
+    "6478:4120 matrix": "4 of 4 variants",
+    "6478:4120 property \"text\"": {
+      "type": "TEXT",
+      "default": "2"
+    },
+    "6478:4120 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "xs",
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "xs"
+    }
+  },
+  "code": {
+    "prop \"value\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"max\"": {
+      "type": "number",
+      "default": 99,
+      "enum": null
+    },
+    "prop \"size\"": {
+      "type": "BadgeNotificationSize",
+      "default": "xs",
+      "enum": [
+        "xs",
+        "s",
+        "m",
+        "l"
+      ]
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "8edc495ced7d009d",
+    "styles": "bd0119668cae1221"
+  }
+}

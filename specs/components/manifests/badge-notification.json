@@ -1,17 +1,10 @@
 {
-  "name": "BadgeIndicator",
-  "kebabName": "badge-indicator",
+  "name": "BadgeNotification",
+  "kebabName": "badge-notification",
   "category": "status / notification",
-  "description": "High-attention filled notification indicator for dot-only alerts and compact unread counts.",
+  "description": "Danger-colored mark for something new or unread: a dot alone, or a count on an icon, button, or avatar.",
   "variants": [],
-  "intents": [
-    "neutral",
-    "primary",
-    "info",
-    "success",
-    "warning",
-    "danger"
-  ],
+  "intents": [],
   "sizes": [
     "xs",
     "s",
@@ -33,56 +26,32 @@
       "description": "Maximum value before showing \"{max}+\"."
     },
     {
-      "name": "intent",
-      "type": "BadgeIndicatorIntent",
-      "required": false,
-      "default": "danger",
-      "enum": [
-        "neutral",
-        "primary",
-        "info",
-        "success",
-        "warning",
-        "danger"
-      ],
-      "description": "Semantic intent that controls the filled indicator color."
-    },
-    {
       "name": "size",
-      "type": "BadgeIndicatorSize",
+      "type": "BadgeNotificationSize",
       "required": false,
-      "default": "m",
+      "default": "xs",
       "enum": [
         "xs",
         "s",
         "m",
         "l"
       ],
-      "description": "Indicator dimensions and count typography."
+      "description": "Badge dimensions and count typography. \"xs\" is a dot without a number."
     },
     {
       "name": "className",
       "type": "string",
       "required": false,
-      "description": "Additional class name for the root indicator."
+      "description": "Additional class name for the root badge."
     }
   ],
   "tokens": [
     "--dls-color-intent-danger-base",
     "--dls-color-intent-danger-on-base",
-    "--dls-color-intent-info-base",
-    "--dls-color-intent-info-on-base",
-    "--dls-color-intent-neutral-base",
-    "--dls-color-intent-neutral-on-base",
-    "--dls-color-intent-primary-base",
-    "--dls-color-intent-primary-on-base",
-    "--dls-color-intent-success-base",
-    "--dls-color-intent-success-on-base",
-    "--dls-color-intent-warning-base",
-    "--dls-color-intent-warning-on-base",
     "--dls-font-family",
     "--dls-font-weight-semibold",
     "--dls-radius-component-badge",
+    "--dls-spacing-0-5",
     "--dls-spacing-1",
     "--dls-spacing-1-5",
     "--dls-spacing-2",
@@ -96,9 +65,8 @@
   ],
   "states": {
     "implementation": "none",
-    "rationale": "BadgeIndicator is passive notification metadata. It has no hover, pressed, disabled, selected, or focus behavior; visual differences are controlled by data-intent and data-size.",
+    "rationale": "BadgeNotification is passive metadata. It has no hover, pressed, disabled, selected, or focus behavior; visual differences are controlled by data-size.",
     "available": [
-      "data-intent",
       "data-size"
     ],
     "tokens": []
@@ -129,48 +97,28 @@
     "propertyMapping": [
       {
         "figmaProperty": "size",
-        "reactProp": "size",
-        "valueMapping": {
-          "XS": "xs",
-          "S": "s",
-          "M": "m",
-          "L": "l"
-        }
+        "reactProp": "size"
       },
       {
         "figmaProperty": "text",
         "reactProp": "value",
-        "note": "Figma stores the visible count as text; React derives the rendered text from numeric value and max. Value is ignored visually for size=\"xs\"."
-      },
-      {
-        "figmaProperty": "intent",
-        "reactProp": "intent",
-        "valueMapping": {
-          "danger": "danger"
-        },
-        "note": "The Figma indicator node is fixed to danger. React also supports additional intents as code extensions."
+        "note": "Figma stores the visible count as text; React derives it from the numeric value and max. Ignored at size=\"xs\"."
       }
     ],
     "componentSets": [
       {
-        "name": "indicator",
+        "name": "badge-notification",
         "nodeId": "6478:4120",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6478-4120",
         "propertyMapping": [
           {
             "figmaProperty": "size",
-            "reactProp": "size",
-            "valueMapping": {
-              "XS": "xs",
-              "S": "s",
-              "M": "m",
-              "L": "l"
-            }
+            "reactProp": "size"
           },
           {
             "figmaProperty": "text",
             "reactProp": "value",
-            "note": "React value is numeric and supports overflow via max."
+            "note": "Figma stores the visible count as text; React derives it from the numeric value and max. Ignored at size=\"xs\"."
           }
         ]
       }
@@ -183,27 +131,21 @@
     "Compact urgent count"
   ],
   "doNotUseFor": [
-    "Ordinary item totals or tab counts; use BadgeNumber",
+    "Ordinary item totals or tab counts; use BadgeCounter",
     "Passive status labels; use Badge",
     "Interactive filter or removable values; use ChipRegular or FilterChip",
     "Long text or helper copy; use Text"
   ],
   "relations": [
     "Badge",
-    "BadgeNumber",
+    "BadgeCounter",
     "TopBar",
     "Avatar"
   ],
-  "knownDeviations": [
-    {
-      "area": "figma-coverage",
-      "description": "Figma node 6478:4120 shows a danger-only indicator size set. React also supports neutral, primary, info, success, and warning intents as Storybook-documented code extensions.",
-      "severity": "low"
-    }
-  ],
+  "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:23.349Z",
+    "generatedAt": "2026-12-23T15:28:22.032Z",
     "generator": "codex-manual@1.0.0",
-    "sourceHash": "e380a8db6efab84c"
+    "sourceHash": "4edda036ce807e38"
   }
 }

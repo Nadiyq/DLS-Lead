@@ -31,9 +31,9 @@ usually paired with a TooltipGroup.
 
 ## Do NOT use for
 
-- Status indicators → use BadgeIndicator.
+- Status indicators → use BadgeNotification.
 - Legend swatches → use LegendItem.
-- Notification dots → use BadgeIndicator with no label.
+- Notification dots → use BadgeNotification with no label.
 
 ## Figma → Code mapping
 
@@ -74,7 +74,7 @@ Notes:
 - `--dls-spacing-0-5` — ring width calc base (2px)
 - `--dls-color-intent-{intent}-base` — marker fill color (6 intents)
 - `--dls-color-surface-base` — white ring border color
-- `--dls-radius-component-badge` — marker border-radius (circle)
+- `--dls-radius-component-avatar-dot` — marker border-radius (circle)
 - `--dls-shadow-surface-sm` — xs shadow
 - `--dls-shadow-surface-md` — s/m shadow
 - `--dls-color-text-primary` — label text color

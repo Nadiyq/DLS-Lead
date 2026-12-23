@@ -25,7 +25,7 @@ import { DropdownColumns } from '../dropdown-columns/DropdownColumns';
 import { DropdownFilters } from '../dropdown-filters/DropdownFilters';
 import { DropdownExport } from '../dropdown-export/DropdownExport';
 import { Checkbox } from '../checkbox/Checkbox';
-import { BadgeIndicator } from '../badge/indicator/BadgeIndicator';
+import { BadgeNotification } from '../badge/notification/BadgeNotification';
 
 const FILTER_OPTIONS: Record<string, string[]> = {
   Status: ['Active', 'Inactive', 'Pending', 'Archived'],
@@ -217,9 +217,9 @@ const OptionsMenu = ({ filtersPanel, open, onOpenChange }: OptionsMenuProps = {}
 };
 
 // ---------------------------------------------------------------------------
-// Helper — Filter icon-Button with a "filters-active" BadgeIndicator dot.
+// Helper — Filter icon-Button with a "filters-active" BadgeNotification dot.
 //
-// When at least 1 filter is active, a tiny xs danger BadgeIndicator (8px red
+// When at least 1 filter is active, a tiny xs BadgeNotification (8px red
 // dot) is absolutely-positioned at the top-right corner of the Filter button
 // (2px from the top, 2px from the right edge) so users get an at-a-glance
 // signal that filters are applied without opening the row.
@@ -258,9 +258,8 @@ const FilterButton = ({
       onClick={onClick}
     />
     {hasActiveFilters && (
-      <BadgeIndicator
+      <BadgeNotification
         size="xs"
-        intent="danger"
         style={{ position: 'absolute', top: 2, right: 2, pointerEvents: 'none' }}
         aria-label="Filters active"
       />

@@ -58,8 +58,8 @@ switchers.
 | state          | (native CSS)     | Figma-only: normal, hover, active, focus                |
 | collapsed?     | collapsed        | true / false — sidebar icon-only mode                   |
 | icon           | icon             | Boolean toggle in Figma; ReactNode slot in code         |
-| indicator      | showIndicator    | Boolean — shows BadgeIndicator dot                      |
-| number         | badgeCount       | Boolean in Figma; number in code (BadgeNumber)          |
+| indicator      | showIndicator    | Boolean — shows BadgeNotification dot                      |
+| number         | badgeCount       | Boolean in Figma; number in code (BadgeCounter)          |
 | text           | text             | string — primary label                                  |
 | subtitle       | secondaryText    | Boolean in Figma; string in code (big-icon type only)   |
 | subtitleText   | secondaryText    | string — maps to same prop as subtitle toggle           |
@@ -81,10 +81,10 @@ Notes:
    lucide-react ChevronDown, 16×16, rotates -90deg when collapsed.
 3. Icon slot — 16×16, `currentColor` inherited from parent.
 4. Media slot (big-icon only) — 32×32, contains logo/avatar.
-5. Indicator dot — BadgeIndicator component, xs/danger.
+5. Indicator dot — BadgeNotification component, xs.
 6. Text — single line with ellipsis overflow.
 7. Text group (big-icon) — primary + secondary text stacked.
-8. Badge — BadgeNumber component, soft/neutral/s.
+8. Badge — BadgeCounter component, soft/neutral.
 9. Action button (option type) — ellipsis icon, appears on hover.
 
 ## Props / API
@@ -163,8 +163,8 @@ tokens for better indirection.
 - Always use inside a Sidebar component or equivalent `role="menu"` container.
 - Icon slot accepts lucide-react icons only (16×16, inherits `currentColor`).
 - Media slot (big-icon) accepts IconShape, Avatar, or `<img>` elements (32×32).
-- Badge uses BadgeNumber component with soft/neutral/s variant.
-- Indicator uses BadgeIndicator component with xs/danger.
+- Badge uses BadgeCounter component with soft/neutral variant.
+- Indicator uses BadgeNotification component with xs.
 - Tree/collapsible types compose with Submenu for child items.
 - Collapsed mode hides text, badge, chevron, and action — shows icon only.
 

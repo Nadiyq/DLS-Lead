@@ -65,7 +65,7 @@
       "DropdownSorting",
       "DropdownFilters",
       "AvatarStack",
-      "BadgeIndicator"
+      "BadgeNotification"
     ],
     "forbiddenChildren": ["TableTopBar", "Table", "Dialog", "AlertDialog"],
     "forbiddenParents": ["Button", "ListItem", "TableCell", "TableHeaderCell"],
@@ -154,7 +154,7 @@
     "Editor / canvas toolbars → use Toolbar",
     "Form actions → use a form footer with a ButtonGroup"
   ],
-  "relations": ["Table", "TableCell", "TableHeaderCell", "Filters", "FilterChip", "SearchField", "Button", "Dropdown", "DropdownSorting", "DropdownFilters", "BadgeIndicator"],
+  "relations": ["Table", "TableCell", "TableHeaderCell", "Filters", "FilterChip", "SearchField", "Button", "Dropdown", "DropdownSorting", "DropdownFilters", "BadgeNotification"],
   "knownDeviations": [
     {
       "area": "token-layer",
@@ -168,8 +168,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:08.387Z",
+    "generatedAt": "2026-12-23T15:28:47.550Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "21ad20e82576f379"
+    "sourceHash": "4e54b2381d5b8cf9"
   }
 }

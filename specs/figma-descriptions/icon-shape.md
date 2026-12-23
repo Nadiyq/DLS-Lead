@@ -32,7 +32,7 @@ attention to associated information.
 ## Do NOT use for
 - User/entity identity → use Avatar.
 - Interactive icon buttons → use Button with icon-only.
-- Status dots → use BadgeIndicator.
+- Status dots → use BadgeNotification.
 
 ## Figma → Code mapping
 
@@ -139,6 +139,6 @@ None.
 
 ## Cross-references
 - Avatar (user/entity identity)
-- Badge / BadgeIndicator (status indicators)
+- Badge / BadgeNotification (status indicators)
 - Checkmark (success checkmark)
 - specs/components/icon-shape.md

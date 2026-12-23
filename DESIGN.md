@@ -248,7 +248,8 @@ Common component radii:
 | Input / dropdown / tab | `--dls-radius-component-input`, `--dls-radius-component-dropdown`, `--dls-radius-component-tab` | `6px` |
 | Card / table / list / modal / empty state | component radius token | `12px` |
 | Chip | `--dls-radius-component-chip` | `6px` |
-| Badge / progress / round controls | component radius token | `9999px` |
+| Badge | `--dls-radius-component-badge`, `--dls-radius-component-badge-counter` | `8px`, `6px` |
+| Progress / round controls | component radius token | `9999px` |
 | Checkbox / list item / breadcrumb | component radius token | `4px` |
 
 Do not introduce one-off values like `10px`.

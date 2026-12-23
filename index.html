@@ -431,7 +431,7 @@ const ICO={
 let tokens=null;
 let primitiveMap={};
 let semanticRefMap={};
-const COMPONENTS=['Accordion','Alert','Alert Dialog','Avatar','Avatar Stack','Badge','Badge Indicator','Badge Number','Breadcrumbs','Button','Button Group','Calendar','Card','Carousel','Checkbox','Checkmark','Chip','Comment','Context Menu','Dialog','Divider','Dropdown','Empty State','Form Field','Icon Shape','Input Field','Item','Kbd','List Item','Pagination','Progress Bar','Radiobutton','Resizable','Scroll','Search Field','Sidebar','Skeleton','Slider','Spinner','Switcher','Table','Tabs','Text','Textarea','Toolbar','Tooltip','Top Bar'];
+const COMPONENTS=['Accordion','Alert','Alert Dialog','Avatar','Avatar Stack','Badge','Badge Notification','Badge Counter','Breadcrumbs','Button','Button Group','Calendar','Card','Carousel','Checkbox','Checkmark','Chip','Comment','Context Menu','Dialog','Divider','Dropdown','Empty State','Form Field','Icon Shape','Input Field','Item','Kbd','List Item','Pagination','Progress Bar','Radiobutton','Resizable','Scroll','Search Field','Sidebar','Skeleton','Slider','Spinner','Switcher','Table','Tabs','Text','Textarea','Toolbar','Tooltip','Top Bar'];
 
 /* ═══════ Component Registry ═════════════════════════════ */
 const COMP_DATA={
@@ -508,23 +508,24 @@ code:`import { Badge } from './Badge'
 
 <Badge intent="info">New</Badge>
 <Badge variant="soft" intent="success">Active</Badge>
-<Badge variant="outline" intent="danger" size="sm">
+<Badge variant="outline" intent="danger" size="s">
   Error
 </Badge>`},
 
-'badge-indicator':{desc:'Notification dot badge for showing unread count.',
-storybook:'components-badge-indicator',
-code:`import { BadgeIndicator } from './badge/indicator/BadgeIndicator'
+'badge-notification':{desc:'Red dot or unread count on an icon, button, or avatar.',
+storybook:'components-badge-notification',
+code:`import { BadgeNotification } from './badge/notification/BadgeNotification'
 
-<BadgeIndicator value={5} />
-<BadgeIndicator value={100} max={99} intent="danger" />`},
+<BadgeNotification />
+<BadgeNotification size="m" value={5} />
+<BadgeNotification size="m" value={100} max={99} />`},
 
-'badge-number':{desc:'Numeric badge with variant support for counters and labels.',
-storybook:'components-badge-number',
-code:`import { BadgeNumber } from './badge/number/BadgeNumber'
+'badge-counter':{desc:'Compact number for menus, tabs, and totals.',
+storybook:'components-badge-counter',
+code:`import { BadgeCounter } from './badge/counter/BadgeCounter'
 
-<BadgeNumber value={42} intent="primary" />
-<BadgeNumber value={100} max={99} variant="soft" />`},
+<BadgeCounter value={42} intent="info" />
+<BadgeCounter value={100} max={99} variant="soft" />`},
 
 'breadcrumbs':{desc:'Navigation showing the current page location within a hierarchy.',
 storybook:'components-breadcrumbs',
@@ -1481,7 +1482,7 @@ function renderComponentDetail(slug){
     // Component tokens section
     if(tokens&&tokens.color&&tokens.color.component){
       // Map slug → token key (e.g. 'input-field' → 'input', 'alert-dialog' → 'dialog')
-      const tokenKeyMap={'input-field':'input','alert-dialog':'dialog','list-item':'table','form-field':'input','search-field':'input','top-bar':'tab','badge-indicator':'badge','badge-number':'badge'};
+      const tokenKeyMap={'input-field':'input','alert-dialog':'dialog','list-item':'table','form-field':'input','search-field':'input','top-bar':'tab','badge-notification':'badge','badge-counter':'badge'};
       const compKey=tokenKeyMap[slug]||slug.replace(/-/g,'');
       const compTokens=tokens.color.component[compKey];
       if(compTokens){

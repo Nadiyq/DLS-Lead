@@ -1,0 +1,84 @@
+{
+  "capturedAt": "2026-12-23T15:30:39.214Z",
+  "page": "Badge",
+  "sets": [
+    {
+      "name": "badge",
+      "nodeId": "45:1503",
+      "key": "a4d868b2e22cc30367c7f440bf6736c08b1485b6",
+      "look": "ca43645c300da1ac",
+      "properties": [
+        {
+          "name": "dot",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "icon-right",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "Badge"
+        },
+        {
+          "name": "icon-left",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "change-icon-left",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 1468
+        },
+        {
+          "name": "change-icon-right",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 1468
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "options": [
+            "outline",
+            "soft",
+            "filled",
+            "ghost"
+          ],
+          "default": "outline"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "m",
+            "s",
+            "xs"
+          ],
+          "default": "m"
+        },
+        {
+          "name": "intent",
+          "type": "VARIANT",
+          "options": [
+            "neutral",
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral"
+        }
+      ],
+      "matrix": {
+        "expected": 60,
+        "actual": 60,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

@@ -108,12 +108,12 @@
   "doNotUseFor": [
     "User/entity identity — use Avatar",
     "Interactive icon buttons — use Button with icon-only",
-    "Status dots — use BadgeIndicator"
+    "Status dots — use BadgeNotification"
   ],
   "relations": [
     "Avatar",
     "Badge",
-    "BadgeIndicator",
+    "BadgeNotification",
     "Checkmark"
   ],
   "knownDeviations": [],

@@ -1,0 +1,71 @@
+{
+  "agreedAt": "2026-12-23T15:31:12.981Z",
+  "figma": {
+    "45:2398 name": "badge-counter",
+    "45:2398 look": "823cd4ce281c08ae",
+    "45:2398 matrix": "15 of 15 variants",
+    "45:2398 property \"text\"": {
+      "type": "TEXT",
+      "default": "1"
+    },
+    "45:2398 property \"variant\"": {
+      "type": "VARIANT",
+      "options": [
+        "filled",
+        "soft",
+        "ghost"
+      ],
+      "default": "filled"
+    },
+    "45:2398 property \"intent\"": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
+    }
+  },
+  "code": {
+    "prop \"value\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"max\"": {
+      "type": "number",
+      "default": 99,
+      "enum": null
+    },
+    "prop \"variant\"": {
+      "type": "BadgeCounterVariant",
+      "default": "filled",
+      "enum": [
+        "filled",
+        "soft",
+        "ghost"
+      ]
+    },
+    "prop \"intent\"": {
+      "type": "BadgeCounterIntent",
+      "default": "neutral",
+      "enum": [
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "0e9d1c3d67cd38e5",
+    "styles": "bf288f0e1d523d3f"
+  }
+}

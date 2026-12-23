@@ -1,0 +1,37 @@
+{
+  "capturedAt": "2026-12-23T15:30:39.214Z",
+  "page": "Badge",
+  "sets": [
+    {
+      "name": "badge-notification",
+      "nodeId": "6478:4120",
+      "key": "ecd749c71326df5ba0dc34dc888290839199ee84",
+      "look": "cb822b71b5c7147b",
+      "properties": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "2"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "xs",
+            "s",
+            "m",
+            "l"
+          ],
+          "default": "xs"
+        }
+      ],
+      "matrix": {
+        "expected": 4,
+        "actual": 4,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

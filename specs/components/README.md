@@ -152,8 +152,8 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [Avatar](avatar.md): `Avatar` from `apps/storybook/src/stories/Avatar.tsx`; also exports `UserIcon`
 - [AvatarStack](avatar-stack.md): `AvatarStack` from `apps/storybook/src/stories/AvatarStack.tsx`
 - [Badge](badge.md): `Badge` from `apps/storybook/src/stories/Badge.tsx`
-- [BadgeIndicator](badge-indicator.md): `BadgeIndicator` from `apps/storybook/src/stories/badge/indicator/BadgeIndicator.tsx`
-- [BadgeNumber](badge-number.md): `BadgeNumber` from `apps/storybook/src/stories/badge/number/BadgeNumber.tsx`
+- [BadgeNotification](badge-notification.md): `BadgeNotification` from `apps/storybook/src/stories/badge/notification/BadgeNotification.tsx`
+- [BadgeCounter](badge-counter.md): `BadgeCounter` from `apps/storybook/src/stories/badge/counter/BadgeCounter.tsx`
 - Bar: `Bar` from `apps/storybook/src/stories/bar/Bar.tsx`; also exports `BAR_COUNTS`
 - BarChart: `BarChart` from `apps/storybook/src/stories/bar-chart/BarChart.tsx`; also exports `BAR_CHART_TYPES`
 - BarChartItem: `BarChartItem` from `apps/storybook/src/stories/bar-chart-item/BarChartItem.tsx`; also exports `BAR_CHART_ITEM_TYPES`

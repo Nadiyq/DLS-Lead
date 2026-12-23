@@ -1,6 +1,9 @@
-# Badge
+# Badge / badge
+
+Also known as: tag, label, pill, status, lozenge
 
 Category: status / metadata
+Figma component set: badge
 React: <Badge>
 Spec: specs/components/badge.md
 TSX: apps/storybook/src/stories/Badge.tsx
@@ -20,7 +23,7 @@ attributes.
 --------------------------------------------
 
 ## Purpose
-Compact informational label for status, counts, categorical metadata,
+Compact informational label for status, categorical metadata,
 and short passive labels.
 
 ## Use when
@@ -34,24 +37,26 @@ and short passive labels.
 ## Do NOT use for
 - Actions or toggles -> use Button, ChipRegular, or FilterChip.
 - Editable filters -> use FilterChip or DropdownFilters.
-- Notification counts -> use BadgeNumber.
-- Dot-only status -> use BadgeIndicator.
+- Counts in menus and tabs -> use BadgeCounter.
+- Unread marks on icons or avatars -> use BadgeNotification.
 - Long body text or sentence-level messages -> use Text or Alert.
 
 ## Figma -> Code mapping
 | Figma property | React prop | Values |
 |---|---|---|
-| size | size | M -> m, S -> s, XS -> xs |
-| type | variant | outline, soft, filled, ghost |
+| variant | variant | outline, soft, filled, ghost |
+| size | size | m, s, xs |
 | intent | intent | neutral, info, success, warning, danger |
 | text | children | string / ReactNode label |
-| iconLeft | iconStart | false -> undefined, true -> ReactNode |
-| iconRight | iconEnd | false -> undefined, true -> ReactNode |
+| icon-left | iconStart | false -> undefined, true -> ReactNode |
+| change-icon-left | iconStart | the matching lucide-react icon |
+| icon-right | iconEnd | false -> undefined, true -> ReactNode |
+| change-icon-right | iconEnd | the matching lucide-react icon |
 | dot | dot | false / true. Only applies when variant="ghost"; default true. |
 
 Notes:
-- `type` in Figma is the React `variant` prop, not intent.
-- Size values are uppercase in Figma and lowercase in React.
+- Icons are 16px in m and 12px in s and xs. The ghost dot is 8px in m
+  and 6px in s and xs.
 - Icons in React should come from lucide-react and are treated as
   decorative. The visible badge text must carry the accessible meaning.
 - Use `dot={false}` for ghost badges in table cells or other dense
@@ -128,7 +133,7 @@ scales in component CSS.
 
 ### Figma representation
 Figma represents a matrix of variant, intent, and size symbols. The
-canonical regular set is node 45:1503.
+canonical set is node 45:1503.
 
 ### Code implementation
 Badge exposes:
@@ -166,8 +171,8 @@ because Badge is not interactive.
 - In tables, prefer `variant="ghost"` with `dot={false}` when the
   column is already titled Status or when a repeated dot creates visual
   clutter.
-- Use BadgeNumber for compact numeric counters.
-- Use BadgeIndicator for dot-only status.
+- Use BadgeCounter for compact numeric counters.
+- Use BadgeNotification for unread marks on icons and avatars.
 - Use ChipRegular or FilterChip when the pill is interactive.
 
 ## Known deviations from system rules

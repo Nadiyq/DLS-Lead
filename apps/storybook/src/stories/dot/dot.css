@@ -90,7 +90,7 @@
   height: var(--_dot-size);
   transform: translate(-50%, -50%);
   border: var(--_dot-ring-width) solid var(--dls-color-surface-base);
-  border-radius: var(--dls-radius-component-badge);
+  border-radius: var(--dls-radius-component-avatar-dot);
   background: var(--_dot-color);
   box-shadow: var(--_dot-shadow);
 }

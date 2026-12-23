@@ -1,27 +1,21 @@
 {
-  "name": "BadgeNumber",
-  "kebabName": "badge-number",
+  "name": "BadgeCounter",
+  "kebabName": "badge-counter",
   "category": "status / metadata",
-  "description": "Compact numeric badge for navigation counts, notification counts, and tab or menu item totals.",
+  "description": "Compact number for navigation, tabs, menu items, and totals.",
   "variants": [
     "filled",
     "soft",
-    "outline",
-    "text"
+    "ghost"
   ],
   "intents": [
     "neutral",
-    "primary",
     "info",
     "success",
     "warning",
     "danger"
   ],
-  "sizes": [
-    "m",
-    "s",
-    "xs"
-  ],
+  "sizes": [],
   "props": [
     {
       "name": "value",
@@ -38,43 +32,29 @@
     },
     {
       "name": "variant",
-      "type": "BadgeNumberVariant",
+      "type": "BadgeCounterVariant",
       "required": false,
       "default": "filled",
       "enum": [
         "filled",
         "soft",
-        "outline",
-        "text"
+        "ghost"
       ],
       "description": "Visual treatment for the numeric badge."
     },
     {
       "name": "intent",
-      "type": "BadgeNumberIntent",
+      "type": "BadgeCounterIntent",
       "required": false,
-      "default": "danger",
+      "default": "neutral",
       "enum": [
         "neutral",
-        "primary",
         "info",
         "success",
         "warning",
         "danger"
       ],
       "description": "Semantic intent that controls color tokens."
-    },
-    {
-      "name": "size",
-      "type": "BadgeNumberSize",
-      "required": false,
-      "default": "m",
-      "enum": [
-        "m",
-        "s",
-        "xs"
-      ],
-      "description": "Badge dimensions and typography."
     },
     {
       "name": "className",
@@ -84,7 +64,6 @@
     }
   ],
   "tokens": [
-    "--dls-color-border-base",
     "--dls-color-component-badge-danger-bg",
     "--dls-color-component-badge-danger-border",
     "--dls-color-component-badge-danger-fg",
@@ -94,9 +73,6 @@
     "--dls-color-component-badge-neutral-bg",
     "--dls-color-component-badge-neutral-border",
     "--dls-color-component-badge-neutral-fg",
-    "--dls-color-component-badge-primary-bg",
-    "--dls-color-component-badge-primary-border",
-    "--dls-color-component-badge-primary-fg",
     "--dls-color-component-badge-success-bg",
     "--dls-color-component-badge-success-border",
     "--dls-color-component-badge-success-fg",
@@ -109,30 +85,24 @@
     "--dls-color-intent-info-on-base",
     "--dls-color-intent-neutral-base",
     "--dls-color-intent-neutral-on-base",
-    "--dls-color-intent-primary-base",
-    "--dls-color-intent-primary-on-base",
     "--dls-color-intent-success-base",
     "--dls-color-intent-success-on-base",
     "--dls-color-intent-warning-base",
     "--dls-color-intent-warning-on-base",
     "--dls-font-family",
     "--dls-font-weight-medium",
-    "--dls-radius-component-badge-number",
+    "--dls-radius-component-badge-counter",
     "--dls-spacing-0-5",
-    "--dls-spacing-1",
     "--dls-spacing-1-5",
     "--dls-text-s-font-size",
-    "--dls-text-s-line-height",
-    "--dls-text-xs-font-size",
-    "--dls-text-xs-line-height"
+    "--dls-text-s-line-height"
   ],
   "states": {
     "implementation": "none",
-    "rationale": "BadgeNumber is passive metadata. It has no hover, pressed, disabled, selected, or focus behavior; visual differences are controlled by data-variant, data-intent, and data-size.",
+    "rationale": "BadgeCounter is passive metadata. It has no hover, pressed, disabled, selected, or focus behavior; visual differences are controlled by data-variant and data-intent.",
     "available": [
       "data-variant",
-      "data-intent",
-      "data-size"
+      "data-intent"
     ],
     "tokens": []
   },
@@ -161,63 +131,37 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=45-2398",
     "propertyMapping": [
       {
-        "figmaProperty": "intent",
-        "reactProp": "intent",
-        "valueMapping": {
-          "neutral": "neutral",
-          "info": "info",
-          "success": "success",
-          "warning": "warning",
-          "danger": "danger"
-        },
-        "note": "React also supports primary as a code extension because badge intent tokens include primary."
+        "figmaProperty": "variant",
+        "reactProp": "variant"
       },
       {
-        "figmaProperty": "style",
-        "reactProp": "variant",
-        "valueMapping": {
-          "filled": "filled",
-          "soft": "soft",
-          "text": "text"
-        },
-        "note": "Figma style maps to React variant. React also supports outline as a code extension."
+        "figmaProperty": "intent",
+        "reactProp": "intent"
       },
       {
         "figmaProperty": "text",
         "reactProp": "value",
-        "note": "Figma stores the visible count as text; React derives the rendered text from numeric value and max."
+        "note": "Figma stores the visible count as text; React derives it from the numeric value and max."
       }
     ],
     "componentSets": [
       {
-        "name": "number",
+        "name": "badge-counter",
         "nodeId": "45:2398",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=45-2398",
         "propertyMapping": [
           {
-            "figmaProperty": "intent",
-            "reactProp": "intent",
-            "valueMapping": {
-              "neutral": "neutral",
-              "info": "info",
-              "success": "success",
-              "warning": "warning",
-              "danger": "danger"
-            }
+            "figmaProperty": "variant",
+            "reactProp": "variant"
           },
           {
-            "figmaProperty": "style",
-            "reactProp": "variant",
-            "valueMapping": {
-              "filled": "filled",
-              "soft": "soft",
-              "text": "text"
-            }
+            "figmaProperty": "intent",
+            "reactProp": "intent"
           },
           {
             "figmaProperty": "text",
             "reactProp": "value",
-            "note": "React value is numeric and supports overflow via max."
+            "note": "Figma stores the visible count as text; React derives it from the numeric value and max."
           }
         ]
       }
@@ -226,31 +170,25 @@
   "useWhen": [
     "Sidebar or menu item count",
     "Tab count or item total",
-    "Unread or new notification count",
+    "New-item count next to a label",
     "Compact count that needs semantic color"
   ],
   "doNotUseFor": [
     "Passive status labels; use Badge",
-    "Dot-only status; use BadgeIndicator",
+    "Unread marks on icons or avatars; use BadgeNotification",
     "Interactive filter or removable values; use ChipRegular or FilterChip",
     "Long text or helper copy; use Text"
   ],
   "relations": [
     "Badge",
-    "BadgeIndicator",
+    "BadgeNotification",
     "SidebarItem",
     "Tabs"
   ],
-  "knownDeviations": [
-    {
-      "area": "figma-coverage",
-      "description": "Figma node 45:2398 shows filled, soft, and text styles for neutral, info, success, warning, and danger. React also keeps the existing outline variant, primary intent, and m/xs sizes as Storybook-documented code extensions.",
-      "severity": "low"
-    }
-  ],
+  "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:01.740Z",
+    "generatedAt": "2026-12-23T15:28:21.952Z",
     "generator": "codex-manual@1.0.0",
-    "sourceHash": "7a6512baa86b712d"
+    "sourceHash": "f2f58968d8abee0d"
   }
 }

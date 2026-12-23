@@ -21,9 +21,9 @@ applied to every component in the system — both Figma and code side.
 | Tenth manifest (OtpInput) | DONE | `specs/components/manifests/otp-input.json` |
 | Eleventh manifest (Badge) | DONE | `specs/components/manifests/badge.json` |
 | Twelfth manifest (DateInput) | DONE | `specs/components/manifests/date-input.json` |
-| Thirteenth manifest (BadgeNumber) | DONE | `specs/components/manifests/badge-number.json` |
+| Thirteenth manifest (BadgeCounter) | DONE | `specs/components/manifests/badge-counter.json` |
 | Fourteenth manifest (DateRangeInput) | DONE | `specs/components/manifests/date-range-input.json` |
-| Fifteenth manifest (BadgeIndicator) | DONE | `specs/components/manifests/badge-indicator.json` |
+| Fifteenth manifest (BadgeNotification) | DONE | `specs/components/manifests/badge-notification.json` |
 | Sixteenth manifest (SlotInput) | DONE | `specs/components/manifests/slot-input.json` |
 | Seventeenth manifest (FormField) | DONE | `specs/components/manifests/form-field.json` |
 | Eighteenth manifest (ButtonGroup) | DONE | `specs/components/manifests/button-group.json` |

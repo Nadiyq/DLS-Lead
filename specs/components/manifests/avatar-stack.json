@@ -262,7 +262,7 @@
   ],
   "doNotUseFor": [
     "A single identity; use Avatar",
-    "Dot-only status indicators; use BadgeIndicator",
+    "Dot-only status indicators; use BadgeNotification",
     "Passive status labels; use Badge",
     "Large people lists or comparison workflows; use List or Table",
     "Arbitrary icon clusters; use IconShape or a purpose-built control"

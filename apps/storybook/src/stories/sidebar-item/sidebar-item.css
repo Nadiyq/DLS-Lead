@@ -133,7 +133,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Indicator dot (uses BadgeIndicator component — layout helper only)
+   Indicator dot (uses BadgeNotification component — layout helper only)
    --------------------------------------------------------------------------- */
 
 .dls-sidebar-item__indicator {
@@ -141,7 +141,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Number badge (uses BadgeNumber component — layout helper only)
+   Number badge (uses BadgeCounter component — layout helper only)
    --------------------------------------------------------------------------- */
 
 .dls-sidebar-item__badge {

@@ -1,0 +1,56 @@
+/* ==========================================================================
+   DLS Badge Notification — marks something new or unread
+   Always danger. A dot alone (xs), or a number that the badge grows with.
+   Sizes: xs (8px dot) | s (16px) | m (24px) | l (32px)
+   ========================================================================== */
+
+.dls-badge-notification {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--dls-radius-component-badge);
+  font-family: var(--dls-font-family);
+  font-weight: var(--dls-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  flex-shrink: 0;
+
+  background: var(--dls-color-intent-danger-base);
+  color: var(--dls-color-intent-danger-on-base);
+}
+
+/* ---------------------------------------------------------------------------
+   Sizes (match Figma: XS=8, S=16, M=24, L=32)
+   --------------------------------------------------------------------------- */
+
+.dls-badge-notification[data-size="xs"] {
+  width: var(--dls-spacing-2);
+  height: var(--dls-spacing-2);
+  font-size: 0;
+  line-height: 0;
+}
+.dls-badge-notification[data-size="s"] {
+  min-width: var(--dls-spacing-4);
+  height: var(--dls-spacing-4);
+  padding: 0 var(--dls-spacing-0-5);
+  font-size: var(--dls-text-avatar-3xs-font-size);
+  line-height: var(--dls-text-avatar-3xs-line-height);
+}
+.dls-badge-notification[data-size="m"] {
+  min-width: var(--dls-spacing-6);
+  height: var(--dls-spacing-6);
+  padding: 0 var(--dls-spacing-1);
+  font-size: var(--dls-text-avatar-2xs-font-size);
+  line-height: var(--dls-text-avatar-2xs-line-height);
+}
+.dls-badge-notification[data-size="l"] {
+  min-width: var(--dls-spacing-8);
+  height: var(--dls-spacing-8);
+  padding: 0 var(--dls-spacing-1-5);
+  font-size: var(--dls-text-avatar-2xs-font-size);
+  line-height: var(--dls-text-avatar-2xs-line-height);
+}

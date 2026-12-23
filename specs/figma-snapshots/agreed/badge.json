@@ -1,0 +1,121 @@
+{
+  "agreedAt": "2026-12-23T15:31:12.929Z",
+  "figma": {
+    "45:1503 name": "badge",
+    "45:1503 look": "ca43645c300da1ac",
+    "45:1503 matrix": "60 of 60 variants",
+    "45:1503 property \"dot\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "45:1503 property \"icon-right\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "45:1503 property \"text\"": {
+      "type": "TEXT",
+      "default": "Badge"
+    },
+    "45:1503 property \"icon-left\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "45:1503 property \"change-icon-left\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 1468
+    },
+    "45:1503 property \"change-icon-right\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 1468
+    },
+    "45:1503 property \"variant\"": {
+      "type": "VARIANT",
+      "options": [
+        "outline",
+        "soft",
+        "filled",
+        "ghost"
+      ],
+      "default": "outline"
+    },
+    "45:1503 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "m",
+        "s",
+        "xs"
+      ],
+      "default": "m"
+    },
+    "45:1503 property \"intent\"": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
+    }
+  },
+  "code": {
+    "prop \"variant\"": {
+      "type": "BadgeVariant",
+      "default": "outline",
+      "enum": [
+        "outline",
+        "soft",
+        "filled",
+        "ghost"
+      ]
+    },
+    "prop \"intent\"": {
+      "type": "BadgeIntent",
+      "default": "neutral",
+      "enum": [
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "prop \"size\"": {
+      "type": "BadgeSize",
+      "default": "m",
+      "enum": [
+        "m",
+        "s",
+        "xs"
+      ]
+    },
+    "prop \"dot\"": {
+      "type": "boolean",
+      "default": true,
+      "enum": null
+    },
+    "prop \"iconStart\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"iconEnd\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "c8a27d3c606c5ab3",
+    "styles": "f998423075bd0184"
+  }
+}

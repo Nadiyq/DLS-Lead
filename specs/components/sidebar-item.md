@@ -26,7 +26,7 @@ Use `SidebarItem` for individual navigation entries within a `Sidebar`. Five typ
 - Chevron (tree/collapsible types; a button when `onToggle` is set)
 - Icon slot or media slot (big-icon type)
 - Text (or text group with primary + secondary for big-icon)
-- Badge (BadgeNumber) or indicator (BadgeIndicator)
+- Badge (BadgeCounter) or indicator (BadgeNotification)
 - Action button (option type, ellipsis)
 
 ## Tokens Used
