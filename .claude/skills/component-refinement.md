@@ -125,7 +125,8 @@ Shows the component as it looks in a real product.
 | defaults | Figma and code start on the same option |
 | matrix | No variant combination is missing or duplicated |
 
-A component is refined when all five pass, or when each remaining difference is one the user decided on and is listed under `knownDeviations` in the manifest. 
+A component is refined when all five pass, or when each remaining difference is one the user decided on and is listed under `knownDeviations` in the manifest.
+
 After a sync, `npm run figma:accept -- <kebab>` records both sides as the last agreed version. From then on, `Changed since sync` shows whether Figma, code or both moved:
 
 - Figma: name, properties, matrix and look (colors, sizes, layout, text styles). Changes inside a nested component show up on that component, not on its parent. A new value for a variable that a component uses counts as a change of its look.
