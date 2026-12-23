@@ -65,6 +65,32 @@ function ownLayers(root) {
   return layers;
 }
 
+// Fingerprint of how a component looks, so a later run can tell that a color, size or
+// layout changed. Layer and variant names are left out: renaming is not a visual change.
+const LOOK_FIELDS = [
+  'type', 'visible', 'width', 'height', 'opacity', 'rotation', 'fills', 'strokes', 'strokeWeight', 'dashPattern',
+  'effects', 'topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius', 'layoutMode', 'layoutWrap',
+  'itemSpacing', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'primaryAxisAlignItems',
+  'counterAxisAlignItems', 'layoutSizingHorizontal', 'layoutSizingVertical', 'fontName', 'fontSize', 'lineHeight',
+  'textStyleId', 'textAlignHorizontal', 'boundVariables',
+];
+function fingerprint(text) {
+  let a = 0xdeadbeef;
+  let b = 0x41c6ce57;
+  for (let i = 0; i < text.length; i += 1) {
+    const code = text.charCodeAt(i);
+    a = Math.imul(a ^ code, 2654435761);
+    b = Math.imul(b ^ code, 1597334677);
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (b >>> 0).toString(16).padStart(8, '0') + (a >>> 0).toString(16).padStart(8, '0');
+}
+const lookOf = (node) => JSON.stringify(LOOK_FIELDS.map((field) => {
+  const value = field in node ? node[field] : null;
+  return typeof value === 'number' ? Math.round(value * 100) / 100 : typeof value === 'symbol' ? 'mixed' : value;
+}));
+
 function checkBindings(node, bag) {
   const bound = node.boundVariables || {};
   for (const field of ['fills', 'strokes']) {
@@ -94,11 +120,14 @@ async function inspect(owner) {
   const bag = makeBag();
   const referenced = new Set();
   const nested = {};
+  const looks = [];
 
   for (const variant of variants) {
+    let look = lookOf(variant);
     checkBindings(variant, bag);
     for (const layer of ownLayers(variant)) {
       const refs = layer.componentPropertyReferences || {};
+      look += lookOf(layer);
       Object.values(refs).forEach((key) => referenced.add(key));
       if (GENERIC_LAYER.test(layer.name) && !refs.characters) bag.add('genericLayerName', `${layer.type} "${layer.name}"`, layer.id);
       if (layer.visible === false && !refs.visible) bag.add('hiddenLayerWithoutProperty', layer.name, layer.id);
@@ -106,6 +135,7 @@ async function inspect(owner) {
       if (layer.type === 'INSTANCE') {
         const main = await layer.getMainComponentAsync();
         const source = main ? (isVariant(main) ? main.parent : main) : null;
+        look += main ? main.key : '';
         const sourceName = source ? source.name : 'missing main component';
         const entry = (nested[`${layer.name} > ${sourceName}`] = nested[`${layer.name} > ${sourceName}`] || {
           count: 0,
@@ -118,6 +148,7 @@ async function inspect(owner) {
       }
       checkBindings(layer, bag);
     }
+    looks.push(fingerprint(look));
   }
 
   const properties = [];
@@ -165,6 +196,7 @@ async function inspect(owner) {
       name: owner.name,
       nodeId: owner.id,
       key: owner.key,
+      look: fingerprint(looks.sort().join()),
       properties,
       matrix: {
         expected: axes.length ? combos.length : 1,

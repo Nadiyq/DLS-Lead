@@ -65,7 +65,8 @@
     "manifests:validate": "node scripts/build-manifest.mjs --all --ci",
     "usage": "node scripts/usage-tracker.mjs",
     "figma:components": "node scripts/figma-sync-audit.mjs --components",
-    "figma:sync-status": "node scripts/figma-sync-audit.mjs --sync-status"
+    "figma:sync-status": "node scripts/figma-sync-audit.mjs --sync-status",
+    "figma:accept": "node scripts/figma-sync-audit.mjs --accept"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",

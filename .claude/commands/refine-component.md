@@ -24,7 +24,7 @@ Use the official Figma MCP only.
 | Anything a user of the library sees or may have used: component, property or option names, defaults, added or removed properties and variants, exposed instances, dots, page layout | Propose it. Apply only what was approved. |
 | Deleting a variant, property, slot or component | Propose it on its own line and say what existing instances lose. |
 
-An approved proposal that applies to every component becomes a house rule. Record it in `component-refinement.md`, in the same pull request, so it is not asked again.
+An approved proposal that applies to every component becomes a house rule. Record it in `component-refinement.md`, in the same commit, so it is not asked again.
 
 ## 1. Inspect, without editing
 
@@ -32,7 +32,7 @@ An approved proposal that applies to every component becomes a house rule. Recor
 2. Take a screenshot of each top-level frame on the page.
 3. Match every component set to its React component through the `figma` block of the manifests. If a set has no manifest, say so. Do not guess.
 4. Run `/audit-component <Name>` for the code side.
-5. Save the snapshot to `specs/figma-snapshots/<kebab>.json` and run `npm run figma:sync-status -- <kebab>` to list where Figma and code already disagree.
+5. Save the snapshot to `specs/figma-snapshots/<kebab>.json` and run `npm run figma:sync-status -- <kebab>` to list where Figma and code already disagree. If the component was synced before, `Changed since sync` says which side moved. Bring that change to the other side instead of undoing it. If both moved on the same thing, ask.
 
 The inspector reports candidates, not verdicts. Look at each one before changing it: a hidden layer or an unbound value can be deliberate.
 
@@ -69,7 +69,7 @@ Follow "Playground" in the standard. Use the same content in the Figma playgroun
 
 ## 6. Sync code
 
-1. Update the TSX, CSS, stories and exports for the approved changes. A renamed prop or component breaks code that uses it: update every use in the repo and add the change to the pull request description.
+1. Update the TSX, CSS, stories and exports for the approved changes. A renamed prop or component breaks code that uses it: update every use in the repo and name the change in the commit message.
 2. Update the spec, `specs/figma-descriptions/<kebab>.md` and the manifest. Write the condensed description to Figma, in the format from `.claude/commands/rollout-component.md`.
 3. Run the inspector one last time and save the snapshot.
 4. Run the checks:
@@ -83,9 +83,12 @@ cd apps/storybook && npm run test-storybook
 ```
 
 5. Compare a screenshot of the story with the Figma playground, in light and dark.
+6. When everything passes, run `npm run figma:accept -- <kebab>` to record this state of Figma and code as the last agreed version. Do it last, because any later edit counts as a change.
 
-`figma:sync-status` must show no mismatch. If the user decides that Figma and code should differ, the check keeps showing it: record it under `knownDeviations` in the manifest and say so in the handover. Never edit a snapshot by hand to make the check pass.
+`figma:sync-status` must show no mismatch. If the user decides that Figma and code should differ, the check keeps showing it: record it under `knownDeviations` in the manifest, add `--allow-differences` to `figma:accept`, and say so in the handover. Never edit a snapshot by hand to make the check pass.
 
 ## 7. Hand over
 
-Open one pull request per component. Report what was cleaned up, what was applied, what was declined, the sync row, and anything left to do by hand in Figma. Then ask for the next link.
+Do not open a pull request. Commit one component at a time, take the latest `main`, run the checks from step 6 again if it brought changes, and push to `main`. Never force-push. Push only when every check passes, because nothing reviews the change after that. CI runs on `main`: if it fails, fix it before the next component.
+
+Report what was cleaned up, what was applied, what was declined, the sync row, and anything left to do by hand in Figma. Then ask for the next link.

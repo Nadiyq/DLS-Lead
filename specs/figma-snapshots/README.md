@@ -7,4 +7,7 @@ Written by `/refine-component` from the output of `scripts/figma/inspect-compone
 ```bash
 npm run figma:sync-status              # Table for all components that have a snapshot
 npm run figma:sync-status -- <kebab>   # One component, exits 1 on a mismatch
+npm run figma:accept -- <kebab>        # Record the current state of both sides as agreed
 ```
+
+`agreed/<kebab>.json` holds the last agreed version of Figma and code. The sync status compares today's state with it to show which side changed.

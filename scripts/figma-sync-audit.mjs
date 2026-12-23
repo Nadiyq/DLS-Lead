@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 
-import { readFile, readdir } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const TOKENS_PATH = new URL('../tokens/tokens.json', import.meta.url);
 const MANIFESTS_DIR = new URL('../specs/components/manifests', import.meta.url).pathname;
 const STORIES_DIR = new URL('../apps/storybook/src/stories', import.meta.url).pathname;
 const DESCRIPTIONS_DIR = new URL('../specs/figma-descriptions', import.meta.url).pathname;
 const SNAPSHOTS_DIR = new URL('../specs/figma-snapshots', import.meta.url).pathname;
+const AGREED_DIR = path.join(SNAPSHOTS_DIR, 'agreed');
 const REFERENCE_RE = /\{([^}]+)\}/g;
 
 function printUsage() {
@@ -23,6 +25,8 @@ Usage:
   node scripts/figma-sync-audit.mjs --component <kebab-name>   # Audit one component
   node scripts/figma-sync-audit.mjs --sync-status              # Compare every saved Figma snapshot with its manifest
   node scripts/figma-sync-audit.mjs --sync-status <kebab-name> # Same for one component, exit 1 on a mismatch
+  node scripts/figma-sync-audit.mjs --accept <kebab-name>      # Record the current Figma and code state as agreed
+  node scripts/figma-sync-audit.mjs --accept <kebab-name> --allow-differences  # Same, when the remaining mismatches were decided on
 
 Accepted token formats:
   color.intent.primary.base
@@ -488,6 +492,80 @@ function compareSnapshot(snapshot, manifest) {
   return result;
 }
 
+// The agreed version is the state of both sides at the last sync, as flat facts:
+// { "what it is": value }. Comparing today's facts with it shows which side moved.
+
+function figmaFacts(snapshot) {
+  const facts = {};
+  for (const set of snapshot.sets) {
+    facts[`${set.nodeId} name`] = set.name;
+    facts[`${set.nodeId} look`] = set.look ?? null;
+    facts[`${set.nodeId} matrix`] = `${set.matrix.actual} of ${set.matrix.expected} variants`;
+    for (const { name, ...rest } of set.properties) facts[`${set.nodeId} property "${name}"`] = rest;
+  }
+  return facts;
+}
+
+async function codeFacts(manifest) {
+  const facts = {};
+  for (const { name, type, default: initial, enum: options } of manifest.props ?? []) {
+    facts[`prop "${name}"`] = { type, default: initial ?? null, enum: options ?? null };
+  }
+  for (const [label, filename] of [['component code', `${manifest.name}.tsx`], ['styles', `${manifest.kebabName}.css`]]) {
+    const file = await findFileRecursive(STORIES_DIR, filename);
+    facts[label] = file ? createHash('sha256').update(await readFile(file)).digest('hex').slice(0, 16) : null;
+  }
+  return facts;
+}
+
+const isFingerprint = (label) => label === 'component code' || label === 'styles' || label.endsWith(' look');
+
+function changedFacts(before, now, setNames = new Map()) {
+  const changes = [];
+  for (const key of new Set([...Object.keys(before), ...Object.keys(now)])) {
+    const [was, is] = [JSON.stringify(before[key]), JSON.stringify(now[key])];
+    if (was === is) continue;
+    const label = key.replace(/^\d+:\d+/, (id) => setNames.get(id) ?? id);
+    if (was === undefined) changes.push(`${label} added`);
+    else if (is === undefined) changes.push(`${label} removed`);
+    else changes.push(isFingerprint(key) ? `${label} changed` : `${label} changed from ${was} to ${is}`);
+  }
+  return changes;
+}
+
+async function changesSinceSync(kebab, snapshot, manifest) {
+  const agreedPath = path.join(AGREED_DIR, `${kebab}.json`);
+  if (!await fileExists(agreedPath)) return null;
+  const agreed = JSON.parse(await readFile(agreedPath, 'utf8'));
+  const setNames = new Map(Object.entries(agreed.figma).filter(([key]) => key.endsWith(' name')).map(([key, name]) => [key.split(' ')[0], name]));
+  for (const set of snapshot.sets) setNames.set(set.nodeId, set.name);
+  return {
+    agreedAt: agreed.agreedAt,
+    figma: changedFacts(agreed.figma, figmaFacts(snapshot), setNames),
+    code: changedFacts(agreed.code, await codeFacts(manifest)),
+  };
+}
+
+function changedSide(changes) {
+  if (!changes) return 'never synced';
+  if (changes.figma.length > 0 && changes.code.length > 0) return 'both';
+  if (changes.figma.length > 0) return 'Figma';
+  return changes.code.length > 0 ? 'code' : 'nothing';
+}
+
+async function acceptSync(kebab, allowDifferences) {
+  const mismatched = await printSyncStatus(kebab);
+  if (mismatched > 0 && !allowDifferences) {
+    throw new Error('Not recorded: Figma and code still disagree. Fix the mismatches, or pass --allow-differences if they were decided on.');
+  }
+  const snapshot = JSON.parse(await readFile(path.join(SNAPSHOTS_DIR, `${kebab}.json`), 'utf8'));
+  const manifest = JSON.parse(await readFile(path.join(MANIFESTS_DIR, `${kebab}.json`), 'utf8'));
+  const agreed = { agreedAt: new Date().toISOString(), figma: figmaFacts(snapshot), code: await codeFacts(manifest) };
+  await mkdir(AGREED_DIR, { recursive: true });
+  await writeFile(path.join(AGREED_DIR, `${kebab}.json`), `${JSON.stringify(agreed, null, 2)}\n`);
+  console.log(`\nRecorded the agreed version of ${kebab}`);
+}
+
 async function printSyncStatus(targetKebab = null) {
   const kebabs = (await readdir(MANIFESTS_DIR)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
   if (targetKebab && !kebabs.includes(targetKebab)) throw new Error(`Manifest not found: ${targetKebab}.json`);
@@ -502,7 +580,7 @@ async function printSyncStatus(targetKebab = null) {
     }
     const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'));
     const manifest = JSON.parse(await readFile(path.join(MANIFESTS_DIR, `${kebab}.json`), 'utf8'));
-    rows.push({ kebab, capturedAt: snapshot.capturedAt, result: compareSnapshot(snapshot, manifest) });
+    rows.push({ kebab, capturedAt: snapshot.capturedAt, result: compareSnapshot(snapshot, manifest), changes: await changesSinceSync(kebab, snapshot, manifest) });
   }
 
   if (targetKebab && rows.length === 0) {
@@ -511,19 +589,24 @@ async function printSyncStatus(targetKebab = null) {
 
   let mismatched = 0;
   if (rows.length > 0) {
-    console.log(`| Component | ${SYNC_CHECKS.join(' | ')} | Figma snapshot |`);
-    console.log(`|---|${SYNC_CHECKS.map(() => '---|').join('')}---|`);
+    console.log(`| Component | ${SYNC_CHECKS.join(' | ')} | Changed since sync | Figma snapshot |`);
+    console.log(`|---|${SYNC_CHECKS.map(() => '---|').join('')}---|---|`);
   }
-  for (const { kebab, capturedAt, result } of rows) {
+  for (const { kebab, capturedAt, result, changes } of rows) {
     if (SYNC_CHECKS.some((check) => result[check].length > 0)) mismatched += 1;
     const cells = SYNC_CHECKS.map((check) => (result[check].length ? `✗ ${result[check].length}` : '✓'));
-    console.log(`| ${kebab} | ${cells.join(' | ')} | ${capturedAt.slice(0, 10)} |`);
+    console.log(`| ${kebab} | ${cells.join(' | ')} | ${changedSide(changes)} | ${capturedAt.slice(0, 10)} |`);
   }
-  for (const { kebab, result } of rows) {
-    const issues = SYNC_CHECKS.flatMap((check) => result[check].map((issue) => `  ${check}: ${issue}`));
+  for (const { kebab, result, changes } of rows) {
+    const issues = [
+      ...SYNC_CHECKS.flatMap((check) => result[check].map((issue) => `  ${check}: ${issue}`)),
+      ...(changes?.figma ?? []).map((change) => `  since last sync, in Figma: ${change}`),
+      ...(changes?.code ?? []).map((change) => `  since last sync, in code: ${change}`),
+    ];
     if (issues.length > 0) console.log(`\n${kebab}\n${issues.join('\n')}`);
   }
-  console.log(`\n${rows.length - mismatched} in sync, ${mismatched} with mismatches, ${unchecked} not checked yet`);
+  const moved = rows.filter(({ changes }) => ['Figma', 'code', 'both'].includes(changedSide(changes))).length;
+  console.log(`\n${rows.length - mismatched} without mismatches, ${mismatched} with mismatches, ${moved} changed since the last sync, ${unchecked} not checked yet`);
   return mismatched;
 }
 
@@ -642,6 +725,13 @@ async function main() {
     const name = args.slice(1).find((arg) => !arg.startsWith('--')) ?? null;
     const mismatched = await printSyncStatus(name);
     if (mismatched > 0 && (name || args.includes('--ci'))) process.exit(1);
+    return;
+  }
+
+  if (args[0] === '--accept') {
+    const name = args.slice(1).find((arg) => !arg.startsWith('--'));
+    if (!name) throw new Error('Missing component name after --accept');
+    await acceptSync(name, args.includes('--allow-differences'));
     return;
   }
 

@@ -18,6 +18,7 @@ node scripts/build-manifest.mjs --component <name>  # Validate single manifest
 /fix-component <name>                        # Fix violations using Figma as source of truth
 /refine-component <figma-url>                # Clean up, improve and sync one component in Figma and code
 npm run figma:sync-status                    # Compare saved Figma snapshots with the code manifests
+npm run figma:accept -- <name>               # Record Figma and code as the last agreed version
 ```
 
 `npm run test-storybook` renders every story in Chromium, runs its interaction tests, and fails on accessibility violations. CI runs it on every pull request. Generated outputs (`tokens.css`, `.scss`, `.ts`) are maintained alongside `tokens.json`.
