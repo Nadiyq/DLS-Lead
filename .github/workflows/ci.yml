@@ -57,3 +57,6 @@ jobs:
       - name: Run story interaction and accessibility tests
         run: npm run test-storybook
         working-directory: apps/storybook
+        env:
+          # Ahead of UTC, so tests catch dates that shift by a day.
+          TZ: Europe/Kyiv
