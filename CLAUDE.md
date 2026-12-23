@@ -16,6 +16,8 @@ node scripts/build-manifest.mjs --component <name>  # Validate single manifest
 /build-component <name>                      # Scaffold/update component from Figma
 /audit-component <name|--all>                # Detect DLS violations in existing components
 /fix-component <name>                        # Fix violations using Figma as source of truth
+/refine-component <figma-url>                # Clean up, improve and sync one component in Figma and code
+npm run figma:sync-status                    # Compare saved Figma snapshots with the code manifests
 ```
 
 `npm run test-storybook` renders every story in Chromium, runs its interaction tests, and fails on accessibility violations. CI runs it on every pull request. Generated outputs (`tokens.css`, `.scss`, `.ts`) are maintained alongside `tokens.json`.
@@ -99,6 +101,7 @@ Project-scoped config and setup examples live in `.mcp.json`, `.cursor/mcp.json`
 | Work with tokens (add, edit, lookup) | `.claude/skills/token-architecture.md` |
 | Theming, dark mode, brand overrides | `.claude/skills/theming.md` |
 | Typography decisions | `.claude/skills/typography.md` |
+| Refine a component in Figma and code | `.claude/skills/component-refinement.md` |
 | Figma sync or MCP operations | `.claude/skills/figma-sync.md` |
 | Extend system (new intent, shadow, scale) | `.claude/skills/extension-model.md` |
 
