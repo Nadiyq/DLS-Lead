@@ -173,11 +173,11 @@ export const semantic = {
       inverse:  color.neutral[950],
     },
     intent: {
-      primary: { base: color.primary[600], onBase: color.neutral[0], subtle: color.primary[900], strong: color.primary[500], text: color.primary[300], border: color.primary[600] },
+      primary: { base: color.primary[600], onBase: color.neutral[0], subtle: color.primary[900], strong: color.primary[600], text: color.primary[300], border: color.primary[600] },
       success: { base: color.success[500], onBase: color.neutral[950], subtle: color.success[900], strong: color.success[400], text: color.success[300], border: color.success[600] },
       warning: { base: color.warning[500], onBase: color.neutral[950], subtle: color.warning[900], strong: color.warning[400], text: color.warning[300], border: color.warning[600] },
       danger:  { base: color.danger[600], onBase: color.neutral[0], subtle: color.danger[900], strong: color.danger[500], text: color.danger[300], border: color.danger[600] },
-      info:    { base: color.info[600], onBase: color.neutral[0], subtle: color.info[900], strong: color.info[500], text: color.info[300], border: color.info[600] },
+      info:    { base: color.info[600], onBase: color.neutral[0], subtle: color.info[900], strong: color.info[600], text: color.info[300], border: color.info[600] },
       neutral: { base: color.neutral[50], onBase: color.neutral[950], subtle: color.neutral[800], strong: color.neutral[100], text: color.neutral[200], border: color.neutral[700] },
     },
     overlay: {

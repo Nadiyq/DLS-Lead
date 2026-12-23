@@ -416,6 +416,11 @@
       "area": "accessibility-type-enforcement",
       "description": "Icon-only accessible names are required by the component contract and Storybook examples, but TypeScript does not conditionally require aria-label or aria-labelledby when iconOnly=true.",
       "severity": "medium"
+    },
+    {
+      "area": "dark-on-base-text",
+      "description": "In the dark theme, text on filled success and warning buttons is success/950 and warning/950 in Figma and neutral/950 in code. Both pass 4.5:1.",
+      "severity": "low"
     }
   ],
   "_meta": {

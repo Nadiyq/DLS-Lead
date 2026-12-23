@@ -1,0 +1,186 @@
+{
+  "agreedAt": "2026-12-23T12:56:40.972Z",
+  "figma": {
+    "46:1829 name": "button",
+    "46:1829 look": "d69a6345c69148f9",
+    "46:1829 matrix": "360 of 360 variants",
+    "46:1829 property \"icon-right\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "46:1829 property \"icon-left\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "46:1829 property \"text\"": {
+      "type": "TEXT",
+      "default": "Button"
+    },
+    "46:1829 property \"change-icon-right\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 1468
+    },
+    "46:1829 property \"change-icon-left\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 1468
+    },
+    "46:1829 property \"variant\"": {
+      "type": "VARIANT",
+      "options": [
+        "filled",
+        "outline",
+        "soft",
+        "dotted",
+        "ghost",
+        "link"
+      ],
+      "default": "filled"
+    },
+    "46:1829 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "m",
+        "s"
+      ],
+      "default": "m"
+    },
+    "46:1829 property \"intent\"": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
+    },
+    "46:1829 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "default": "normal"
+    },
+    "6459:2813 name": "icon-button",
+    "6459:2813 look": "acfd15fab52e1b1a",
+    "6459:2813 matrix": "300 of 300 variants",
+    "6459:2813 property \"change-icon\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 1468
+    },
+    "6459:2813 property \"variant\"": {
+      "type": "VARIANT",
+      "options": [
+        "filled",
+        "outline",
+        "soft",
+        "dotted",
+        "ghost"
+      ],
+      "default": "filled"
+    },
+    "6459:2813 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "m",
+        "s"
+      ],
+      "default": "m"
+    },
+    "6459:2813 property \"intent\"": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
+    },
+    "6459:2813 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"variant\"": {
+      "type": "ButtonVariant",
+      "default": "filled",
+      "enum": [
+        "filled",
+        "outline",
+        "soft",
+        "dotted",
+        "ghost",
+        "link"
+      ]
+    },
+    "prop \"intent\"": {
+      "type": "ButtonIntent",
+      "default": "neutral",
+      "enum": [
+        "neutral",
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "prop \"size\"": {
+      "type": "ButtonSize",
+      "default": "m",
+      "enum": [
+        "m",
+        "s"
+      ]
+    },
+    "prop \"icon\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"iconEnd\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"iconOnly\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"disabled\"": {
+      "type": "boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "3af27e2fdbcac501",
+    "styles": "946265630e176aee"
+  }
+}

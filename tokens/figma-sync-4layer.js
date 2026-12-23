@@ -36,7 +36,7 @@ const SEMANTIC_VARS = [
   { name: 'intent/primary/base',    desc: 'Primary intent filled',       default: 'primary/700', dark: 'primary/600' },
   { name: 'intent/primary/on-base', desc: 'Foreground on primary base',  default: 'neutral/0',   dark: 'neutral/0' },
   { name: 'intent/primary/subtle',  desc: 'Primary subtle bg',           default: 'primary/50',  dark: 'primary/900' },
-  { name: 'intent/primary/strong',  desc: 'Primary strong',              default: 'primary/800', dark: 'primary/500' },
+  { name: 'intent/primary/strong',  desc: 'Primary strong',              default: 'primary/800', dark: 'primary/600' },
   { name: 'intent/primary/text',    desc: 'Primary text',                default: 'primary/900', dark: 'primary/300' },
   { name: 'intent/primary/border',  desc: 'Primary border',              default: 'primary/200', dark: 'primary/600' },
 
@@ -64,7 +64,7 @@ const SEMANTIC_VARS = [
   { name: 'intent/info/base',    desc: 'Info filled',               default: 'info/700', dark: 'info/600' },
   { name: 'intent/info/on-base', desc: 'Foreground on info base',   default: 'neutral/0', dark: 'neutral/0' },
   { name: 'intent/info/subtle',  desc: 'Info subtle',               default: 'info/50',  dark: 'info/900' },
-  { name: 'intent/info/strong',  desc: 'Info strong',               default: 'info/800', dark: 'info/500' },
+  { name: 'intent/info/strong',  desc: 'Info strong',               default: 'info/800', dark: 'info/600' },
   { name: 'intent/info/text',    desc: 'Info text',                 default: 'info/900', dark: 'info/300' },
   { name: 'intent/info/border',  desc: 'Info border',               default: 'info/200', dark: 'info/600' },
 
