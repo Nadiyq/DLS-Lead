@@ -18,8 +18,8 @@ components handle their own states.
 ## Purpose
 Groups related buttons into a unified segmented control.
 All children share the same variant, size, and visual
-treatment. Clips child button radii and adds dividers
-between them.
+treatment. Rounds only the outer corners and adds
+dividers between them.
 
 ## Use when
 - Segmented controls (view switcher, mode toggle).
@@ -37,15 +37,15 @@ between them.
 
 ## Figma → Code mapping
 
-### Figma component set: button-button (6464:794)
+### Figma component set: button-button-group (6464:794)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| type             | variant          | filled, outline, soft, ghost. Direct mapping. |
-| horizontal       | orientation      | Figma boolean. true→"horizontal", false→"vertical". |
-| size             | size             | Figma uppercase M/S. In code, lowercase m/s. |
-| item3            | (none)           | Figma boolean. In code, controlled by children count. |
-| item4            | (none)           | Figma boolean. In code, controlled by children count. |
-| item5            | (none)           | Figma boolean. In code, controlled by children count. |
+| variant          | variant          | filled, outline, soft, ghost. Direct mapping. |
+| horizontal?      | orientation      | Figma true/false. true→"horizontal", false→"vertical". |
+| size             | size             | m, s. Direct mapping. |
+| item-3           | (none)           | Figma boolean. In code, controlled by children count. |
+| item-4           | (none)           | Figma boolean. In code, controlled by children count. |
+| item-5           | (none)           | Figma boolean. In code, controlled by children count. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -54,20 +54,22 @@ between them.
 | className        | Layout composition only. |
 
 Notes:
-- Figma uses item3/item4/item5 booleans to toggle
+- Figma uses item-3/item-4/item-5 booleans to toggle
   visibility of 3rd through 5th buttons. In code, the
   number of buttons is controlled by the children prop.
   Figma always shows at least 2 buttons.
-- Figma uses a "horizontal" boolean. In code, orientation
+- Figma uses a "horizontal?" property. In code, orientation
   uses string values "horizontal" | "vertical".
 
 ## Anatomy
 1. Root wrapper — <div class="dls-button-group"
-   role="group">, inline-flex container with
-   overflow: hidden to clip child radii.
+   role="group">, inline-flex container. It does not
+   clip, so focus rings of the buttons stay visible.
 2. Child buttons — <Button> components rendered as
-   children. Radii reset to 0 by parent. Borders removed
-   by parent; group handles dividers.
+   children. Only the outer corners are round (ghost
+   buttons keep their own radius). Borders removed by
+   parent; group draws border and dividers on top, so
+   it adds no height.
 
 ### Variant anatomy
 - **Filled**: group gets neutral-base background. Dividers
@@ -102,7 +104,7 @@ L2 semantic / intent tokens:
 
 ## States
 
-### Figma representation (button-button)
+### Figma representation (button-button-group)
 No state property on the group itself. Child buttons
 have their own state property.
 
@@ -113,8 +115,8 @@ have their own state property.
 - data-orientation controls flex-direction.
 - data-size passed for context (child buttons read their
   own size prop).
-- Child .dls-button elements get border-radius: 0 and
-  border: none from parent CSS.
+- Child .dls-button elements get border: none, and
+  square inner corners except in ghost groups.
 - No transitions on the container — no reduced-motion
   guard needed.
 
@@ -139,9 +141,9 @@ have their own state property.
 - For button + input combinations, use ButtonInputGroup.
 
 ## Known deviations
-- Figma uses item3/item4/item5 booleans for button
+- Figma uses item-3/item-4/item-5 booleans for button
   count. In code, children determine count. Severity: low.
-- Figma uses a "horizontal" boolean. In code, orientation
+- Figma uses a "horizontal?" property. In code, orientation
   uses string values. Severity: low.
 
 ## Code example

@@ -27,6 +27,7 @@ Do not use it for unrelated actions or mixed variants; use standalone Buttons fo
 
 - Root container
 - Button children (adjacent, no gaps)
+- Border and dividers, drawn on top of the buttons: a group is as tall as its buttons, 32px (`m`) or 24px (`s`)
 
 ## Tokens Used
 
@@ -40,22 +41,27 @@ Do not use it for unrelated actions or mixed variants; use standalone Buttons fo
 - `orientation`
 - `size`
 - `children` — Button elements
+- `aria-label` and other `div` attributes
 
 ## States
 
 - default
-- hover / focus on individual buttons
+- hover / focus on individual buttons; the focus ring is not clipped by the group
 - supports icon-only buttons
 
 ## Code Example
 
 ```tsx
-<ButtonGroup variant="outline" size="m">
-  <Button>Left</Button>
-  <Button>Center</Button>
-  <Button>Right</Button>
+<ButtonGroup variant="outline" size="m" aria-label="View">
+  <Button aria-pressed="true">List</Button>
+  <Button variant="ghost" aria-pressed="false">Board</Button>
+  <Button variant="ghost" aria-pressed="false">Calendar</Button>
 </ButtonGroup>
 ```
+
+- `variant` and `size` are not passed down. Give the buttons the same `size` as the group.
+- In `outline`, `soft` and `ghost` groups the buttons are `variant="ghost"`. In a `filled` group they are `variant="filled"`.
+- To mark the option that is on in an `outline` group, make that button `filled` and set `aria-pressed`.
 
 ## Cross-References
 

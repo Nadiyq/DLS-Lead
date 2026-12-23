@@ -5,7 +5,7 @@ export type ButtonGroupVariant = 'filled' | 'outline' | 'soft' | 'ghost';
 export type ButtonGroupOrientation = 'horizontal' | 'vertical';
 export type ButtonGroupSize = 'm' | 's';
 
-export interface ButtonGroupProps {
+export interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: ButtonGroupVariant;
   orientation?: ButtonGroupOrientation;
   size?: ButtonGroupSize;

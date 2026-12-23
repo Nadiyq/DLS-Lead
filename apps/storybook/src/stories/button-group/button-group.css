@@ -3,15 +3,22 @@
    Variants:    filled | outline | soft | ghost
    Orientation: horizontal | vertical
    Sizes:       m | s
+
+   The group border and the dividers are drawn on top of the buttons, so the
+   group is exactly as tall as its buttons (32px / 24px, as in Figma). The group
+   does not clip its content, so the focus ring of a button stays visible.
    ========================================================================== */
 
 .dls-button-group {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
+  position: relative;
+  isolation: isolate;
   width: fit-content;
   border-radius: var(--dls-radius-component-button);
-  overflow: hidden;
+
+  --_divider: transparent;
 }
 
 /* ---------------------------------------------------------------------------
@@ -26,77 +33,79 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Reset child button radius (parent clips via overflow: hidden)
-   --------------------------------------------------------------------------- */
-
-.dls-button-group .dls-button {
-  border-radius: 0;
-}
-
-/* ---------------------------------------------------------------------------
-   Variant: Filled
-   Background covers the group; child buttons are transparent-bordered.
+   Variants
    --------------------------------------------------------------------------- */
 
 .dls-button-group[data-variant="filled"] {
   background: var(--dls-color-intent-neutral-base);
+  --_divider: color-mix(in srgb, var(--dls-color-intent-neutral-on-base) 20%, transparent);
 }
-
-/* Dividers between filled buttons */
-.dls-button-group[data-variant="filled"][data-orientation="horizontal"] > .dls-button + .dls-button {
-  border-left: 1px solid var(--dls-color-intent-neutral-on-base);
-  border-left-color: color-mix(in srgb, var(--dls-color-intent-neutral-on-base) 20%, transparent);
-}
-.dls-button-group[data-variant="filled"][data-orientation="vertical"] > .dls-button + .dls-button {
-  border-top: 1px solid var(--dls-color-intent-neutral-on-base);
-  border-top-color: color-mix(in srgb, var(--dls-color-intent-neutral-on-base) 20%, transparent);
-}
-
-/* ---------------------------------------------------------------------------
-   Variant: Outline
-   --------------------------------------------------------------------------- */
-
 .dls-button-group[data-variant="outline"] {
-  border: 1px solid var(--dls-color-intent-neutral-base);
+  --_divider: var(--dls-color-intent-neutral-base);
 }
-
-/* Dividers between outline buttons */
-.dls-button-group[data-variant="outline"][data-orientation="horizontal"] > .dls-button + .dls-button {
-  border-left: 1px solid var(--dls-color-intent-neutral-base);
-}
-.dls-button-group[data-variant="outline"][data-orientation="vertical"] > .dls-button + .dls-button {
-  border-top: 1px solid var(--dls-color-intent-neutral-base);
-}
-
-/* ---------------------------------------------------------------------------
-   Variant: Soft
-   --------------------------------------------------------------------------- */
-
 .dls-button-group[data-variant="soft"] {
   background: var(--dls-color-intent-neutral-subtle);
-  border: 1px solid var(--dls-color-border-base);
+  --_divider: var(--dls-color-border-base);
 }
-
-/* Dividers between soft buttons */
-.dls-button-group[data-variant="soft"][data-orientation="horizontal"] > .dls-button + .dls-button {
-  border-left: 1px solid var(--dls-color-border-base);
-}
-.dls-button-group[data-variant="soft"][data-orientation="vertical"] > .dls-button + .dls-button {
-  border-top: 1px solid var(--dls-color-border-base);
-}
-
-/* ---------------------------------------------------------------------------
-   Variant: Ghost (no container, no dividers — buttons stand alone)
-   --------------------------------------------------------------------------- */
-
 .dls-button-group[data-variant="ghost"] {
   background: transparent;
 }
 
+/* Group border (outline and soft) */
+.dls-button-group[data-variant="outline"]::after,
+.dls-button-group[data-variant="soft"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--_divider);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 /* ---------------------------------------------------------------------------
-   Child button overrides — remove individual borders since group handles them
+   Child buttons — the group draws borders and dividers, and only the outer
+   corners are round. Ghost buttons stand alone and keep their own radius.
    --------------------------------------------------------------------------- */
 
-.dls-button-group .dls-button {
+.dls-button-group > .dls-button {
   border: none;
+}
+.dls-button-group > .dls-button:focus-visible {
+  z-index: 1;
+}
+
+.dls-button-group:not([data-variant="ghost"]) > .dls-button {
+  border-radius: 0;
+}
+.dls-button-group:not([data-variant="ghost"])[data-orientation="horizontal"] > .dls-button:first-child {
+  border-top-left-radius: var(--dls-radius-component-button);
+  border-bottom-left-radius: var(--dls-radius-component-button);
+}
+.dls-button-group:not([data-variant="ghost"])[data-orientation="horizontal"] > .dls-button:last-child {
+  border-top-right-radius: var(--dls-radius-component-button);
+  border-bottom-right-radius: var(--dls-radius-component-button);
+}
+.dls-button-group:not([data-variant="ghost"])[data-orientation="vertical"] > .dls-button:first-child {
+  border-top-left-radius: var(--dls-radius-component-button);
+  border-top-right-radius: var(--dls-radius-component-button);
+}
+.dls-button-group:not([data-variant="ghost"])[data-orientation="vertical"] > .dls-button:last-child {
+  border-bottom-left-radius: var(--dls-radius-component-button);
+  border-bottom-right-radius: var(--dls-radius-component-button);
+}
+
+/* Dividers */
+.dls-button-group > .dls-button + .dls-button::before {
+  content: '';
+  position: absolute;
+  background: var(--_divider);
+  pointer-events: none;
+}
+.dls-button-group[data-orientation="horizontal"] > .dls-button + .dls-button::before {
+  inset: 0 auto 0 0;
+  width: 1px;
+}
+.dls-button-group[data-orientation="vertical"] > .dls-button + .dls-button::before {
+  inset: 0 0 auto 0;
+  height: 1px;
 }

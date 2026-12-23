@@ -88,40 +88,36 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6464-794",
     "propertyMapping": [
       {
-        "figmaProperty": "type",
+        "figmaProperty": "variant",
         "reactProp": "variant",
-        "note": "Direct mapping. Figma 'type' = code 'variant'."
+        "note": "Direct mapping."
       },
       {
-        "figmaProperty": "horizontal",
+        "figmaProperty": "horizontal?",
         "reactProp": "orientation",
         "valueMapping": {
           "true": "horizontal",
           "false": "vertical"
         },
-        "note": "Figma boolean. In code, orientation prop with 'horizontal' | 'vertical' values."
+        "note": "Figma true/false. In code, orientation prop with 'horizontal' | 'vertical' values."
       },
       {
         "figmaProperty": "size",
         "reactProp": "size",
-        "valueMapping": {
-          "M": "m",
-          "S": "s"
-        },
-        "note": "Figma uppercase. In code, lowercase."
+        "note": "Direct mapping."
       },
       {
-        "figmaProperty": "item3",
+        "figmaProperty": "item-3",
         "reactProp": null,
         "note": "Figma boolean to show/hide 3rd button. In code, controlled by children count."
       },
       {
-        "figmaProperty": "item4",
+        "figmaProperty": "item-4",
         "reactProp": null,
         "note": "Figma boolean to show/hide 4th button. In code, controlled by children count."
       },
       {
-        "figmaProperty": "item5",
+        "figmaProperty": "item-5",
         "reactProp": null,
         "note": "Figma boolean to show/hide 5th button. In code, controlled by children count."
       }
@@ -147,18 +143,18 @@
   "knownDeviations": [
     {
       "area": "figma-item-toggles",
-      "description": "Figma uses item3/item4/item5 booleans to control visible button count. In code, the number of buttons is determined by children. Always starts with 2 buttons visible in Figma.",
+      "description": "Figma uses item-3/item-4/item-5 booleans to control visible button count. In code, the number of buttons is determined by children. Always starts with 2 buttons visible in Figma.",
       "severity": "low"
     },
     {
       "area": "figma-orientation",
-      "description": "Figma uses a 'horizontal' boolean (true/false). In code, orientation prop uses string values 'horizontal' | 'vertical'.",
+      "description": "Figma uses a 'horizontal?' property (true/false). In code, orientation prop uses string values 'horizontal' | 'vertical'.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:23.519Z",
+    "generatedAt": "2026-12-23T13:25:18.834Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "dccfc28f9f117aa6"
+    "sourceHash": "b4d163ce457b3123"
   }
 }
