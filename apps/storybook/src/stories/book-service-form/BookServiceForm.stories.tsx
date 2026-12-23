@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, userEvent } from 'storybook/test';
 import { BookServiceForm } from './BookServiceForm';
 
 const meta = {
@@ -71,5 +72,29 @@ export const CustomLabels: Story = {
     cancelLabel: 'Go back',
     submitLabel: 'Reserve',
     checkboxLabel: 'I accept the cancellation policy.',
+  },
+};
+
+/* ---------------------------------------------------------------------------
+   Submitted date — the picked calendar day, whatever the time zone.
+   This can only fail in a time zone ahead of UTC, so CI sets TZ.
+   --------------------------------------------------------------------------- */
+
+export const SubmitsPickedDate: Story = {
+  args: { onSubmit: fn() },
+  play: async ({ args, canvas }) => {
+    const now = new Date();
+    const month = now.toLocaleDateString('en-US', { month: 'long' });
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Date' }));
+    await userEvent.click(
+      canvas.getByRole('button', { name: new RegExp(`${month} 15, ${now.getFullYear()}`) }),
+    );
+    await userEvent.click(canvas.getByRole('button', { name: 'Book now' }));
+
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    await expect(args.onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ date: `${now.getFullYear()}-${mm}-15` }),
+    );
   },
 };

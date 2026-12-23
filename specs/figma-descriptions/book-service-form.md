@@ -122,7 +122,6 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 
 ## Known deviations
 
-- **data** (high): onSubmit formats the chosen day with toISOString(), which converts local midnight to UTC. In time zones ahead of UTC, such as Kyiv, the submitted date is one day early.
 - **semantics** (medium): The fields are not wrapped in a <form>, so Enter does not submit and native validation does not run.
 - **composition** (medium): The service field is a hand-built select that opens List and ListItem, not the DLS Dropdown.
 - **keyboard** (medium): The service list has no arrow-key navigation. Options are reached with Tab.

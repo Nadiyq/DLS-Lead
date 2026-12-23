@@ -96,6 +96,7 @@ Do not use it for:
 Notes:
 
 - `serviceOptions` defaults to Consultation, Haircut, Massage, Facial and Manicure.
+- `onSubmit` passes `date` as `YYYY-MM-DD`, the day picked in the user's own time zone, or an empty string.
 
 ## States
 
@@ -115,7 +116,6 @@ The card is a static surface. The service select has its own hover, focus and op
 
 ## Known Deviations
 
-- **data** (high): onSubmit formats the chosen day with toISOString(), which converts local midnight to UTC. In time zones ahead of UTC, such as Kyiv, the submitted date is one day early.
 - **semantics** (medium): The fields are not wrapped in a <form>, so Enter does not submit and native validation does not run.
 - **composition** (medium): The service field is a hand-built select that opens List and ListItem, not the DLS Dropdown.
 - **keyboard** (medium): The service list has no arrow-key navigation. Options are reached with Tab.

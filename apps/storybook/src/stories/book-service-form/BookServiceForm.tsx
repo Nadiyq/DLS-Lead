@@ -16,6 +16,7 @@ export interface BookServiceFormData {
   name: string;
   email: string;
   service: string;
+  /** Picked calendar day as YYYY-MM-DD, or an empty string */
   date: string;
   agreed: boolean;
 }
@@ -56,6 +57,17 @@ export interface BookServiceFormProps {
   /** Called on submit */
   onSubmit?: (data: BookServiceFormData) => void;
   className?: string;
+}
+
+/* ---------------------------------------------------------------------------
+   Helpers
+   --------------------------------------------------------------------------- */
+
+/** Uses the local day: toISOString() would shift it to UTC. */
+function toDateString(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
 }
 
 /* ---------------------------------------------------------------------------
@@ -114,7 +126,7 @@ export const BookServiceForm = React.forwardRef<HTMLDivElement, BookServiceFormP
     }, [serviceOpen]);
 
     const handleSubmit = () => {
-      const date = selectedDate ? selectedDate.toISOString().slice(0, 10) : '';
+      const date = selectedDate ? toDateString(selectedDate) : '';
       onSubmit?.({ name, email, service, date, agreed });
     };
 

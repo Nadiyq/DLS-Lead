@@ -247,11 +247,6 @@
   ],
   "knownDeviations": [
     {
-      "area": "data",
-      "description": "onSubmit formats the chosen day with toISOString(), which converts local midnight to UTC. In time zones ahead of UTC, such as Kyiv, the submitted date is one day early.",
-      "severity": "high"
-    },
-    {
       "area": "semantics",
       "description": "The fields are not wrapped in a <form>, so Enter does not submit and native validation does not run.",
       "severity": "medium"
@@ -273,8 +268,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:36:26.000Z",
+    "generatedAt": "2026-12-23T08:26:44.000Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "6fbaa0fd45eb932c"
+    "sourceHash": "88fc6bdae67f9b90"
   }
 }

@@ -43,6 +43,8 @@ migrate consuming code.
 
 ### Fixed
 
+- `BookServiceForm` submits the day the user picked. In time zones ahead of UTC
+  it submitted the day before.
 - Form template cards use `--dls-shadow-surface-md`. They referenced
   `--dls-shadow-dropdown`, which does not exist, so no shadow rendered.
 - `SignupForm`, `BookServiceForm`, and `UploadFileForm` honor
