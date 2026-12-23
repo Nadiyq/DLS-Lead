@@ -7,6 +7,7 @@ const TOKENS_PATH = new URL('../tokens/tokens.json', import.meta.url);
 const MANIFESTS_DIR = new URL('../specs/components/manifests', import.meta.url).pathname;
 const STORIES_DIR = new URL('../apps/storybook/src/stories', import.meta.url).pathname;
 const DESCRIPTIONS_DIR = new URL('../specs/figma-descriptions', import.meta.url).pathname;
+const SNAPSHOTS_DIR = new URL('../specs/figma-snapshots', import.meta.url).pathname;
 const REFERENCE_RE = /\{([^}]+)\}/g;
 
 function printUsage() {
@@ -20,6 +21,8 @@ Usage:
   node scripts/figma-sync-audit.mjs --components              # Audit all component manifests
   node scripts/figma-sync-audit.mjs --components --ci          # Exit 1 on errors
   node scripts/figma-sync-audit.mjs --component <kebab-name>   # Audit one component
+  node scripts/figma-sync-audit.mjs --sync-status              # Compare every saved Figma snapshot with its manifest
+  node scripts/figma-sync-audit.mjs --sync-status <kebab-name> # Same for one component, exit 1 on a mismatch
 
 Accepted token formats:
   color.intent.primary.base
@@ -391,6 +394,139 @@ async function auditAllComponents(targetKebab = null) {
   return totalErrors;
 }
 
+// ---------------------------------------------------------------------------
+// Sync status: Figma snapshot vs. code manifest
+// ---------------------------------------------------------------------------
+
+const SYNC_CHECKS = ['name', 'properties', 'options', 'defaults', 'matrix'];
+
+// "(disabled)" and "component set" rows describe the mapping, not a Figma property.
+const isDescriptiveRow = (name) => name.startsWith('(') || name === 'component set';
+
+function toCodeValue(mapping, figmaValue) {
+  const mapped = mapping.valueMapping?.[figmaValue];
+  return mapped === undefined ? String(figmaValue) : mapped;
+}
+
+function compareSet(set, mappings, manifest) {
+  const issues = { name: [], properties: [], options: [], defaults: [], matrix: [] };
+  const props = new Map((manifest.props ?? []).map((prop) => [prop.name, prop]));
+  const figmaNames = new Set(set.properties.map((property) => property.name));
+
+  for (const property of set.properties) {
+    const mapping = mappings.find((row) => row.figmaProperty === property.name);
+    if (!mapping) {
+      issues.properties.push(`Figma property "${property.name}" is not in the manifest mapping`);
+      continue;
+    }
+    const prop = mapping.reactProp ? props.get(mapping.reactProp) : null;
+    if (property.type !== 'VARIANT' || !prop) continue;
+
+    if (prop.enum) {
+      for (const option of property.options) {
+        const value = toCodeValue(mapping, option);
+        if (!prop.enum.includes(value)) {
+          issues.options.push(`"${property.name}=${option}" maps to "${value}", which ${prop.name} does not accept`);
+        }
+      }
+      const reachable = new Set(property.options.map((option) => toCodeValue(mapping, option)));
+      for (const value of prop.enum) {
+        if (!reachable.has(value)) issues.options.push(`${prop.name}="${value}" has no option in Figma "${property.name}"`);
+      }
+    }
+
+    if (prop.default !== undefined && prop.default !== null) {
+      const figmaDefault = toCodeValue(mapping, property.default);
+      if (figmaDefault !== String(prop.default)) {
+        issues.defaults.push(`"${property.name}" starts on "${figmaDefault}" in Figma and "${prop.default}" in code`);
+      }
+    }
+  }
+
+  for (const mapping of mappings) {
+    if (!isDescriptiveRow(mapping.figmaProperty) && !figmaNames.has(mapping.figmaProperty)) {
+      issues.properties.push(`Manifest maps "${mapping.figmaProperty}", which does not exist in Figma`);
+    }
+  }
+
+  const { expected, actual, missingCount, duplicates } = set.matrix;
+  if (missingCount > 0) issues.matrix.push(`${missingCount} of ${expected} variant combinations are missing`);
+  if (duplicates.length > 0) issues.matrix.push(`Duplicate variants: ${duplicates.join('; ')}`);
+  if (missingCount === 0 && duplicates.length === 0 && actual !== expected) {
+    issues.matrix.push(`Expected ${expected} variants, found ${actual}`);
+  }
+  return issues;
+}
+
+function compareSnapshot(snapshot, manifest) {
+  const figma = manifest.figma ?? {};
+  const described = figma.componentSets?.length
+    ? figma.componentSets
+    : [{ name: manifest.kebabName, nodeId: figma.nodeId, propertyMapping: figma.propertyMapping ?? [] }];
+  const sameId = (a, b) => String(a ?? '').replace('-', ':') === String(b ?? '').replace('-', ':');
+  const result = Object.fromEntries(SYNC_CHECKS.map((check) => [check, []]));
+
+  for (const entry of described) {
+    const set = snapshot.sets.find((candidate) => sameId(candidate.nodeId, entry.nodeId));
+    if (!set) {
+      result.name.push(`"${entry.name}" (${entry.nodeId}) is in the manifest but not in the snapshot`);
+      continue;
+    }
+    // A leading dot only hides the component from the published library.
+    if (set.name.replace(/^\./, '') !== entry.name) {
+      result.name.push(`Figma calls it "${set.name}", the manifest calls it "${entry.name}"`);
+    }
+    const issues = compareSet(set, entry.propertyMapping ?? [], manifest);
+    for (const check of SYNC_CHECKS) result[check].push(...issues[check].map((issue) => `${set.name}: ${issue}`));
+  }
+
+  for (const set of snapshot.sets) {
+    if (!described.some((entry) => sameId(entry.nodeId, set.nodeId))) {
+      result.name.push(`"${set.name}" (${set.nodeId}) is in Figma but not in the manifest`);
+    }
+  }
+  return result;
+}
+
+async function printSyncStatus(targetKebab = null) {
+  const kebabs = (await readdir(MANIFESTS_DIR)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
+  if (targetKebab && !kebabs.includes(targetKebab)) throw new Error(`Manifest not found: ${targetKebab}.json`);
+
+  const rows = [];
+  let unchecked = 0;
+  for (const kebab of targetKebab ? [targetKebab] : kebabs) {
+    const snapshotPath = path.join(SNAPSHOTS_DIR, `${kebab}.json`);
+    if (!await fileExists(snapshotPath)) {
+      unchecked += 1;
+      continue;
+    }
+    const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'));
+    const manifest = JSON.parse(await readFile(path.join(MANIFESTS_DIR, `${kebab}.json`), 'utf8'));
+    rows.push({ kebab, capturedAt: snapshot.capturedAt, result: compareSnapshot(snapshot, manifest) });
+  }
+
+  if (targetKebab && rows.length === 0) {
+    throw new Error(`No Figma snapshot for ${targetKebab}. Run /refine-component, or save one to specs/figma-snapshots/${targetKebab}.json`);
+  }
+
+  let mismatched = 0;
+  if (rows.length > 0) {
+    console.log(`| Component | ${SYNC_CHECKS.join(' | ')} | Figma snapshot |`);
+    console.log(`|---|${SYNC_CHECKS.map(() => '---|').join('')}---|`);
+  }
+  for (const { kebab, capturedAt, result } of rows) {
+    if (SYNC_CHECKS.some((check) => result[check].length > 0)) mismatched += 1;
+    const cells = SYNC_CHECKS.map((check) => (result[check].length ? `✗ ${result[check].length}` : '✓'));
+    console.log(`| ${kebab} | ${cells.join(' | ')} | ${capturedAt.slice(0, 10)} |`);
+  }
+  for (const { kebab, result } of rows) {
+    const issues = SYNC_CHECKS.flatMap((check) => result[check].map((issue) => `  ${check}: ${issue}`));
+    if (issues.length > 0) console.log(`\n${kebab}\n${issues.join('\n')}`);
+  }
+  console.log(`\n${rows.length - mismatched} in sync, ${mismatched} with mismatches, ${unchecked} not checked yet`);
+  return mismatched;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
@@ -499,6 +635,13 @@ async function main() {
     const ci = args.includes('--ci');
     const errors = await auditAllComponents();
     if (ci && errors > 0) process.exit(1);
+    return;
+  }
+
+  if (args[0] === '--sync-status') {
+    const name = args.slice(1).find((arg) => !arg.startsWith('--')) ?? null;
+    const mismatched = await printSyncStatus(name);
+    if (mismatched > 0 && (name || args.includes('--ci'))) process.exit(1);
     return;
   }
 
