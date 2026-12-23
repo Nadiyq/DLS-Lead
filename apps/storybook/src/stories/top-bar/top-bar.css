@@ -175,3 +175,9 @@
 .dls-top-bar__search-input::placeholder {
   color: var(--dls-color-component-input-fg-placeholder);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .dls-top-bar__nav-item {
+    transition: none;
+  }
+}

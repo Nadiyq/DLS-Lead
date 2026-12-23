@@ -117,7 +117,7 @@
     "maxDepth": 1
   },
   "accessibility": {
-    "semanticElement": "span",
+    "semanticElement": "span; span[role=img] when aria-label is set",
     "requiredAria": [],
     "keyboard": {},
     "respectsReducedMotion": true,
@@ -202,8 +202,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-05-28T07:27:30Z",
+    "generatedAt": "2026-12-23T08:27:23.349Z",
     "generator": "codex-manual@1.0.0",
-    "sourceHash": "9698962ce58870a8"
+    "sourceHash": "e380a8db6efab84c"
   }
 }

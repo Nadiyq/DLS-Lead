@@ -14,6 +14,13 @@
       "description": "ListItem content"
     },
     {
+      "name": "role",
+      "type": "string",
+      "required": false,
+      "default": "group",
+      "description": "ARIA role of the container. Pass listbox only when every row is a role=option."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -75,8 +82,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-02T22:00:00Z",
+    "generatedAt": "2026-12-23T08:27:24.667Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "d318151fab5dd6a4"
+    "sourceHash": "b8b8024c0ba701dc"
   }
 }

@@ -39,6 +39,7 @@ Pagination:
 - `currentPage`, `totalPages`
 - `totalItems`, `pageSize`, `pageSizeOptions`
 - `onPageChange`, `onPageSizeChange`
+- `aria-label` — landmark name (default: `Pagination`); set a unique one when a page has several
 
 PageButton:
 - `type` — `number | more | previous | next`

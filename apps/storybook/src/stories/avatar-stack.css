@@ -204,3 +204,9 @@
 .dls-avatar-stack[data-size="24"] .dls-avatar-stack__counter { --_size: 24px; width: 24px; height: 24px; }
 .dls-avatar-stack[data-size="20"] .dls-avatar-stack__counter { --_size: 20px; width: 20px; height: 20px; }
 .dls-avatar-stack[data-size="18"] .dls-avatar-stack__counter { --_size: 18px; width: 18px; height: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dls-avatar-stack__counter {
+    transition: none;
+  }
+}

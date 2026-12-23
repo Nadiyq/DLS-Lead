@@ -51,7 +51,28 @@
     "--dls-spacing-2",
     "--dls-spacing-4",
     "--dls-spacing-6",
-    "--dls-spacing-16"
+    "--dls-spacing-16",
+    "--dls-color-component-legend-item-swatch-blue-100",
+    "--dls-color-component-legend-item-swatch-blue-300",
+    "--dls-color-component-legend-item-swatch-blue-500",
+    "--dls-color-component-legend-item-swatch-blue-700",
+    "--dls-color-component-legend-item-swatch-cinnamon-100",
+    "--dls-color-component-legend-item-swatch-cinnamon-300",
+    "--dls-color-component-legend-item-swatch-cinnamon-500",
+    "--dls-color-component-legend-item-swatch-cinnamon-700",
+    "--dls-color-component-legend-item-swatch-pink-100",
+    "--dls-color-component-legend-item-swatch-pink-300",
+    "--dls-color-component-legend-item-swatch-pink-500",
+    "--dls-color-component-legend-item-swatch-pink-700",
+    "--dls-color-component-legend-item-swatch-teal-100",
+    "--dls-color-component-legend-item-swatch-teal-300",
+    "--dls-color-component-legend-item-swatch-teal-500",
+    "--dls-color-component-legend-item-swatch-teal-700",
+    "--dls-color-component-legend-item-swatch-yellow-100",
+    "--dls-color-component-legend-item-swatch-yellow-300",
+    "--dls-color-component-legend-item-swatch-yellow-500",
+    "--dls-color-component-legend-item-swatch-yellow-700",
+    "--dls-font-family"
   ],
   "states": {
     "implementation": "none",
@@ -110,8 +131,8 @@
   "relations": ["LegendItem", "LegendGroup"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-06-04T15:15:00.000Z",
+    "generatedAt": "2026-12-22T18:39:06.369Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "4f44a880eac0f237"
+    "sourceHash": "66b033eafc30b09c"
   }
 }

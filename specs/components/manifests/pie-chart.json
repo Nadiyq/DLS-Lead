@@ -3,7 +3,7 @@
   "kebabName": "pie-chart",
   "category": "data display / chart",
   "description": "Composed pie chart with fixed DLS pie geometry, optional value labels, optional segment borders, and side or bottom legend placement.",
-  "variants": ["legend-side", "legend-bottom"],
+  "variants": [],
   "intents": [],
   "sizes": [],
   "props": [
@@ -77,26 +77,45 @@
     "--dls-spacing-2",
     "--dls-spacing-4",
     "--dls-spacing-6",
-    "--dls-spacing-16"
+    "--dls-spacing-16",
+    "--dls-color-border-focus"
   ],
   "states": {
-    "implementation": "data attributes",
-    "rationale": "Passive data-display composition. The only state-like attributes control label visibility and side vs bottom legend placement.",
+    "implementation": "none",
+    "rationale": "Segments are interactive: hover, focus, or click offsets the segment and shows a TooltipGroup. No color state is applied. Attributes on the root control label visibility and legend placement.",
     "available": [
       "[data-legend-bottom]",
-      "[data-labels]"
-    ]
+      "[data-labels]",
+      "[data-active]",
+      ":hover:not(:disabled)",
+      ":focus-visible"
+    ],
+    "tokens": []
   },
   "composition": {
-    "allowedChildren": ["Pie", "PieChartLabels", "LegendGroup"],
-    "forbiddenChildren": ["Button", "ListItem"]
+    "allowedChildren": [
+      "Pie",
+      "PieChartLabels",
+      "LegendGroup",
+      "TooltipGroup"
+    ],
+    "forbiddenChildren": [
+      "Button",
+      "ListItem"
+    ]
   },
   "accessibility": {
     "semanticElement": "div[role=group]",
-    "requiredAria": ["aria-label"],
-    "keyboard": {},
+    "requiredAria": [
+      "aria-label"
+    ],
+    "keyboard": {
+      "Tab": "Move focus through the segments; the focused segment shows its tooltip",
+      "Enter": "Show the tooltip for the focused segment",
+      "Space": "Show the tooltip for the focused segment"
+    },
     "respectsReducedMotion": true,
-    "focusManagement": "not focusable"
+    "focusManagement": "Natural tab order. Each segment has role=\"button\" and tabIndex=0, an aria-label with its value, and aria-describedby pointing at the tooltip while active."
   },
   "figma": {
     "nodeId": "6644-18688",
@@ -110,8 +129,8 @@
         "figmaProperty": "legend bottom?",
         "reactProp": "legendBottom",
         "valueMapping": {
-          "false": false,
-          "true": true
+          "false": "false",
+          "true": "true"
         }
       },
       {
@@ -136,7 +155,12 @@
     "Standalone legends - use LegendGroup",
     "Chart tooltips - use TooltipGroup"
   ],
-  "relations": ["Pie", "PieChartLabels", "LegendGroup", "TooltipGroup"],
+  "relations": [
+    "Pie",
+    "PieChartLabels",
+    "LegendGroup",
+    "TooltipGroup"
+  ],
   "knownDeviations": [
     {
       "area": "figma-asset",

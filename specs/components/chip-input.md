@@ -45,6 +45,7 @@ Use `ChipInput` for multi-value entry — selecting from a list or typing free-t
 - `label`, `hint`, `error`
 - `placeholder`
 - `disabled`
+- `aria-label` — required when there is no visible `label`
 
 ## States
 

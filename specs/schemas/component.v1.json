@@ -117,6 +117,11 @@
           "description": "Component names that must NOT appear as children.",
           "items": { "type": "string" }
         },
+        "allowedParents": {
+          "type": "array",
+          "description": "Component names or container kinds this component is meant to sit inside.",
+          "items": { "type": "string" }
+        },
         "forbiddenParents": {
           "type": "array",
           "description": "Component names that must NOT wrap this component.",
@@ -240,7 +245,7 @@
         "sourceHash": {
           "type": "string",
           "pattern": "^[0-9a-f]{16}$",
-          "description": "First 16 hex chars of SHA-256 over (TSX + stories + CSS + spec + tokens.json)."
+          "description": "First 16 hex chars of SHA-256 over (TSX + stories + CSS). Written by `build-manifest.mjs --stamp` after the manifest has been reviewed against those files."
         }
       }
     }

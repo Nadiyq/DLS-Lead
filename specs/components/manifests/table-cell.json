@@ -134,7 +134,7 @@
     "tokens": []
   },
   "composition": {
-    "allowedChildren": ["Badge", "Button", "Avatar", "AvatarStack", "Checkbox", "Chip", "ChipRegular", "IconShape", "Kbd"],
+    "allowedChildren": ["Badge", "Button", "Avatar", "AvatarStack", "Checkbox", "Chip", "ChipRegular", "IconShape", "Kbd", "SummaryItem"],
     "forbiddenChildren": ["TableCell", "Table", "Dialog", "AlertDialog"],
     "forbiddenParents": ["Button", "ListItem"],
     "maxDepth": 1
@@ -302,8 +302,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-03T07:43:57.516Z",
+    "generatedAt": "2026-12-23T08:27:25.600Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "445509ae342c2917"
+    "sourceHash": "6ad7f2d1e0aea653"
   }
 }

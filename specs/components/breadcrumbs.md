@@ -34,6 +34,7 @@ Use `Breadcrumbs` for hierarchical page navigation. The last item is typically `
 
 - `items` — array of `BreadcrumbItem` (type, label, href, onClick)
 - `separator` — custom separator element (default: ChevronRight)
+- `aria-label` — landmark name (default: `Breadcrumb`); set a unique one when a page has several
 
 Item types:
 - `regular` — clickable link

@@ -74,6 +74,18 @@
       "description": "Accessible label when no visible label is rendered"
     },
     {
+      "name": "aria-labelledby",
+      "type": "string",
+      "required": false,
+      "description": "Id of the element that labels the control"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "Id of the element that describes the control"
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -134,7 +146,7 @@
   },
   "accessibility": {
     "semanticElement": "input[type=\"checkbox\"]",
-    "requiredAria": ["aria-label (when no visible label)"],
+    "requiredAria": ["aria-label or aria-labelledby (when no visible label)"],
     "keyboard": {
       "Space": "Toggles the checkbox on/off",
       "Tab": "Moves focus to the next focusable element"
@@ -193,8 +205,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-05-28T15:00:00.000Z",
+    "generatedAt": "2026-12-23T08:27:23.848Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "67ff81140e4c1750"
+    "sourceHash": "7be0b5b52e31b281"
   }
 }

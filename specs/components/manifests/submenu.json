@@ -41,7 +41,8 @@
   "tokens": [
     "--dls-spacing-8",
     "--dls-spacing-6",
-    "--dls-font-weight-normal"
+    "--dls-font-weight-normal",
+    "--dls-font-family"
   ],
   "states": {
     "implementation": "none",
@@ -85,8 +86,8 @@
   "relations": ["Sidebar", "SidebarItem"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-06-04T12:15:00.000Z",
+    "generatedAt": "2026-12-22T18:39:07.810Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "38e1774bbb2ba2e8"
+    "sourceHash": "2443e406af50ca65"
   }
 }

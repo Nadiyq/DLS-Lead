@@ -27,7 +27,6 @@
     "--dls-color-component-pie-segment-blue",
     "--dls-color-component-pie-segment-yellow",
     "--dls-color-component-pie-segment-border",
-    "--dls-spacing-0",
     "--dls-spacing-0-5",
     "--dls-spacing-1",
     "--dls-spacing-6",
@@ -35,7 +34,7 @@
     "--dls-font-family"
   ],
   "states": {
-    "implementation": "data attributes",
+    "implementation": "none",
     "rationale": "Passive chart data-display primitive. The only state is whether segment borders are visible.",
     "available": [
       "[data-stroke]"
@@ -60,8 +59,8 @@
         "figmaProperty": "stroke",
         "reactProp": "stroke",
         "valueMapping": {
-          "false": false,
-          "true": true
+          "false": "false",
+          "true": "true"
         }
       }
     ]

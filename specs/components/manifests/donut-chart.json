@@ -2,8 +2,8 @@
   "name": "DonutChart",
   "kebabName": "donut-chart",
   "category": "data display / chart",
-  "description": "Composed donut chart with fixed DLS segment geometry, optional center metric text, side or bottom legend placement, and a static hover-state segment offset.",
-  "variants": ["legend-side", "legend-bottom", "hover"],
+  "description": "Composed donut chart with fixed DLS segment geometry, optional center metric text, side or bottom legend placement, and segments that offset and show a tooltip on hover or focus.",
+  "variants": [],
   "intents": [],
   "sizes": [],
   "props": [
@@ -77,35 +77,50 @@
     "--dls-spacing-1-5",
     "--dls-spacing-4",
     "--dls-spacing-6",
-    "--dls-spacing-8",
-    "--dls-spacing-14",
     "--dls-spacing-16",
     "--dls-text-heading-h1-font-size",
     "--dls-text-heading-h1-line-height",
     "--dls-text-heading-h1-font-weight",
     "--dls-text-paragraph-s-font-size",
     "--dls-text-paragraph-s-line-height",
-    "--dls-text-paragraph-s-light-font-weight"
+    "--dls-text-paragraph-s-light-font-weight",
+    "--dls-color-border-focus"
   ],
   "states": {
-    "implementation": "data attributes",
-    "rationale": "Passive data-display composition. Figma hover is represented as a static variant attribute, not an interactive browser hover behavior.",
+    "implementation": "none",
+    "rationale": "Segments are interactive: hover, focus, or click offsets the segment and shows a TooltipGroup. No color state is applied. Attributes on the root control center text and legend placement.",
     "available": [
       "[data-hover]",
       "[data-legend-bottom]",
-      "[data-text]"
-    ]
+      "[data-text]",
+      "[data-active]",
+      ":hover:not(:disabled)",
+      ":focus-visible"
+    ],
+    "tokens": []
   },
   "composition": {
-    "allowedChildren": ["LegendGroup"],
-    "forbiddenChildren": ["Button", "ListItem"]
+    "allowedChildren": [
+      "LegendGroup",
+      "TooltipGroup"
+    ],
+    "forbiddenChildren": [
+      "Button",
+      "ListItem"
+    ]
   },
   "accessibility": {
     "semanticElement": "div[role=group]",
-    "requiredAria": ["aria-label"],
-    "keyboard": {},
+    "requiredAria": [
+      "aria-label"
+    ],
+    "keyboard": {
+      "Tab": "Move focus through the segments; the focused segment shows its tooltip",
+      "Enter": "Show the tooltip for the focused segment",
+      "Space": "Show the tooltip for the focused segment"
+    },
     "respectsReducedMotion": true,
-    "focusManagement": "not focusable"
+    "focusManagement": "Natural tab order. Each segment has role=\"button\" and tabIndex=0, an aria-label with its value, and aria-describedby pointing at the tooltip while active."
   },
   "figma": {
     "nodeId": "6644-18708",
@@ -115,8 +130,8 @@
         "figmaProperty": "hover?",
         "reactProp": "hover",
         "valueMapping": {
-          "false": false,
-          "true": true
+          "false": "false",
+          "true": "true"
         }
       },
       {
@@ -127,8 +142,8 @@
         "figmaProperty": "legend bottom?",
         "reactProp": "legendBottom",
         "valueMapping": {
-          "false": false,
-          "true": true
+          "false": "false",
+          "true": "true"
         }
       },
       {
@@ -156,7 +171,13 @@
     "Standalone chart legends - use LegendGroup",
     "Chart tooltips - use TooltipGroup"
   ],
-  "relations": ["LegendGroup", "LegendItem", "Pie", "PieChartLabels", "TooltipGroup"],
+  "relations": [
+    "LegendGroup",
+    "LegendItem",
+    "Pie",
+    "PieChartLabels",
+    "TooltipGroup"
+  ],
   "knownDeviations": [
     {
       "area": "figma-asset",
@@ -165,7 +186,7 @@
     },
     {
       "area": "state-model",
-      "description": "Figma hover is implemented as a static prop-driven state rather than browser hover behavior because the design exposes it as a variant.",
+      "description": "Figma exposes hover as a variant. In code segments respond to real hover and focus; the hover prop only sets data-hover on the root and has no visual effect.",
       "severity": "low"
     }
   ],

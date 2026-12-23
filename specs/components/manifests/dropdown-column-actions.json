@@ -94,7 +94,12 @@
   ],
   "tokens": [
     "--dls-spacing-2",
-    "--dls-font-family"
+    "--dls-font-family",
+    "--dls-color-border-subtle",
+    "--dls-color-surface-base",
+    "--dls-color-text-disabled",
+    "--dls-radius-component-list",
+    "--dls-shadow-surface-md"
   ],
   "states": {
     "implementation": "hybrid",
@@ -192,8 +197,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-04T05:40:12.077Z",
+    "generatedAt": "2026-12-23T08:27:24.380Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "8c361bbee99357ec"
+    "sourceHash": "7144b590477a815e"
   }
 }

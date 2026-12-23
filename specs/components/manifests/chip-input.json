@@ -66,6 +66,12 @@
       "description": "Disables the input and all chips."
     },
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name when no visible label is rendered."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -91,7 +97,26 @@
     "--dls-radius-component-input",
     "--dls-color-component-dropdown-bg",
     "--dls-color-component-dropdown-border",
-    "--dls-radius-component-dropdown"
+    "--dls-radius-component-dropdown",
+    "--dls-color-intent-danger-border",
+    "--dls-color-intent-danger-subtle",
+    "--dls-color-intent-danger-text",
+    "--dls-color-text-disabled",
+    "--dls-color-text-secondary",
+    "--dls-font-family",
+    "--dls-font-weight-normal",
+    "--dls-shadow-overlay",
+    "--dls-spacing-0-5",
+    "--dls-spacing-1",
+    "--dls-spacing-1-5",
+    "--dls-spacing-2",
+    "--dls-spacing-3",
+    "--dls-state-focus-ring-color",
+    "--dls-state-hover-overlay",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height"
   ],
   "states": {
     "implementation": "none",
@@ -120,6 +145,7 @@
   "accessibility": {
     "semanticElement": "input[role=combobox]",
     "requiredAria": [
+      "aria-label (when no visible label)",
       "aria-autocomplete",
       "aria-expanded",
       "aria-controls",
@@ -224,8 +250,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-05-27T14:30:00.000Z",
+    "generatedAt": "2026-12-23T08:27:24.024Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "eb382620ce110251"
+    "sourceHash": "02f050947f046828"
   }
 }

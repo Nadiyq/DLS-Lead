@@ -83,6 +83,12 @@
       "description": "Column resize handle"
     },
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible column name when there is no visible text (control type)"
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -241,8 +247,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-03T10:35:02.982Z",
+    "generatedAt": "2026-12-23T08:27:25.789Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "65890cfb11f351c3"
+    "sourceHash": "37d6a264733f9b77"
   }
 }

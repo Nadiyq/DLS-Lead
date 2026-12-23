@@ -75,7 +75,16 @@
     "--dls-color-surface-subtle",
     "--dls-state-hover-overlay",
     "--dls-state-pressed-overlay",
-    "--dls-state-focus-ring-color"
+    "--dls-state-focus-ring-color",
+    "--dls-font-family",
+    "--dls-font-weight-medium",
+    "--dls-font-weight-normal",
+    "--dls-spacing-2",
+    "--dls-spacing-3",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height"
   ],
   "states": {
     "implementation": "overlay",
@@ -158,8 +167,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-05-28T13:00:00.000Z",
+    "generatedAt": "2026-12-23T08:27:23.594Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "39117ac2de2c0bf4"
+    "sourceHash": "5b2b394096e28a8e"
   }
 }

@@ -43,6 +43,7 @@ Use `TableHeaderCell` for column headers in a table grid. Supports sortable colu
 - `children` (for control type)
 - `resizeHandle` — optional `Resizable` handle at the column boundary
 - `floatingMenu` — optional contextual menu content anchored to the header cell
+- `aria-label` — column name when there is no visible text (control type)
 
 ## States
 

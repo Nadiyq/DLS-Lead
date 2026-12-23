@@ -79,7 +79,7 @@
     "--dls-font-family"
   ],
   "states": {
-    "implementation": "data attributes",
+    "implementation": "none",
     "rationale": "Passive chart data-display primitive. Active state is a visual highlight owned by the chart consumer.",
     "available": [
       "[data-type]",
@@ -115,16 +115,16 @@
         "figmaProperty": "horizontal?",
         "reactProp": "horizontal",
         "valueMapping": {
-          "false": false,
-          "true": true
+          "false": "false",
+          "true": "true"
         }
       },
       {
         "figmaProperty": "active?",
         "reactProp": "active",
         "valueMapping": {
-          "false": false,
-          "true": true
+          "false": "false",
+          "true": "true"
         }
       },
       {

@@ -3,7 +3,12 @@
   "kebabName": "bar-chart",
   "category": "data display / chart",
   "description": "Composed bar chart with optional grid, legend, horizontal/vertical orientation, and default, multiple, stacked, or negative bar layouts.",
-  "variants": ["default", "multiple", "stacked", "negative"],
+  "variants": [
+    "default",
+    "multiple",
+    "stacked",
+    "negative"
+  ],
   "intents": [],
   "sizes": [],
   "props": [
@@ -33,7 +38,12 @@
       "type": "BarChartType",
       "required": false,
       "default": "negative",
-      "enum": ["default", "multiple", "stacked", "negative"],
+      "enum": [
+        "default",
+        "multiple",
+        "stacked",
+        "negative"
+      ],
       "description": "Bar chart variant from the Figma component set."
     },
     {
@@ -69,26 +79,49 @@
     "--dls-text-paragraph-m-font-size",
     "--dls-text-paragraph-m-line-height",
     "--dls-text-paragraph-m-light-font-weight",
-    "--dls-font-family"
+    "--dls-font-family",
+    "--dls-color-border-strong",
+    "--dls-color-component-bar-chart-item-bar-overlay-active",
+    "--dls-shadow-focus-ring"
   ],
   "states": {
-    "implementation": "data attributes",
-    "rationale": "Passive data-display composition. Type and orientation control geometry; booleans control layer visibility.",
+    "implementation": "none",
+    "rationale": "Bars are interactive: hover, focus, or click marks one active, which highlights it and shows a TooltipGroup. The highlight is driven by data-active, not by hover color shifts. Type and orientation control geometry; booleans control layer visibility.",
     "available": [
       "[data-type]",
-      "[data-orientation]"
+      "[data-orientation]",
+      "[data-active]",
+      ":focus-visible"
+    ],
+    "tokens": [
+      "--dls-shadow-focus-ring",
+      "--dls-color-component-bar-chart-item-bar-overlay-active"
     ]
   },
   "composition": {
-    "allowedChildren": ["Grid", "BarChartItem", "LegendGroup"],
-    "forbiddenChildren": ["Button", "ListItem"]
+    "allowedChildren": [
+      "Grid",
+      "BarChartItem",
+      "LegendGroup",
+      "TooltipGroup"
+    ],
+    "forbiddenChildren": [
+      "Button",
+      "ListItem"
+    ]
   },
   "accessibility": {
     "semanticElement": "div[role=group]",
-    "requiredAria": ["aria-label"],
-    "keyboard": {},
+    "requiredAria": [
+      "aria-label"
+    ],
+    "keyboard": {
+      "Tab": "Move focus through the bars; the focused bar shows its tooltip",
+      "Enter": "Show the tooltip for the focused bar",
+      "Space": "Show the tooltip for the focused bar"
+    },
     "respectsReducedMotion": true,
-    "focusManagement": "not focusable"
+    "focusManagement": "Natural tab order. Each bar has role=\"button\" and tabIndex=0, an aria-label with its value, and aria-describedby pointing at the tooltip while active."
   },
   "figma": {
     "nodeId": "6644-18592",
@@ -102,8 +135,8 @@
         "figmaProperty": "horizontal?",
         "reactProp": "horizontal",
         "valueMapping": {
-          "false": false,
-          "true": true
+          "false": "false",
+          "true": "true"
         }
       },
       {
@@ -133,7 +166,13 @@
     "Chart grid lines and axis labels alone - use Grid",
     "Standalone legends - use LegendGroup"
   ],
-  "relations": ["Grid", "Bar", "BarChartItem", "LegendGroup", "TooltipGroup"],
+  "relations": [
+    "Grid",
+    "Bar",
+    "BarChartItem",
+    "LegendGroup",
+    "TooltipGroup"
+  ],
   "knownDeviations": [
     {
       "area": "composition",

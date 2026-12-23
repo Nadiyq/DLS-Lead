@@ -317,3 +317,9 @@
   color: var(--dls-color-text-secondary);
   font-size: var(--dls-text-m-font-size);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .dls-table__page {
+    transition: none;
+  }
+}

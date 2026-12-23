@@ -97,12 +97,20 @@ applied to every component in the system — both Figma and code side.
 | Eighty-sixth manifest (BarChart) | DONE | `specs/components/manifests/bar-chart.json` |
 | Eighty-seventh manifest (PieChart) | DONE | `specs/components/manifests/pie-chart.json` |
 | Eighty-eighth manifest (DonutChart) | DONE | `specs/components/manifests/donut-chart.json` |
-| Eighty-ninth manifest (LoginForm) | DONE | `specs/components/manifests/login-form.json` |
-| Ninetieth manifest (SignupForm) | DONE | `specs/components/manifests/signup-form.json` |
-| Ninety-first manifest (OtpForm) | DONE | `specs/components/manifests/otp-form.json` |
-| Ninety-second manifest (ContactForm) | DONE | `specs/components/manifests/contact-form.json` |
-| Ninety-third manifest (BookServiceForm) | DONE | `specs/components/manifests/book-service-form.json` |
-| Ninety-fourth manifest (UploadFileForm) | DONE | `specs/components/manifests/upload-file-form.json` |
+| Eighty-ninth manifest (ProgressBar) | DONE | `specs/components/manifests/progress-bar.json` |
+| Ninetieth manifest (Chip) | DONE | `specs/components/manifests/chip.json` |
+| Ninety-first manifest (ChipRegular) | DONE | `specs/components/manifests/chip-regular.json` |
+| Ninety-second manifest (FilterChip) | DONE | `specs/components/manifests/filter-chip.json` |
+| Ninety-third manifest (Bar) | DONE | `specs/components/manifests/bar.json` |
+| Ninety-fourth manifest (BarChartItem) | DONE | `specs/components/manifests/bar-chart-item.json` |
+| Ninety-fifth manifest (Pie) | DONE | `specs/components/manifests/pie.json` |
+| Ninety-sixth manifest (Table) | DONE | `specs/components/manifests/table.json` |
+| Ninety-seventh manifest (LoginForm) | DONE | `specs/components/manifests/login-form.json` |
+| Ninety-eighth manifest (SignupForm) | DONE | `specs/components/manifests/signup-form.json` |
+| Ninety-ninth manifest (OtpForm) | DONE | `specs/components/manifests/otp-form.json` |
+| One hundredth manifest (ContactForm) | DONE | `specs/components/manifests/contact-form.json` |
+| One hundred first manifest (BookServiceForm) | DONE | `specs/components/manifests/book-service-form.json` |
+| One hundred second manifest (UploadFileForm) | DONE | `specs/components/manifests/upload-file-form.json` |
 | Figma description template | DONE | Accordion as reference: `specs/figma-descriptions/accordion-item.md` |
 | `llms.txt` | DONE | `llms.txt` at repo root |
 | Build script + CI hook | DONE | `scripts/build-manifest.mjs` + `.github/workflows/ci.yml` |
@@ -111,6 +119,9 @@ applied to every component in the system — both Figma and code side.
 | `figma-sync-audit` component extension | DONE | `--components` / `--component <name>` modes added to `scripts/figma-sync-audit.mjs` |
 
 ## Per-component checklist
+
+This is a template to copy for each new component, so its boxes stay unticked.
+Progress is tracked in the status table above and the inventory below.
 
 Every component goes through this sequence. Each step has a
 Figma-side and code-side action.
@@ -163,7 +174,7 @@ prevents cascading issues.
 
 | # | Component | Spec | Inline SVG | Missing reduced-motion | L4 color tokens in JSON |
 |---|-----------|------|------------|------------------------|-------------------------|
-| 1 | **Accordion** | accordion.md | FIXED | FIXED | No (tokens.ts only) |
+| 1 | **Accordion** | accordion.md | FIXED | FIXED | Yes (as `accordion-item`) |
 | 2 | **Button** | button.md | No | FIXED | Yes |
 | 3 | **InputField** | input-field.md | No | FIXED | Yes (as `input`) |
 | 4 | **List** | list.md | No | No | No |
@@ -210,7 +221,7 @@ prevents cascading issues.
 | 30 | **SidebarItem** | sidebar-item.md | No | FIXED | No |
 | 31 | **Breadcrumbs** | breadcrumbs.md | FIXED | FIXED | No |
 | 32 | **Pagination** | pagination.md | No | FIXED | Yes |
-| 33 | **TopBar** | top-bar.md | No | YES | No |
+| 33 | **TopBar** | top-bar.md | No | FIXED | No |
 | 34 | **Toolbar** | toolbar.md | No | No | No |
 
 ### Tier 5 — Overlays and dropdowns
@@ -236,8 +247,8 @@ prevents cascading issues.
 
 | # | Component | Spec | Inline SVG | Missing reduced-motion | L4 color tokens in JSON |
 |---|-----------|------|------------|------------------------|-------------------------|
-| 49 | **Table** | table.md | No | YES | Yes |
-| 50 | **TableHeaderCell** | table-header-cell.md | No | YES | No |
+| 49 | **Table** | table.md | No | FIXED | Yes |
+| 50 | **TableHeaderCell** | table-header-cell.md | No | FIXED | No |
 | 51 | **TableCell** | table-cell.md | No | No | No |
 | 52 | **TableColumn** | table-column.md | No | No | No |
 | 53 | **TableTopBar** | table-top-bar.md | No | No | No |
@@ -256,20 +267,20 @@ prevents cascading issues.
 | 61 | **ChipRegular** | chip-regular.md | No | No | No |
 | 62 | **FilterChip** | filter-chip.md | No | No | No |
 | 63 | **Kbd** | kbd.md | No | No | No |
-| 64 | **AvatarStack** | avatar-stack.md | No | No | No |
+| 64 | **AvatarStack** | avatar-stack.md | No | FIXED | No |
 | 65 | **IconShape** | icon-shape.md | No | No | No |
 
 ### Tier 8 — Compound / specialized
 
 | # | Component | Spec | Inline SVG | Missing reduced-motion | L4 color tokens in JSON |
 |---|-----------|------|------------|------------------------|-------------------------|
-| 66 | **Calendar** | calendar.md | YES | No | No |
+| 66 | **Calendar** | calendar.md | FIXED | No | No |
 | 67 | **CalendarPeriods** | calendar-periods.md | No | No | No |
-| 68 | **CalendarRange** | calendar-range.md | YES | No | No |
+| 68 | **CalendarRange** | calendar-range.md | FIXED | No | No |
 | 69 | **Carousel** | carousel.md | No | FIXED | No |
 | 70 | **ButtonGroup** | button-group.md | No | No | No |
 | 71 | **ButtonInputGroup** | button-input-group.md | No | FIXED | No |
-| 72 | **Filters** | filters.md | No | YES | No |
+| 72 | **Filters** | filters.md | No | FIXED | No |
 | 73 | **MessageComposer** | message-composer.md | No | No | No |
 | 74 | **Resizable** | resizable.md | FIXED | FIXED | No |
 | 75 | **Scroll** | scroll.md | No | FIXED | No |
@@ -285,28 +296,30 @@ One file, immediate benefit for all AI inference.
 
 ### 2. L4 color tokens in `tokens.json` (gap item #1 dependency)
 
-Currently only 12 components have L4 color tokens in `tokens.json`.
-All others (including Accordion) define them only in `tokens.ts`.
-As each component gets its manifest, verify and backfill tokens.json
-entries for completeness — tokens.json is the declared source of truth.
+DONE. Every component-level token in `tokens.css` now has a source entry in
+`tokens.json`; the seven Accordion Item tokens were the last ones missing.
 
-Components already in tokens.json color.component:
-alert, avatar, badge, button, chip, dialog, dropdown, input,
-pagination, sidebar, tab, table.
+"No" in the inventory column means the component has no L4 color tokens at
+all and uses semantic tokens directly. Adding dedicated L4 groups is a design decision, not a gap
+in this rollout.
 
 ### 3. Inline SVG migration (11 components)
 
 Components with hand-drawn `<svg>` that need lucide-react migration:
 Breadcrumbs (FIXED), Calendar (FIXED), CalendarRange (FIXED), Carousel (N/A — uses CarouselArrow), CarouselArrow (FIXED),
-Checkbox (FIXED), Checkmark (FIXED), Dialog (FIXED), ProgressBar, Spinner (FIXED), Tooltip (FIXED).
+Checkbox (FIXED), Checkmark (FIXED), Dialog (FIXED), ProgressBar (FIXED), Spinner (FIXED), Tooltip (FIXED).
 
-Fix during each component's Phase 2.
+The only `<svg>` elements left are the drawn shapes in Pie, PieChart, DonutChart,
+and TrendChart. They are chart geometry, not icons, so lucide does not apply.
 
 ### 4. `prefers-reduced-motion` (39 CSS files)
 
 Every CSS file with `transition` or `animation` needs a
-`@media (prefers-reduced-motion: reduce)` block.
-Fix during each component's Phase 2.
+`@media (prefers-reduced-motion: reduce)` block. Wrapping the transition in
+`(prefers-reduced-motion: no-preference)` also counts.
+
+Done for every component and form template. `build-manifest.mjs` warns when a new
+one is missing.
 
 ### 5. Build script + CI hook (gap item #3) — DONE
 
@@ -316,6 +329,10 @@ Created `scripts/build-manifest.mjs` and `.github/workflows/ci.yml`:
 - `node scripts/build-manifest.mjs --component <name> --emit` — scaffold stub
 - Extracts props from TSX interfaces, variants from stories argTypes, tokens from CSS `var(--dls-*)` patterns
 - Cross-references tokens against `tokens/tokens.json`
+- Validates against the whole of `component.v1.json`, and also reports undefined tokens,
+  missing reduced-motion rules, components without a manifest, and changed sources
+- `node scripts/build-manifest.mjs --component <name> --stamp` — record the source hash
+  after reviewing a manifest; it refuses while other issues are open
 - CI workflow runs TypeScript check, CSS lint, and manifest validation on push/PR to main
 - `npm run manifests:validate` added as package.json script
 
@@ -367,6 +384,8 @@ Button is next after Accordion.
 
 ## Definition of done (per component)
 
+Also a template; see the system-wide list below for where the rollout stands.
+
 - [ ] Figma description written and pasted
 - [ ] Figma documentation link set
 - [ ] Figma variable bindings match CSS token names 1:1
@@ -383,11 +402,11 @@ Button is next after Accordion.
 
 ## Definition of done (system-wide)
 
-- [ ] All 75 component manifests written
-- [ ] `llms.txt` created
+- [x] All component manifests written (102: the 75 above plus sub-components, charts, and form templates)
+- [x] `llms.txt` created
 - [x] Build script + CI hook operational
-- [ ] Deprecation fields designed in schema (even if unused)
+- [x] Deprecation fields designed in schema (even if unused)
 - [x] `figma-sync-audit` extended for component coverage
-- [ ] Zero inline SVGs remaining
-- [ ] Zero CSS files missing reduced-motion (where applicable)
-- [ ] All L4 tokens in tokens.json (not just tokens.ts)
+- [x] Zero inline SVG icons remaining (chart geometry excepted)
+- [x] Zero component CSS files missing reduced-motion (where applicable)
+- [x] All L4 tokens in tokens.json (not just tokens.ts)

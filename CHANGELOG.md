@@ -16,6 +16,9 @@ migrate consuming code.
   component module.
 - Component index in `llms.txt` and `specs/components/README.md` listing every
   public export with its source file and spec.
+- Manifest for `Table`, and `tokens.json` entries for the seven Accordion Item
+  tokens that existed only in the generated outputs.
+- `build-manifest.mjs --stamp` records a manifest's source hash after review.
 - Specs, manifests, and Figma description files for the six form templates:
   `LoginForm`, `SignupForm`, `OtpForm`, `ContactForm`, `BookServiceForm`, and
   `UploadFileForm`.
@@ -24,6 +27,11 @@ migrate consuming code.
 
 ### Changed
 
+- `build-manifest.mjs` validates sub-components and the full manifest schema, and
+  no longer warns about inherited props, `type`-based variants, or composite
+  typography tokens.
+- Manifests now list every token their component uses. The chart manifests
+  describe their keyboard and focus behavior.
 - Storybook upgraded from 10.2 to 11.1. It needs Node.js 22.12 or higher.
 - Agent docs and prompts use the Storybook 11 MCP tool names: `docs-list`,
   `docs-show`, `docs-show-story` and `test-run`. The story-writing guidance is
@@ -43,6 +51,8 @@ migrate consuming code.
 
 ### Fixed
 
+- `Table`, `TableHeaderCell`, `TopBar`, `Filters`, and `AvatarStack` turn off
+  transitions when the user prefers reduced motion.
 - `BookServiceForm` submits the day the user picked. In time zones ahead of UTC
   it submitted the day before.
 - Form template cards use `--dls-shadow-surface-md`. They referenced

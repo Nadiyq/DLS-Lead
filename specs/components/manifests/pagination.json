@@ -59,6 +59,13 @@
       "description": "Page size change handler"
     },
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": "Pagination",
+      "description": "Landmark name. Set a unique one when a page has several paginations."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -66,10 +73,6 @@
   ],
   "tokens": [
     "--dls-radius-component-pagination",
-    "--dls-color-component-pagination-fg-base",
-    "--dls-color-component-pagination-fg-disabled",
-    "--dls-color-component-pagination-bg-base",
-    "--dls-color-component-pagination-bg-active",
     "--dls-color-surface-base",
     "--dls-color-surface-disabled",
     "--dls-color-intent-neutral-text",
@@ -118,7 +121,7 @@
   "accessibility": {
     "semanticElement": "nav",
     "requiredAria": [
-      "aria-label=\"Pagination\"",
+      "aria-label (defaults to Pagination)",
       "aria-current=\"page\" (on selected PageButton)"
     ],
     "keyboard": {
@@ -175,11 +178,16 @@
       "area": "figma-coverage",
       "description": "Figma 'page' component set only covers PageButton. ItemsPerPage and Pagination bar are code-only compositions.",
       "severity": "low"
+    },
+    {
+      "area": "token-layer",
+      "description": "L4 pagination color tokens (--dls-color-component-pagination-*) exist in tokens.json, but the CSS uses semantic surface, text, and intent tokens directly.",
+      "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-02T14:00:00Z",
+    "generatedAt": "2026-12-23T08:27:24.834Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "386cfcbf9c369f3f"
+    "sourceHash": "40574bf4f4891ccf"
   }
 }

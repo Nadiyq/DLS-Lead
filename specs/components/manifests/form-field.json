@@ -71,7 +71,13 @@
     "--dls-color-text-primary",
     "--dls-color-text-disabled",
     "--dls-state-focus-ring-color",
-    "--dls-radius-component-input"
+    "--dls-radius-component-input",
+    "--dls-font-family",
+    "--dls-font-weight-normal",
+    "--dls-spacing-1",
+    "--dls-spacing-2",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height"
   ],
   "states": {
     "implementation": "none",
@@ -79,7 +85,9 @@
     "available": [
       "[data-disabled]",
       "[data-orientation=\"vertical\"]",
-      "[data-orientation=\"horizontal\"]"
+      "[data-orientation=\"horizontal\"]",
+      ":hover:not(:disabled) (info button)",
+      ":focus-visible (info button)"
     ],
     "tokens": [
       "--dls-state-focus-ring-color"
@@ -193,8 +201,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-05-28T12:00:00.000Z",
+    "generatedAt": "2026-12-22T18:39:05.112Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "83a518124909adaa"
+    "sourceHash": "13792383b88baed4"
   }
 }

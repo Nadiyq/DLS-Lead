@@ -3,7 +3,10 @@
   "kebabName": "trend-chart",
   "category": "data display / chart",
   "description": "Composed trend line chart with optional grid, legend, highlighted dots, and straight or smooth single/multiple series.",
-  "variants": ["single", "multiple"],
+  "variants": [
+    "single",
+    "multiple"
+  ],
   "intents": [],
   "sizes": [],
   "props": [
@@ -40,7 +43,10 @@
       "type": "TrendChartType",
       "required": false,
       "default": "single",
-      "enum": ["single", "multiple"],
+      "enum": [
+        "single",
+        "multiple"
+      ],
       "description": "Single-series or two-series chart from the Figma component."
     },
     {
@@ -68,7 +74,6 @@
     "--dls-spacing-3",
     "--dls-spacing-4",
     "--dls-spacing-8",
-    "--dls-spacing-12",
     "--dls-spacing-14",
     "--dls-spacing-16",
     "--dls-text-paragraph-s-font-size",
@@ -77,26 +82,45 @@
     "--dls-text-paragraph-m-font-size",
     "--dls-text-paragraph-m-line-height",
     "--dls-text-paragraph-m-light-font-weight",
-    "--dls-font-family"
+    "--dls-font-family",
+    "--dls-shadow-focus-ring"
   ],
   "states": {
-    "implementation": "data attributes",
-    "rationale": "Passive chart data-display composition. Type and smooth control line geometry; booleans control layer visibility.",
+    "implementation": "none",
+    "rationale": "Dots are interactive when shown: hover, focus, or click reveals the dot label and a TooltipGroup. Type and smooth control line geometry; booleans control layer visibility.",
     "available": [
       "[data-type]",
-      "[data-smooth]"
+      "[data-smooth]",
+      "[data-active]",
+      ":hover:not(:disabled)",
+      ":focus-visible"
+    ],
+    "tokens": [
+      "--dls-shadow-focus-ring"
     ]
   },
   "composition": {
-    "allowedChildren": ["Grid"],
-    "forbiddenChildren": ["Button", "ListItem"]
+    "allowedChildren": [
+      "Grid",
+      "TooltipGroup"
+    ],
+    "forbiddenChildren": [
+      "Button",
+      "ListItem"
+    ]
   },
   "accessibility": {
     "semanticElement": "div[role=group]",
-    "requiredAria": ["aria-label"],
-    "keyboard": {},
+    "requiredAria": [
+      "aria-label"
+    ],
+    "keyboard": {
+      "Tab": "Move focus through the dots; the focused dot shows its tooltip",
+      "Enter": "Show the tooltip for the focused dot",
+      "Space": "Show the tooltip for the focused dot"
+    },
     "respectsReducedMotion": true,
-    "focusManagement": "not focusable"
+    "focusManagement": "Natural tab order. Each dot has role=\"button\" and tabIndex=0, an aria-label with its value, and aria-describedby pointing at the tooltip while active."
   },
   "figma": {
     "nodeId": "6644-18552",
@@ -138,7 +162,12 @@
     "Standalone chart background axes - use Grid",
     "Standalone legends - use LegendGroup"
   ],
-  "relations": ["Grid", "Dot", "LegendGroup", "TooltipGroup"],
+  "relations": [
+    "Grid",
+    "Dot",
+    "LegendGroup",
+    "TooltipGroup"
+  ],
   "knownDeviations": [
     {
       "area": "composition",

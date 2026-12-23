@@ -51,7 +51,6 @@
     "--dls-color-border-subtle",
     "--dls-color-border-base",
     "--dls-shadow-surface-md",
-    "--dls-shadow-surface-lg",
     "--dls-color-intent-info-subtle",
     "--dls-state-hover-overlay",
     "--dls-state-focus-ring-color",
@@ -61,7 +60,8 @@
     "--dls-text-m-line-height",
     "--dls-font-weight-normal",
     "--dls-font-weight-medium",
-    "--dls-font-family"
+    "--dls-font-family",
+    "--dls-color-text-disabled"
   ],
   "states": {
     "implementation": "hybrid",
@@ -171,8 +171,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-06-03T12:18:36.127Z",
+    "generatedAt": "2026-12-23T08:27:24.487Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "58355da3e3a0745f"
+    "sourceHash": "94a61d5c45d2379e"
   }
 }

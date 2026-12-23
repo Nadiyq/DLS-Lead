@@ -67,7 +67,8 @@
     "--dls-text-paragraph-s-font-size",
     "--dls-text-paragraph-s-line-height",
     "--dls-text-paragraph-s-medium-font-weight",
-    "--dls-icon-stroke-16"
+    "--dls-icon-stroke-16",
+    "--dls-font-family"
   ],
   "states": {
     "implementation": "none",
@@ -146,8 +147,8 @@
   "relations": ["Card", "TableTopBar"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-06-04T14:30:00.000Z",
+    "generatedAt": "2026-12-22T18:39:07.890Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "36663110c33cde72"
+    "sourceHash": "6f5163d82168a361"
   }
 }
