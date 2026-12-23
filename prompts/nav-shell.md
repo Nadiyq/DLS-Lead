@@ -20,9 +20,9 @@ Before implementing:
 - Read `specs/session-start.md`.
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/accessibility.md`, `specs/foundations/z-index.md`, `specs/foundations/breakpoints.md`, `specs/foundations/grid.md`, and `specs/patterns/composition.md`.
 - Use the `dls-lead-storybook` MCP server:
-  - run `list-all-documentation`
-  - run `get-documentation` for `Sidebar`, `SidebarItem`, `Submenu`, `TopBar`, `Avatar`, `Breadcrumbs`, `Badge`, and `Button`
-  - run `get-documentation-for-story` for Sidebar Interactive and TopBar layout examples
+  - run `docs-list`
+  - run `docs-show` for `Sidebar`, `SidebarItem`, `Submenu`, `TopBar`, `Avatar`, `Breadcrumbs`, `Badge`, and `Button`
+  - run `docs-show-story` for Sidebar Interactive and TopBar layout examples
   - if a component is not documented, stop and ask before substituting
 
 Screen requirements:

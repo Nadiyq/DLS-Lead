@@ -26,10 +26,10 @@ Read first:
 
 Use Storybook MCP before relying on component behavior:
 
-- `list-all-documentation`
-- `get-documentation`
-- `get-documentation-for-story` when needed
-- `get-storybook-story-instructions` before story edits
+- `docs-list`
+- `docs-show`
+- `docs-show-story` when needed
+- `npx storybook skills write-stories --mcp` (from `apps/storybook`) before story edits
 
 Outputs:
 

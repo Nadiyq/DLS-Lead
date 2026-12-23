@@ -40,11 +40,11 @@ Storybook MCP workflow when available:
 
 - Start Storybook with `npm run storybook`.
 - Use the MCP endpoint at `http://127.0.0.1:6006/mcp`.
-- Run `list-all-documentation` first to discover components and docs pages.
-- Run `get-documentation` before using a component.
-- Run `get-documentation-for-story` when component docs are not enough for a specific state or usage pattern.
-- Run `get-storybook-story-instructions` before creating or editing stories.
-- Run `run-story-tests` after UI changes when Storybook test tools are available.
+- Run `docs-list` first to discover components and docs pages.
+- Run `docs-show` before using a component.
+- Run `docs-show-story` when component docs are not enough for a specific state or usage pattern.
+- Run `npx storybook skills write-stories --mcp` from `apps/storybook` before creating or editing stories.
+- Run `test-run` after UI changes when Storybook test tools are available.
 
 Hard rules:
 

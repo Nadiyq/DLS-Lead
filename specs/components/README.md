@@ -244,8 +244,8 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 Before using a component in code:
 
 1. Read the component spec.
-2. Run `list-all-documentation` from the `dls-lead-storybook` MCP server.
-3. Run `get-documentation` for the exact component.
+2. Run `docs-list` from the `dls-lead-storybook` MCP server.
+3. Run `docs-show` for the exact component.
 4. Use only documented props, variants, states, and examples.
 
 If Storybook documents a component that does not yet have a spec file, follow [../patterns/component-selection.md](../patterns/component-selection.md), then stop and ask before inventing usage rules.

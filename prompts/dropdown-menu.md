@@ -20,9 +20,9 @@ Before implementing:
 - Read `specs/session-start.md`.
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/accessibility.md`, `specs/foundations/elevation.md`, `specs/foundations/z-index.md`, `specs/components/dropdown.md`, `specs/components/list.md`, `specs/components/list-item.md`, and `specs/patterns/composition.md`.
 - Use the `dls-lead-storybook` MCP server:
-  - run `list-all-documentation`
-  - run `get-documentation` for `Dropdown`, `List`, `ListItem`, `Button`, and any specialized dropdown component that already exists
-  - run `get-documentation-for-story` for the closest menu, filter, column, or account dropdown story
+  - run `docs-list`
+  - run `docs-show` for `Dropdown`, `List`, `ListItem`, `Button`, and any specialized dropdown component that already exists
+  - run `docs-show-story` for the closest menu, filter, column, or account dropdown story
 
 Hard requirements:
 - Every visible row inside the dropdown/menu/popover must be a documented `ListItem` type.

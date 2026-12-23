@@ -20,8 +20,8 @@ Before implementing:
 - Read `specs/session-start.md`.
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/typography.md`, `specs/foundations/grid.md`, `specs/foundations/accessibility.md`, and `specs/patterns/composition.md`.
 - Use the `dls-lead-storybook` MCP server:
-  - run `list-all-documentation`
-  - run `get-documentation` for `Card`, `Text`, `Badge`, `Button`, `Tabs`, `ProgressBar`, `Spinner`, `Skeleton`, `IconShape`, `Avatar`, `AvatarStack`, `Separator`, and any other component you plan to use
+  - run `docs-list`
+  - run `docs-show` for `Card`, `Text`, `Badge`, `Button`, `Tabs`, `ProgressBar`, `Spinner`, `Skeleton`, `IconShape`, `Avatar`, `AvatarStack`, `Separator`, and any other component you plan to use
   - if a component is not documented, stop and ask before substituting
 
 Screen requirements:

@@ -24,9 +24,9 @@ Before implementing:
 - Read any related component specs in `specs/components/`.
 - Start Storybook with `npm run storybook` if needed.
 - Use the `dls-lead-storybook` MCP server:
-  - run `list-all-documentation`
-  - run `get-documentation` for related components
-  - run `get-storybook-story-instructions` before creating or editing stories
+  - run `docs-list`
+  - run `docs-show` for related components
+  - run `npx storybook skills write-stories --mcp` from `apps/storybook` before creating or editing stories
 
 Figma workflow:
 - Use official Figma MCP tools to inspect design context, screenshots, variables, and design-system assets.
