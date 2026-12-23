@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Button, PlusIcon } from './Button';
 import type { ButtonVariant, ButtonIntent } from './Button';
+import { ButtonGroup } from './button-group/ButtonGroup';
 import { Card } from './card/Card';
 import { Text } from './text/Text';
 import { Section, Row } from './_helpers/StoryLayout';
@@ -272,22 +273,22 @@ export const UseCases: Story = {
       <Card type="outline" title="Table row" description="Small ghost icon buttons keep dense rows quiet.">
         <div style={spread}>
           <Text title="INV-1042" description="Northwind Traders, $1,250.00" />
-          <div style={actions}>
-            <Button variant="ghost" size="s" icon={<EyeIcon />} iconOnly aria-label="View INV-1042" />
-            <Button variant="ghost" size="s" icon={<DownloadIcon />} iconOnly aria-label="Download INV-1042" />
-            <Button variant="ghost" size="s" icon={<EllipsisIcon />} iconOnly aria-label="More actions for INV-1042" />
-          </div>
+          <ButtonGroup variant="ghost" size="s" aria-label="Actions for INV-1042">
+            <Button icon={<EyeIcon />} iconOnly aria-label="View INV-1042" />
+            <Button icon={<DownloadIcon />} iconOnly aria-label="Download INV-1042" />
+            <Button icon={<EllipsisIcon />} iconOnly aria-label="More actions for INV-1042" />
+          </ButtonGroup>
         </div>
       </Card>
 
       <Card type="outline" title="Editor toolbar" description="Ghost icon buttons, soft marks the one that is on.">
-        <div style={actions} role="group" aria-label="Text formatting">
+        <ButtonGroup variant="ghost" aria-label="Text formatting">
           <Button variant="soft" icon={<BoldIcon />} iconOnly aria-label="Bold" aria-pressed="true" />
-          <Button variant="ghost" icon={<ItalicIcon />} iconOnly aria-label="Italic" aria-pressed="false" />
-          <Button variant="ghost" icon={<UnderlineIcon />} iconOnly aria-label="Underline" aria-pressed="false" />
-          <Button variant="ghost" icon={<ListIcon />} iconOnly aria-label="Bulleted list" aria-pressed="false" />
-          <Button variant="ghost" icon={<LinkIcon />} iconOnly aria-label="Insert link" />
-        </div>
+          <Button icon={<ItalicIcon />} iconOnly aria-label="Italic" aria-pressed="false" />
+          <Button icon={<UnderlineIcon />} iconOnly aria-label="Underline" aria-pressed="false" />
+          <Button icon={<ListIcon />} iconOnly aria-label="Bulleted list" aria-pressed="false" />
+          <Button icon={<LinkIcon />} iconOnly aria-label="Insert link" />
+        </ButtonGroup>
       </Card>
 
       <Card type="outline" title="Add to a list" description="Dotted invites people to add one more item.">

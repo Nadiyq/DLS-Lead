@@ -69,7 +69,7 @@
    corners are round. Ghost buttons stand alone and keep their own radius.
    --------------------------------------------------------------------------- */
 
-.dls-button-group[data-variant] > .dls-button[data-variant] {
+.dls-button-group:not([data-variant="ghost"]) > .dls-button[data-variant] {
   border-color: transparent;
 }
 .dls-button-group > .dls-button:focus-visible {

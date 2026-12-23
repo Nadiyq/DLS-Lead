@@ -174,21 +174,14 @@ const Entry = ({ title, description, children }: { title: string; description: s
 );
 
 /** Rows that share one badge column, so every badge starts on the same left edge. */
-const StatusRows = ({ rows }: { rows: { title: string; description: string; badge: React.ReactNode }[] }) => (
-  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) max-content', alignItems: 'center', gap: 'var(--dls-spacing-3) var(--dls-spacing-4)' }}>
+const BadgeRows = ({ rows }: { rows: { title?: string; description: string; badge: React.ReactNode }[] }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(var(--dls-spacing-20), max-content)', alignItems: 'center', gap: 'var(--dls-spacing-3) var(--dls-spacing-4)' }}>
     {rows.map(({ title, description, badge }) => (
-      <React.Fragment key={title}>
+      <React.Fragment key={title ?? description}>
         <Text title={title} description={description} />
         <div>{badge}</div>
       </React.Fragment>
     ))}
-  </div>
-);
-
-const Count = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div style={spread}>
-    <Text description={label} />
-    {children}
   </div>
 );
 
@@ -197,7 +190,7 @@ export const UseCases: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
       <Card type="outline" title="Status in a table" description="Soft, one word, the same size in every row.">
-        <StatusRows
+        <BadgeRows
           rows={[
             { title: 'INV-1042', description: 'Northwind Traders, $1,250.00', badge: <Badge variant="soft" intent="success">Paid</Badge> },
             { title: 'INV-1043', description: 'Lakeside Studio, $480.00', badge: <Badge variant="soft" intent="warning">Pending</Badge> },
@@ -207,7 +200,7 @@ export const UseCases: Story = {
       </Card>
 
       <Card type="outline" title="Quiet status" description="Ghost with a dot when many statuses sit together.">
-        <StatusRows
+        <BadgeRows
           rows={[
             { title: 'Public API', description: 'Updated 2 minutes ago', badge: <Badge variant="ghost" intent="success">Operational</Badge> },
             { title: 'Webhooks', description: 'Updated 5 minutes ago', badge: <Badge variant="ghost" intent="warning">Delayed</Badge> },
@@ -217,9 +210,13 @@ export const UseCases: Story = {
       </Card>
 
       <Card type="outline" title="Menu counts" description="Soft for totals, filled for what needs attention.">
-        <Count label="Inbox"><BadgeCounter variant="soft" intent="info" value={12} /></Count>
-        <Count label="Drafts"><BadgeCounter variant="soft" value={3} /></Count>
-        <Count label="Failed payments"><BadgeCounter intent="danger" value={128} /></Count>
+        <BadgeRows
+          rows={[
+            { description: 'Inbox', badge: <BadgeCounter variant="soft" intent="info" value={12} /> },
+            { description: 'Drafts', badge: <BadgeCounter variant="soft" value={3} /> },
+            { description: 'Failed payments', badge: <BadgeCounter intent="danger" value={128} /> },
+          ]}
+        />
       </Card>
 
       <Card type="outline" title="Plan or category" description="Neutral outline for a label that is not a status.">
@@ -239,14 +236,16 @@ export const UseCases: Story = {
       </Card>
 
       <Card type="outline" title="Tab counts" description="A quiet number after the tab label.">
-        <Tabs
-          value="all"
-          items={[
-            { value: 'all', label: 'All', slotContent: <BadgeCounter variant="soft" value={24} /> },
-            { value: 'open', label: 'Open', slotContent: <BadgeCounter variant="soft" value={8} /> },
-            { value: 'overdue', label: 'Overdue', slotContent: <BadgeCounter variant="soft" intent="danger" value={3} /> },
-          ]}
-        />
+        <div style={{ display: 'flex' }}>
+          <Tabs
+            value="all"
+            items={[
+              { value: 'all', label: 'All', slotContent: <BadgeCounter variant="soft" value={24} /> },
+              { value: 'open', label: 'Open', slotContent: <BadgeCounter variant="soft" value={8} /> },
+              { value: 'overdue', label: 'Overdue', slotContent: <BadgeCounter variant="soft" intent="danger" value={3} /> },
+            ]}
+          />
+        </div>
       </Card>
 
       <Card type="outline" title="Something new" description="The dot alone when the number does not matter.">

@@ -156,10 +156,10 @@ This applies to tables and to any list of rows, such as rows inside a card.
 | Content | Align | How |
 |---|---|---|
 | Text, names, dates, links | left | default |
-| Badges and statuses | left | `TableCell type="badge"`, no `align` |
+| Badges of every kind, also when they hold a number (`BadgeCounter`) | left | `TableCell type="badge"`, no `align` |
 | Avatars, icons, logos | left | default |
 | Row actions, with their `Actions` header | left | `TableCell type="actions"`, no `align` |
-| Numbers people compare: amounts, quantities, percentages, counts, `BadgeCounter` | right | `align="right"` |
+| Numbers people compare: amounts, quantities, percentages, counts written as plain text | right | `align="right"` |
 | Numbers that are names: IDs, invoice numbers, phone numbers, card digits | left | default, because they are read as text |
 
 - The header has the same alignment as its cells. Set `align="right"` on both `TableHeaderCell` and `TableCell`, or on neither.
@@ -170,7 +170,7 @@ This applies to tables and to any list of rows, such as rows inside a card.
 Recipe for rows in code (one grid for all rows, not one flex row each):
 
 ```tsx
-<div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) max-content', alignItems: 'center', gap: 'var(--dls-spacing-3) var(--dls-spacing-4)' }}>
+<div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(var(--dls-spacing-20), max-content)', alignItems: 'center', gap: 'var(--dls-spacing-3) var(--dls-spacing-4)' }}>
   {rows.map((row) => (
     <React.Fragment key={row.id}>
       <Text title={row.title} description={row.description} />
@@ -180,7 +180,7 @@ Recipe for rows in code (one grid for all rows, not one flex row each):
 </div>
 ```
 
-Recipe for rows in Figma: put each badge in a frame named `cell`. Give every `cell` in the column the same fixed width, as wide as the longest badge, and align its content left.
+Recipe for rows in Figma: put each badge in a frame named `cell`. Give every `cell` in the column the same fixed width and align its content left. Use the `20` spacing variable (80px), as in the code above, or the width of the longest badge when it is wider.
 
 ### Content hierarchy within a cell
 

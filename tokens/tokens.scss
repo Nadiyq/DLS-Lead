@@ -648,6 +648,7 @@ $dls-spacing-11: 44px;
 $dls-spacing-12: 48px;
 $dls-spacing-14: 56px;
 $dls-spacing-16: 64px;
+$dls-spacing-20: 80px;
 
 $dls-spacing: (
   0:    $dls-spacing-0,
@@ -665,6 +666,7 @@ $dls-spacing: (
   12:   $dls-spacing-12,
   14:   $dls-spacing-14,
   16:   $dls-spacing-16,
+  20:   $dls-spacing-20,
 );
 
 // ---------------------------------------------------------------------------

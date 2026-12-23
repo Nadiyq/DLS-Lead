@@ -32,6 +32,7 @@ source_of_truth:
 | `--dls-spacing-12` | `48px` | Large block rhythm |
 | `--dls-spacing-14` | `56px` | Large component height |
 | `--dls-spacing-16` | `64px` | Page-level rhythm |
+| `--dls-spacing-20` | `80px` | Width of a badge column in rows |
 
 ## Rules
 

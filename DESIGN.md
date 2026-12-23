@@ -197,7 +197,7 @@ DLS-Lead uses an 8pt-grid-aligned spacing scale with smaller steps for dense con
 
 Closed spacing scale:
 
-`0`, `2`, `4`, `6`, `8`, `10`, `12`, `16`, `24`, `32`, `40`, `44`, `48`, `56`, `64`
+`0`, `2`, `4`, `6`, `8`, `10`, `12`, `16`, `24`, `32`, `40`, `44`, `48`, `56`, `64`, `80`
 
 Token names:
 
@@ -216,6 +216,7 @@ Token names:
 - `--dls-spacing-12`
 - `--dls-spacing-14`
 - `--dls-spacing-16`
+- `--dls-spacing-20`
 
 Usage:
 

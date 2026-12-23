@@ -120,6 +120,7 @@ Slots:
 | `--dls-spacing-12` | `48px` |
 | `--dls-spacing-14` | `56px` |
 | `--dls-spacing-16` | `64px` |
+| `--dls-spacing-20` | `80px` |
 
 ## Typography Tokens
 

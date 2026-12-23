@@ -36,6 +36,7 @@ DLS-Lead uses an 8pt-grid-aligned spacing scale with a few intermediary steps fo
 | `--dls-spacing-12` | `48px` |
 | `--dls-spacing-14` | `56px` |
 | `--dls-spacing-16` | `64px` |
+| `--dls-spacing-20` | `80px` |
 
 ## Preferred Usage Bands
 
