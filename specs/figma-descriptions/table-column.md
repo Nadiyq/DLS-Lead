@@ -95,7 +95,7 @@ variant + populates it from each `rows[i]` entry.
   - `two-line+avatar` → `<TableCell type="two-line" slotLeft={<Avatar />} />`
   - `icon-shape` → `<TableCell type="slot"><IconShape /></TableCell>`
   - `card` → `<TableCell type="slot">{cardMarkup}</TableCell>` (Mastercard logo + masked digits)
-  - `actions` → `<TableCell type="actions" align="center"><Button.../><Button.../></TableCell>`
+  - `actions` → `<TableCell type="actions"><Button.../><Button.../></TableCell>`
 
 ## Props / API
 

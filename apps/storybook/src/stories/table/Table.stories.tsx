@@ -156,14 +156,13 @@ const memberColumns: DataTableColumn<MemberRow>[] = [
     label: 'Actions',
     width: 112,
     minWidth: 96,
-    align: 'center',
     sortable: false,
     filterable: false,
     resizable: false,
     hideable: false,
     getValue: () => 'Actions',
     renderCell: (row, _context, pinned) => (
-      <TableCell key="actions" type="actions" align="center" className={pinned.className} style={pinned.style}>
+      <TableCell key="actions" type="actions" className={pinned.className} style={pinned.style}>
         <span className="dls-table-column__actions">
           <Button variant="ghost" intent="neutral" size="m" icon={<PencilIcon />} iconOnly aria-label={`Edit ${row.name}`} />
           <Button variant="ghost" intent="neutral" size="m" icon={<TrashIcon />} iconOnly aria-label={`Delete ${row.name}`} />

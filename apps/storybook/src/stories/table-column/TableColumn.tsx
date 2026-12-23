@@ -158,7 +158,7 @@ const renderCell = (type: TableColumnType, row: TableColumnRow, idx: number, lab
 
     case 'actions':
       return (
-        <TableCell key={idx} type="actions" align="center">
+        <TableCell key={idx} type="actions">
           {row.render || (
             <span className="dls-table-column__actions">
               <Button variant="ghost" intent="neutral" size="m" icon={<PencilIcon />} iconOnly aria-label="Edit" />
@@ -204,7 +204,7 @@ const headerAlign: Record<TableColumnType, 'left' | 'center' | 'right'> = {
   'two-line+avatar': 'left',
   'icon-shape': 'left',
   card: 'left',
-  actions: 'center',
+  actions: 'left',
 };
 
 /* ---------------------------------------------------------------------------
@@ -234,7 +234,7 @@ export const TableColumn = React.forwardRef<HTMLDivElement, TableColumnProps>(
       >
         <div className="dls-table-column__row" role="row">
           {type === 'checkbox' ? (
-            <TableHeaderCell type="control" aria-label={headerText}>
+            <TableHeaderCell type="control" align="center" aria-label={headerText}>
               <Checkbox aria-label="Select all rows" />
             </TableHeaderCell>
           ) : (

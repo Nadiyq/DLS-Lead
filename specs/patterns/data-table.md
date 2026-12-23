@@ -158,12 +158,13 @@ This applies to tables and to any list of rows, such as rows inside a card.
 | Text, names, dates, links | left | default |
 | Badges and statuses | left | `TableCell type="badge"`, no `align` |
 | Avatars, icons, logos | left | default |
+| Row actions, with their `Actions` header | left | `TableCell type="actions"`, no `align` |
 | Numbers people compare: amounts, quantities, percentages, counts, `BadgeCounter` | right | `align="right"` |
 | Numbers that are names: IDs, invoice numbers, phone numbers, card digits | left | default, because they are read as text |
 
 - The header has the same alignment as its cells. Set `align="right"` on both `TableHeaderCell` and `TableCell`, or on neither.
 - One column has one alignment. Never mix it between rows.
-- Checkbox and row-action columns keep the alignment the DLS table components set. They hold controls, not data.
+- The checkbox column is the only centered one: it is as wide as the checkbox, so set `align="center"` on its header and cells.
 - In rows without a table, badges still share one column, and each badge starts on that column's left edge. Do not push each badge to the end of its own row with `justify-content: space-between`: badges have different widths, so their left edges become ragged.
 
 Recipe for rows in code (one grid for all rows, not one flex row each):

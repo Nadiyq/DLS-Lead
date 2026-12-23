@@ -383,7 +383,7 @@ export const TableRowExample: Story = {
             <Badge variant="soft" intent="success" size="m">Active</Badge>
           </TableCell>
           <TableCell type="text" text="$12,500" align="right" />
-          <TableCell type="actions" align="right">
+          <TableCell type="actions">
             <Button variant="outline" intent="neutral" size="s">Edit</Button>
           </TableCell>
         </div>
@@ -395,7 +395,7 @@ export const TableRowExample: Story = {
             <Badge variant="soft" intent="warning" size="m">Pending</Badge>
           </TableCell>
           <TableCell type="text" text="$8,200" align="right" />
-          <TableCell type="actions" align="right">
+          <TableCell type="actions">
             <Button variant="outline" intent="neutral" size="s">Edit</Button>
           </TableCell>
         </div>

@@ -274,7 +274,7 @@ import { Pencil as PencilIcon, Trash2 as TrashIcon, TrendingUp as TrendingUpIcon
 </TableCell>
 
 // Actions cell
-<TableCell type="actions" align="right">
+<TableCell type="actions">
   <Button variant="ghost" size="m" iconOnly icon={<PencilIcon />} aria-label="Edit" />
   <Button variant="ghost" size="m" iconOnly icon={<TrashIcon />}  aria-label="Delete" />
 </TableCell>
