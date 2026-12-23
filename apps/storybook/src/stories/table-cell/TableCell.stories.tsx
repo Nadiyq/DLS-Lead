@@ -367,7 +367,7 @@ export const TableRowExample: Story = {
         style={{ '--dls-table-columns': '40px 2fr 1fr 1fr 120px' } as React.CSSProperties}
       >
         <div className="dls-table__row" role="row">
-          <TableHeaderCell type="control" aria-label="Select">
+          <TableHeaderCell type="control" align="center" aria-label="Select">
             <Checkbox aria-label="Select all rows" />
           </TableHeaderCell>
           <TableHeaderCell text="User" sortable />
