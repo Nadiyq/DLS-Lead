@@ -173,6 +173,18 @@ const Entry = ({ title, description, children }: { title: string; description: s
   </div>
 );
 
+/** Rows that share one badge column, so every badge starts on the same left edge. */
+const StatusRows = ({ rows }: { rows: { title: string; description: string; badge: React.ReactNode }[] }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) max-content', alignItems: 'center', gap: 'var(--dls-spacing-3) var(--dls-spacing-4)' }}>
+    {rows.map(({ title, description, badge }) => (
+      <React.Fragment key={title}>
+        <Text title={title} description={description} />
+        <div>{badge}</div>
+      </React.Fragment>
+    ))}
+  </div>
+);
+
 const Count = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <div style={spread}>
     <Text description={label} />
@@ -185,15 +197,23 @@ export const UseCases: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
       <Card type="outline" title="Status in a table" description="Soft, one word, the same size in every row.">
-        <Entry title="INV-1042" description="Northwind Traders, $1,250.00"><Badge variant="soft" intent="success">Paid</Badge></Entry>
-        <Entry title="INV-1043" description="Lakeside Studio, $480.00"><Badge variant="soft" intent="warning">Pending</Badge></Entry>
-        <Entry title="INV-1044" description="Harbor Foods, $2,310.00"><Badge variant="soft" intent="danger">Overdue</Badge></Entry>
+        <StatusRows
+          rows={[
+            { title: 'INV-1042', description: 'Northwind Traders, $1,250.00', badge: <Badge variant="soft" intent="success">Paid</Badge> },
+            { title: 'INV-1043', description: 'Lakeside Studio, $480.00', badge: <Badge variant="soft" intent="warning">Pending</Badge> },
+            { title: 'INV-1044', description: 'Harbor Foods, $2,310.00', badge: <Badge variant="soft" intent="danger">Overdue</Badge> },
+          ]}
+        />
       </Card>
 
       <Card type="outline" title="Quiet status" description="Ghost with a dot when many statuses sit together.">
-        <Entry title="Public API" description="Updated 2 minutes ago"><Badge variant="ghost" intent="success">Operational</Badge></Entry>
-        <Entry title="Webhooks" description="Updated 5 minutes ago"><Badge variant="ghost" intent="warning">Delayed</Badge></Entry>
-        <Entry title="File exports" description="Updated 1 minute ago"><Badge variant="ghost" intent="danger">Down</Badge></Entry>
+        <StatusRows
+          rows={[
+            { title: 'Public API', description: 'Updated 2 minutes ago', badge: <Badge variant="ghost" intent="success">Operational</Badge> },
+            { title: 'Webhooks', description: 'Updated 5 minutes ago', badge: <Badge variant="ghost" intent="warning">Delayed</Badge> },
+            { title: 'File exports', description: 'Updated 1 minute ago', badge: <Badge variant="ghost" intent="danger">Down</Badge> },
+          ]}
+        />
       </Card>
 
       <Card type="outline" title="Menu counts" description="Soft for totals, filled for what needs attention.">

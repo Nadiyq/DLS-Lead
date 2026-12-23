@@ -32,6 +32,7 @@ Use this checklist at the start of every UI task.
 - Typography choice: [foundations/typography.md](foundations/typography.md)
 - Interactive states: [foundations/motion.md](foundations/motion.md)
 - Accessibility, keyboard, or ARIA: [foundations/accessibility.md](foundations/accessibility.md)
+- Tables, or rows with badges or numbers: [patterns/data-table.md](patterns/data-table.md)
 - Generating or editing React components: [patterns/accessibility-generation.md](patterns/accessibility-generation.md)
 - Icons: [foundations/iconography.md](foundations/iconography.md)
 - Responsive layout: [foundations/breakpoints.md](foundations/breakpoints.md) and [foundations/grid.md](foundations/grid.md)

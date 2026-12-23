@@ -371,7 +371,7 @@ export const TableRowExample: Story = {
             <Checkbox aria-label="Select all rows" />
           </TableHeaderCell>
           <TableHeaderCell text="User" sortable />
-          <TableHeaderCell text="Status" align="center" sortable />
+          <TableHeaderCell text="Status" sortable />
           <TableHeaderCell text="Amount" align="right" sortable />
           <TableHeaderCell type="empty" />
         </div>
@@ -379,7 +379,7 @@ export const TableRowExample: Story = {
         <div className="dls-table__row" role="row">
           <TableCell type="slot" align="center"><Checkbox aria-label={`Select ${primarySampleUser.name}`} /></TableCell>
           <TableCell type="two-line" text={primarySampleUser.name} secondaryText={primarySampleUser.email} />
-          <TableCell type="badge" align="center">
+          <TableCell type="badge">
             <Badge variant="soft" intent="success" size="m">Active</Badge>
           </TableCell>
           <TableCell type="text" text="$12,500" align="right" />
@@ -391,7 +391,7 @@ export const TableRowExample: Story = {
         <div className="dls-table__row" role="row">
           <TableCell type="slot" align="center"><Checkbox aria-label={`Select ${secondarySampleUser.name}`} /></TableCell>
           <TableCell type="two-line" text={secondarySampleUser.name} secondaryText={secondarySampleUser.email} />
-          <TableCell type="badge" align="center">
+          <TableCell type="badge">
             <Badge variant="soft" intent="warning" size="m">Pending</Badge>
           </TableCell>
           <TableCell type="text" text="$8,200" align="right" />

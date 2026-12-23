@@ -8,6 +8,8 @@ read_when:
   - data_table_page
   - table_toolbar
   - table_columns
+  - row_alignment
+  - list_rows_with_badges
   - table_pagination
 related:
   - composition.md
@@ -144,6 +146,40 @@ Order items right-to-left by importance:
 - Two-line cells (`TableCell type="two-line"`) are allowed but not recommended.
 - Use only when the secondary line adds essential context that cannot be shown elsewhere (e.g., name + email, name + role).
 - Never use two-line for all columns — limit to 1-2 columns max per table.
+
+### Alignment
+
+This applies to tables and to any list of rows, such as rows inside a card.
+
+**Everything aligns left, except numbers, which align right.**
+
+| Content | Align | How |
+|---|---|---|
+| Text, names, dates, links | left | default |
+| Badges and statuses | left | `TableCell type="badge"`, no `align` |
+| Avatars, icons, logos | left | default |
+| Numbers people compare: amounts, quantities, percentages, counts, `BadgeCounter` | right | `align="right"` |
+| Numbers that are names: IDs, invoice numbers, phone numbers, card digits | left | default, because they are read as text |
+
+- The header has the same alignment as its cells. Set `align="right"` on both `TableHeaderCell` and `TableCell`, or on neither.
+- One column has one alignment. Never mix it between rows.
+- Checkbox and row-action columns keep the alignment the DLS table components set. They hold controls, not data.
+- In rows without a table, badges still share one column, and each badge starts on that column's left edge. Do not push each badge to the end of its own row with `justify-content: space-between`: badges have different widths, so their left edges become ragged.
+
+Recipe for rows in code (one grid for all rows, not one flex row each):
+
+```tsx
+<div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) max-content', alignItems: 'center', gap: 'var(--dls-spacing-3) var(--dls-spacing-4)' }}>
+  {rows.map((row) => (
+    <React.Fragment key={row.id}>
+      <Text title={row.title} description={row.description} />
+      <div><Badge variant="soft" intent={row.intent}>{row.status}</Badge></div>
+    </React.Fragment>
+  ))}
+</div>
+```
+
+Recipe for rows in Figma: put each badge in a frame named `cell`. Give every `cell` in the column the same fixed width, as wide as the longest badge, and align its content left.
 
 ### Content hierarchy within a cell
 
@@ -434,6 +470,7 @@ The full data-table screen stacks in this order:
 | Use custom dropdown/menu markup | Use `List` + `ListItem` for every menu |
 | Build sort/filter UI from scratch | Use `DropdownSorting`, `DropdownColumnActions`, `Filters` + `FilterChip` |
 | Place pagination inside the table | Place `Pagination` below the table |
+| Center or right-align badges, or let each row place its own badge | One badge column, aligned left |
 | Use `filled` badges in table cells | Use `soft` or `ghost` to keep the table calm |
 
 ---

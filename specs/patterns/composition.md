@@ -65,6 +65,7 @@ Use `lucide-react` icons only. Do not hand-roll SVG icons for product UI.
 
 - Use spacing tokens for gaps, padding, and section rhythm.
 - Use card, list, table, empty-state, and other structural primitives instead of styling raw containers ad hoc.
+- In tables and rows, everything aligns left except numbers, which align right. Badges align left on one shared edge. See [data-table.md, Alignment](data-table.md#alignment).
 - Related content should be grouped through proximity, shared surface treatment, and consistent alignment.
 
 ## Theming Rule

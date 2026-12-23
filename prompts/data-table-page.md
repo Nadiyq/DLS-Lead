@@ -17,7 +17,7 @@ Build `[data table page name]` in `[route/file path]` using DLS-Lead.
 
 Before implementing:
 - Read `specs/session-start.md`.
-- Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/accessibility.md`, `specs/foundations/grid.md`, `specs/patterns/component-selection.md`, and `specs/patterns/composition.md`.
+- Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/accessibility.md`, `specs/foundations/grid.md`, `specs/patterns/component-selection.md`, `specs/patterns/composition.md`, and `specs/patterns/data-table.md`.
 - Use the `dls-lead-storybook` MCP server:
   - run `docs-list`
   - run `docs-show` for `Table`, `TableColumn`, `Button`, `InputField` or `SearchField`, `Dropdown`, `FilterChip`, `Badge`, `List`, `ListItem`, `EmptyState`, and any documented table toolbar components
@@ -27,6 +27,7 @@ Screen requirements:
 - Build a data table with toolbar search, filters, column controls, row actions, pagination, loading/empty states if documented, and status badges.
 - Use the DLS `Table` and `TableColumn` components for tabular data. Do not build tables from div grids.
 - Use `FilterChip` for visible active filters.
+- Align every column left, except numbers, which align right. Badges align left. Headers match their cells.
 - Use `Badge` for status, intent, or metadata pills.
 - Use `Dropdown`, `List`, and `ListItem` for filter menus, column menus, export menus, and row action menus.
 - Every menu row must be a documented `ListItem` type. No custom menu row markup.

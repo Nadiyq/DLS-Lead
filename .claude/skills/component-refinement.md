@@ -66,6 +66,7 @@ Names:
 - kebab-case, with no `?`, capitals or spaces: `with-padding`, not `padding?`.
 - Same word as the React prop where there is one: `variant`, not `type`, when the prop is `variant`.
 - A toggle is named after the part: `icon-left`. The property that swaps an icon is `change-icon-left`, or `change-icon` when there is only one. No `-content` for icons, because nothing but an icon goes there.
+- An icon swap points straight at the icons, not at a nested component such as `icon-slot`. A nested component makes designers click two levels deep to change an icon.
 - Slots add `-content` to the name of their toggle: `slot-left` and `slot-left-content` **(proposed)**.
 - Options are lowercase: `m`, `s`, `on`, `off`.
 - Direction is `orientation` with `horizontal` and `vertical`, in every component. No `horizontal?` or `vertical` true/false.
@@ -113,6 +114,7 @@ Shows the component as it looks in a real product.
 - Keep the examples that are already there, and add to them.
 - Cover the common use cases, at least: the most common use, one with optional parts on, one with long or awkward content, and one inside its usual surroundings, for example a dialog over a page.
 - Built only from instances with their properties and slots, never detached. If an example cannot be built that way, the component is missing something. Add that to the proposals.
+- In rows, everything aligns left except numbers, which align right. Badges start on one shared left edge: put each one in a `cell` frame with the same fixed width in every row. Recipe: `specs/patterns/data-table.md`, Alignment.
 - Each example has a short caption that says when to use it.
 - The same examples in light and dark.
 - The same content exists in Storybook as a story.

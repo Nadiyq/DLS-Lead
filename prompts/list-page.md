@@ -19,7 +19,7 @@ Build `[list page name]` in `[route/file path]` using DLS-Lead.
 
 Before implementing:
 - Read `specs/session-start.md`.
-- Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/typography.md`, `specs/foundations/accessibility.md`, `specs/foundations/grid.md`, and `specs/patterns/composition.md`.
+- Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/typography.md`, `specs/foundations/accessibility.md`, `specs/foundations/grid.md`, `specs/patterns/composition.md`, and `specs/patterns/data-table.md`.
 - Use the `dls-lead-storybook` MCP server:
   - run `docs-list`
   - run `docs-show` for `Card`, `Item`, `List`, `ListItem`, `SearchField`, `Button`, `Badge`, `Avatar`, `EmptyState`, `Skeleton`, `Pagination`, `Tabs`, `ChipRegular`, and any other component you plan to use

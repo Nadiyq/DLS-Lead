@@ -44,6 +44,7 @@
 - **Table rows must all be equal height.** Truncate with ellipsis + tooltip if overflow.
 - **No ghost space in forms.** Conditionally hidden = `display: none`, never `visibility: hidden`.
 - **Column widths must not reflow.** Set explicit `min-width`/`max-width` on table columns.
+- **Rows and tables align left, numbers align right.** Badges align left on one shared edge, never at the end of each row. Headers match their cells. Recipe: `specs/patterns/data-table.md`, Alignment.
 - **Control alignment:** Checkboxes, radios, toggles align with first line of adjacent label text. Use `align-items: flex-start` when labels can wrap.
 
 ## Gestalt Principles
