@@ -21,6 +21,13 @@
       "description": "Custom separator element. Defaults to ChevronRight icon."
     },
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": "Breadcrumb",
+      "description": "Landmark name. Set a unique one when a page has several breadcrumbs."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -165,8 +172,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:02.154Z",
+    "generatedAt": "2026-12-23T08:27:23.435Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "078792bef541f7dd"
+    "sourceHash": "bada9a7df29fd196"
   }
 }

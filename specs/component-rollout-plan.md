@@ -105,6 +105,12 @@ applied to every component in the system — both Figma and code side.
 | Ninety-fourth manifest (BarChartItem) | DONE | `specs/components/manifests/bar-chart-item.json` |
 | Ninety-fifth manifest (Pie) | DONE | `specs/components/manifests/pie.json` |
 | Ninety-sixth manifest (Table) | DONE | `specs/components/manifests/table.json` |
+| Ninety-seventh manifest (LoginForm) | DONE | `specs/components/manifests/login-form.json` |
+| Ninety-eighth manifest (SignupForm) | DONE | `specs/components/manifests/signup-form.json` |
+| Ninety-ninth manifest (OtpForm) | DONE | `specs/components/manifests/otp-form.json` |
+| One hundredth manifest (ContactForm) | DONE | `specs/components/manifests/contact-form.json` |
+| One hundred first manifest (BookServiceForm) | DONE | `specs/components/manifests/book-service-form.json` |
+| One hundred second manifest (UploadFileForm) | DONE | `specs/components/manifests/upload-file-form.json` |
 | Figma description template | DONE | Accordion as reference: `specs/figma-descriptions/accordion-item.md` |
 | `llms.txt` | DONE | `llms.txt` at repo root |
 | Build script + CI hook | DONE | `scripts/build-manifest.mjs` + `.github/workflows/ci.yml` |
@@ -312,9 +318,8 @@ Every CSS file with `transition` or `animation` needs a
 `@media (prefers-reduced-motion: reduce)` block. Wrapping the transition in
 `(prefers-reduced-motion: no-preference)` also counts.
 
-Done for every library component. `build-manifest.mjs` now warns when a new one
-is missing. Still open: the `signup-form`, `book-service-form`, and
-`upload-file-form` templates, which are being finished separately.
+Done for every component and form template. `build-manifest.mjs` warns when a new
+one is missing.
 
 ### 5. Build script + CI hook (gap item #3) — DONE
 
@@ -397,17 +402,11 @@ Also a template; see the system-wide list below for where the rollout stands.
 
 ## Definition of done (system-wide)
 
-- [x] All component manifests written (96, covering the 75 above plus sub-components and charts)
+- [x] All component manifests written (102: the 75 above plus sub-components, charts, and form templates)
 - [x] `llms.txt` created
 - [x] Build script + CI hook operational
 - [x] Deprecation fields designed in schema (even if unused)
 - [x] `figma-sync-audit` extended for component coverage
 - [x] Zero inline SVG icons remaining (chart geometry excepted)
-- [ ] Zero CSS files missing reduced-motion (library components done; three form templates left)
+- [x] Zero component CSS files missing reduced-motion (where applicable)
 - [x] All L4 tokens in tokens.json (not just tokens.ts)
-
-### Left for the form templates
-
-The six form templates (`login`, `signup`, `otp`, `contact`, `book-service`,
-`upload-file`) account for all 15 remaining validation warnings: no manifest (6),
-undefined `--dls-shadow-dropdown` token (6), and no reduced-motion rule (3).

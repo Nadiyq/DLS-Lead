@@ -84,6 +84,8 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
 
         <div
           className="dls-phone-input__box"
+          role="group"
+          aria-disabled={disabled || undefined}
           data-disabled={disabled || undefined}
           data-error={hasError || undefined}
           data-filled={hasValue || undefined}

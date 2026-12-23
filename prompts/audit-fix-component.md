@@ -19,9 +19,9 @@ Before changing code:
 - Read `specs/session-start.md`.
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/patterns/composition.md`, `specs/patterns/component-selection.md`, and all relevant foundation/component specs.
 - Use the `dls-lead-storybook` MCP server:
-  - run `list-all-documentation`
-  - run `get-documentation` for the component being audited and any DLS components it composes
-  - use `get-documentation-for-story` for states that need comparison
+  - run `docs-list`
+  - run `docs-show` for the component being audited and any DLS components it composes
+  - use `docs-show-story` for states that need comparison
 
 Audit checklist:
 - No raw hex, rgba, hsl, oklch literals except documented OKLCH relative color state shifts.

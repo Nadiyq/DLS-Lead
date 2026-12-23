@@ -83,6 +83,12 @@
       "description": "Column resize handle"
     },
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible column name when there is no visible text (control type)"
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -138,8 +144,9 @@
     "maxDepth": 1
   },
   "accessibility": {
-    "semanticElement": "div[role=columnheader]",
-    "requiredAria": ["aria-sort (when sortable)"],
+    "semanticElement": "div[role=columnheader]; div[role=cell] when it has no content",
+    "requiredAria": ["aria-sort (when sortable)",
+      "aria-label (control type)"],
     "keyboard": {
       "Tab": "Move focus to the header cell when sortable=true",
       "Enter": "Toggle sort (when sortable=true)",
@@ -240,8 +247,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:08.308Z",
+    "generatedAt": "2026-12-23T08:27:25.789Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "51a50f5dd375fa54"
+    "sourceHash": "37d6a264733f9b77"
   }
 }

@@ -109,19 +109,14 @@
     "maxDepth": 1
   },
   "accessibility": {
-    "semanticElement": "div[role=switch]",
-    "requiredAria": [
-      "role=\"switch\"",
-      "aria-checked",
-      "aria-disabled"
-    ],
+    "semanticElement": "div[role=group] wrapping a native input[type=checkbox role=switch]",
+    "requiredAria": ["aria-labelledby (on the input)", "aria-describedby (on the input)", "aria-disabled (on the group)"],
     "keyboard": {
       "Space": "Toggle checked state",
-      "Enter": "Toggle checked state",
       "Tab": "Move focus to/from switcher box"
     },
     "respectsReducedMotion": true,
-    "focusManagement": "natural tab order"
+    "focusManagement": "The native input is the only tab stop; the box shows the focus ring via :focus-within"
   },
   "figma": {
     "nodeId": "6602-8812",
@@ -187,8 +182,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:07.970Z",
+    "generatedAt": "2026-12-23T08:27:25.522Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "46a1e71c20f5fea9"
+    "sourceHash": "139d5093167e06c0"
   }
 }

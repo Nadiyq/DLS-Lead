@@ -42,6 +42,8 @@ Do not use it for multi-option selection; use `Checkbox` or `Radiobutton` for th
 - `textOrientation` — `right | left`
 - `onChange`
 - `name`, `value`
+- `aria-label` or `aria-labelledby` — required when there is no visible `label`
+- `aria-describedby`
 
 ## States
 

@@ -33,7 +33,7 @@
   border-radius: var(--dls-radius-component-card);
   background: var(--dls-color-surface-base);
   border: 1px solid var(--dls-color-border-subtle);
-  box-shadow: var(--dls-shadow-dropdown);
+  box-shadow: var(--dls-shadow-surface-md);
   width: 360px;
 }
 
@@ -65,7 +65,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--dls-color-text-disabled);
+  color: var(--dls-color-text-placeholder);
   font-size: var(--dls-text-s-font-size);
 }
 

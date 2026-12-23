@@ -21,8 +21,9 @@ Use `SidebarItem` for individual navigation entries within a `Sidebar`. Five typ
 
 ## Anatomy
 
-- Root (role="menuitem")
-- Chevron (tree/collapsible types)
+- Root (plain container)
+- Main button (icon, text and badge; its hit area covers the row)
+- Chevron (tree/collapsible types; a button when `onToggle` is set)
 - Icon slot or media slot (big-icon type)
 - Text (or text group with primary + secondary for big-icon)
 - Badge (BadgeNumber) or indicator (BadgeIndicator)

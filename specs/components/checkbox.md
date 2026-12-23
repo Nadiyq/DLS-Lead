@@ -46,7 +46,8 @@ Do not use it for mutually exclusive choices; use `Radiobutton` for that.
 - `textOrientation` — `right | left`
 - `onChange`
 - `name`, `value`
-- `aria-label` — required when the checkbox has no visible `label`
+- `aria-label` or `aria-labelledby` — required when the checkbox has no visible `label`
+- `aria-describedby`
 
 ## States
 

@@ -12,6 +12,14 @@ import { ListItem } from '../list-item/ListItem';
    Types
    --------------------------------------------------------------------------- */
 
+export interface BookServiceFormData {
+  name: string;
+  email: string;
+  service: string;
+  date: string;
+  agreed: boolean;
+}
+
 export interface BookServiceFormProps {
   /** Form title */
   title?: string;
@@ -46,13 +54,7 @@ export interface BookServiceFormProps {
   /** Called on cancel */
   onCancel?: () => void;
   /** Called on submit */
-  onSubmit?: (data: {
-    name: string;
-    email: string;
-    service: string;
-    date: string;
-    agreed: boolean;
-  }) => void;
+  onSubmit?: (data: BookServiceFormData) => void;
   className?: string;
 }
 
@@ -83,6 +85,7 @@ export const BookServiceForm = React.forwardRef<HTMLDivElement, BookServiceFormP
       className,
     } = props;
 
+    const serviceId = React.useId();
     const [name, setName] = React.useState('');
     const [email, setEmail] = React.useState('');
     const [service, setService] = React.useState('');
@@ -149,16 +152,17 @@ export const BookServiceForm = React.forwardRef<HTMLDivElement, BookServiceFormP
 
             {/* Service */}
             <div className="dls-book-service-form__field" ref={serviceWrapRef}>
-              <label className="dls-book-service-form__label">{serviceLabel}</label>
+              <span id={`${serviceId}-label`} className="dls-book-service-form__label">{serviceLabel}</span>
               <button
                 type="button"
                 className="dls-book-service-form__select"
                 onClick={() => setServiceOpen((o) => !o)}
+                aria-labelledby={`${serviceId}-label ${serviceId}-value`}
                 aria-haspopup="listbox"
                 aria-expanded={serviceOpen}
                 data-placeholder={!service || undefined}
               >
-                <span>{service || servicePlaceholder}</span>
+                <span id={`${serviceId}-value`}>{service || servicePlaceholder}</span>
                 <span className="dls-book-service-form__select-chevron" data-open={serviceOpen || undefined}>
                   <ChevronDownIcon />
                 </span>

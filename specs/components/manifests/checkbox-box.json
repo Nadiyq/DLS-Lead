@@ -113,15 +113,14 @@
     "recommendedItems": 1
   },
   "accessibility": {
-    "semanticElement": "div[role=\"checkbox\"]",
-    "requiredAria": ["aria-checked", "aria-disabled"],
+    "semanticElement": "div[role=group] wrapping a native input[type=checkbox]",
+    "requiredAria": ["aria-labelledby (on the input)", "aria-describedby (on the input)", "aria-disabled (on the group)"],
     "keyboard": {
       "Space": "Toggles checked state",
-      "Enter": "Toggles checked state",
       "Tab": "Moves focus to the next focusable element"
     },
     "respectsReducedMotion": true,
-    "focusManagement": "tabIndex=0 on container; focus-within ring via box-shadow"
+    "focusManagement": "The native input is the only tab stop; the box shows the focus ring via :focus-within"
   },
   "figma": {
     "nodeId": "6602:6368",
@@ -185,8 +184,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:03.138Z",
+    "generatedAt": "2026-12-23T08:27:23.938Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "50a7a927d343cb90"
+    "sourceHash": "5055dbe3dc984f90"
   }
 }

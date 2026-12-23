@@ -101,7 +101,7 @@ export const InteractiveGroup: Story = {
     ];
 
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 280 }} role="radiogroup">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 280 }} role="radiogroup" aria-label="Plan">
         {options.map(opt => (
           <RadiobuttonBox
             key={opt.id}

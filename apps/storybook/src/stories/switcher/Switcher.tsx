@@ -25,6 +25,12 @@ export interface SwitcherProps {
   name?: string;
   /** Native value attribute */
   value?: string;
+  /** Accessible label when no visible label is rendered */
+  'aria-label'?: string;
+  /** Id of the element that labels the control */
+  'aria-labelledby'?: string;
+  /** Id of the element that describes the control */
+  'aria-describedby'?: string;
 }
 
 /* ---------------------------------------------------------------------------
@@ -43,6 +49,9 @@ export const Switcher = React.forwardRef<HTMLInputElement, SwitcherProps>(
       className,
       name,
       value,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledby,
+      'aria-describedby': ariaDescribedby,
     },
     ref,
   ) => {
@@ -65,6 +74,9 @@ export const Switcher = React.forwardRef<HTMLInputElement, SwitcherProps>(
           onChange={handleChange}
           name={name}
           value={value}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={ariaDescribedby}
         />
         <span className="dls-switcher__track-wrapper">
           <span className="dls-switcher__track">

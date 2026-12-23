@@ -20,7 +20,7 @@ Use `RadiobuttonBox` for card-style radio selections — a bordered box wrapping
 
 ## Anatomy
 
-- Root (role="radio")
+- Root (role="group"; the embedded native input is the control)
 - Embedded Radiobutton
 - Text block: label + description
 

@@ -60,7 +60,7 @@
     "implementation": "none",
     "rationale": "The dropdown panel itself is a passive floating surface. Interactive states live on the composed Radiobuttons (hybrid — checked uses OKLCH L-shift on neutral-base) and the outline Export Button (overlay). The selected ListItem rows paint --dls-color-intent-info-subtle via the ListItem selected contract.",
     "available": [
-      "[aria-selected]",
+      "[data-selected]",
       ":focus-visible",
       "aria-disabled"
     ],

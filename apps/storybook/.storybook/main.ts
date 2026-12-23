@@ -13,7 +13,7 @@ const config: StorybookConfig = {
   ],
   framework: "@storybook/react-vite",
   features: {
-    experimentalComponentsManifest: true,
+    componentsManifest: true,
   },
 
   viteFinal: async (viteConfig) => {
@@ -27,6 +27,7 @@ const config: StorybookConfig = {
     };
     return viteConfig;
   },
+  storySorts: [{ order: ["Foundations", "Components", "Debug"] }],
 };
 
 export default config;

@@ -42,7 +42,7 @@
     "minItems": 1
   },
   "accessibility": {
-    "semanticElement": "div[role=menu]",
+    "semanticElement": "div[role=menu] with button[role=menuitem] rows and role=separator dividers",
     "requiredAria": [],
     "keyboard": {
       "Tab": "Move focus between menu items",
@@ -84,8 +84,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:03.613Z",
+    "generatedAt": "2026-12-23T08:27:24.110Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "c1c5757ad023b2b6"
+    "sourceHash": "3296d355a280f9c2"
   }
 }

@@ -59,6 +59,13 @@
       "description": "Page size change handler"
     },
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": "Pagination",
+      "description": "Landmark name. Set a unique one when a page has several paginations."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -114,7 +121,7 @@
   "accessibility": {
     "semanticElement": "nav",
     "requiredAria": [
-      "aria-label=\"Pagination\"",
+      "aria-label (defaults to Pagination)",
       "aria-current=\"page\" (on selected PageButton)"
     ],
     "keyboard": {
@@ -179,8 +186,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:06.199Z",
+    "generatedAt": "2026-12-23T08:27:24.834Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "54437fb03dc3cfca"
+    "sourceHash": "40574bf4f4891ccf"
   }
 }

@@ -77,6 +77,8 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
 
         <div
           className="dls-textarea__box"
+          role="group"
+          aria-disabled={disabled || undefined}
           data-disabled={disabled || undefined}
           data-error={hasError || undefined}
         >

@@ -52,7 +52,7 @@ Notes:
 
 ## Anatomy
 
-1. Root — `div[role="listbox"]` with `dls-dropdown-account` class.
+1. Root — `div[role="group"]` with `dls-dropdown-account` class.
    228px wide, surface-base background, subtle border, md shadow.
 2. User header (menu type) — ListItem two-line-slots with Avatar.
 3. Action items — ListItem with-slots rows with icons.
@@ -106,7 +106,7 @@ is delegated to child ListItem components (hover, focus, selected).
 
 ## Accessibility contract
 
-- Root element: `div[role="listbox"]`.
+- Root element: `div[role="group"]`.
 - Keyboard: delegated to ListItem children.
 - Focus: delegated to ListItem children.
 - No `prefers-reduced-motion` needed — no transitions on container.

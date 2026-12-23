@@ -47,17 +47,16 @@ export const SwitcherBox = React.forwardRef<HTMLDivElement, SwitcherBoxProps>(
     },
     ref,
   ) => {
-    const handleClick = () => {
-      if (!disabled) {
-        onChange?.(!checked);
-      }
-    };
+    const inputRef = React.useRef<HTMLInputElement>(null);
+    const textId = React.useId();
+    const labelId = `${textId}-label`;
+    const descriptionId = `${textId}-description`;
 
-    const handleKeyDown = (e: React.KeyboardEvent) => {
-      if (e.key === ' ' || e.key === 'Enter') {
-        e.preventDefault();
-        handleClick();
-      }
+    // The native input is the control. Clicks on the rest of the box are
+    // forwarded to it; clicks inside its own <label> already reach it.
+    const handleClick = (e: React.MouseEvent) => {
+      if ((e.target as Element).closest('.dls-switcher')) return;
+      inputRef.current?.click();
     };
 
     return (
@@ -67,24 +66,24 @@ export const SwitcherBox = React.forwardRef<HTMLDivElement, SwitcherBoxProps>(
         data-text-orientation={textOrientation !== 'right' ? textOrientation : undefined}
         data-selected={checked ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
-        role="switch"
-        aria-checked={checked}
-        aria-disabled={disabled}
-        tabIndex={disabled ? -1 : 0}
+        role="group"
+        aria-disabled={disabled || undefined}
         onClick={handleClick}
-        onKeyDown={handleKeyDown}
       >
         <Switcher
+          ref={inputRef}
           checked={checked}
           disabled={disabled}
           onChange={onChange}
           name={name}
           value={value}
+          aria-labelledby={label ? labelId : undefined}
+          aria-describedby={description ? descriptionId : undefined}
         />
         {(label || description) && (
           <div className="dls-switcher-box__text">
-            {label && <span className="dls-switcher-box__label">{label}</span>}
-            {description && <span className="dls-switcher-box__description">{description}</span>}
+            {label && <span id={labelId} className="dls-switcher-box__label">{label}</span>}
+            {description && <span id={descriptionId} className="dls-switcher-box__description">{description}</span>}
           </div>
         )}
       </div>

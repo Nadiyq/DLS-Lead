@@ -5,7 +5,7 @@ import './list.css';
    Types
    --------------------------------------------------------------------------- */
 
-export interface ListProps {
+export interface ListProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
 }
@@ -15,12 +15,15 @@ export interface ListProps {
    --------------------------------------------------------------------------- */
 
 export const List = React.forwardRef<HTMLDivElement, ListProps>(
-  ({ children, className }, ref) => {
+  // Rows are native buttons in the tab order, so the default role is a plain
+  // group. Pass role="listbox" only when every row is a role="option".
+  ({ children, className, role = 'group', ...rest }, ref) => {
     return (
       <div
+        {...rest}
         ref={ref}
         className={['dls-list', className].filter(Boolean).join(' ')}
-        role="listbox"
+        role={role}
       >
         {children}
       </div>

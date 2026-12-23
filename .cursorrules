@@ -7,7 +7,7 @@ Before writing or modifying UI code:
 2. Read `specs/tokens/README.md` and `specs/tokens/token-reference.md`.
 3. Read `specs/foundations/accessibility.md`.
 4. Read `specs/patterns/accessibility-generation.md`, `specs/patterns/component-selection.md`, and `specs/patterns/composition.md`.
-5. Use the `dls-lead-storybook` MCP server: run `list-all-documentation`, then `get-documentation` before using a component.
+5. Use the `dls-lead-storybook` MCP server: run `docs-list`, then `docs-show` before using a component.
 
 Use only documented DLS components, props, variants, sizes, states, and examples. If a needed component, prop, variant, state, token, breakpoint, or z-index layer is not documented, stop and ask instead of guessing.
 

@@ -72,7 +72,8 @@ export const DropdownColumnActions = React.forwardRef<HTMLDivElement, DropdownCo
         ref={ref}
         className={['dls-dropdown-column-actions', className].filter(Boolean).join(' ')}
         data-locked={locked || undefined}
-        role="listbox"
+        role="group"
+        aria-label="Column actions"
       >
         {/* Sort section — always present */}
         <ListItem

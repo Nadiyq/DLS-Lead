@@ -47,17 +47,16 @@ export const RadiobuttonBox = React.forwardRef<HTMLDivElement, RadiobuttonBoxPro
     },
     ref,
   ) => {
-    const handleClick = () => {
-      if (!disabled && !checked) {
-        onChange?.(true);
-      }
-    };
+    const inputRef = React.useRef<HTMLInputElement>(null);
+    const textId = React.useId();
+    const labelId = `${textId}-label`;
+    const descriptionId = `${textId}-description`;
 
-    const handleKeyDown = (e: React.KeyboardEvent) => {
-      if (e.key === ' ' || e.key === 'Enter') {
-        e.preventDefault();
-        handleClick();
-      }
+    // The native input is the control. Clicks on the rest of the box are
+    // forwarded to it; clicks inside its own <label> already reach it.
+    const handleClick = (e: React.MouseEvent) => {
+      if ((e.target as Element).closest('.dls-radiobutton')) return;
+      inputRef.current?.click();
     };
 
     return (
@@ -67,24 +66,24 @@ export const RadiobuttonBox = React.forwardRef<HTMLDivElement, RadiobuttonBoxPro
         data-text-orientation={textOrientation !== 'right' ? textOrientation : undefined}
         data-selected={checked ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
-        role="radio"
-        aria-checked={checked}
-        aria-disabled={disabled}
-        tabIndex={disabled ? -1 : 0}
+        role="group"
+        aria-disabled={disabled || undefined}
         onClick={handleClick}
-        onKeyDown={handleKeyDown}
       >
         <Radiobutton
+          ref={inputRef}
           checked={checked}
           disabled={disabled}
           onChange={onChange}
           name={name}
           value={value}
+          aria-labelledby={label ? labelId : undefined}
+          aria-describedby={description ? descriptionId : undefined}
         />
         {(label || description) && (
           <div className="dls-radiobutton-box__text">
-            {label && <span className="dls-radiobutton-box__label">{label}</span>}
-            {description && <span className="dls-radiobutton-box__description">{description}</span>}
+            {label && <span id={labelId} className="dls-radiobutton-box__label">{label}</span>}
+            {description && <span id={descriptionId} className="dls-radiobutton-box__description">{description}</span>}
           </div>
         )}
       </div>

@@ -131,7 +131,7 @@
     "recommendedItems": 1
   },
   "accessibility": {
-    "semanticElement": "textarea",
+    "semanticElement": "textarea inside div[role=group]",
     "requiredAria": [
       "aria-invalid",
       "aria-describedby"
@@ -225,8 +225,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:08.712Z",
+    "generatedAt": "2026-12-23T08:27:25.895Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "43ba9b086af83abb"
+    "sourceHash": "3f4b5a9e387fc896"
   }
 }

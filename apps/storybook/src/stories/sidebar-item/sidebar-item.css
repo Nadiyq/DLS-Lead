@@ -12,6 +12,7 @@
 .dls-sidebar-item {
   all: unset;
   box-sizing: border-box;
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--dls-spacing-2);
@@ -24,6 +25,27 @@
   color: var(--dls-color-intent-neutral-text);
   cursor: pointer;
   transition: background-color 100ms ease;
+}
+
+/* ---------------------------------------------------------------------------
+   Main control — holds icon, text and badge; ::after stretches the hit area
+   over the whole row
+   --------------------------------------------------------------------------- */
+
+.dls-sidebar-item__main {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--dls-spacing-2);
+  min-width: 0;
+}
+
+.dls-sidebar-item__main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -131,6 +153,8 @@
    --------------------------------------------------------------------------- */
 
 .dls-sidebar-item__chevron {
+  all: unset;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -139,6 +163,17 @@
   height: 16px;
   color: currentColor;
   transition: transform 150ms ease;
+}
+
+/* As a button the chevron sits above the main control's hit area */
+button.dls-sidebar-item__chevron {
+  position: relative;
+  z-index: 1;
+}
+
+/* As decoration it lets clicks through to the main control */
+span.dls-sidebar-item__chevron {
+  pointer-events: none;
 }
 
 .dls-sidebar-item__chevron svg {
@@ -159,6 +194,10 @@
    --------------------------------------------------------------------------- */
 
 .dls-sidebar-item__action {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -177,7 +216,8 @@
   flex-shrink: 0;
 }
 
-.dls-sidebar-item:hover:not(:disabled):not([data-disabled]) .dls-sidebar-item__action {
+.dls-sidebar-item:hover:not(:disabled):not([data-disabled]) .dls-sidebar-item__action,
+.dls-sidebar-item__action:focus-visible {
   opacity: 1;
   width: 16px;
 }
@@ -207,8 +247,17 @@
 }
 
 /* Focus */
-.dls-sidebar-item:focus-visible {
+.dls-sidebar-item:has(.dls-sidebar-item__main:focus-visible) {
+  box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
+}
+
+.dls-sidebar-item:not([data-active]):has(.dls-sidebar-item__main:focus-visible) {
   background: var(--dls-color-surface-base);
+}
+
+.dls-sidebar-item__chevron:focus-visible,
+.dls-sidebar-item__action:focus-visible {
+  border-radius: var(--dls-radius-component-sidebar-item);
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
 }
 
@@ -229,6 +278,10 @@
   width: max-content;
   flex-shrink: 0;
   align-self: center;
+}
+
+.dls-sidebar-item[data-collapsed] .dls-sidebar-item__main {
+  flex: none;
 }
 
 .dls-sidebar-item[data-collapsed] .dls-sidebar-item__text,

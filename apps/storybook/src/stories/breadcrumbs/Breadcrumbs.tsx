@@ -53,6 +53,8 @@ export interface BreadcrumbsProps {
   /** Custom separator element. Defaults to ChevronRight icon. */
   separator?: React.ReactNode;
   className?: string;
+  /** Landmark name. Set a unique one when a page has several breadcrumbs. */
+  'aria-label'?: string;
 }
 
 export const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(

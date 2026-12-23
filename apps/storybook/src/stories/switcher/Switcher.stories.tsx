@@ -112,8 +112,8 @@ export const WithoutLabel: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-      <Switcher />
-      <Switcher checked />
+      <Switcher aria-label="Unselected" />
+      <Switcher checked aria-label="Selected" />
     </div>
   ),
 };

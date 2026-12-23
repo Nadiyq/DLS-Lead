@@ -19,6 +19,11 @@ migrate consuming code.
 - Manifest for `Table`, and `tokens.json` entries for the seven Accordion Item
   tokens that existed only in the generated outputs.
 - `build-manifest.mjs --stamp` records a manifest's source hash after review.
+- Specs, manifests, and Figma description files for the six form templates:
+  `LoginForm`, `SignupForm`, `OtpForm`, `ContactForm`, `BookServiceForm`, and
+  `UploadFileForm`.
+- Exported types `SignupFormData`, `ContactFormData`, and `BookServiceFormData`
+  for the `onSubmit` payloads.
 
 ### Changed
 
@@ -27,14 +32,33 @@ migrate consuming code.
   typography tokens.
 - Manifests now list every token their component uses. The chart manifests
   describe their keyboard and focus behavior.
+- Storybook upgraded from 10.2 to 11.1. It needs Node.js 22.12 or higher.
+- Agent docs and prompts use the Storybook 11 MCP tool names: `docs-list`,
+  `docs-show`, `docs-show-story` and `test-run`. The story-writing guidance is
+  now `npx storybook skills write-stories --mcp`.
 - The barrel resolves duplicate type names: `DotIntent` comes from `Dot`,
   `SortDirection` comes from `TableHeaderCell`, and the `DropdownSorting`
   version is exported as `DropdownSortDirection`.
+- CI runs the Storybook interaction and accessibility tests on every pull request.
+- `List`, `DropdownAccount`, `DropdownColumns`, and `DropdownColumnActions` use
+  `role="group"` instead of `role="listbox"`. Selected `ListItem` buttons expose
+  `aria-current`; `aria-selected` is kept for `role="option"` rows.
+- `CheckboxBox`, `RadiobuttonBox`, and `SwitcherBox` expose their native input as
+  the only control. Enter no longer toggles them; Space does.
+- `SidebarItem` renders native buttons instead of `role="menuitem"`. Its toggle
+  and action buttons are reachable by keyboard.
+- `TableColumn` exposes itself as a one-column table.
 
 ### Fixed
 
 - `Table`, `TableHeaderCell`, `TopBar`, `Filters`, and `AvatarStack` turn off
   transitions when the user prefers reduced motion.
+- Form template cards use `--dls-shadow-surface-md`. They referenced
+  `--dls-shadow-dropdown`, which does not exist, so no shadow rendered.
+- `SignupForm`, `BookServiceForm`, and `UploadFileForm` honor
+  `prefers-reduced-motion`.
+- The `ContactForm` topic select and `BookServiceForm` service select have
+  accessible names, and the image placeholder text meets contrast.
 
 ## [0.1.0] - 2026-06-11
 

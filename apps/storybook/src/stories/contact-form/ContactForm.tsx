@@ -9,6 +9,14 @@ import { Checkbox } from '../checkbox/Checkbox';
    Types
    --------------------------------------------------------------------------- */
 
+export interface ContactFormData {
+  name: string;
+  email: string;
+  topic: string;
+  message: string;
+  optIn: boolean;
+}
+
 export interface ContactFormProps {
   /** Form title */
   title?: string;
@@ -37,13 +45,7 @@ export interface ContactFormProps {
   /** Called on cancel */
   onCancel?: () => void;
   /** Called on submit */
-  onSubmit?: (data: {
-    name: string;
-    email: string;
-    topic: string;
-    message: string;
-    optIn: boolean;
-  }) => void;
+  onSubmit?: (data: ContactFormData) => void;
   className?: string;
 }
 
@@ -71,6 +73,7 @@ export const ContactForm = React.forwardRef<HTMLDivElement, ContactFormProps>(
       className,
     } = props;
 
+    const topicId = React.useId();
     const [name, setName] = React.useState('');
     const [email, setEmail] = React.useState('');
     const [topic, setTopic] = React.useState('');
@@ -113,8 +116,9 @@ export const ContactForm = React.forwardRef<HTMLDivElement, ContactFormProps>(
 
             {/* Topic — no DLS Select component yet */}
             <div className="dls-contact-form__field">
-              <label className="dls-contact-form__label">{topicLabel}</label>
+              <label className="dls-contact-form__label" htmlFor={topicId}>{topicLabel}</label>
               <select
+                id={topicId}
                 className="dls-contact-form__select"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}

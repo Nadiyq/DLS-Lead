@@ -87,7 +87,7 @@
     "maxDepth": 1
   },
   "accessibility": {
-    "semanticElement": "div[role=listbox]",
+    "semanticElement": "div[role=group] with aria-label",
     "requiredAria": [],
     "keyboard": {
       "Tab": "Move focus to the next focusable element — rows are tabbable (tabIndex=0) when not locked; nested Pin Buttons and footer Apply/Cancel are also in tab order",
@@ -171,8 +171,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:04.363Z",
+    "generatedAt": "2026-12-23T08:27:24.487Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "bf092cf6363b4f6a"
+    "sourceHash": "94a61d5c45d2379e"
   }
 }

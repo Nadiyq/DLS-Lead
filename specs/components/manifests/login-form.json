@@ -1,0 +1,265 @@
+{
+  "name": "LoginForm",
+  "kebabName": "login-form",
+  "category": "form / template",
+  "description": "Ready-made sign-in card with email and password fields, a forgot-password action, optional social login, and four layouts.",
+  "variants": [],
+  "intents": [],
+  "sizes": [],
+  "props": [
+    {
+      "name": "type",
+      "type": "\"1\" | \"2\" | \"3\" | \"4\"",
+      "required": false,
+      "default": "1",
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "description": "Layout type"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Login to your account",
+      "description": "Form title"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "default": "Enter your email below to login to your account",
+      "description": "Form subtitle"
+    },
+    {
+      "name": "logo",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Logo slot (types 3 & 4)"
+    },
+    {
+      "name": "image",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Image slot (types 2 & 4)"
+    },
+    {
+      "name": "showForgotPassword",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Show \"Forgot password?\" link"
+    },
+    {
+      "name": "onForgotPassword",
+      "type": "() => void",
+      "required": false,
+      "description": "Forgot password handler"
+    },
+    {
+      "name": "primaryButtonLabel",
+      "type": "string",
+      "required": false,
+      "default": "Login",
+      "description": "Primary button label"
+    },
+    {
+      "name": "showSocialLogin",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Show social login button"
+    },
+    {
+      "name": "socialLoginLabel",
+      "type": "string",
+      "required": false,
+      "default": "Login with Google",
+      "description": "Social login button label"
+    },
+    {
+      "name": "socialLoginIcon",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Social login icon"
+    },
+    {
+      "name": "showOrDivider",
+      "type": "boolean",
+      "required": false,
+      "description": "Show \"or\" divider (type 3)"
+    },
+    {
+      "name": "bottomText",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Bottom text (e.g. \"Don't have an account? Sign up\")"
+    },
+    {
+      "name": "termsText",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Terms text (types 3 & 4)"
+    },
+    {
+      "name": "slotContent",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Extra slot content"
+    },
+    {
+      "name": "onSubmit",
+      "type": "(email: string, password: string) => void",
+      "required": false,
+      "description": "Submit handler"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "tokens": [
+    "--dls-color-border-subtle",
+    "--dls-color-surface-base",
+    "--dls-color-surface-muted",
+    "--dls-color-text-placeholder",
+    "--dls-color-text-primary",
+    "--dls-color-text-secondary",
+    "--dls-font-family",
+    "--dls-font-weight-medium",
+    "--dls-font-weight-normal",
+    "--dls-font-weight-semibold",
+    "--dls-radius-component-button",
+    "--dls-radius-component-card",
+    "--dls-shadow-surface-md",
+    "--dls-spacing-10",
+    "--dls-spacing-2",
+    "--dls-spacing-3",
+    "--dls-spacing-6",
+    "--dls-spacing-8",
+    "--dls-state-focus-ring-color",
+    "--dls-text-2xl-font-size",
+    "--dls-text-2xl-line-height",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height"
+  ],
+  "states": {
+    "implementation": "none",
+    "rationale": "The card is a static surface. Only the forgot-password text button has its own hover and focus styling; other states belong to the composed InputField and Button.",
+    "available": [
+      "[data-type=1]",
+      "[data-type=2]",
+      "[data-type=3]",
+      "[data-type=4]",
+      ":hover (forgot-password button)",
+      ":focus-visible (forgot-password button)"
+    ],
+    "tokens": [
+      "--dls-state-focus-ring-color"
+    ]
+  },
+  "composition": {
+    "allowedChildren": [
+      "InputField",
+      "Button"
+    ],
+    "forbiddenChildren": [
+      "LoginForm",
+      "SignupForm",
+      "OtpForm",
+      "ContactForm",
+      "BookServiceForm",
+      "UploadFileForm",
+      "Dialog",
+      "AlertDialog"
+    ],
+    "maxDepth": 1
+  },
+  "accessibility": {
+    "semanticElement": "div",
+    "requiredAria": [],
+    "keyboard": {
+      "Tab": "Moves through the fields, forgot-password button, primary button, social button and bottom link in visual order",
+      "Enter / Space": "Activates the focused button"
+    },
+    "respectsReducedMotion": true,
+    "focusManagement": "Natural tab order. The form does not move or trap focus."
+  },
+  "figma": {
+    "nodeId": "6890:18504",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6890-18504",
+    "propertyMapping": [
+      {
+        "figmaProperty": "type",
+        "reactProp": "type",
+        "valueMapping": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        }
+      },
+      {
+        "figmaProperty": "header",
+        "reactProp": "title"
+      },
+      {
+        "figmaProperty": "description",
+        "reactProp": "subtitle"
+      },
+      {
+        "figmaProperty": "slot",
+        "reactProp": "slotContent",
+        "note": "The Figma slot wraps the whole body (fields and footer). In code the fields and footer are built in, and slotContent adds content between them."
+      }
+    ]
+  },
+  "useWhen": [
+    "A sign-in page or panel with email and password",
+    "A sign-in page that needs a logo, an image panel or terms text"
+  ],
+  "doNotUseFor": [
+    "Registration → use SignupForm",
+    "Verification codes → use OtpForm",
+    "Sign-in inside a modal → compose InputField and Button in Dialog"
+  ],
+  "relations": [
+    "SignupForm",
+    "OtpForm",
+    "InputField",
+    "Button"
+  ],
+  "knownDeviations": [
+    {
+      "area": "keyboard",
+      "description": "Pressing Enter in a field does not submit. The primary Button renders type=\"button\" and sits outside the <form>, so only clicking or activating the button calls onSubmit.",
+      "severity": "medium"
+    },
+    {
+      "area": "api",
+      "description": "The social Button has no click callback prop, so it renders but cannot trigger a sign-in flow.",
+      "severity": "medium"
+    },
+    {
+      "area": "api",
+      "description": "The default bottomText link points to href=\"#\". Pass bottomText with a real destination.",
+      "severity": "low"
+    },
+    {
+      "area": "responsive",
+      "description": "The card has a fixed width (416px, or 832px with an image) and does not adapt to narrow viewports.",
+      "severity": "medium"
+    }
+  ],
+  "_meta": {
+    "generatedAt": "2026-12-22T18:36:26.000Z",
+    "generator": "claude-code-manual@1.0.0",
+    "sourceHash": "fbae9d83f1d5ae48"
+  }
+}

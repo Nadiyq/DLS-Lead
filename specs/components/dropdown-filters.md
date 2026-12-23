@@ -20,7 +20,7 @@ Use `DropdownFilters` for the "Add filter" picker — a panel of selectable filt
 
 ## Anatomy
 
-- Root (role="listbox")
+- Root (role="dialog")
 - "Filters" label
 - Row of ChipRegular chips (outline, neutral, size s, with chevron)
 

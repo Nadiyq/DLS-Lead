@@ -18,10 +18,10 @@ Before writing or changing UI code:
 2. Read `specs/tokens/README.md` and `specs/tokens/token-reference.md`.
 3. Read the relevant files in `specs/foundations/`, `specs/patterns/`, and `specs/components/`, including `specs/foundations/accessibility.md` and `specs/patterns/accessibility-generation.md` for React UI.
 4. Use the `dls-lead-storybook` MCP server before choosing a component:
-   - run `list-all-documentation`
-   - run `get-documentation` for every component you plan to use
-   - run `get-documentation-for-story` when a specific state or example is unclear
-   - run `get-storybook-story-instructions` before creating or editing stories
+   - run `docs-list`
+   - run `docs-show` for every component you plan to use
+   - run `docs-show-story` when a specific state or example is unclear
+   - run `npx storybook skills write-stories --mcp` from `apps/storybook` before creating or editing stories
 
 Use only documented DLS components, props, variants, sizes, states, and examples.
 

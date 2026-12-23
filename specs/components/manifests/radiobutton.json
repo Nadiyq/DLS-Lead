@@ -61,6 +61,24 @@
       "description": "Native value attribute"
     },
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible label when no visible label is rendered"
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "required": false,
+      "description": "Id of the element that labels the control"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "Id of the element that describes the control"
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -115,7 +133,7 @@
   },
   "accessibility": {
     "semanticElement": "input[type=\"radio\"]",
-    "requiredAria": [],
+    "requiredAria": ["aria-label or aria-labelledby (when no visible label)"],
     "keyboard": {
       "Space": "Selects the focused radio button",
       "Arrow Up/Down": "Moves focus and selection within a radio group",
@@ -176,8 +194,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:06.791Z",
+    "generatedAt": "2026-12-23T08:27:25.001Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "9f87e983bf03b514"
+    "sourceHash": "88cdb771097def56"
   }
 }

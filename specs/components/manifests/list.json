@@ -14,6 +14,13 @@
       "description": "ListItem content"
     },
     {
+      "name": "role",
+      "type": "string",
+      "required": false,
+      "default": "group",
+      "description": "ARIA role of the container. Pass listbox only when every row is a role=option."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -40,7 +47,7 @@
     "minItems": 1
   },
   "accessibility": {
-    "semanticElement": "div[role=listbox]",
+    "semanticElement": "div[role=group] by default; pass role=listbox only when every row is role=option",
     "requiredAria": [],
     "keyboard": {},
     "respectsReducedMotion": true,
@@ -75,8 +82,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:05.905Z",
+    "generatedAt": "2026-12-23T08:27:24.667Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "9773ee89e5068711"
+    "sourceHash": "b8b8024c0ba701dc"
   }
 }

@@ -234,7 +234,7 @@
     },
     {
       "area": "accessibility-semantics",
-      "description": "role=\"table\" is set only for layout=\"rows\". The default layout=\"columns\" renders cells column by column inside a plain grid, so assistive technology gets no row relationships.",
+      "description": "The default layout=\"columns\" is exposed as separate one-column tables, one per TableColumn, so assistive technology gets no row relationships across columns. Only layout=\"rows\" gives one table.",
       "severity": "medium"
     },
     {

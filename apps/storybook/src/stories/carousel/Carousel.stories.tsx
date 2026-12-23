@@ -17,7 +17,7 @@ type Story = StoryObj<typeof meta>;
 // Helpers
 // ---------------------------------------------------------------------------
 
-const colors = ['#6941C6', '#2E90FA', '#12B76A', '#F79009', '#F04438'];
+const colors = ['#6941C6', '#175CD3', '#027A48', '#B54708', '#B42318'];
 
 const Slide = ({ index, w = 132, h = 132 }: { index: number; w?: number; h?: number }) => (
   <CarouselItem width={w} height={h}>

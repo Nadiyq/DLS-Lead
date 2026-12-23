@@ -74,7 +74,7 @@ export const AllVariants: Story = {
               <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m">Two</Button>
               <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m">Three</Button>
               <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m">Four</Button>
-              <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m" icon={<PlusIcon />} iconOnly />
+              <Button variant={variant === 'filled' ? 'filled' : 'ghost'} intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
             </ButtonGroup>
           </Row>
         </Section>
@@ -140,14 +140,14 @@ export const WithIcons: Story = {
     <Section title="Icon-only group">
       <Row>
         <ButtonGroup variant="outline" size="m">
-          <Button variant="ghost" intent="neutral" size="m" icon={<PlusIcon />} iconOnly />
-          <Button variant="ghost" intent="neutral" size="m" icon={<PlusIcon />} iconOnly />
-          <Button variant="ghost" intent="neutral" size="m" icon={<PlusIcon />} iconOnly />
+          <Button variant="ghost" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
+          <Button variant="ghost" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
+          <Button variant="ghost" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
         </ButtonGroup>
         <ButtonGroup variant="filled" size="m">
-          <Button variant="filled" intent="neutral" size="m" icon={<PlusIcon />} iconOnly />
-          <Button variant="filled" intent="neutral" size="m" icon={<PlusIcon />} iconOnly />
-          <Button variant="filled" intent="neutral" size="m" icon={<PlusIcon />} iconOnly />
+          <Button variant="filled" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
+          <Button variant="filled" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
+          <Button variant="filled" intent="neutral" size="m" icon={<PlusIcon />} iconOnly aria-label="Add" />
         </ButtonGroup>
       </Row>
     </Section>

@@ -65,6 +65,12 @@
       "description": "Disables the dropdown."
     },
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name when no visible label is rendered."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -138,6 +144,7 @@
   "accessibility": {
     "semanticElement": "input[role=combobox]",
     "requiredAria": [
+      "aria-label (when no visible label)",
       "aria-autocomplete",
       "aria-expanded",
       "aria-controls",
@@ -240,8 +247,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:04.197Z",
+    "generatedAt": "2026-12-23T08:27:24.287Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "8c2f47f80821f92c"
+    "sourceHash": "6b84dd0f40e63859"
   }
 }

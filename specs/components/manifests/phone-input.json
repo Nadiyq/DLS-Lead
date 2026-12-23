@@ -105,7 +105,7 @@
     "recommendedItems": 1
   },
   "accessibility": {
-    "semanticElement": "input[type=tel]",
+    "semanticElement": "input[type=tel] inside div[role=group]",
     "requiredAria": [
       "aria-invalid",
       "aria-describedby"
@@ -185,8 +185,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:06.284Z",
+    "generatedAt": "2026-12-23T08:27:24.915Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "e116d5c124062f79"
+    "sourceHash": "42f414ee1d7ecec9"
   }
 }

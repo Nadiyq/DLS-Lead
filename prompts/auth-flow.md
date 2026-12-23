@@ -21,9 +21,9 @@ Before implementing:
 - Read `specs/session-start.md`.
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/typography.md`, `specs/foundations/accessibility.md`, and `specs/foundations/motion.md`.
 - Use the `dls-lead-storybook` MCP server:
-  - run `list-all-documentation`
-  - run `get-documentation` for `Card`, `Text`, `Button`, `InputField`, `Checkbox`, `OtpInput`, `Alert`, `Spinner`, and `FormField`
-  - run `get-documentation-for-story` for documented LoginForm, SignupForm, OtpForm template stories if they exist
+  - run `docs-list`
+  - run `docs-show` for `Card`, `Text`, `Button`, `InputField`, `Checkbox`, `OtpInput`, `Alert`, `Spinner`, and `FormField`
+  - run `docs-show-story` for documented LoginForm, SignupForm, OtpForm template stories if they exist
   - if a component is not documented, stop and ask before substituting
 
 Screen requirements:

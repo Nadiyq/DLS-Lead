@@ -60,6 +60,11 @@
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
 }
 
+/* The box shows the focus ring, so the inner control does not repeat it. */
+.dls-radiobutton-box .dls-radiobutton__input:focus-visible + .dls-radiobutton__circle-wrapper .dls-radiobutton__circle {
+  box-shadow: none;
+}
+
 /* ---------------------------------------------------------------------------
    Disabled
    --------------------------------------------------------------------------- */

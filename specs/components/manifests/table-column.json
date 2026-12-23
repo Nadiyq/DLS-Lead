@@ -74,13 +74,13 @@
     "maxDepth": 1
   },
   "accessibility": {
-    "semanticElement": "div",
+    "semanticElement": "div[role=table] with div[role=row] wrappers",
     "requiredAria": [],
     "keyboard": {
       "Tab": "Focuses interactive children in row order (Checkbox cells, action Buttons, sortable column headers)"
     },
     "respectsReducedMotion": true,
-    "focusManagement": "Root is a plain <div> — semantic table grouping (role=\"table\" / role=\"grid\", row primitives) is owned by the parent Table. Composed TableHeaderCell carries role=\"columnheader\" + aria-sort; each TableCell carries role=\"cell\". Action Buttons in actions cells are native <button>s with aria-label. Checkbox columns use native <input type=\"checkbox\"> in both header (select-all) and each cell."
+    "focusManagement": "The column is exposed as a one-column table: the root carries role=\"table\" named after the header, and each cell sits in a display:contents role=\"row\". Use the Table rows layout when assistive technology needs row-by-row reading. Composed TableHeaderCell carries role=\"columnheader\" + aria-sort; each TableCell carries role=\"cell\". Action Buttons in actions cells are native <button>s with aria-label. Checkbox columns use native <input type=\"checkbox\"> in both header (select-all) and each cell."
   },
   "figma": {
     "nodeId": "6123:18069",
@@ -215,8 +215,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:08.228Z",
+    "generatedAt": "2026-12-23T08:27:25.698Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "adb1ae8f3ed62661"
+    "sourceHash": "67fea8ce1a4637ca"
   }
 }

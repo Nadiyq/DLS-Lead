@@ -78,16 +78,16 @@ export const AllStates: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: 364 }}>
       <Section title="Normal (empty)">
-        <ChipInput options={tagOptions} placeholder="Type..." />
+        <ChipInput aria-label="Normal (empty)" options={tagOptions} placeholder="Type..." />
       </Section>
       <Section title="Filled">
-        <ChipInput options={tagOptions} values={['design', 'engineering', 'marketing']} />
+        <ChipInput aria-label="Filled" options={tagOptions} values={['design', 'engineering', 'marketing']} />
       </Section>
       <Section title="Disabled">
-        <ChipInput options={tagOptions} values={['design', 'engineering', 'marketing']} disabled />
+        <ChipInput aria-label="Disabled" options={tagOptions} values={['design', 'engineering', 'marketing']} disabled />
       </Section>
       <Section title="Error">
-        <ChipInput options={tagOptions} values={['design', 'engineering', 'marketing']} error="Too many tags selected." />
+        <ChipInput aria-label="Error" options={tagOptions} values={['design', 'engineering', 'marketing']} error="Too many tags selected." />
       </Section>
     </div>
   ),

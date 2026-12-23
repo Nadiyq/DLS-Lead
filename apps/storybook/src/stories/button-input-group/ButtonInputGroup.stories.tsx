@@ -130,6 +130,7 @@ export const Interactive: Story = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <ButtonInputGroup
           buttonLabel={['−', '+']}
+          aria-label="Counter"
           location="both"
           value={value}
           onStartClick={() => setValue((v) => v - 1)}

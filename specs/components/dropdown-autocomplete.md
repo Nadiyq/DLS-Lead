@@ -41,6 +41,7 @@ Use `DropdownAutocomplete` for a searchable select — the user types to filter,
 - `label`, `hint`, `error`
 - `leadingIcon`
 - `disabled`
+- `aria-label` — required when there is no visible `label`
 
 ## States
 

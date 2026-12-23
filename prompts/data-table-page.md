@@ -19,9 +19,9 @@ Before implementing:
 - Read `specs/session-start.md`.
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/accessibility.md`, `specs/foundations/grid.md`, `specs/patterns/component-selection.md`, and `specs/patterns/composition.md`.
 - Use the `dls-lead-storybook` MCP server:
-  - run `list-all-documentation`
-  - run `get-documentation` for `Table`, `TableColumn`, `Button`, `InputField` or `SearchField`, `Dropdown`, `FilterChip`, `Badge`, `List`, `ListItem`, `EmptyState`, and any documented table toolbar components
-  - use `get-documentation-for-story` for filter, empty, selected, pagination, and row-action examples
+  - run `docs-list`
+  - run `docs-show` for `Table`, `TableColumn`, `Button`, `InputField` or `SearchField`, `Dropdown`, `FilterChip`, `Badge`, `List`, `ListItem`, `EmptyState`, and any documented table toolbar components
+  - use `docs-show-story` for filter, empty, selected, pagination, and row-action examples
 
 Screen requirements:
 - Build a data table with toolbar search, filters, column controls, row actions, pagination, loading/empty states if documented, and status badges.

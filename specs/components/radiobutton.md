@@ -41,6 +41,8 @@ Do not use it for binary toggles; use `Checkbox` or `Switcher` for that.
 - `textOrientation` — `right | left`
 - `onChange`
 - `name`, `value`
+- `aria-label` or `aria-labelledby` — required when there is no visible `label`
+- `aria-describedby`
 
 ## States
 

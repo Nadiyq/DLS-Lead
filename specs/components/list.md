@@ -12,7 +12,7 @@ source_of_truth:
 ## Metadata
 
 - Category: structure
-- Role: listbox container
+- Role: `group` by default; pass `role="listbox"` only when every row is a `role="option"`
 
 ## Overview
 
@@ -35,6 +35,7 @@ Its children should usually be `ListItem` components.
 
 - `children`
 - `className`
+- `role`, `aria-label` and other HTML attributes
 
 ## States
 

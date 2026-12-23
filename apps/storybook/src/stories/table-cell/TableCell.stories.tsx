@@ -12,6 +12,7 @@ import { SummaryItem } from '../summary-item/SummaryItem';
 import { mastercardLogo } from '../assets/brand-logos';
 import { SAMPLE_USERS } from '../internal';
 import '../table/table.css';
+import { TableContext } from '../_helpers/TableContext';
 
 const meta = {
   title: 'Components/TableCell',
@@ -39,7 +40,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
     <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600, fontFamily: 'var(--dls-font-family)', color: 'var(--dls-color-text-primary)' }}>
       {title}
     </h3>
-    {children}
+    <TableContext gap={4}>{children}</TableContext>
   </div>
 );
 
@@ -51,6 +52,11 @@ const secondarySampleUser = SAMPLE_USERS[2];
 // ---------------------------------------------------------------------------
 
 export const Playground: Story = {
+  render: (args) => (
+    <TableContext>
+      <TableCell {...args} />
+    </TableContext>
+  ),
   args: {
     type: 'text',
     align: 'left',
@@ -71,7 +77,7 @@ export const TextCell: Story = {
         <TableCell type="text" text="Item text" />
       </Section>
       <Section title="With checkbox">
-        <TableCell type="text" text="Item text" slotLeft={<Checkbox />} />
+        <TableCell type="text" text="Item text" slotLeft={<Checkbox aria-label="Select row" />} />
       </Section>
       <Section title="With icon">
         <TableCell type="text" text="Item text" icon={<CheckIcon />} />
@@ -117,7 +123,7 @@ export const TwoLineCell: Story = {
           type="two-line"
           text="Item text"
           secondaryText="Secondary text"
-          slotLeft={<Checkbox />}
+          slotLeft={<Checkbox aria-label="Select row" />}
           align="left"
         />
       </Section>
@@ -132,11 +138,11 @@ export const TwoLineCell: Story = {
 export const Alignment: Story = {
   args: { text: 'Item text' },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 0, width: 300 }}>
+    <TableContext width={300}>
       <TableCell type="text" text="Left aligned" align="left" />
       <TableCell type="text" text="Center aligned" align="center" />
       <TableCell type="text" text="Right aligned" align="right" />
-    </div>
+    </TableContext>
   ),
 };
 
@@ -169,7 +175,7 @@ export const PaddingVariants: Story = {
 export const BadgeCell: Story = {
   args: { text: 'Item text' },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 0, width: 300 }}>
+    <TableContext width={300}>
       <TableCell type="badge" align="left">
         <Badge variant="outline" intent="neutral" size="m">Badge</Badge>
       </TableCell>
@@ -179,7 +185,7 @@ export const BadgeCell: Story = {
       <TableCell type="badge" align="right">
         <Badge variant="outline" intent="neutral" size="m">Badge</Badge>
       </TableCell>
-    </div>
+    </TableContext>
   ),
 };
 
@@ -190,7 +196,7 @@ export const BadgeCell: Story = {
 export const ButtonCell: Story = {
   args: { text: 'Item text' },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 0, width: 300 }}>
+    <TableContext width={300}>
       <TableCell type="button" align="left">
         <Button variant="link" intent="info" size="m" icon={<PlusIcon />}>Button</Button>
       </TableCell>
@@ -200,7 +206,7 @@ export const ButtonCell: Story = {
       <TableCell type="button" align="right">
         <Button variant="link" intent="info" size="m" icon={<PlusIcon />}>Button</Button>
       </TableCell>
-    </div>
+    </TableContext>
   ),
 };
 
@@ -236,7 +242,7 @@ export const ActionsCell: Story = {
 export const UsersStackedCell: Story = {
   args: { text: 'Item text' },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 0, width: 300 }}>
+    <TableContext width={300}>
       <TableCell type="users-stacked" align="left">
         <AvatarStack size="24" max={2} total={SAMPLE_USERS.length}>
           {SAMPLE_USERS.map((u) => (
@@ -258,7 +264,7 @@ export const UsersStackedCell: Story = {
           ))}
         </AvatarStack>
       </TableCell>
-    </div>
+    </TableContext>
   ),
 };
 
@@ -292,7 +298,7 @@ const CardDigits = ({ last4 }: { last4: string }) => (
 export const CreditCardCell: Story = {
   args: { text: 'Item text' },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 0, width: 300 }}>
+    <TableContext width={300}>
       <TableCell type="credit-card" align="left">
         <MastercardMark />
         <CardDigits last4="1234" />
@@ -305,7 +311,7 @@ export const CreditCardCell: Story = {
         <MastercardMark />
         <CardDigits last4="1234" />
       </TableCell>
-    </div>
+    </TableContext>
   ),
 };
 
@@ -316,13 +322,13 @@ export const CreditCardCell: Story = {
 export const TrendCell: Story = {
   args: { text: 'Item text' },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 0, width: 300 }}>
+    <TableContext width={300}>
       <TableCell type="trend" align="left"><SummaryItem onlyTrend trendValue="5%" type="positive" /></TableCell>
       <TableCell type="trend" align="center"><SummaryItem onlyTrend trendValue="5%" type="positive" /></TableCell>
       <TableCell type="trend" align="right"><SummaryItem onlyTrend trendValue="5%" type="positive" /></TableCell>
       <TableCell type="trend" align="left"><SummaryItem onlyTrend trendValue="2.4%" type="negative" /></TableCell>
       <TableCell type="trend" align="right"><SummaryItem onlyTrend trendValue="2.4%" type="negative" /></TableCell>
-    </div>
+    </TableContext>
   ),
 };
 
@@ -333,14 +339,14 @@ export const TrendCell: Story = {
 export const SlotCell: Story = {
   args: { text: 'Item text' },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 0, width: 300 }}>
+    <TableContext width={300}>
       <TableCell type="slot" align="center">
-        <Checkbox />
+        <Checkbox aria-label="Select row" />
       </TableCell>
       <TableCell type="slot" align="center">
-        <Checkbox />
+        <Checkbox aria-label="Select row" />
       </TableCell>
-    </div>
+    </TableContext>
   ),
 };
 
@@ -353,50 +359,47 @@ export const TableRowExample: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ width: 720 }}>
-      <Section title="Example rows (column-first grid)">
-        <div
-          className="dls-table__columns"
-          style={{
-            gridTemplateColumns: '40px 2fr 1fr 1fr 120px',
-            gridTemplateRows: 'repeat(3, auto)',
-          }}
-        >
-          {/* Column 1 — checkbox */}
-          <TableHeaderCell type="control">
-            <Checkbox />
+      <div
+        className="dls-table__columns"
+        data-layout="rows"
+        role="table"
+        aria-label="Example rows"
+        style={{ '--dls-table-columns': '40px 2fr 1fr 1fr 120px' } as React.CSSProperties}
+      >
+        <div className="dls-table__row" role="row">
+          <TableHeaderCell type="control" aria-label="Select">
+            <Checkbox aria-label="Select all rows" />
           </TableHeaderCell>
-          <TableCell type="slot" align="center"><Checkbox /></TableCell>
-          <TableCell type="slot" align="center"><Checkbox /></TableCell>
-
-          {/* Column 2 — user (two-line) */}
           <TableHeaderCell text="User" sortable />
-          <TableCell type="two-line" text={primarySampleUser.name} secondaryText={primarySampleUser.email} />
-          <TableCell type="two-line" text={secondarySampleUser.name} secondaryText={secondarySampleUser.email} />
-
-          {/* Column 3 — status (badge) */}
           <TableHeaderCell text="Status" align="center" sortable />
+          <TableHeaderCell text="Amount" align="right" sortable />
+          <TableHeaderCell type="empty" />
+        </div>
+
+        <div className="dls-table__row" role="row">
+          <TableCell type="slot" align="center"><Checkbox aria-label={`Select ${primarySampleUser.name}`} /></TableCell>
+          <TableCell type="two-line" text={primarySampleUser.name} secondaryText={primarySampleUser.email} />
           <TableCell type="badge" align="center">
             <Badge variant="soft" intent="success" size="m">Active</Badge>
           </TableCell>
-          <TableCell type="badge" align="center">
-            <Badge variant="soft" intent="warning" size="m">Pending</Badge>
-          </TableCell>
-
-          {/* Column 4 — amount */}
-          <TableHeaderCell text="Amount" align="right" sortable />
           <TableCell type="text" text="$12,500" align="right" />
-          <TableCell type="text" text="$8,200" align="right" />
-
-          {/* Column 5 — actions */}
-          <TableHeaderCell text="" />
-          <TableCell type="actions" align="right">
-            <Button variant="outline" intent="neutral" size="s">Edit</Button>
-          </TableCell>
           <TableCell type="actions" align="right">
             <Button variant="outline" intent="neutral" size="s">Edit</Button>
           </TableCell>
         </div>
-      </Section>
+
+        <div className="dls-table__row" role="row">
+          <TableCell type="slot" align="center"><Checkbox aria-label={`Select ${secondarySampleUser.name}`} /></TableCell>
+          <TableCell type="two-line" text={secondarySampleUser.name} secondaryText={secondarySampleUser.email} />
+          <TableCell type="badge" align="center">
+            <Badge variant="soft" intent="warning" size="m">Pending</Badge>
+          </TableCell>
+          <TableCell type="text" text="$8,200" align="right" />
+          <TableCell type="actions" align="right">
+            <Button variant="outline" intent="neutral" size="s">Edit</Button>
+          </TableCell>
+        </div>
+      </div>
     </div>
   ),
 };
