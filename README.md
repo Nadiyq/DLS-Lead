@@ -136,7 +136,7 @@ The JSON contains these top-level categories:
 | Category | Layers | Description |
 |---|---|---|
 | `color` | L1 + L2 | 7 primitive scales (neutral, primary, info, success, warning, danger, additional) + semantic mappings (surface, text, border, intent) |
-| `font` | L1 | Font family (Inter) and weight scale (400-700) |
+| `font` | L1 | Font family (JetBrains Mono) and weight scale (400-700) |
 | `text` | L1 | Font size and line height scale (xs through 2xl) |
 | `typography` | L1 | Composed type styles: heading, paragraph, button, link, upper, italic, avatar |
 | `spacing` | L1 | 8pt grid scale from 0 to 64px |

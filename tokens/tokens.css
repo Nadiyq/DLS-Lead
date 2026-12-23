@@ -458,7 +458,7 @@
   /* --------------------------------------------------------------------------
      Font
      -------------------------------------------------------------------------- */
-  --dls-font-family: "Inter", sans-serif;
+  --dls-font-family: "JetBrains Mono", monospace;
   --dls-font-weight-normal: 400;
   --dls-font-weight-medium: 500;
   --dls-font-weight-semibold: 600;

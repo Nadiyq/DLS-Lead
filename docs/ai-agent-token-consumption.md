@@ -133,7 +133,7 @@ Top-level keys in `tokens.json`:
 | Key | Contains | Token count |
 |---|---|---|
 | `color` | Primitive scales (neutral, primary, info, success, warning, danger, additional) + semantic mappings (surface, text, border, intent, overlay, component) | ~180 |
-| `font` | Font family (Inter), weight scale (normal, medium, semibold, bold) | 5 |
+| `font` | Font family (JetBrains Mono), weight scale (normal, medium, semibold, bold) | 5 |
 | `text` | Size and line-height scale (xs through 2xl) | 12 |
 | `typography` | Composed styles: heading, paragraph, button, link, upper, italic, avatar | ~80 |
 | `spacing` | 8pt grid: 0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 6, 8, 10, 11, 12, 14, 16 | 15 |

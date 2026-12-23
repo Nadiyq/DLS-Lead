@@ -15,11 +15,11 @@ source_of_truth:
 
 ## Overview
 
-DLS-Lead uses `Inter` with a fixed weight scale and semantic text categories. Agents should pick from semantic text tokens instead of inventing type styles.
+DLS-Lead uses `JetBrains Mono` with a fixed weight scale and semantic text categories. Agents should pick from semantic text tokens instead of inventing type styles.
 
 ## Font Family And Weights
 
-- Font family: `Inter`
+- Font family: `JetBrains Mono`
 - Weights:
   - `400` normal
   - `500` medium

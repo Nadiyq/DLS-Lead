@@ -3,7 +3,7 @@ inclusion: always
 ---
 # Typography
 
-Font: **Inter**. Weights: 400 (normal), 500 (medium), 600 (semibold), 800 (bold), 900 (black).
+Font: **JetBrains Mono**. Weights: 400 (normal), 500 (medium), 600 (semibold), 800 (bold), 900 (black).
 
 ## Primitive Scale
 

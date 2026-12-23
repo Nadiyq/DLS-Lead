@@ -379,7 +379,7 @@ export const shadow = {
 // =============================================================================
 
 export const font = {
-  family: '"Inter", sans-serif',
+  family: '"JetBrains Mono", monospace',
   weight: {
     normal:   400,
     medium:   500,
