@@ -1,7 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
+import {
+  ArrowLeft as ArrowLeftIcon,
+  ArrowRight as ArrowRightIcon,
+  Bold as BoldIcon,
+  Download as DownloadIcon,
+  Ellipsis as EllipsisIcon,
+  Eye as EyeIcon,
+  Italic as ItalicIcon,
+  Link as LinkIcon,
+  List as ListIcon,
+  Trash as TrashIcon,
+  Underline as UnderlineIcon,
+} from 'lucide-react';
 import { Button, PlusIcon } from './Button';
 import type { ButtonVariant, ButtonIntent } from './Button';
+import { Card } from './card/Card';
+import { Text } from './text/Text';
 import { Section, Row } from './_helpers/StoryLayout';
 
 const INTENTS: ButtonIntent[] = ['neutral', 'primary', 'info', 'success', 'warning', 'danger'];
@@ -206,6 +221,96 @@ export const AllVariants: Story = {
           ))}
         </Section>
       ))}
+    </div>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Use cases (same content as the Figma playground)
+// ---------------------------------------------------------------------------
+
+const actions = { display: 'flex', alignItems: 'center', gap: 8 } as const;
+const spread = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 } as const;
+
+export const UseCases: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
+      <Card type="outline" title="Save a form" description="One filled button for the main action, outline next to it.">
+        <div style={actions}>
+          <Button variant="outline">Cancel</Button>
+          <Button>Save changes</Button>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Confirm a deletion" description="Danger intent, and labels that name the action.">
+        <Text description="Delete the project Website redesign? This cannot be undone." />
+        <div style={actions}>
+          <Button variant="outline">Keep project</Button>
+          <Button intent="danger" icon={<TrashIcon />}>Delete project</Button>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Page header" description="Icons help when several actions sit together.">
+        <div style={spread}>
+          <Text title="Invoices" description="24 in December" />
+          <div style={actions}>
+            <Button variant="outline" icon={<DownloadIcon />}>Export</Button>
+            <Button icon={<PlusIcon />}>New invoice</Button>
+          </div>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Move through steps" description="Ghost for going back, filled for going forward.">
+        <Text description="Step 2 of 4: Billing details" />
+        <div style={spread}>
+          <Button variant="ghost" icon={<ArrowLeftIcon />}>Back</Button>
+          <Button iconEnd={<ArrowRightIcon />}>Continue</Button>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Table row" description="Small ghost icon buttons keep dense rows quiet.">
+        <div style={spread}>
+          <Text title="INV-1042" description="Northwind Traders, $1,250.00" />
+          <div style={actions}>
+            <Button variant="ghost" size="s" icon={<EyeIcon />} iconOnly aria-label="View INV-1042" />
+            <Button variant="ghost" size="s" icon={<DownloadIcon />} iconOnly aria-label="Download INV-1042" />
+            <Button variant="ghost" size="s" icon={<EllipsisIcon />} iconOnly aria-label="More actions for INV-1042" />
+          </div>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Editor toolbar" description="Ghost icon buttons, soft marks the one that is on.">
+        <div style={actions} role="group" aria-label="Text formatting">
+          <Button variant="soft" icon={<BoldIcon />} iconOnly aria-label="Bold" aria-pressed="true" />
+          <Button variant="ghost" icon={<ItalicIcon />} iconOnly aria-label="Italic" aria-pressed="false" />
+          <Button variant="ghost" icon={<UnderlineIcon />} iconOnly aria-label="Underline" aria-pressed="false" />
+          <Button variant="ghost" icon={<ListIcon />} iconOnly aria-label="Bulleted list" aria-pressed="false" />
+          <Button variant="ghost" icon={<LinkIcon />} iconOnly aria-label="Insert link" />
+        </div>
+      </Card>
+
+      <Card type="outline" title="Add to a list" description="Dotted invites people to add one more item.">
+        <Text title="Olivia Hart" description="Admin" />
+        <Text title="Daniel Cho" description="Editor" />
+        <div style={actions}>
+          <Button variant="dotted" icon={<PlusIcon />}>Add team member</Button>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Follow-up link" description="Link for a light action next to text.">
+        <div style={spread}>
+          <Text description="3 of 24 invoices shown" />
+          <Button variant="link" intent="info" iconEnd={<ArrowRightIcon />}>View all invoices</Button>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Not ready yet" description="Disabled, with text that says what is missing.">
+        <div style={spread}>
+          <Text description="Choose a plan to continue." />
+          <Button disabled>Continue</Button>
+        </div>
+      </Card>
     </div>
   ),
 };

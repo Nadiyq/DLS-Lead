@@ -62,19 +62,19 @@ dialog actions, and compact inline actions.
 | Figma property | React prop | Values |
 |----------------|------------|--------|
 | variant | variant | filled / outline / soft / dotted / ghost / link |
-| size | size | M -> m, S -> s |
+| size | size | m / s |
 | intent | intent | neutral / primary / info / success / warning / danger |
 | state | (native CSS), disabled | normal / hover / focus / pressed / disabled |
 | icon-left | icon | false -> omitted, true -> ReactNode |
-| change-left | icon | icon instance, default Plus |
+| change-icon-left | icon | icon instance, default Plus |
 | icon-right | iconEnd | false -> omitted, true -> ReactNode |
-| change-right | iconEnd | icon instance |
+| change-icon-right | iconEnd | icon instance |
 | text | children | string / ReactNode |
 
 Notes:
 - `state` in Figma is visual only. In code, states come from
   native pseudo-classes. `state=disabled` is the `disabled` prop.
-- `icon-left` and `icon-right` are visibility toggles. `change-*`
+- `icon-left` and `icon-right` are visibility toggles. `change-icon-*`
   selects the actual nested icon instance.
 - Icon-only buttons must set an accessible name on the button
   with `aria-label` or `aria-labelledby`.
@@ -162,7 +162,7 @@ is only a tooling-compatible representation.
 Known Figma/code naming deviations:
 - Figma properties `icon-left` / `icon-right` map to whether
   `icon` / `iconEnd` are provided.
-- Figma properties `change-left` / `change-right` map to the
+- Figma properties `change-icon-left` / `change-icon-right` map to the
   actual icon slots, not standalone React props.
 - Figma `state` maps to native CSS states, and its `disabled`
   option maps to the React `disabled` prop.

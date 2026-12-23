@@ -91,8 +91,8 @@ Do not use it for passive status, tags, or filter summaries.
 
 ## Figma
 
-- `button` has every variant, size, intent and state, plus `icon-left`, `icon-right` and `text`.
-- `icon-button` is `Button` with `iconOnly`. It has every variant except `link`.
+- `button` has every variant, size, intent and state, plus `icon-left`, `icon-right` and `text`. `change-icon-left` and `change-icon-right` pick the icon.
+- `icon-button` is `Button` with `iconOnly`. It has every variant except `link`. `change-icon` picks the icon.
 - `state=disabled` in Figma is the `disabled` prop in code.
 
 ## States

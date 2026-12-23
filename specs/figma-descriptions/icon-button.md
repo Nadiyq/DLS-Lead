@@ -64,17 +64,17 @@ already supported by context or an accessible name.
 | Figma property | React prop | Values |
 |----------------|------------|--------|
 | variant | variant | filled / outline / soft / dotted / ghost |
-| size | size | M -> m, S -> s |
+| size | size | m / s |
 | intent | intent | neutral / primary / info / success / warning / danger |
 | state | (native CSS), disabled | normal / hover / focus / pressed / disabled |
-| change | icon | icon instance, default Plus |
+| change-icon | icon | icon instance, default Plus |
 | component set | iconOnly | fixed: true |
 | component set | children | omitted |
 
 Notes:
 - `state` in Figma is visual only. In code, states come from
   native pseudo-classes. `state=disabled` is the `disabled` prop.
-- `change` selects the nested icon instance. In React, pass the
+- `change-icon` selects the nested icon instance. In React, pass the
   equivalent lucide-react icon to `icon`.
 - `link` has no icon-only version. Link buttons keep a visible label.
 - Icon-only buttons MUST have an accessible name in code. Figma
@@ -160,7 +160,7 @@ is only a tooling-compatible representation.
 
 ## Known deviations from system rules
 Known Figma/code naming deviations:
-- Figma property `change` maps to React prop `icon`.
+- Figma property `change-icon` maps to React prop `icon`.
 - Figma `state` maps to native CSS states, and its `disabled`
   option maps to the React `disabled` prop.
 - This set has no visible `text` property. Accessible naming is a

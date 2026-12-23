@@ -1,0 +1,159 @@
+{
+  "capturedAt": "2026-12-23T12:45:20.124Z",
+  "page": "Button",
+  "sets": [
+    {
+      "name": "button",
+      "nodeId": "46:1829",
+      "key": "a6905f36314dc298a36c9e9b7f3ea872ce78615a",
+      "look": "d69a6345c69148f9",
+      "properties": [
+        {
+          "name": "icon-right",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "icon-left",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "Button"
+        },
+        {
+          "name": "change-icon-right",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 1468
+        },
+        {
+          "name": "change-icon-left",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 1468
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "options": [
+            "filled",
+            "outline",
+            "soft",
+            "dotted",
+            "ghost",
+            "link"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "m",
+            "s"
+          ],
+          "default": "m"
+        },
+        {
+          "name": "intent",
+          "type": "VARIANT",
+          "options": [
+            "neutral",
+            "primary",
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 360,
+        "actual": 360,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": "icon-button",
+      "nodeId": "6459:2813",
+      "key": "5169560e503a0d4947d3ff8e73bcf54ec1962b2e",
+      "look": "acfd15fab52e1b1a",
+      "properties": [
+        {
+          "name": "change-icon",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 1468
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "options": [
+            "filled",
+            "outline",
+            "soft",
+            "dotted",
+            "ghost"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "m",
+            "s"
+          ],
+          "default": "m"
+        },
+        {
+          "name": "intent",
+          "type": "VARIANT",
+          "options": [
+            "neutral",
+            "primary",
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 300,
+        "actual": 300,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

@@ -64,14 +64,15 @@ Figma always lists variant properties above the others, so the order is:
 Names:
 
 - kebab-case, with no `?`, capitals or spaces: `with-padding`, not `padding?`.
-- Same word as the React prop where there is one: `variant`, not `type`, when the prop is `variant` **(proposed)**.
-- A toggle is named after the part, and its content adds `-content`: `slot-left` and `slot-left-content`, `icon-left` and `icon-left-content` **(proposed, replaces `change-left`)**.
-- Options are lowercase: `m`, `s`, `on`, `off` **(proposed for sizes)**.
+- Same word as the React prop where there is one: `variant`, not `type`, when the prop is `variant`.
+- A toggle is named after the part: `icon-left`. The property that swaps an icon is `change-icon-left`, or `change-icon` when there is only one. No `-content` for icons, because nothing but an icon goes there.
+- Slots add `-content` to the name of their toggle: `slot-left` and `slot-left-content` **(proposed)**.
+- Options are lowercase: `m`, `s`, `on`, `off`.
 - The default option is the same as the default in code.
 
 Matrix:
 
-- `state` holds `normal`, `hover`, `focus`, `pressed`, `disabled`. A separate `disabled` property next to `state` leaves gaps such as disabled plus hover, so `disabled` is a value of `state` **(proposed)**.
+- `state` holds `normal`, `hover`, `focus`, `pressed`, `disabled`. A separate `disabled` property next to `state` leaves gaps such as disabled plus hover, so `disabled` is a value of `state`.
 - If a combination makes no sense, the axes are wrong. Merge two axes, turn one into a BOOLEAN, or split the component. Do not leave the gap and do not draw a meaningless variant.
 - Add a variant axis only for a change in structure or style. Use a BOOLEAN for showing a part and a swap or slot for changing it.
 
@@ -107,7 +108,8 @@ Top-level frames sit in one row with aligned tops and a 72 px gap, left to right
 Shows the component as it looks in a real product.
 
 - Real content from one believable SaaS product: real names, amounts, dates, statuses. No lorem ipsum, no `Dialog Title`, no `Button`. No real people's data.
-- Three to five examples: the most common use, one with optional parts on, one with long or awkward content, and one inside its usual surroundings, for example a dialog over a page.
+- Keep the examples that are already there, and add to them.
+- Cover the common use cases, at least: the most common use, one with optional parts on, one with long or awkward content, and one inside its usual surroundings, for example a dialog over a page.
 - Built only from instances with their properties and slots, never detached. If an example cannot be built that way, the component is missing something. Add that to the proposals.
 - Each example has a short caption that says when to use it.
 - The same examples in light and dark.

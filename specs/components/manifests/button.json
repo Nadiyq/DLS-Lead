@@ -215,11 +215,7 @@
       },
       {
         "figmaProperty": "size",
-        "reactProp": "size",
-        "valueMapping": {
-          "M": "m",
-          "S": "s"
-        }
+        "reactProp": "size"
       },
       {
         "figmaProperty": "intent",
@@ -240,7 +236,7 @@
         "note": "Visibility toggle for the leading icon slot."
       },
       {
-        "figmaProperty": "change-left",
+        "figmaProperty": "change-icon-left",
         "reactProp": "icon",
         "note": "Nested icon instance selector. In React, pass the matching lucide-react node to icon."
       },
@@ -254,7 +250,7 @@
         "note": "Visibility toggle for the trailing icon slot."
       },
       {
-        "figmaProperty": "change-right",
+        "figmaProperty": "change-icon-right",
         "reactProp": "iconEnd",
         "note": "Nested icon instance selector. In React, pass the matching lucide-react node to iconEnd."
       },
@@ -275,11 +271,7 @@
           },
           {
             "figmaProperty": "size",
-            "reactProp": "size",
-            "valueMapping": {
-              "M": "m",
-              "S": "s"
-            }
+            "reactProp": "size"
           },
           {
             "figmaProperty": "intent",
@@ -300,7 +292,7 @@
             "note": "Visibility toggle for the leading icon slot."
           },
           {
-            "figmaProperty": "change-left",
+            "figmaProperty": "change-icon-left",
             "reactProp": "icon",
             "note": "Nested icon instance selector. In React, pass the matching lucide-react node to icon."
           },
@@ -314,7 +306,7 @@
             "note": "Visibility toggle for the trailing icon slot."
           },
           {
-            "figmaProperty": "change-right",
+            "figmaProperty": "change-icon-right",
             "reactProp": "iconEnd",
             "note": "Nested icon instance selector. In React, pass the matching lucide-react node to iconEnd."
           },
@@ -336,11 +328,7 @@
           },
           {
             "figmaProperty": "size",
-            "reactProp": "size",
-            "valueMapping": {
-              "M": "m",
-              "S": "s"
-            }
+            "reactProp": "size"
           },
           {
             "figmaProperty": "intent",
@@ -352,7 +340,7 @@
             "note": "Visual-only Figma property. In code, state comes from native CSS pseudo-classes. The option disabled is the React disabled prop."
           },
           {
-            "figmaProperty": "change",
+            "figmaProperty": "change-icon",
             "reactProp": "icon",
             "note": "Nested icon instance selector. In React, pass the matching lucide-react node to icon."
           },
@@ -416,7 +404,7 @@
     },
     {
       "area": "figma-property-names",
-      "description": "Some Figma property names differ from React props: icon-left/icon-right toggle icon slots, change-left/change-right select the icon, the icon-button set uses change for its icon, and disabled is an option of state.",
+      "description": "Some Figma property names differ from React props: icon-left/icon-right toggle icon slots, change-icon-left/change-icon-right select the icon, the icon-button set uses change-icon for its icon, and disabled is an option of state.",
       "severity": "low"
     },
     {
@@ -431,8 +419,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T11:22:43.529Z",
+    "generatedAt": "2026-12-23T12:47:05.128Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "8ce47caaae25158f"
+    "sourceHash": "2dbadd3cbc9470c9"
   }
 }
