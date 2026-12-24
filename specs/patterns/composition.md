@@ -66,7 +66,19 @@ Use `lucide-react` icons only. Do not hand-roll SVG icons for product UI.
 - Use spacing tokens for gaps, padding, and section rhythm.
 - Use card, list, table, empty-state, and other structural primitives instead of styling raw containers ad hoc.
 - In tables and rows, everything aligns left except numbers, which align right. Badges align left on one shared edge. See [data-table.md, Alignment](data-table.md#alignment).
+- A title with a description under it has a gap of at least 2px (`--dls-spacing-0-5`), never 0. This covers a person or company next to an avatar, row text and captions. See the recipe below.
 - Related content should be grouped through proximity, shared surface treatment, and consistent alignment.
+
+## Recipe: Avatar With Title And Description
+
+Use it for a person, company or comment: `Avatar`, then `Text` with `title` and `description`.
+
+| Part | Value |
+|---|---|
+| Gap between title and description | at least 2px (`--dls-spacing-0-5`), never 0 |
+| In React | `Text`, `ListItem`, `TableCell`, `SidebarItem` and `Card` already use 4px (`--dls-spacing-1`). Do not override it. |
+| In Figma | bind the gap of the text frame to the spacing variable `0,5` or larger |
+| Vertical alignment | centered on the avatar; aligned to the top when the description is a longer text, such as a comment |
 
 ## Theming Rule
 
