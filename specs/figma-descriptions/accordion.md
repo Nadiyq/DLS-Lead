@@ -1,11 +1,13 @@
 # Accordion (group)
 
+Also known as: collapsible list, FAQ list
+
 Category: layout / disclosure
 React: <Accordion>
 Spec: specs/components/accordion.md
 TSX: apps/storybook/src/stories/Accordion.tsx
 Storybook: https://storybook.dlslead.com/?path=/docs/components-accordion--docs
-Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6489-1187
+Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6489-2618
 Companion: AccordionItem (the disclosure unit)
 
 --------------------------------------------
@@ -47,11 +49,13 @@ one disclosure on the screen.
 ## Figma -> Code mapping
 | Figma property | React prop | Values    |
 |----------------|------------|-----------|
-| Slot (1 item)  | children   | ReactNode |
+| item-1..item-5 | children   | shows or hides one item |
+| slot           | (children) | shows the slot, off by default |
+| slot-content   | children   | more accordion-items |
 
 Notes:
-- Figma "Slot" accepts a list of nested AccordionItem
-  instances. In code, this is `children` — one or more
+- `slot-content` takes more accordion-item instances when five
+  are not enough. In code, this is `children` — one or more
   <AccordionItem> elements.
 - No variants, intents, sizes, or states on Accordion itself.
   All visual variation lives on AccordionItem.

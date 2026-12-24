@@ -55,7 +55,7 @@ Figma always lists variant properties above the others, so the order is:
 
 1. `variant`, `size`, `intent`
 2. Layout: `orientation`, `breakpoint`, `align`
-3. Value: `active`, `checked`, `selected`
+3. Value: `open`, `active`, `checked`, `selected`
 4. `state`, always the last variant property
 5. Text, in reading order: `label` or `title`, then `description`, `hint`
 6. Optional parts, left to right and top to bottom, each toggle directly followed by its content
@@ -68,7 +68,10 @@ Names:
 - Same word as the React prop where there is one: `variant`, not `type`, when the prop is `variant`.
 - A toggle is named after the part: `icon-left`. The property that swaps an icon is `change-icon-left`, or `change-icon` when there is only one. No `-content` for icons, because nothing but an icon goes there.
 - An icon swap points straight at the icons, not at a nested component such as `icon-slot`. A nested component makes designers click two levels deep to change an icon.
-- Slots add `-content` to the name of their toggle: `slot-left` and `slot-left-content` **(proposed)**.
+- Slots add `-content` to the name of their toggle: `slot` and `slot-content`, `slot-left` and `slot-left-content`.
+- Text that can be hidden adds `-text` to the name of its toggle: `description` and `description-text`.
+- A slot is off by default, because an empty slot leaves blank space.
+- Something that opens and closes has `open` with `off` and `on`, not `active`.
 - Options are lowercase: `m`, `s`, `on`, `off`.
 - Direction is `orientation` with `horizontal` and `vertical`, in every component. No `horizontal?` or `vertical` true/false.
 - The button family (`button`, `icon-button`, `button-group`) starts on `filled`.

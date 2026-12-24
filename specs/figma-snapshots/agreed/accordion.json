@@ -1,0 +1,116 @@
+{
+  "agreedAt": "2026-12-24T10:06:55.808Z",
+  "figma": {
+    "6489:2618 name": "accordion",
+    "6489:2618 look": "326f7108221ca261",
+    "6489:2618 matrix": "1 of 1 variants",
+    "6489:2618 property \"slot-content\"": {
+      "type": "SLOT",
+      "preferredCount": 1,
+      "described": true,
+      "slotSettings": {
+        "stretchChildOnInsert": false,
+        "displayEmptyByDefault": false,
+        "minChildren": null,
+        "maxChildren": null,
+        "allowPreferredValuesOnly": true
+      }
+    },
+    "6489:2618 property \"item-1\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6489:2618 property \"item-2\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6489:2618 property \"item-3\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6489:2618 property \"item-4\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6489:2618 property \"item-5\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6489:2618 property \"slot\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6489:1187 name": "accordion-item",
+    "6489:1187 look": "81266fc57149e82a",
+    "6489:1187 matrix": "10 of 10 variants",
+    "6489:1187 property \"title\"": {
+      "type": "TEXT",
+      "default": "Accordion title"
+    },
+    "6489:1187 property \"slot-content\"": {
+      "type": "SLOT",
+      "preferredCount": 17,
+      "described": true
+    },
+    "6489:1187 property \"description-text\"": {
+      "type": "TEXT",
+      "default": "This is content text"
+    },
+    "6489:1187 property \"slot\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6489:1187 property \"description\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6489:1187 property \"open\"": {
+      "type": "VARIANT",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off"
+    },
+    "6489:1187 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"title\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"defaultOpen\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"disabled\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "6b3103ddf01217a7",
+    "styles": "c2b7f9601b0f069e"
+  }
+}

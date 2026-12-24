@@ -108,31 +108,42 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6489-1187",
     "propertyMapping": [
       {
-        "figmaProperty": "active",
+        "figmaProperty": "open",
         "reactProp": "defaultOpen",
         "valueMapping": {
-          "Off": "false",
-          "On": "true"
+          "off": "false",
+          "on": "true"
         },
-        "note": "Figma 'active' controls initial visual state. In code, defaultOpen sets the initial useState value; runtime open state is internal."
+        "note": "The state the item starts in. After that React keeps the open state itself."
       },
       {
         "figmaProperty": "state",
         "reactProp": null,
-        "note": "Visual-only Figma property. In code, states come from native CSS pseudo-classes (:hover, :focus-visible, :active, :disabled), not a prop."
+        "note": "Visual-only Figma property. In code, state comes from native CSS pseudo-classes. The option disabled is the React disabled prop."
       },
       {
         "figmaProperty": "title",
         "reactProp": "title"
       },
       {
-        "figmaProperty": "slot-content",
-        "reactProp": "children"
+        "figmaProperty": "description",
+        "reactProp": null,
+        "note": "Shows or hides the text. In React, leave the text out of children."
       },
       {
-        "figmaProperty": "(disabled)",
-        "reactProp": "disabled",
-        "note": "Not a first-class Figma variant. Implied via state=disabled or opacity treatment. In code, native button[disabled]."
+        "figmaProperty": "description-text",
+        "reactProp": "children",
+        "note": "Plain text content."
+      },
+      {
+        "figmaProperty": "slot",
+        "reactProp": null,
+        "note": "Shows or hides the slot. In React, pass the content in children."
+      },
+      {
+        "figmaProperty": "slot-content",
+        "reactProp": "children",
+        "note": "Controls, lists or actions below the text."
       }
     ],
     "componentSets": [
@@ -142,30 +153,42 @@
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6489-1187",
         "propertyMapping": [
           {
-            "figmaProperty": "active",
+            "figmaProperty": "open",
             "reactProp": "defaultOpen",
             "valueMapping": {
-              "Off": "false",
-              "On": "true"
-            }
+              "off": "false",
+              "on": "true"
+            },
+            "note": "The state the item starts in. After that React keeps the open state itself."
           },
           {
             "figmaProperty": "state",
             "reactProp": null,
-            "note": "Visual-only. States come from CSS pseudo-classes."
+            "note": "Visual-only Figma property. In code, state comes from native CSS pseudo-classes. The option disabled is the React disabled prop."
           },
           {
             "figmaProperty": "title",
             "reactProp": "title"
           },
           {
-            "figmaProperty": "slot-content",
-            "reactProp": "children"
+            "figmaProperty": "description",
+            "reactProp": null,
+            "note": "Shows or hides the text. In React, leave the text out of children."
           },
           {
-            "figmaProperty": "(disabled)",
-            "reactProp": "disabled",
-            "note": "Not a first-class Figma variant. In code, native button[disabled]."
+            "figmaProperty": "description-text",
+            "reactProp": "children",
+            "note": "Plain text content."
+          },
+          {
+            "figmaProperty": "slot",
+            "reactProp": null,
+            "note": "Shows or hides the slot. In React, pass the content in children."
+          },
+          {
+            "figmaProperty": "slot-content",
+            "reactProp": "children",
+            "note": "Controls, lists or actions below the text."
           }
         ]
       },
@@ -175,9 +198,39 @@
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6489-2618",
         "propertyMapping": [
           {
-            "figmaProperty": "Slot",
+            "figmaProperty": "item-1",
+            "reactProp": null,
+            "note": "Shows or hides one item. In React, controlled by the AccordionItem children."
+          },
+          {
+            "figmaProperty": "item-2",
+            "reactProp": null,
+            "note": "Shows or hides one item. In React, controlled by the AccordionItem children."
+          },
+          {
+            "figmaProperty": "item-3",
+            "reactProp": null,
+            "note": "Shows or hides one item. In React, controlled by the AccordionItem children."
+          },
+          {
+            "figmaProperty": "item-4",
+            "reactProp": null,
+            "note": "Shows or hides one item. In React, controlled by the AccordionItem children."
+          },
+          {
+            "figmaProperty": "item-5",
+            "reactProp": null,
+            "note": "Shows or hides one item. In React, controlled by the AccordionItem children."
+          },
+          {
+            "figmaProperty": "slot",
+            "reactProp": null,
+            "note": "Shows the slot for more than five items. In React, add more children."
+          },
+          {
+            "figmaProperty": "slot-content",
             "reactProp": "children",
-            "note": "Figma Slot accepts nested AccordionItem instances. In code, children prop takes one or more <AccordionItem> elements."
+            "note": "More accordion-item instances."
           }
         ]
       }
@@ -201,8 +254,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-24T09:59:01.443Z",
+    "generatedAt": "2026-12-24T10:06:55.636Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "696590ec785bd884"
+    "sourceHash": "62f42976b2db1cef"
   }
 }

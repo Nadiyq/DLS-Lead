@@ -1,5 +1,7 @@
 # Accordion / AccordionItem
 
+Also known as: disclosure, collapse, expander
+
 Category: layout / disclosure
 React: <Accordion> / <AccordionItem>
 Spec: specs/components/accordion.md
@@ -43,17 +45,22 @@ multiple in Accordion for a grouped list.
 - Nesting inside another Accordion (max depth = 1).
 
 ## Figma → Code mapping
-| Figma property | React prop    | Values                            |
-|----------------|---------------|-----------------------------------|
-| active=Off/On  | defaultOpen   | false / true                      |
-| state          | (native CSS)  | :hover, :focus-visible, :active   |
-| title          | title         | string                            |
-| slot-content   | children      | ReactNode                         |
-| (disabled)     | disabled      | boolean                           |
+| Figma property   | React prop    | Values                            |
+|------------------|---------------|-----------------------------------|
+| title            | title         | string                            |
+| description      | (children)    | shows or hides the text           |
+| description-text | children      | plain text                        |
+| slot             | (children)    | shows or hides the slot           |
+| slot-content     | children      | ReactNode                         |
+| open=off/on      | defaultOpen   | false / true                      |
+| state=disabled   | disabled      | boolean                           |
+| state (others)   | (native CSS)  | :hover, :focus-visible, :active   |
 
 Notes:
-- `state` in Figma is visual only. In code, states come from
-  native pseudo-classes — never a prop, never .is-* classes.
+- `state` in Figma is visual only, except `disabled`. In code, states
+  come from native pseudo-classes, never a prop, never .is-* classes.
+- The text and the slot are both `children` in code. With both, the
+  text comes first and the gap is 12px.
 - Open state in code is internal (useState), with `defaultOpen`
   as the initial value. There is no controlled `open` prop today.
 - DOM exposes `data-open` on the item root when expanded.
@@ -85,7 +92,7 @@ Accordion:
 - --dls-color-component-accordion-item-bg-pressed  → state.overlay.pressed.light
 - --dls-shadow-component-accordion-item-focus-ring  → 0 0 0 3px focus/ring
 - --dls-state-component-accordion-item-disabled-opacity → state.disabled.opacity
-- --dls-radius-component-accordion
+- --dls-radius-component-accordion (focus ring corners)
 - --dls-spacing-* (semantic spacing only)
 
 Lookup order: L4 component → L2 semantic. Never L1.
@@ -119,6 +126,7 @@ generalize this to filled components like Button.
 - hover         → background: var(--dls-state-hover-overlay);
                   :hover:not(:disabled).
 - focus-visible → box-shadow ring via focus-ring-color.
+                  Rounded corners, no divider under the ring.
                   Never outline. Never plain :focus.
 - pressed       → background: var(--dls-state-pressed-overlay);
                   :active:not(:disabled).
