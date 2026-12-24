@@ -442,7 +442,7 @@ $dls-component-pagination-bg: (base: transparent, active: $dls-color-surface-mut
 
 $dls-component-accordion-item: (border: $dls-color-border-base, title-fg: $dls-color-text-primary, content-fg: $dls-color-text-secondary, bg-hover: $dls-state-hover-overlay, bg-pressed: $dls-state-pressed-overlay);
 
-$dls-component-avatar: (bg: $dls-color-surface-subtle, border: $dls-color-border-subtle, fg: $dls-color-text-primary, icon-fg: $dls-color-text-secondary, dot: $dls-color-success-500, dot-border: $dls-color-surface-base, stack-border: $dls-color-border-inverse, counter-bg: $dls-color-intent-primary-base, counter-fg: $dls-color-intent-primary-on-base, remove-btn-bg: $dls-color-surface-base, remove-btn-fg: $dls-color-text-primary);
+$dls-component-avatar: (bg: $dls-color-surface-subtle, border: $dls-color-border-subtle, fg: $dls-color-text-primary, icon-fg: $dls-color-text-secondary, dot: $dls-color-success-500, dot-border: $dls-color-surface-base, stack-border: $dls-color-border-inverse, counter-bg: $dls-color-intent-primary-base, counter-fg: $dls-color-intent-primary-on-base, remove-btn-bg: $dls-color-surface-base, remove-btn-bg-hover: $dls-color-surface-muted, remove-btn-bg-pressed: $dls-color-surface-strong, remove-btn-fg: $dls-color-intent-neutral-base);
 $dls-component-alert-neutral: (bg: $dls-color-surface-muted, fg: $dls-color-text-primary, border: $dls-color-border-subtle);
 $dls-component-alert-primary: (bg: $dls-color-intent-primary-subtle, fg: $dls-color-intent-primary-text, border: $dls-color-intent-primary-border);
 $dls-component-alert-success: (bg: $dls-color-intent-success-subtle, fg: $dls-color-intent-success-text, border: $dls-color-intent-success-border);

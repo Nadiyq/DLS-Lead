@@ -1,5 +1,5 @@
 import React from 'react';
-import { User as UserIcon, X as XIcon } from 'lucide-react';
+import { CircleX as CircleXIcon, User as UserIcon } from 'lucide-react';
 import './avatar.css';
 export { UserIcon };
 
@@ -20,7 +20,7 @@ export interface AvatarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   icon?: React.ReactNode;
   /** Show status dot indicator */
   dot?: boolean;
-  /** Called when remove button is clicked — shows X button on hover */
+  /** Called when remove button is clicked — shows the button on hover and focus */
   onRemove?: () => void;
   /** Additional class name for the root avatar */
   className?: string;
@@ -69,7 +69,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
             aria-label={removeLabel}
             type="button"
           >
-            <XIcon aria-hidden="true" />
+            <CircleXIcon aria-hidden="true" />
           </button>
         )}
       </div>

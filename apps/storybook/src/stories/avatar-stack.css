@@ -29,6 +29,12 @@
   border-width: var(--_stack-stroke);
 }
 
+/* Keep the remove button above the neighbours and the counter */
+.dls-avatar-stack > .dls-avatar:hover:not(:disabled),
+.dls-avatar-stack > .dls-avatar:focus-within {
+  z-index: 2;
+}
+
 /* Overlap via negative margin on all but the first child */
 .dls-avatar-stack > *:not(:first-child) {
   margin-left: var(--_overlap);

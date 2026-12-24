@@ -3,6 +3,9 @@ import React from 'react';
 import { expect, fn, userEvent } from 'storybook/test';
 import { Avatar, UserIcon } from './Avatar';
 import type { AvatarSize } from './Avatar';
+import { AvatarStack } from './AvatarStack';
+import { Card } from './card/Card';
+import { Text } from './text/Text';
 import { Section } from './_helpers/StoryLayout';
 
 const SIZES: AvatarSize[] = ['144', '88', '80', '72', '48', '40', '32', '28', '24', '20', '18'];
@@ -286,4 +289,104 @@ export const WithRemoveButton: Story = {
     await userEvent.keyboard('{Enter}');
     await expect(args.onRemove).toHaveBeenCalledTimes(1);
   },
+};
+
+// ---------------------------------------------------------------------------
+// Use cases — the same content as the Figma playground
+// ---------------------------------------------------------------------------
+
+const photo = (id: number) => `https://i.pravatar.cc/300?img=${id}`;
+
+const row: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 'var(--dls-spacing-3)', minWidth: 0 };
+
+const Person = ({ title, description, align = 'center', children }: {
+  title?: string;
+  description: string;
+  align?: 'center' | 'flex-start';
+  children: React.ReactNode;
+}) => (
+  <div style={{ ...row, alignItems: align }}>
+    {children}
+    <Text title={title} description={description} />
+  </div>
+);
+
+/** Rows that share one column, so everything in it starts on the same left edge. */
+const Rows = ({ rows }: { rows: { title?: string; description: string; content: React.ReactNode }[] }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(var(--dls-spacing-20), max-content)', alignItems: 'center', gap: 'var(--dls-spacing-4)' }}>
+    {rows.map(({ title, description, content }) => (
+      <React.Fragment key={title ?? description}>
+        <Text title={title} description={description} />
+        <div style={{ display: 'flex' }}>{content}</div>
+      </React.Fragment>
+    ))}
+  </div>
+);
+
+export const UseCases: Story = {
+  parameters: { layout: 'padded' },
+  args: { onRemove: fn() },
+  render: ({ onRemove }) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
+      <Card type="outline" title="Person in a list" description="Photo first, initials without a photo, an icon when nobody is set.">
+        <Person title="Olivia Hart" description="Product designer"><Avatar size="40" circle src={photo(47)} /></Person>
+        <Person title="Marcus Lee" description="Finance lead"><Avatar size="40" circle initials="ML" /></Person>
+        <Person title="Unassigned" description="No owner yet"><Avatar size="40" circle icon={<UserIcon />} /></Person>
+      </Card>
+
+      <Card type="outline" title="Team on a project" description="Two faces and a count, however large the team is.">
+        <Rows
+          rows={[
+            { title: 'Billing redesign', description: '22 members', content: <AvatarStack size="28" max={2} total={22}><Avatar src={photo(12)} /><Avatar src={photo(32)} /></AvatarStack> },
+            { title: 'Mobile app', description: '7 members', content: <AvatarStack size="28" max={2} total={7}><Avatar src={photo(5)} /><Avatar src={photo(8)} /></AvatarStack> },
+            { title: 'Help center', description: '2 members', content: <AvatarStack size="28"><Avatar src={photo(47)} /><Avatar src={photo(12)} /></AvatarStack> },
+          ]}
+        />
+      </Card>
+
+      <Card type="outline" title="Assignee in a dense row" description="20 next to a single line of text.">
+        <Rows
+          rows={[
+            { description: 'INV-1042', content: <Person description="Olivia Hart"><Avatar size="20" circle src={photo(47)} /></Person> },
+            { description: 'INV-1043', content: <Person description="Marcus Lee"><Avatar size="20" circle initials="ML" /></Person> },
+            { description: 'INV-1044', content: <Person description="Unassigned"><Avatar size="20" circle icon={<UserIcon />} /></Person> },
+          ]}
+        />
+      </Card>
+
+      <Card type="outline" title="Online status" description="The dot repeats a status that is also written out.">
+        <Person title="Daniel Reyes" description="Online"><Avatar size="40" circle src={photo(12)} dot /></Person>
+        <Person title="Priya Nair" description="Away since 14:20"><Avatar size="40" circle initials="PN" /></Person>
+      </Card>
+
+      <Card type="outline" title="Company or workspace" description="Square for organizations, circle for people.">
+        <Person title="Northwind Traders" description="22 members"><Avatar size="40" initials="NT" /></Person>
+        <Person title="Harbor Foods" description="8 members"><Avatar size="40" initials="HF" /></Person>
+      </Card>
+
+      <Card type="outline" title="Remove someone" description="The close button shows on hover and on keyboard focus.">
+        <div style={row}>
+          <Avatar size="40" circle src={photo(47)} alt="Olivia Hart" onRemove={onRemove} />
+          <Avatar size="40" circle src={photo(12)} alt="Daniel Reyes" onRemove={onRemove} />
+          <Avatar size="40" circle initials="ML" onRemove={onRemove} />
+        </div>
+      </Card>
+
+      <Card type="outline" title="Profile header" description="88 for the one person the page is about.">
+        <Person title="Olivia Hart" description="Product designer, Northwind Traders"><Avatar size="88" circle src={photo(47)} dot /></Person>
+      </Card>
+
+      <Card type="outline" title="Comment" description="32, lined up with the first line of the text.">
+        <Person align="flex-start" title="Daniel Reyes" description="The export now includes the totals row. Can you check the March invoice before we send it?">
+          <Avatar size="32" circle src={photo(12)} />
+        </Person>
+      </Card>
+
+      <Card type="outline" title="Long name" description="The text wraps, the avatar keeps its size.">
+        <Person title="Alexandria Konstantinopoulou-Weatherby, Regional Operations" description="alexandria.konstantinopoulou@northwindtraders.example">
+          <Avatar size="40" circle initials="AK" />
+        </Person>
+      </Card>
+    </div>
+  ),
 };

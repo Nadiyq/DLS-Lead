@@ -299,7 +299,9 @@ function getComponentTokens(theme: keyof typeof semantic) {
       counterBg: s.intent.primary.base,
       counterFg: s.intent.primary.onBase,
       removeBtnBg: s.surface.base,
-      removeBtnFg: s.text.primary,
+      removeBtnBgHover: s.surface.muted,
+      removeBtnBgPressed: s.surface.strong,
+      removeBtnFg: s.intent.neutral.base,
     },
     legendItem: {
       swatch: color.additional,

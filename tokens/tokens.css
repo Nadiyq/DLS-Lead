@@ -306,7 +306,9 @@
   --dls-color-component-avatar-counter-bg: var(--dls-color-intent-primary-base);
   --dls-color-component-avatar-counter-fg: var(--dls-color-intent-primary-on-base);
   --dls-color-component-avatar-remove-btn-bg: var(--dls-color-surface-base);
-  --dls-color-component-avatar-remove-btn-fg: var(--dls-color-text-primary);
+  --dls-color-component-avatar-remove-btn-bg-hover: var(--dls-color-surface-muted);
+  --dls-color-component-avatar-remove-btn-bg-pressed: var(--dls-color-surface-strong);
+  --dls-color-component-avatar-remove-btn-fg: var(--dls-color-intent-neutral-base);
 
   /* Badge (per variant: bg, fg, border) */
   --dls-color-component-badge-neutral-bg: var(--dls-color-intent-neutral-subtle);

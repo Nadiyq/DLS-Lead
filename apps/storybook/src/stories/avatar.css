@@ -155,6 +155,7 @@
   --_dot-stroke: 1px;
   --_dot-offset: -3px;
   --_icon-size: 16px;
+  --_remove-size: 12px;
 }
 
 .dls-avatar[data-size="24"] {
@@ -266,8 +267,8 @@
   all: unset;
   box-sizing: border-box;
   position: absolute;
-  top: 0;
-  right: 0;
+  top: calc(-1 * var(--_stroke));
+  right: calc(-1 * var(--_stroke));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -275,9 +276,7 @@
   height: var(--_remove-size);
   cursor: pointer;
   border-radius: var(--dls-radius-component-avatar-remove-btn);
-  background: var(--dls-color-component-avatar-remove-btn-bg);
   color: var(--dls-color-component-avatar-remove-btn-fg);
-  padding: var(--dls-spacing-0-5);
   opacity: 0;
   pointer-events: none;
 }
@@ -293,7 +292,17 @@
   box-shadow: var(--dls-shadow-focus-ring);
 }
 
+/* The icon draws the ring, so its fill is the button background */
 .dls-avatar__remove svg {
   width: 100%;
   height: 100%;
+  fill: var(--dls-color-component-avatar-remove-btn-bg);
+}
+
+.dls-avatar__remove:hover:not(:disabled) svg {
+  fill: var(--dls-color-component-avatar-remove-btn-bg-hover);
+}
+
+.dls-avatar__remove:active:not(:disabled) svg {
+  fill: var(--dls-color-component-avatar-remove-btn-bg-pressed);
 }
