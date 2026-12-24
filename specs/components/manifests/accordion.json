@@ -51,11 +51,11 @@
     "--dls-color-component-accordion-item-bg-pressed",
     "--dls-shadow-component-accordion-item-focus-ring",
     "--dls-state-component-accordion-item-disabled-opacity",
+    "--dls-radius-component-accordion",
     "--dls-color-surface-base",
     "--dls-font-family",
     "--dls-font-weight-medium",
     "--dls-font-weight-normal",
-    "--dls-spacing-1-5",
     "--dls-spacing-2",
     "--dls-spacing-3",
     "--dls-text-m-font-size",
@@ -201,8 +201,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:01.274Z",
+    "generatedAt": "2026-12-24T09:59:01.443Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "f4bfc864db9e983b"
+    "sourceHash": "696590ec785bd884"
   }
 }

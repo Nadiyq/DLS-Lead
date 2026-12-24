@@ -31,6 +31,7 @@ export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps
         {...props}
       >
         <button
+          type="button"
           id={triggerId}
           className="dls-accordion-item__trigger"
           onClick={() => setIsOpen((o) => !o)}

@@ -69,6 +69,8 @@
 .dls-accordion-item__trigger:focus-visible {
   outline: none;
   background: var(--dls-color-surface-base);
+  border-bottom-color: transparent;
+  border-radius: var(--dls-radius-component-accordion);
   box-shadow: var(--dls-shadow-component-accordion-item-focus-ring);
 }
 
@@ -111,7 +113,7 @@
    --------------------------------------------------------------------------- */
 
 .dls-accordion-item__content {
-  padding: var(--dls-spacing-1-5) var(--dls-spacing-2) var(--dls-spacing-3);
+  padding: var(--dls-spacing-3) var(--dls-spacing-2);
   font-family: var(--dls-font-family);
   font-size: var(--dls-text-m-font-size);
   line-height: var(--dls-text-m-line-height);
