@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { Breadcrumbs, Slash, type BreadcrumbItem } from './Breadcrumbs';
+import { Actions } from '../actions/Actions';
+import { Button } from '../Button';
+import { Card } from '../card/Card';
 
 const meta = {
   title: 'Components/Breadcrumbs',
@@ -22,6 +25,17 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
       {title}
     </h3>
     {children}
+  </div>
+);
+
+const PageTitle = ({ title, description }: { title: string; description: string }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-0-5)', fontFamily: 'var(--dls-font-family)' }}>
+    <h2 style={{ margin: 0, fontSize: 'var(--dls-text-xl-font-size)', lineHeight: 'var(--dls-text-xl-line-height)', fontWeight: 'var(--dls-font-weight-medium)', color: 'var(--dls-color-text-primary)' }}>
+      {title}
+    </h2>
+    <p style={{ margin: 0, fontSize: 'var(--dls-text-s-font-size)', lineHeight: 'var(--dls-text-s-line-height)', color: 'var(--dls-color-text-secondary)' }}>
+      {description}
+    </p>
   </div>
 );
 
@@ -154,6 +168,75 @@ export const AllItemTypes: Story = {
           { type: 'current', label: 'Detail' },
         ]} />
       </Section>
+    </div>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Use cases (same content as the Figma playground)
+// ---------------------------------------------------------------------------
+
+export const UseCases: Story = {
+  args: { items: defaultItems },
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
+      <Card type="outline" title="Path to a page" description="The most common use: up to three levels, all visible.">
+        <Breadcrumbs aria-label="Breadcrumb: path to a page" items={[
+          { label: 'Home', href: '#' },
+          { label: 'Settings', href: '#' },
+          { type: 'current', label: 'Billing' },
+        ]} />
+      </Card>
+
+      <Card type="outline" title="Deep path" description="The middle levels go behind the more button.">
+        <Breadcrumbs aria-label="Breadcrumb: deep path" items={[
+          { label: 'Home', href: '#' },
+          { type: 'more' },
+          { label: 'Invoices', href: '#' },
+          { type: 'current', label: 'INV-2048' },
+        ]} />
+      </Card>
+
+      <Card type="outline" title="Switch without going back" description="The dropdown lists the other projects on the same level.">
+        <Breadcrumbs aria-label="Breadcrumb: switch project" items={[
+          { label: 'Projects', href: '#' },
+          { type: 'dropdown', label: 'Mobile app' },
+          { type: 'current', label: 'Roadmap' },
+        ]} />
+      </Card>
+
+      <Card type="outline" title="Above a page title" description="Breadcrumbs go first, then the title and its actions.">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)' }}>
+          <Breadcrumbs aria-label="Breadcrumb: page header" items={[
+            { label: 'Home', href: '#' },
+            { label: 'Customers', href: '#' },
+            { type: 'current', label: 'Northwind Trading' },
+          ]} />
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--dls-spacing-4)' }}>
+            <PageTitle title="Northwind Trading" description="Customer since March 2024" />
+            <div>
+              <Actions size="s" secondaryAction={<Button>Edit</Button>} primaryAction={<Button>New invoice</Button>} />
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Long page name" description="Hide the middle levels first, keep the page name whole.">
+        <Breadcrumbs aria-label="Breadcrumb: long page name" items={[
+          { label: 'Research', href: '#' },
+          { type: 'more' },
+          { type: 'current', label: 'Onboarding interviews with new customers' },
+        ]} />
+      </Card>
+
+      <Card type="outline" title="Slash as separator" description="For file paths, repositories and documentation.">
+        <Breadcrumbs aria-label="Breadcrumb: slash as separator" separator={<Slash />} items={[
+          { label: 'docs', href: '#' },
+          { label: 'api-reference', href: '#' },
+          { type: 'current', label: 'webhooks.md' },
+        ]} />
+      </Card>
     </div>
   ),
 };
