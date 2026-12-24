@@ -114,7 +114,7 @@ Shows the component as it looks in a real product.
 - Keep the examples that are already there, and add to them.
 - Cover the common use cases, at least: the most common use, one with optional parts on, one with long or awkward content, and one inside its usual surroundings, for example a dialog over a page.
 - Built only from instances with their properties and slots, never detached. If an example cannot be built that way, the component is missing something. Add that to the proposals.
-- Where a group component exists, use it, never loose items side by side: `tab-group` instead of `tab-item`s, `button-group` instead of a row of `icon-button`s. The same in Storybook. Separate actions, such as Cancel and Save, stay separate buttons.
+- Where a group component exists, use it, never loose items side by side: `tab-group` instead of `tab-item`s, `button-group` instead of a row of `icon-button`s. The same in Storybook. Two separate buttons that finish a task, such as Cancel and Save, are `actions`.
 - In rows, everything aligns left except numbers, which align right. Badges start on one shared left edge: put each one in a `cell` frame, 80px wide (spacing `20`) or wider in every row when a badge needs it. This includes counters: a number inside a badge is a badge. Recipe: `specs/patterns/data-table.md`, Alignment.
 - Each example has a short caption that says when to use it.
 - The same examples in light and dark.

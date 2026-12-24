@@ -16,6 +16,7 @@ These files document the DLS components that agents should reach for first. Stor
 | Need | Spec |
 |---|---|
 | Direct action | [button.md](button.md) |
+| One or two buttons that finish a task | [actions.md](actions.md) |
 | Segmented button set | [button-group.md](button-group.md) |
 | Input with attached button | [button-input-group.md](button-input-group.md) |
 
@@ -146,6 +147,7 @@ These files document the DLS components that agents should reach for first. Stor
 
 Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every export name is listed so docs search and retrieval agents can find it.
 
+- [Actions](actions.md): `Actions` from `apps/storybook/src/stories/actions/Actions.tsx`
 - [Accordion](accordion.md): `Accordion` from `apps/storybook/src/stories/Accordion.tsx`; also exports `AccordionItem`
 - [Alert](alert.md): `Alert` from `apps/storybook/src/stories/Alert.tsx`; also exports `InfoIcon`, `CheckCircleIcon`, `AlertTriangleIcon`, `XCircleIcon`
 - [AlertDialog](alert-dialog.md): `AlertDialog` from `apps/storybook/src/stories/AlertDialog.tsx`; also exports `InfoIcon`, `CheckCircleIcon`, `AlertTriangleIcon`, `XCircleIcon`

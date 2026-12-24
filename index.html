@@ -431,7 +431,7 @@ const ICO={
 let tokens=null;
 let primitiveMap={};
 let semanticRefMap={};
-const COMPONENTS=['Accordion','Alert','Alert Dialog','Avatar','Avatar Stack','Badge','Badge Notification','Badge Counter','Breadcrumbs','Button','Button Group','Calendar','Card','Carousel','Checkbox','Checkmark','Chip','Comment','Context Menu','Dialog','Divider','Dropdown','Empty State','Form Field','Icon Shape','Input Field','Item','Kbd','List Item','Pagination','Progress Bar','Radiobutton','Resizable','Scroll','Search Field','Sidebar','Skeleton','Slider','Spinner','Switcher','Table','Tabs','Text','Textarea','Toolbar','Tooltip','Top Bar'];
+const COMPONENTS=['Accordion','Actions','Alert','Alert Dialog','Avatar','Avatar Stack','Badge','Badge Notification','Badge Counter','Breadcrumbs','Button','Button Group','Calendar','Card','Carousel','Checkbox','Checkmark','Chip','Comment','Context Menu','Dialog','Divider','Dropdown','Empty State','Form Field','Icon Shape','Input Field','Item','Kbd','List Item','Pagination','Progress Bar','Radiobutton','Resizable','Scroll','Search Field','Sidebar','Skeleton','Slider','Spinner','Switcher','Table','Tabs','Text','Textarea','Toolbar','Tooltip','Top Bar'];
 
 /* ═══════ Component Registry ═════════════════════════════ */
 const COMP_DATA={
@@ -545,6 +545,16 @@ code:`import { Button } from './Button'
 <Button variant="ghost" intent="neutral">Cancel</Button>
 <Button icon={<PlusIcon />} iconOnly aria-label="Add" />
 <Button size="sm" intent="danger">Delete</Button>`},
+
+'actions':{desc:'A primary button and an optional secondary button that finish a task.',
+storybook:'components-actions',
+code:`import { Actions } from './actions/Actions'
+import { Button } from './Button'
+
+<Actions
+  primaryAction={<Button>Save changes</Button>}
+  secondaryAction={<Button>Cancel</Button>}
+/>`},
 
 'button-group':{desc:'Container for grouped buttons with unified styling and orientation.',
 storybook:'components-buttongroup',

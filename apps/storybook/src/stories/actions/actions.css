@@ -1,0 +1,51 @@
+/* ==========================================================================
+   DLS Actions — a primary button and an optional secondary button
+   Orientation: horizontal (primary last) | vertical (primary on top)
+   Sizes:       m | s
+   Align:       left | center | right | stretch
+   ========================================================================== */
+
+.dls-actions {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+}
+
+/* Sizes */
+.dls-actions[data-size="m"] {
+  gap: var(--dls-spacing-3);
+}
+.dls-actions[data-size="s"] {
+  gap: var(--dls-spacing-2);
+}
+
+/* Horizontal */
+.dls-actions[data-orientation="horizontal"] {
+  flex-flow: row wrap;
+  align-items: center;
+}
+.dls-actions[data-orientation="horizontal"][data-align="center"] {
+  justify-content: center;
+}
+.dls-actions[data-orientation="horizontal"][data-align="right"] {
+  justify-content: flex-end;
+}
+.dls-actions[data-orientation="horizontal"][data-align="stretch"] > * {
+  flex: 1;
+}
+
+/* Vertical */
+.dls-actions[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.dls-actions[data-orientation="vertical"][data-align="center"] {
+  align-items: center;
+}
+.dls-actions[data-orientation="vertical"][data-align="right"] {
+  align-items: flex-end;
+}
+.dls-actions[data-orientation="vertical"][data-align="stretch"] {
+  align-items: stretch;
+}

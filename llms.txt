@@ -92,6 +92,7 @@ Reusable prompt library for DLS-safe agent workflows in `prompts/`.
 
 Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spec links go to `specs/components/`; manifests live in `specs/components/manifests/`.
 
+- [Actions](specs/components/actions.md): `Actions` from `apps/storybook/src/stories/actions/Actions.tsx`
 - [Accordion](specs/components/accordion.md): `Accordion` from `apps/storybook/src/stories/Accordion.tsx`; also exports `AccordionItem`
 - [Alert](specs/components/alert.md): `Alert` from `apps/storybook/src/stories/Alert.tsx`; also exports `InfoIcon`, `CheckCircleIcon`, `AlertTriangleIcon`, `XCircleIcon`
 - [AlertDialog](specs/components/alert-dialog.md): `AlertDialog` from `apps/storybook/src/stories/AlertDialog.tsx`; also exports `InfoIcon`, `CheckCircleIcon`, `AlertTriangleIcon`, `XCircleIcon`

@@ -1,4 +1,5 @@
 // Public API barrel — re-exports every DLS component.
+export * from './actions/Actions';
 export * from './Accordion';
 export * from './Alert';
 export * from './AlertDialog';

@@ -1,0 +1,152 @@
+{
+  "name": "Actions",
+  "kebabName": "actions",
+  "category": "action",
+  "description": "One or two separate buttons that finish a task: a primary action and an optional secondary one.",
+  "subComponents": [],
+  "variants": [],
+  "intents": [],
+  "sizes": [
+    "m",
+    "s"
+  ],
+  "props": [
+    {
+      "name": "primaryAction",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The main action, a Button. Filled unless it sets its own variant."
+    },
+    {
+      "name": "secondaryAction",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "The optional second action, a Button. Outline unless it sets its own variant."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "required": false,
+      "default": "horizontal",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ],
+      "description": "Horizontal puts the primary action last. Vertical puts it on top."
+    },
+    {
+      "name": "size",
+      "type": "\"m\" | \"s\"",
+      "required": false,
+      "default": "m",
+      "enum": [
+        "m",
+        "s"
+      ],
+      "description": "Size of both buttons and of the gap between them."
+    },
+    {
+      "name": "align",
+      "type": "\"left\" | \"center\" | \"right\" | \"stretch\"",
+      "required": false,
+      "default": "left",
+      "enum": [
+        "left",
+        "center",
+        "right",
+        "stretch"
+      ],
+      "description": "Where the buttons sit in the available width. Stretch makes them fill it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS class for the root element. Layout composition only."
+    }
+  ],
+  "tokens": [
+    "--dls-spacing-3",
+    "--dls-spacing-2"
+  ],
+  "states": {
+    "implementation": "none",
+    "rationale": "Actions is a layout wrapper. Each Button handles its own states.",
+    "available": [
+      "[data-orientation=\"horizontal\"]",
+      "[data-orientation=\"vertical\"]",
+      "[data-size=\"m\"]",
+      "[data-size=\"s\"]",
+      "[data-align=\"left\"]",
+      "[data-align=\"center\"]",
+      "[data-align=\"right\"]",
+      "[data-align=\"stretch\"]"
+    ],
+    "tokens": []
+  },
+  "composition": {
+    "allowedChildren": [
+      "Button"
+    ],
+    "forbiddenChildren": [
+      "ButtonGroup"
+    ],
+    "maxDepth": 1,
+    "minItems": 1,
+    "recommendedItems": 2
+  },
+  "accessibility": {
+    "semanticElement": "div",
+    "requiredAria": [],
+    "keyboard": {
+      "Tab": "Moves between the buttons in their visual order"
+    },
+    "respectsReducedMotion": true,
+    "focusManagement": "natural tab order; the DOM order is the visual order in both orientations"
+  },
+  "figma": {
+    "nodeId": "7736:37074",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7736-37074",
+    "propertyMapping": [
+      {
+        "figmaProperty": "secondary-action",
+        "reactProp": "secondaryAction",
+        "note": "Figma boolean. In code, leave the prop out to hide the button."
+      },
+      {
+        "figmaProperty": "orientation",
+        "reactProp": "orientation",
+        "note": "Direct mapping."
+      },
+      {
+        "figmaProperty": "size",
+        "reactProp": "size",
+        "note": "Direct mapping."
+      },
+      {
+        "figmaProperty": "align",
+        "reactProp": "align",
+        "note": "Direct mapping."
+      }
+    ]
+  },
+  "useWhen": [
+    "Saving or cancelling a form",
+    "Confirming or dismissing a dialog",
+    "Answering an alert or an empty state"
+  ],
+  "doNotUseFor": [
+    "Joined buttons that work as one control — use ButtonGroup",
+    "Three or more actions — use standalone Buttons or a menu"
+  ],
+  "relations": [
+    "Button",
+    "ButtonGroup"
+  ],
+  "knownDeviations": [],
+  "_meta": {
+    "generatedAt": "2026-12-24T09:13:06.652Z",
+    "generator": "claude-code-manual@1.0.0",
+    "sourceHash": "f5ef0f4130645f0b"
+  }
+}
