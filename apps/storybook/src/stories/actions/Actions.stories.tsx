@@ -104,11 +104,14 @@ export const UseCases: Story = {
 
       <Card type="outline" title="Stack on a phone" description="Vertical, with the main action on top.">
         <Text description="Turn on two-step sign-in to protect your account." />
-        <Actions
-          orientation="vertical"
-          primaryAction={<Button>Turn on two-step sign-in</Button>}
-          secondaryAction={<Button>Not now</Button>}
-        />
+        <div style={{ maxWidth: 320 }}>
+          <Actions
+            orientation="vertical"
+            align="stretch"
+            primaryAction={<Button>Turn on two-step sign-in</Button>}
+            secondaryAction={<Button>Not now</Button>}
+          />
+        </div>
       </Card>
 
       <Card type="outline" title="Answer a notice" description="Size s fits alerts and other compact places.">
