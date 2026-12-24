@@ -316,11 +316,6 @@
       "area": "react-api-shape",
       "description": "Figma picks the content type with one content property, while React uses explicit content props: src, initials, and icon.",
       "severity": "low"
-    },
-    {
-      "area": "figma-coverage",
-      "description": "Figma avatar-removable has no 144 size, while React accepts onRemove at 144.",
-      "severity": "low"
     }
   ],
   "_meta": {

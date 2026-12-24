@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-24T09:38:43.143Z",
+  "capturedAt": "2026-12-24T09:41:35.542Z",
   "page": "Avatar",
   "sets": [
     {
@@ -73,7 +73,7 @@
       "name": "avatar-removable",
       "nodeId": "39:1571",
       "key": "c0c676d156579c2b7ac598b9bda89ae759c8322b",
-      "look": "087772651b83c8ee",
+      "look": "536c11641ae0091b",
       "properties": [
         {
           "name": "size",
@@ -88,14 +88,15 @@
             "48",
             "72",
             "80",
-            "88"
+            "88",
+            "144"
           ],
           "default": "48"
         }
       ],
       "matrix": {
-        "expected": 10,
-        "actual": 10,
+        "expected": 11,
+        "actual": 11,
         "missingCount": 0,
         "missing": [],
         "duplicates": []

@@ -124,8 +124,6 @@ color state.
 
 - Figma exposes a single `content` property for content type. React uses
   explicit content props (`src`, `initials`, and `icon`) instead.
-- Figma `avatar-removable` has no 144 size. React accepts `onRemove` at
-  every size.
 
 ## Code Example
 

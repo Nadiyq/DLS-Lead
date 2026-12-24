@@ -1,0 +1,157 @@
+{
+  "agreedAt": "2026-12-24T09:41:48.580Z",
+  "figma": {
+    "39:1090 name": "avatar",
+    "39:1090 look": "af35ba34c4c861eb",
+    "39:1090 matrix": "66 of 66 variants",
+    "39:1090 property \"dot\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "39:1090 property \"initials\"": {
+      "type": "TEXT",
+      "default": "AB"
+    },
+    "39:1090 property \"change-icon\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 8
+    },
+    "39:1090 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "24",
+        "28",
+        "32",
+        "18",
+        "20",
+        "40",
+        "48",
+        "72",
+        "80",
+        "88",
+        "144"
+      ],
+      "default": "48"
+    },
+    "39:1090 property \"content\"": {
+      "type": "VARIANT",
+      "options": [
+        "initials",
+        "icon",
+        "image"
+      ],
+      "default": "image"
+    },
+    "39:1090 property \"circle\"": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "39:1571 name": "avatar-removable",
+    "39:1571 look": "536c11641ae0091b",
+    "39:1571 matrix": "11 of 11 variants",
+    "39:1571 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "24",
+        "28",
+        "32",
+        "18",
+        "20",
+        "40",
+        "48",
+        "72",
+        "80",
+        "88",
+        "144"
+      ],
+      "default": "48"
+    },
+    "7703:26271 name": ".avatar-close",
+    "7703:26271 look": "966e9b814f3867ce",
+    "7703:26271 matrix": "12 of 12 variants",
+    "7703:26271 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed"
+      ],
+      "default": "normal"
+    },
+    "7703:26271 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "12",
+        "16",
+        "24"
+      ],
+      "default": "12"
+    }
+  },
+  "code": {
+    "prop \"size\"": {
+      "type": "AvatarSize",
+      "default": "48",
+      "enum": [
+        "144",
+        "88",
+        "80",
+        "72",
+        "48",
+        "40",
+        "32",
+        "28",
+        "24",
+        "20",
+        "18"
+      ]
+    },
+    "prop \"circle\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"src\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"alt\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"initials\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"icon\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"dot\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"onRemove\"": {
+      "type": "() => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "5f9e3a15d78c8aa5",
+    "styles": "b8fe043e3e835930"
+  }
+}
