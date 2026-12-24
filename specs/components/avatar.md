@@ -32,14 +32,15 @@ decorative containers.
 - Figma `size` maps to React `size` with the same string values.
 - Figma `circle` maps to React `circle`.
 - Figma `dot` maps to React `dot`.
-- Figma `name` maps to React `initials`.
-- Figma `empty=image` maps to a provided React `src`.
-- Figma `empty=AA-light` maps to React `initials`.
-- Figma `empty=icon` maps to React `icon`.
+- Figma `initials` maps to React `initials`.
+- Figma `content=image` maps to a provided React `src`.
+- Figma `content=initials` maps to React `initials`.
+- Figma `content=icon` maps to React `icon`; `change-icon` picks the
+  icon.
 - React `alt` describes image avatars when the image conveys identity.
-- React `onRemove` is a Storybook-documented code extension for
-  removable avatar chips/stacks; it is not part of the primary Figma
-  avatar matrix.
+- Figma `avatar-removable` maps to `Avatar` with `onRemove`. It shows
+  the avatar as it looks on hover, with its close button
+  (`.avatar-close`).
 
 ## Anatomy
 
@@ -53,7 +54,6 @@ decorative containers.
 - `--dls-color-component-avatar-*`
 - `--dls-radius-component-avatar-*`
 - `--dls-text-avatar-*`
-- `--dls-spacing-0-5`
 - `--dls-shadow-focus-ring`
 - `--dls-font-family`
 
@@ -85,7 +85,10 @@ Avatar exposes:
 - `dot` as an optional decorative status marker
 - `:hover` and `:focus-within` only to reveal the remove button when
   `onRemove` exists
-- `.dls-avatar__remove:focus-visible` for the remove button focus ring
+- `.dls-avatar__remove` has its own hover and pressed backgrounds, and
+  `:focus-visible` for the focus ring
+- the remove button is 12px on sizes 18 to 28, 16px on 32 to 48, and
+  24px from 72 up
 
 The avatar root has no hover, pressed, selected, disabled, or active
 color state.
@@ -119,10 +122,10 @@ color state.
 
 ## Known Deviations
 
-- Figma exposes a single `empty` property for content type. React uses
+- Figma exposes a single `content` property for content type. React uses
   explicit content props (`src`, `initials`, and `icon`) instead.
-- React supports `onRemove` as a Storybook-documented code extension;
-  the primary Figma avatar matrix does not include this action.
+- Figma `avatar-removable` has no 144 size. React accepts `onRemove` at
+  every size.
 
 ## Code Example
 

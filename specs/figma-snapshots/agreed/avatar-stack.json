@@ -1,0 +1,137 @@
+{
+  "agreedAt": "2026-12-24T09:40:52.441Z",
+  "figma": {
+    "39:1635 name": "avatar-stack",
+    "39:1635 look": "ec2f68ae295eef39",
+    "39:1635 matrix": "10 of 10 variants",
+    "39:1635 property \"avatar-1\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "39:1635 property \"avatar-2\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "39:1635 property \"avatar-3\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "39:1635 property \"avatar-4\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "39:1635 property \"counter\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "39:1635 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "24",
+        "28",
+        "32",
+        "18",
+        "20",
+        "40",
+        "48",
+        "72",
+        "88",
+        "80"
+      ],
+      "default": "48"
+    },
+    "7703:26292 name": ".avatar-counter",
+    "7703:26292 look": "ed72572043f3b72f",
+    "7703:26292 matrix": "40 of 40 variants",
+    "7703:26292 property \"count\"": {
+      "type": "TEXT",
+      "default": "+20"
+    },
+    "7703:26292 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "40",
+        "48",
+        "18",
+        "20",
+        "24",
+        "28",
+        "32",
+        "72",
+        "80",
+        "88"
+      ],
+      "default": "48"
+    },
+    "7703:26292 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "pressed",
+        "focus"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"size\"": {
+      "type": "AvatarStackSize",
+      "default": "48",
+      "enum": [
+        "88",
+        "80",
+        "72",
+        "48",
+        "40",
+        "32",
+        "28",
+        "24",
+        "20",
+        "18"
+      ]
+    },
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"max\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"total\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"overflowUsers\"": {
+      "type": "OverflowUser[]",
+      "default": null,
+      "enum": null
+    },
+    "prop \"selectedIndex\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onCounterClick\"": {
+      "type": "() => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onOverflowUserClick\"": {
+      "type": "(user: OverflowUser, index: number) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "bb8cbf19304b1a00",
+    "styles": "5130f89f144ad8c8"
+  }
+}

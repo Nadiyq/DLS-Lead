@@ -1,5 +1,7 @@
 # Avatar
 
+Also known as: profile picture, user picture, userpic
+
 Category: data display / identity
 React: <Avatar>
 Spec: specs/components/avatar.md
@@ -15,7 +17,7 @@ optional dot. Avatar itself is passive and does not define hover,
 pressed, selected, disabled, or active color states.
 
 This component uses: NO INTERACTIVE COLOR STATE IMPLEMENTATION.
-The optional remove action is a React/Storybook extension. Its button is
+The optional remove button is drawn in `avatar-removable`. It is
 revealed on hover and focus-within, and focus-visible uses the semantic
 focus ring token.
 --------------------------------------------
@@ -46,21 +48,20 @@ image, initials, or placeholder icon.
 | size | size | 144, 88, 80, 72, 48, 40, 32, 28, 24, 20, 18 |
 | circle | circle | false / true |
 | dot | dot | false / true |
-| name | initials | Initials text, for example AB |
-| empty | null | Figma content selector. image -> src, AA-light -> initials, icon -> icon. |
-| image fill | src | React supplies the image URL. Image content takes priority. |
-| icon vector | icon | Use lucide-react icons; UserIcon is exported for stories. |
+| content | null | image -> src, initials -> initials, icon -> icon |
+| initials | initials | Initials text, for example AB |
+| change-icon | icon | The matching lucide-react icon |
 | n/a | alt | React-only image alt text for identity images. |
-| n/a | onRemove | React-only removable avatar action. |
+| avatar-removable (component) | onRemove | An avatar with its close button showing |
 
 Notes:
-- Figma uses `empty` as a content-type selector. React exposes explicit
+- Figma uses `content` as a content-type selector. React exposes explicit
   content props instead: `src`, `initials`, and `icon`.
 - Content priority in React is `src`, then `icon`, then `initials`.
 - Icon avatars and the dot are decorative; adjacent text or consuming
   context must carry the accessible identity/status meaning.
-- The remove action is intentionally documented in React/Storybook even
-  though it is not represented in the primary Figma avatar matrix.
+- The close button is 12px on sizes 18 to 28, 16px on 32 to 48, and 24px
+  from 72 up. Its hover and pressed states are drawn in `.avatar-close`.
 
 ## Anatomy
 1. Root avatar container - <div class="dls-avatar">.
@@ -92,6 +93,8 @@ Notes:
 - --dls-color-component-avatar-dot
 - --dls-color-component-avatar-dot-border
 - --dls-color-component-avatar-remove-btn-bg
+- --dls-color-component-avatar-remove-btn-bg-hover
+- --dls-color-component-avatar-remove-btn-bg-pressed
 - --dls-color-component-avatar-remove-btn-fg
 - --dls-font-family
 - --dls-radius-component-avatar-2xl
@@ -102,7 +105,6 @@ Notes:
 - --dls-radius-component-avatar-circle
 - --dls-radius-component-avatar-dot
 - --dls-radius-component-avatar-remove-btn
-- --dls-spacing-0-5
 - --dls-shadow-focus-ring
 - --dls-text-avatar-2xl-font-size
 - --dls-text-avatar-2xl-line-height
@@ -139,10 +141,10 @@ reference raw hex or primitive color scales in component CSS.
 ## States
 
 ### Figma representation
-Figma node 39:1090 contains the `avatar-item` matrix:
+Figma node 39:1090 contains the `avatar` matrix:
 - size: 144, 88, 80, 72, 48, 40, 32, 28, 24, 20, 18
 - circle: false, true
-- empty: image, AA-light, icon
+- content: image, initials, icon
 - dot: false, true
 
 ### Code implementation
@@ -151,7 +153,8 @@ Avatar exposes:
 - data-circle when circular shape is enabled
 - dot prop for the decorative status dot
 - hover and focus-within only for the optional remove button
-- focus-visible ring on the remove button
+- hover and pressed backgrounds and a focus-visible ring on the remove
+  button
 
 No hover, active, pressed, disabled, or selected visual state is defined
 for the Avatar root.
@@ -178,10 +181,10 @@ for the Avatar root.
 - Use AvatarStack for multiple overlapping avatars.
 
 ## Known deviations from system rules
-- Figma exposes a single `empty` property for content type. React uses
+- Figma exposes a single `content` property for content type. React uses
   explicit content props (`src`, `initials`, and `icon`) instead.
-- React supports `onRemove` as a documented code extension; the primary
-  Figma avatar matrix does not include this action.
+- Figma `avatar-removable` has no 144 size. React accepts `onRemove` at
+  every size.
 
 ## Known accessibility gaps
 None.

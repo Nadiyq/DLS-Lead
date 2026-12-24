@@ -170,64 +170,37 @@
     "propertyMapping": [
       {
         "figmaProperty": "size",
-        "reactProp": "size",
-        "valueMapping": {
-          "88": "88",
-          "80": "80",
-          "72": "72",
-          "48": "48",
-          "40": "40",
-          "32": "32",
-          "28": "28",
-          "24": "24",
-          "20": "20",
-          "18": "18"
-        }
+        "reactProp": "size"
       },
       {
-        "figmaProperty": "avatar1",
+        "figmaProperty": "avatar-1",
         "reactProp": "children",
-        "note": "Visibility maps to providing the first Avatar child."
+        "note": "Shows Avatar child 1."
       },
       {
-        "figmaProperty": "avatar2",
+        "figmaProperty": "avatar-2",
         "reactProp": "children",
-        "note": "Visibility maps to providing the second Avatar child."
+        "note": "Shows Avatar child 2."
       },
       {
-        "figmaProperty": "avatar3",
+        "figmaProperty": "avatar-3",
         "reactProp": "children",
-        "note": "Visibility maps to providing the third Avatar child."
+        "note": "Shows Avatar child 3."
       },
       {
-        "figmaProperty": "avatar4",
+        "figmaProperty": "avatar-4",
         "reactProp": "children",
-        "note": "Visibility maps to providing the fourth Avatar child."
+        "note": "Shows Avatar child 4."
       },
       {
         "figmaProperty": "counter",
         "reactProp": null,
         "note": "React derives counter visibility from max, total, and hidden child count."
-      },
-      {
-        "figmaProperty": "counter text",
-        "reactProp": "total",
-        "note": "The visible +N value is computed as total minus visible count."
-      },
-      {
-        "figmaProperty": "hovered",
-        "reactProp": null,
-        "note": "Design interaction state. In React, use onRemove on the child Avatar."
-      },
-      {
-        "figmaProperty": "overflow list row",
-        "reactProp": "overflowUsers",
-        "note": "Rows can include name, secondaryText, src, and initials."
       }
     ],
     "componentSets": [
       {
-        "name": "stacked",
+        "name": "avatar-stack",
         "nodeId": "39:1635",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=39-1635",
         "propertyMapping": [
@@ -236,19 +209,50 @@
             "reactProp": "size"
           },
           {
-            "figmaProperty": "avatar1/avatar2/avatar3/avatar4",
+            "figmaProperty": "avatar-1",
             "reactProp": "children",
-            "note": "React uses Avatar children instead of visibility booleans."
+            "note": "Shows Avatar child 1."
+          },
+          {
+            "figmaProperty": "avatar-2",
+            "reactProp": "children",
+            "note": "Shows Avatar child 2."
+          },
+          {
+            "figmaProperty": "avatar-3",
+            "reactProp": "children",
+            "note": "Shows Avatar child 3."
+          },
+          {
+            "figmaProperty": "avatar-4",
+            "reactProp": "children",
+            "note": "Shows Avatar child 4."
           },
           {
             "figmaProperty": "counter",
             "reactProp": null,
-            "note": "Derived from max, total, and hidden child count."
+            "note": "React derives counter visibility from max, total, and hidden child count."
+          }
+        ]
+      },
+      {
+        "name": "avatar-counter",
+        "nodeId": "7703:26292",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7703-26292",
+        "propertyMapping": [
+          {
+            "figmaProperty": "count",
+            "reactProp": "total",
+            "note": "The visible +N value is computed as total minus visible count."
           },
           {
-            "figmaProperty": "hovered",
+            "figmaProperty": "size",
+            "reactProp": "size"
+          },
+          {
+            "figmaProperty": "state",
             "reactProp": null,
-            "note": "Maps to child Avatar onRemove behavior."
+            "note": "Design states. React uses :hover, :active and :focus-visible on the counter button."
           }
         ]
       }
@@ -280,23 +284,18 @@
   "knownDeviations": [
     {
       "area": "react-api-shape",
-      "description": "Figma exposes avatar1 through avatar4 visibility booleans, while React uses explicit Avatar children.",
+      "description": "Figma exposes avatar-1 through avatar-4 visibility booleans, while React uses explicit Avatar children.",
       "severity": "low"
     },
     {
       "area": "react-api-shape",
       "description": "Figma exposes counter as a boolean, while React derives counter visibility and value from max, total, and hidden children.",
       "severity": "low"
-    },
-    {
-      "area": "interaction-state",
-      "description": "Figma exposes hovered as a property. React models the removable hovered state through the child Avatar onRemove affordance instead of an AvatarStack prop.",
-      "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:01.506Z",
+    "generatedAt": "2026-12-24T09:39:21.042Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "4483ea856082094c"
+    "sourceHash": "e1cc4e9e45b42f96"
   }
 }

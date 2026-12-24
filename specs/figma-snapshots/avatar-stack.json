@@ -1,0 +1,111 @@
+{
+  "capturedAt": "2026-12-24T09:38:43.143Z",
+  "page": "Avatar",
+  "sets": [
+    {
+      "name": "avatar-stack",
+      "nodeId": "39:1635",
+      "key": "ea01e3f2f6a3d11c37d6916c3139c57e995997c8",
+      "look": "ec2f68ae295eef39",
+      "properties": [
+        {
+          "name": "avatar-1",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "avatar-2",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "avatar-3",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "avatar-4",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "counter",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "24",
+            "28",
+            "32",
+            "18",
+            "20",
+            "40",
+            "48",
+            "72",
+            "88",
+            "80"
+          ],
+          "default": "48"
+        }
+      ],
+      "matrix": {
+        "expected": 10,
+        "actual": 10,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".avatar-counter",
+      "nodeId": "7703:26292",
+      "key": "e1cbc6db9f9093b08e991701e4b5d0807fba6259",
+      "look": "ed72572043f3b72f",
+      "properties": [
+        {
+          "name": "count",
+          "type": "TEXT",
+          "default": "+20"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "40",
+            "48",
+            "18",
+            "20",
+            "24",
+            "28",
+            "32",
+            "72",
+            "80",
+            "88"
+          ],
+          "default": "48"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "pressed",
+            "focus"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 40,
+        "actual": 40,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

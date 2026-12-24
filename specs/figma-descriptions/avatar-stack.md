@@ -1,5 +1,7 @@
 # AvatarStack
 
+Also known as: avatar group, facepile
+
 Category: data display / identity group
 React: <AvatarStack>
 Spec: specs/components/avatar-stack.md
@@ -11,7 +13,7 @@ Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=39-1
 ## State implementation contract (applies to all DLS components)
 
 Figma represents AvatarStack as overlapping avatar rows by size, with
-optional avatar visibility booleans, counter, and hovered removable
+optional avatar visibility booleans, counter, and removable
 state.
 
 This component uses: OKLCH SHIFT FOR COUNTER INTERACTION ONLY.
@@ -44,24 +46,24 @@ avatars, with optional overflow count and inspectable hidden users.
 | Figma property | React prop | Values |
 |---|---|---|
 | size | size | 88, 80, 72, 48, 40, 32, 28, 24, 20, 18 |
-| avatar1 | children | true -> include first Avatar child |
-| avatar2 | children | true -> include second Avatar child |
-| avatar3 | children | true -> include third Avatar child |
-| avatar4 | children | true -> include fourth Avatar child |
+| avatar-1 | children | true -> include first Avatar child |
+| avatar-2 | children | true -> include second Avatar child |
+| avatar-3 | children | true -> include third Avatar child |
+| avatar-4 | children | true -> include fourth Avatar child |
 | counter | max / total | true -> render overflow when hidden count is greater than 0 |
-| counter text | total | `+20` is derived from `total - visibleCount` |
-| hovered | null | Design state. React maps this to a child Avatar with `onRemove`. |
+| count (on the counter) | total | `+20` is derived from `total - visibleCount` |
+| avatar-removable (swapped in) | child onRemove | Shows the close button on that avatar |
 | overflow list row | overflowUsers | name, optional secondaryText, optional src or initials |
 | list row second line | overflowUsers[].secondaryText | email, date of birth, role, or other metadata |
 
 Notes:
-- React does not expose `avatar1`, `avatar2`, `avatar3`, or `avatar4`
+- React does not expose `avatar-1`, `avatar-2`, `avatar-3`, or `avatar-4`
   booleans. Provide `Avatar` children instead.
 - React does not expose a `counter` boolean. Counter visibility is
   derived from `max`, `total`, and hidden children.
 - Counter label is numeric and should be generated from count data.
-- Figma `hovered` is an interaction state, not a React prop. Put
-  `onRemove` on the child `Avatar` that can be removed.
+- To show a removable avatar, swap it for `avatar-removable` in Figma and
+  put `onRemove` on that child `Avatar` in React.
 
 ## Anatomy
 1. Root stack container - <div class="dls-avatar-stack">.
@@ -133,11 +135,11 @@ reference raw hex or primitive color scales in component CSS.
 ## States
 
 ### Figma representation
-Figma node 39:1635 contains the `stacked` matrix:
+Figma node 39:1635 contains the `avatar-stack` matrix:
 - size: 88, 80, 72, 48, 40, 32, 28, 24, 20, 18
-- avatar1, avatar2, avatar3, avatar4: visibility booleans
+- avatar-1, avatar-2, avatar-3, avatar-4: visibility booleans
 - counter: visibility boolean
-- hovered: removable child-avatar state
+- counter instance: count text and states, from `.avatar-counter`
 
 ### Code implementation
 AvatarStack exposes:
@@ -176,8 +178,6 @@ The stack root has no interactive color states.
 - Figma exposes avatar visibility booleans. React uses children.
 - Figma exposes counter as a boolean. React derives counter visibility
   from hidden count.
-- Figma exposes hovered as a component property. React maps this to a
-  removable child Avatar with `onRemove`.
 
 ## Known accessibility gaps
 None.

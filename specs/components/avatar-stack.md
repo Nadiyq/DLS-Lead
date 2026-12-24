@@ -31,14 +31,14 @@ relationship matters.
 ## Figma Mapping
 
 - Figma `size` maps to React `size`.
-- Figma `avatar1`, `avatar2`, `avatar3`, and `avatar4` map to the
+- Figma `avatar-1`, `avatar-2`, `avatar-3`, and `avatar-4` map to the
   number and content of React `children`.
 - Figma `counter` maps to React overflow behavior from `max` and
   `total`.
-- Figma counter text such as `+20` is derived from
+- Figma `count` on the counter, such as `+20`, is derived from
   `total - visibleCount`.
-- Figma `hovered` maps to an `Avatar` child with `onRemove`, not to an
-  `AvatarStack` prop.
+- For an avatar that can be removed, swap it for `avatar-removable` in
+  Figma. In React, put `onRemove` on that `Avatar` child.
 - Figma's hover overflow list maps to React `overflowUsers`.
 - Figma's optional second line in overflow rows maps to
   `overflowUsers[].secondaryText`.
@@ -135,12 +135,10 @@ active color state.
 
 ## Known Deviations
 
-- Figma exposes avatar visibility booleans (`avatar1` through
-  `avatar4`). React uses explicit `children` instead.
+- Figma exposes avatar visibility booleans (`avatar-1` through
+  `avatar-4`). React uses explicit `children` instead.
 - Figma exposes `counter` as a boolean. React derives counter visibility
   from `max`, `total`, and hidden child count.
-- Figma exposes `hovered` as a component property. React maps this to a
-  removable child `Avatar` through `onRemove`.
 
 ## Code Example
 

@@ -1,0 +1,141 @@
+{
+  "capturedAt": "2026-12-24T09:38:43.143Z",
+  "page": "Avatar",
+  "sets": [
+    {
+      "name": "avatar",
+      "nodeId": "39:1090",
+      "key": "baacb0835186aa40d42255a9c7492bbf3f06847c",
+      "look": "af35ba34c4c861eb",
+      "properties": [
+        {
+          "name": "dot",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "initials",
+          "type": "TEXT",
+          "default": "AB"
+        },
+        {
+          "name": "change-icon",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 8
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "24",
+            "28",
+            "32",
+            "18",
+            "20",
+            "40",
+            "48",
+            "72",
+            "80",
+            "88",
+            "144"
+          ],
+          "default": "48"
+        },
+        {
+          "name": "content",
+          "type": "VARIANT",
+          "options": [
+            "initials",
+            "icon",
+            "image"
+          ],
+          "default": "image"
+        },
+        {
+          "name": "circle",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        }
+      ],
+      "matrix": {
+        "expected": 66,
+        "actual": 66,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": "avatar-removable",
+      "nodeId": "39:1571",
+      "key": "c0c676d156579c2b7ac598b9bda89ae759c8322b",
+      "look": "087772651b83c8ee",
+      "properties": [
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "24",
+            "28",
+            "32",
+            "18",
+            "20",
+            "40",
+            "48",
+            "72",
+            "80",
+            "88"
+          ],
+          "default": "48"
+        }
+      ],
+      "matrix": {
+        "expected": 10,
+        "actual": 10,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".avatar-close",
+      "nodeId": "7703:26271",
+      "key": "197c97beba9fcd01a15b4962b14d41b5018f3438",
+      "look": "966e9b814f3867ce",
+      "properties": [
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed"
+          ],
+          "default": "normal"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "12",
+            "16",
+            "24"
+          ],
+          "default": "12"
+        }
+      ],
+      "matrix": {
+        "expected": 12,
+        "actual": 12,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}
