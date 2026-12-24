@@ -21,6 +21,8 @@ source_of_truth:
 
 Use `AccordionItem` for collapsible content sections. Wrap multiple items in `Accordion` for a grouped layout.
 
+`Accordion` fills the width of the space it is in.
+
 Do not use it for navigation or tabbed interfaces.
 
 ## Anatomy
@@ -49,7 +51,7 @@ Do not use it for navigation or tabbed interfaces.
 - open
 - disabled
 - hover
-- focus-visible
+- focus-visible: ring with rounded corners, no divider under it
 
 ## Code Example
 

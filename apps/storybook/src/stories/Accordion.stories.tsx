@@ -12,6 +12,11 @@ const meta = {
   component: AccordionItem,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
+  // The accordion fills its parent, so the small examples get the 328px width used in Figma
+  decorators: [
+    (Story, { parameters }) =>
+      parameters.layout === 'padded' ? <Story /> : <div style={{ width: 328 }}><Story /></div>,
+  ],
   argTypes: {
     title:       { control: 'text' },
     disabled:    { control: 'boolean' },
@@ -131,7 +136,7 @@ const Options = ({ control: Control, help, options }: {
   const [values, setValues] = React.useState(options);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-3)' }}>
       <span>{help}</span>
       {values.map(({ label, checked }) => (
         <Control
@@ -150,7 +155,7 @@ const Options = ({ control: Control, help, options }: {
 export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
       <Card type="outline" title="Questions and answers" description="One answer open, so people see how it works.">
         <Accordion>
           <AccordionItem title="When will I be charged?" defaultOpen>

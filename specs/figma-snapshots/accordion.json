@@ -1,0 +1,126 @@
+{
+  "capturedAt": "2026-12-24T10:04:48.523Z",
+  "page": "Accordion",
+  "sets": [
+    {
+      "name": "accordion",
+      "nodeId": "6489:2618",
+      "key": "1ee6ef7b3cea7617eec565bf5ff3ba72816e1291",
+      "look": "326f7108221ca261",
+      "properties": [
+        {
+          "name": "slot-content",
+          "type": "SLOT",
+          "preferredCount": 1,
+          "described": true,
+          "slotSettings": {
+            "stretchChildOnInsert": false,
+            "displayEmptyByDefault": false,
+            "minChildren": null,
+            "maxChildren": null,
+            "allowPreferredValuesOnly": true
+          }
+        },
+        {
+          "name": "item-1",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "item-2",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "item-3",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "item-4",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "item-5",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "slot",
+          "type": "BOOLEAN",
+          "default": false
+        }
+      ],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": "accordion-item",
+      "nodeId": "6489:1187",
+      "key": "8b6611b2f84f5fbb74135e4481db0b3a0555e555",
+      "look": "81266fc57149e82a",
+      "properties": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "Accordion title"
+        },
+        {
+          "name": "slot-content",
+          "type": "SLOT",
+          "preferredCount": 17,
+          "described": true
+        },
+        {
+          "name": "description-text",
+          "type": "TEXT",
+          "default": "This is content text"
+        },
+        {
+          "name": "slot",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "open",
+          "type": "VARIANT",
+          "options": [
+            "off",
+            "on"
+          ],
+          "default": "off"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 10,
+        "actual": 10,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}
