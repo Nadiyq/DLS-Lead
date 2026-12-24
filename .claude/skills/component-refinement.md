@@ -15,6 +15,7 @@ Two rules win over everything below:
 - A layer has the same name in every variant. Figma uses names to carry overrides over when a variant is switched.
 - Where the code has a class for the part, use the same word: `.dls-dialog__actions` and `actions`.
 - Colors, radii, padding and gaps are bound to variables, and text uses a text style. Bind to L4 or L2, never to an L1 primitive.
+- Spacing is always a token, never a raw value, also outside the component: playground examples, page frames and stories. In Figma bind gaps and paddings to the `spacing` variables, in stories use `var(--dls-spacing-*)`. The inspector lists what is left under `rawSpacing`. The one exception is the negative gap that makes avatars overlap in `avatar-stack`.
 - Every property controls something. Visible copy that a designer would change has a TEXT property.
 - No layer is hidden without a BOOLEAN property that can show it.
 - Slots have a description (use for, examples, guidelines) and preferred instances. Set a minimum or maximum only where the design breaks without it. Figma shows it as a warning and does not block.

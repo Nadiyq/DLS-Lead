@@ -39,7 +39,7 @@ type Story = StoryObj<typeof meta>;
 // ---------------------------------------------------------------------------
 
 const SizeLabel = ({ size, children }: { size: string; children: React.ReactNode }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--dls-spacing-1-5)' }}>
     {children}
     <span style={{
       fontSize: 10,
@@ -63,7 +63,7 @@ export const FigmaMatrix: Story = {
       style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(6, minmax(72px, 1fr))',
-        gap: 24,
+        gap: 'var(--dls-spacing-6)',
         alignItems: 'center',
       }}
     >
@@ -194,7 +194,7 @@ export const AllSizesImageCircle: Story = {
 
 export const WithDot: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-8)' }}>
       <Section layout="wrap" title="Dot — Initials (Square)">
         {SIZES.map((size) => (
           <SizeLabel key={size} size={size}>
@@ -327,7 +327,7 @@ export const UseCases: Story = {
   parameters: { layout: 'padded' },
   args: { onRemove: fn() },
   render: ({ onRemove }) => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
       <Card type="outline" title="Person in a list" description="Photo first, initials without a photo, an icon when nobody is set.">
         <Person title="Olivia Hart" description="Product designer"><Avatar size="40" circle src={photo(47)} /></Person>
         <Person title="Marcus Lee" description="Finance lead"><Avatar size="40" circle initials="ML" /></Person>

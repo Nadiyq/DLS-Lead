@@ -47,7 +47,7 @@ type Story = StoryObj<typeof meta>;
 // ---------------------------------------------------------------------------
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)' }}>
     <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, fontFamily: 'var(--dls-font-family)', color: 'var(--dls-color-text-primary)' }}>
       {title}
     </h3>
@@ -56,7 +56,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 );
 
 const Row = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>{children}</div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--dls-spacing-4)', flexWrap: 'wrap' }}>{children}</div>
 );
 
 const variants = ['filled', 'outline', 'soft', 'ghost'] as const;
@@ -84,7 +84,7 @@ export const Playground: Story = {
 export const AllVariants: Story = {
   args: { children: null },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-8)' }}>
       {variants.map((variant) => (
         <Section key={variant} title={variant.charAt(0).toUpperCase() + variant.slice(1)}>
           <Row>
@@ -109,7 +109,7 @@ export const AllVariants: Story = {
 export const Vertical: Story = {
   args: { children: null },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-8)' }}>
       {variants.map((variant) => (
         <Section key={variant} title={`${variant.charAt(0).toUpperCase() + variant.slice(1)} — Vertical`}>
           <ButtonGroup variant={variant} orientation="vertical" size="m">
@@ -130,7 +130,7 @@ export const Vertical: Story = {
 export const Sizes: Story = {
   args: { children: null },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-8)' }}>
       <Section title="Size M">
         <ButtonGroup variant="outline" size="m">
           <Button>One</Button>
@@ -177,13 +177,13 @@ export const WithIcons: Story = {
 // Use cases (same content as the Figma playground)
 // ---------------------------------------------------------------------------
 
-const spread = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 } as const;
+const spread = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--dls-spacing-4)' } as const;
 
 export const UseCases: Story = {
   args: { children: null },
   parameters: { layout: 'padded' },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
       <Card type="outline" title="Split action" description="The main action first, related options behind the arrow.">
         <div style={spread}>
           <Text title="Invoices" description="24 in December" />

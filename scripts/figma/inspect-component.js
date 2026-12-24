@@ -9,6 +9,7 @@
 //   snapshot -> save as specs/figma-snapshots/<component-kebab>.json
 //   findings -> cleanup candidates, grouped per component set
 //   page     -> top-level frames, for the page layout check
+//   rawSpacing -> gaps and paddings outside components, such as the playground, without a variable
 const TARGET_ID = 'REPLACE_WITH_NODE_ID';
 
 const target = await figma.getNodeByIdAsync(TARGET_ID);
@@ -213,9 +214,29 @@ async function inspect(owner) {
 const results = [];
 for (const owner of owners) results.push(await inspect(owner));
 
+// Frames outside components, such as playground examples. Components are covered by checkBindings.
+const rawSpacing = {};
+const SPACING_FIELDS = ['itemSpacing', 'counterAxisSpacing', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom'];
+function findRawSpacing(node) {
+  if (['INSTANCE', 'COMPONENT', 'COMPONENT_SET'].includes(node.type)) return;
+  if ('layoutMode' in node && node.layoutMode !== 'NONE') {
+    for (const field of SPACING_FIELDS) {
+      if (field === 'itemSpacing' && node.primaryAxisAlignItems === 'SPACE_BETWEEN') continue;
+      if (field === 'counterAxisSpacing' && node.layoutWrap !== 'WRAP') continue;
+      if (!node[field] || (node.boundVariables && node.boundVariables[field])) continue;
+      const key = `${node.name}: ${field}=${node[field]}`;
+      rawSpacing[key] = rawSpacing[key] || { count: 0, example: node.id };
+      rawSpacing[key].count += 1;
+    }
+  }
+  for (const child of node.children || []) findRawSpacing(child);
+}
+page.children.forEach(findRawSpacing);
+
 const box = (n) => ({ name: n.name, type: n.type, id: n.id, x: Math.round(n.x), y: Math.round(n.y), width: Math.round(n.width), height: Math.round(n.height) });
 return {
   snapshot: { capturedAt: new Date().toISOString(), page: page.name, sets: results.map((r) => r.set) },
   findings: results.map((r) => r.findings),
   page: page.children.slice(0, 40).map(box),
+  rawSpacing,
 };

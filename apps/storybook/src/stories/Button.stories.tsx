@@ -161,16 +161,16 @@ export const Link: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
       <Section title="Size M (32px)">
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: 'var(--dls-spacing-2)', alignItems: 'center' }}>
           {VARIANTS.map((v) => (
             <Button key={v} variant={v} intent="primary" size="m" icon={<PlusIcon />}>Button</Button>
           ))}
         </div>
       </Section>
       <Section title="Size S (24px)">
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: 'var(--dls-spacing-2)', alignItems: 'center' }}>
           {VARIANTS.map((v) => (
             <Button key={v} variant={v} intent="primary" size="s" icon={<PlusIcon />}>Button</Button>
           ))}
@@ -186,16 +186,16 @@ export const Sizes: Story = {
 
 export const IconOnly: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
       <Section title="Icon-only M">
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: 'var(--dls-spacing-2)', alignItems: 'center' }}>
           {VARIANTS.filter((v) => v !== 'link').map((v) => (
             <Button key={v} variant={v} intent="primary" size="m" icon={<PlusIcon />} iconOnly aria-label={`Add item with ${v} button`} />
           ))}
         </div>
       </Section>
       <Section title="Icon-only S">
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: 'var(--dls-spacing-2)', alignItems: 'center' }}>
           {VARIANTS.filter((v) => v !== 'link').map((v) => (
             <Button key={v} variant={v} intent="primary" size="s" icon={<PlusIcon />} iconOnly aria-label={`Add item with ${v} small button`} />
           ))}
@@ -211,7 +211,7 @@ export const IconOnly: Story = {
 
 export const AllVariants: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-8)' }}>
       {VARIANTS.map((variant) => (
         <Section key={variant} title={variant.charAt(0).toUpperCase() + variant.slice(1)}>
           {INTENTS.map((intent) => (
@@ -230,13 +230,13 @@ export const AllVariants: Story = {
 // Use cases (same content as the Figma playground)
 // ---------------------------------------------------------------------------
 
-const actions = { display: 'flex', alignItems: 'center', gap: 8 } as const;
-const spread = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 } as const;
+const actions = { display: 'flex', alignItems: 'center', gap: 'var(--dls-spacing-2)' } as const;
+const spread = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--dls-spacing-4)' } as const;
 
 export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
       <Card type="outline" title="Save a form" description="One filled button for the main action, outline next to it.">
         <div style={actions}>
           <Button variant="outline">Cancel</Button>

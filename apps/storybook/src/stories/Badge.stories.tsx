@@ -47,7 +47,7 @@ type Story = StoryObj<typeof meta>;
 /* Local Row — Badge stories use a label-less horizontal wrap (different from
    the shared `Row` helper which always has a label column). */
 const Row = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>{children}</div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--dls-spacing-3)', flexWrap: 'wrap' }}>{children}</div>
 );
 
 const intents = ['neutral', 'info', 'success', 'warning', 'danger'] as const;
@@ -66,7 +66,7 @@ export const Playground: Story = {};
 
 export const AllVariants: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-8)' }}>
       {variants.map((variant) => (
         <Section key={variant} title={variant.charAt(0).toUpperCase() + variant.slice(1)}>
           {sizes.map((size) => (
@@ -134,8 +134,8 @@ export const TableStatus: Story = {
       <table style={{ borderCollapse: 'collapse', minWidth: 280 }}>
         <thead>
           <tr>
-            <th style={{ padding: 8, textAlign: 'left' }}>Customer</th>
-            <th style={{ padding: 8, textAlign: 'left' }}>Status</th>
+            <th style={{ padding: 'var(--dls-spacing-2)', textAlign: 'left' }}>Customer</th>
+            <th style={{ padding: 'var(--dls-spacing-2)', textAlign: 'left' }}>Status</th>
           </tr>
         </thead>
         <tbody>
@@ -145,8 +145,8 @@ export const TableStatus: Story = {
             ['Globex', 'Blocked', 'danger'],
           ].map(([customer, status, intent]) => (
             <tr key={customer}>
-              <td style={{ padding: 8 }}>{customer}</td>
-              <td style={{ padding: 8 }}>
+              <td style={{ padding: 'var(--dls-spacing-2)' }}>{customer}</td>
+              <td style={{ padding: 'var(--dls-spacing-2)' }}>
                 <Badge variant="ghost" intent={intent as 'success' | 'warning' | 'danger'} size="s" dot={false}>
                   {status}
                 </Badge>
@@ -163,7 +163,7 @@ export const TableStatus: Story = {
 // Use cases (same content as the Figma playground)
 // ---------------------------------------------------------------------------
 
-const spread = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 } as const;
+const spread = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--dls-spacing-4)' } as const;
 const overlay = { position: 'relative', display: 'inline-flex' } as const;
 
 const Entry = ({ title, description, children }: { title: string; description: string; children: React.ReactNode }) => (
@@ -188,7 +188,7 @@ const BadgeRows = ({ rows }: { rows: { title?: string; description: string; badg
 export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
       <Card type="outline" title="Status in a table" description="Soft, one word, the same size in every row.">
         <BadgeRows
           rows={[

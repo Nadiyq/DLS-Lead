@@ -52,6 +52,7 @@ DLS-Lead uses an 8pt-grid-aligned spacing scale with a few intermediary steps fo
 - Use the smaller half-steps for dense controls, not for page-scale layout rhythm.
 - When a component already defines its own spacing, do not override it unless the system requires a real variant.
 - Keep related content closer together than unrelated content.
+- Never use a raw value, also in examples, page frames and stories. In Figma bind gaps and paddings to the `spacing` variables.
 
 ## Examples From The System
 

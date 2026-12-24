@@ -43,7 +43,7 @@ type Story = StoryObj<typeof meta>;
 // ---------------------------------------------------------------------------
 
 const SizeLabel = ({ size, children }: { size: string; children: React.ReactNode }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--dls-spacing-2)' }}>
     {children}
     <span style={{
       fontSize: 10,

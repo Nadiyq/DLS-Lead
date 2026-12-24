@@ -69,7 +69,7 @@ export const PrimaryOnly: Story = {
 
 export const Alignment: Story = {
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
       {(['horizontal', 'vertical'] as const).flatMap((orientation) =>
         (['left', 'center', 'right', 'stretch'] as const).map((align) => (
           <Card key={`${orientation}-${align}`} type="outline" title={`${orientation}, ${align}`}>
@@ -89,7 +89,7 @@ export const Alignment: Story = {
 /** Same content as the Figma playground. */
 export const UseCases: Story = {
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
       <Card type="outline" title="Save a form" description="One filled button for the main action, outline next to it.">
         <Actions primaryAction={<Button>Save changes</Button>} secondaryAction={<Button>Cancel</Button>} />
       </Card>
