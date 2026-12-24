@@ -32,7 +32,7 @@
         "horizontal",
         "vertical"
       ],
-      "description": "Horizontal puts the primary action last. Vertical puts it on top."
+      "description": "The primary action is last: on the right, or at the bottom."
     },
     {
       "name": "size",
@@ -145,8 +145,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-24T09:13:06.652Z",
+    "generatedAt": "2026-12-24T09:18:19.773Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "f5ef0f4130645f0b"
+    "sourceHash": "9904d1cb35fb6bac"
   }
 }

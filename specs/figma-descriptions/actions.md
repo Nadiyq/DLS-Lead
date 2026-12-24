@@ -37,6 +37,10 @@ action and an optional secondary one.
 | size             | size             | m, s. Direct mapping. |
 | align            | align            | left, center, right, stretch. Direct mapping. |
 
+Both nested buttons are exposed, so their text, icons and
+intent can be set from the right panel of actions. In code,
+set them on the Button in each slot.
+
 ### Code-only props
 | React prop       | Notes |
 |------------------|-------|
@@ -54,8 +58,8 @@ action and an optional secondary one.
 - --dls-spacing-2 (gap, s)
 
 ## Accessibility contract
-- The DOM order is the visual order: secondary then primary
-  in horizontal, primary then secondary in vertical.
+- The DOM order is the visual order: secondary, then
+  primary, in both orientations.
 - Each button is a native <button> with its own focus ring.
 - Labels name the action: "Save changes", not "OK".
 

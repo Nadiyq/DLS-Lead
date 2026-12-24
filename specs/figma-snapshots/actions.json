@@ -1,0 +1,55 @@
+{
+  "capturedAt": "2026-12-24T09:18:10.477Z",
+  "page": "Button ✅",
+  "sets": [
+    {
+      "name": "actions",
+      "nodeId": "7736:37074",
+      "key": "0a5b78814a4093ec39e1d3182cc90b3d901abb35",
+      "look": "af8abe6843aef8cb",
+      "properties": [
+        {
+          "name": "secondary-action",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "orientation",
+          "type": "VARIANT",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "m",
+            "s"
+          ],
+          "default": "m"
+        },
+        {
+          "name": "align",
+          "type": "VARIANT",
+          "options": [
+            "center",
+            "left",
+            "stretch",
+            "right"
+          ],
+          "default": "left"
+        }
+      ],
+      "matrix": {
+        "expected": 16,
+        "actual": 16,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

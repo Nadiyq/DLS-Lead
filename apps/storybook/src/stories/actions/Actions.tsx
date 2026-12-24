@@ -11,7 +11,7 @@ export interface ActionsProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   primaryAction: React.ReactNode;
   /** The optional second action, a Button. It is outline unless it sets its own variant. */
   secondaryAction?: React.ReactNode;
-  /** Horizontal puts the primary action last. Vertical puts it on top. */
+  /** The primary action is last: on the right, or at the bottom. */
   orientation?: ActionsOrientation;
   /** Size of both buttons and of the gap between them. */
   size?: ActionsSize;
@@ -36,13 +36,6 @@ export const Actions = React.forwardRef<HTMLDivElement, ActionsProps>(
     const primaryContext = React.useMemo(() => ({ variant: 'filled' as const, size }), [size]);
     const secondaryContext = React.useMemo(() => ({ variant: 'outline' as const, size }), [size]);
 
-    const primary = (
-      <ButtonGroupContext.Provider key="primary" value={primaryContext}>{primaryAction}</ButtonGroupContext.Provider>
-    );
-    const secondary = (
-      <ButtonGroupContext.Provider key="secondary" value={secondaryContext}>{secondaryAction}</ButtonGroupContext.Provider>
-    );
-
     return (
       <div
         ref={ref}
@@ -52,8 +45,8 @@ export const Actions = React.forwardRef<HTMLDivElement, ActionsProps>(
         data-align={align}
         {...props}
       >
-        {/* The DOM order is the visual order, so Tab moves the way people read. */}
-        {orientation === 'vertical' ? [primary, secondary] : [secondary, primary]}
+        <ButtonGroupContext.Provider value={secondaryContext}>{secondaryAction}</ButtonGroupContext.Provider>
+        <ButtonGroupContext.Provider value={primaryContext}>{primaryAction}</ButtonGroupContext.Provider>
       </div>
     );
   },

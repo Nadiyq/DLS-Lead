@@ -58,7 +58,7 @@ None of its own. Each button handles its own states.
 
 - Do not set `variant` or `size` on the buttons. The primary one is `filled`, the secondary one is `outline`, and both follow the `size` of `Actions`.
 - Set `intent` on the button that needs it, for example `danger` on a delete button.
-- Horizontal puts the primary action last. Vertical puts it on top. The tab order is the same as the visual order.
+- The primary action is last: on the right in horizontal, at the bottom in vertical. The tab order is the same as the visual order.
 - Use `align="right"` in dialogs, and `orientation="vertical" align="stretch"` on narrow screens.
 
 ## Cross-References

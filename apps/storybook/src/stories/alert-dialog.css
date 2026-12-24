@@ -134,7 +134,7 @@ dialog.dls-alert-dialog:not([open]) {
 }
 
 .dls-alert-dialog[data-breakpoint="mobile"] .dls-alert-dialog__actions {
-  flex-direction: column-reverse;
+  flex-direction: column;
 }
 .dls-alert-dialog[data-breakpoint="mobile"] .dls-alert-dialog__actions > * {
   width: 100%;
@@ -157,7 +157,7 @@ dialog.dls-alert-dialog:not([open]) {
     align-items: center;
   }
   .dls-alert-dialog:not([data-breakpoint]) .dls-alert-dialog__actions {
-    flex-direction: column-reverse;
+    flex-direction: column;
   }
   .dls-alert-dialog:not([data-breakpoint]) .dls-alert-dialog__actions > * {
     width: 100%;

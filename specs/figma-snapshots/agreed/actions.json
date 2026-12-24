@@ -1,0 +1,83 @@
+{
+  "agreedAt": "2026-12-24T09:20:14.837Z",
+  "figma": {
+    "7736:37074 name": "actions",
+    "7736:37074 look": "af8abe6843aef8cb",
+    "7736:37074 matrix": "16 of 16 variants",
+    "7736:37074 property \"secondary-action\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7736:37074 property \"orientation\"": {
+      "type": "VARIANT",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    "7736:37074 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "m",
+        "s"
+      ],
+      "default": "m"
+    },
+    "7736:37074 property \"align\"": {
+      "type": "VARIANT",
+      "options": [
+        "center",
+        "left",
+        "stretch",
+        "right"
+      ],
+      "default": "left"
+    }
+  },
+  "code": {
+    "prop \"primaryAction\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"secondaryAction\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"orientation\"": {
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "horizontal",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "prop \"size\"": {
+      "type": "\"m\" | \"s\"",
+      "default": "m",
+      "enum": [
+        "m",
+        "s"
+      ]
+    },
+    "prop \"align\"": {
+      "type": "\"left\" | \"center\" | \"right\" | \"stretch\"",
+      "default": "left",
+      "enum": [
+        "left",
+        "center",
+        "right",
+        "stretch"
+      ]
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "002963cb8b5b9f82",
+    "styles": "c1fec680fbec1c56"
+  }
+}

@@ -43,13 +43,13 @@ export const Playground: Story = {
   },
 };
 
-/** The primary action is on top, and first in the tab order. */
+/** The primary action is at the bottom, and last in the tab order. */
 export const Vertical: Story = {
   args: { orientation: 'vertical' },
   play: async ({ canvas }) => {
     const [first, second] = canvas.getAllByRole('button');
-    await expect(first).toHaveAccessibleName('Save changes');
-    await expect(second).toHaveAccessibleName('Cancel');
+    await expect(first).toHaveAccessibleName('Cancel');
+    await expect(second).toHaveAccessibleName('Save changes');
   },
 };
 
@@ -102,7 +102,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Stack on a phone" description="Vertical, with the main action on top.">
+      <Card type="outline" title="Stack on a phone" description="Vertical and full width, with the main action last.">
         <Text description="Turn on two-step sign-in to protect your account." />
         <div style={{ maxWidth: 320 }}>
           <Actions
