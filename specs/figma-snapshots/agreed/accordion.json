@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-24T10:06:55.808Z",
+  "agreedAt": "2026-12-24T13:14:12.810Z",
   "figma": {
     "6489:2618 name": "accordion",
     "6489:2618 look": "326f7108221ca261",
@@ -41,8 +41,8 @@
       "default": false
     },
     "6489:1187 name": "accordion-item",
-    "6489:1187 look": "81266fc57149e82a",
-    "6489:1187 matrix": "10 of 10 variants",
+    "6489:1187 look": "d44e22f37dc18c6f",
+    "6489:1187 matrix": "8 of 8 variants",
     "6489:1187 property \"title\"": {
       "type": "TEXT",
       "default": "Accordion title"
@@ -78,8 +78,7 @@
         "normal",
         "hover",
         "focus",
-        "pressed",
-        "disabled"
+        "pressed"
       ],
       "default": "normal"
     }
@@ -100,17 +99,12 @@
       "default": false,
       "enum": null
     },
-    "prop \"disabled\"": {
-      "type": "boolean",
-      "default": false,
-      "enum": null
-    },
     "prop \"className\"": {
       "type": "string",
       "default": null,
       "enum": null
     },
-    "component code": "6b3103ddf01217a7",
-    "styles": "c2b7f9601b0f069e"
+    "component code": "7f17e5b95c89d106",
+    "styles": "1c5bbdfdf55f199f"
   }
 }

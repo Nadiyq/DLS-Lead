@@ -11,13 +11,11 @@ export interface AccordionItemProps {
   children?: React.ReactNode;
   /** Start in the open state */
   defaultOpen?: boolean;
-  /** Disable all interaction */
-  disabled?: boolean;
   className?: string;
 }
 
 export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
-  ({ title, children, defaultOpen = false, disabled = false, className, ...props }, ref) => {
+  ({ title, children, defaultOpen = false, className, ...props }, ref) => {
     const [isOpen, setIsOpen] = React.useState(defaultOpen);
     const id = React.useId();
     const triggerId = `${id}trigger`;
@@ -35,7 +33,6 @@ export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps
           id={triggerId}
           className="dls-accordion-item__trigger"
           onClick={() => setIsOpen((o) => !o)}
-          disabled={disabled}
           aria-expanded={isOpen}
           aria-controls={contentId}
         >

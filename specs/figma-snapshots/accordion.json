@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-24T10:04:48.523Z",
+  "capturedAt": "2026-12-24T13:14:04.199Z",
   "page": "Accordion",
   "sets": [
     {
@@ -64,7 +64,7 @@
       "name": "accordion-item",
       "nodeId": "6489:1187",
       "key": "8b6611b2f84f5fbb74135e4481db0b3a0555e555",
-      "look": "81266fc57149e82a",
+      "look": "d44e22f37dc18c6f",
       "properties": [
         {
           "name": "title",
@@ -108,15 +108,14 @@
             "normal",
             "hover",
             "focus",
-            "pressed",
-            "disabled"
+            "pressed"
           ],
           "default": "normal"
         }
       ],
       "matrix": {
-        "expected": 10,
-        "actual": 10,
+        "expected": 8,
+        "actual": 8,
         "missingCount": 0,
         "missing": [],
         "duplicates": []

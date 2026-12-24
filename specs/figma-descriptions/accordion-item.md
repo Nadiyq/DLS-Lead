@@ -53,12 +53,10 @@ multiple in Accordion for a grouped list.
 | slot             | (children)    | shows or hides the slot           |
 | slot-content     | children      | ReactNode                         |
 | open=off/on      | defaultOpen   | false / true                      |
-| state=disabled   | disabled      | boolean                           |
-| state (others)   | (native CSS)  | :hover, :focus-visible, :active   |
+| state            | (native CSS)  | :hover, :focus-visible, :active   |
 
 Notes:
-- `state` in Figma is visual only, except `disabled`. In code, states
-  come from native pseudo-classes, never a prop, never .is-* classes.
+- `state` in Figma is visual only. In code, states come from native pseudo-classes, never a prop, never .is-* classes.
 - The text and the slot are both `children` in code. With both, the
   text comes first and the gap is 12px.
 - Open state in code is internal (useState), with `defaultOpen`
@@ -79,7 +77,6 @@ AccordionItem:
 - title        string, required. Header. Sentence case, <= 60 chars.
 - children     ReactNode, optional. Collapsible content.
 - defaultOpen  boolean, optional. Default: false.
-- disabled     boolean, optional. Default: false.
 
 Accordion:
 - children     ReactNode, required. One or more <AccordionItem>.
@@ -91,7 +88,6 @@ Accordion:
 - --dls-color-component-accordion-item-bg-hover    → state.overlay.hover.light
 - --dls-color-component-accordion-item-bg-pressed  → state.overlay.pressed.light
 - --dls-shadow-component-accordion-item-focus-ring  → 0 0 0 3px focus/ring
-- --dls-state-component-accordion-item-disabled-opacity → state.disabled.opacity
 - --dls-radius-component-accordion (focus ring corners)
 - --dls-spacing-* (semantic spacing only)
 
@@ -118,7 +114,6 @@ generalize this to filled components like Button.
                                  dark: rgba(255,255,255,0.08)
 - --dls-state-pressed-overlay  = rgba(0,0,0,0.10)
                                  dark: rgba(255,255,255,0.15)
-- --dls-state-disabled-opacity = 0.38
 - --dls-state-focus-ring-color = color.info.300
 
 ### Per-state behavior
@@ -130,14 +125,12 @@ generalize this to filled components like Button.
                   Never outline. Never plain :focus.
 - pressed       → background: var(--dls-state-pressed-overlay);
                   :active:not(:disabled).
-- disabled      → opacity: var(--dls-state-disabled-opacity);
-                  aria-disabled handled by native [disabled].
 - open          → DOM has data-open; chevron rotates 180deg.
 
 ### Forbidden in code
 - Hardcoded rgba(0,0,0,0.05) — use the overlay token.
 - OKLCH L-shift here — no base fill to shift.
-- opacity on hover — opacity is reserved for disabled.
+- A disabled state: leave out a section that does not apply.
 - Treating Figma's overlay layer as literal CSS for filled
   components elsewhere in the system.
 
@@ -151,7 +144,6 @@ generalize this to filled components like Button.
 - Keyboard: Space/Enter toggles. Tab moves between triggers.
 - prefers-reduced-motion disables chevron rotation and
   background-color transitions.
-- Disabled item: native [disabled] on button. AT skips it.
 
 ## Composition rules
 - Header copy <= 60 chars, sentence case.

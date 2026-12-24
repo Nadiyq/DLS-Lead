@@ -432,7 +432,6 @@
   --dls-color-component-accordion-item-bg-hover: var(--dls-state-hover-overlay);
   --dls-color-component-accordion-item-bg-pressed: var(--dls-state-pressed-overlay);
   --dls-shadow-component-accordion-item-focus-ring: var(--dls-shadow-focus-ring);
-  --dls-state-component-accordion-item-disabled-opacity: var(--dls-state-disabled-opacity);
 
   /* Alert (per variant) */
   --dls-color-component-alert-neutral-bg: var(--dls-color-surface-muted);

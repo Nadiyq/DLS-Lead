@@ -1,6 +1,6 @@
 /* ==========================================================================
    DLS Accordion — token-driven collapsible sections
-   States: normal | hover | pressed | focus-visible | disabled
+   States: normal | hover | pressed | focus-visible
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -72,12 +72,6 @@
   border-bottom-color: transparent;
   border-radius: var(--dls-radius-component-accordion);
   box-shadow: var(--dls-shadow-component-accordion-item-focus-ring);
-}
-
-/* Disabled */
-.dls-accordion-item__trigger:disabled {
-  cursor: not-allowed;
-  opacity: var(--dls-state-component-accordion-item-disabled-opacity);
 }
 
 /* ---------------------------------------------------------------------------

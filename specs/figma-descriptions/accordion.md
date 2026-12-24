@@ -83,7 +83,7 @@ the group's CSS.
 
 ## States
 None. Accordion has no interactive states. Hover, focus,
-pressed, and disabled all live on AccordionItem.
+and pressed all live on AccordionItem.
 
 ## Composition rules
 - Minimum children: 2 AccordionItems. For 1 item, render

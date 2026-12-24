@@ -23,6 +23,8 @@ Use `AccordionItem` for collapsible content sections. Wrap multiple items in `Ac
 
 `Accordion` fills the width of the space it is in.
 
+There is no disabled state. If a section does not apply, leave it out.
+
 Do not use it for navigation or tabbed interfaces.
 
 ## Anatomy
@@ -43,13 +45,11 @@ Do not use it for navigation or tabbed interfaces.
 - `title` — header text
 - `children` — collapsible content
 - `defaultOpen` — start expanded
-- `disabled` — disable interaction
 
 ## States
 
 - closed (default)
 - open
-- disabled
 - hover
 - focus-visible: ring with rounded corners, no divider under it
 

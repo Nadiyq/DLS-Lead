@@ -30,13 +30,6 @@
       "description": "Start in the open state. (AccordionItem)"
     },
     {
-      "name": "disabled",
-      "type": "boolean",
-      "required": false,
-      "default": false,
-      "description": "Disable all interaction. (AccordionItem)"
-    },
-    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -50,7 +43,6 @@
     "--dls-color-component-accordion-item-bg-hover",
     "--dls-color-component-accordion-item-bg-pressed",
     "--dls-shadow-component-accordion-item-focus-ring",
-    "--dls-state-component-accordion-item-disabled-opacity",
     "--dls-radius-component-accordion",
     "--dls-color-surface-base",
     "--dls-font-family",
@@ -68,14 +60,12 @@
       "data-open",
       ":hover:not(:disabled)",
       ":active:not(:disabled)",
-      ":focus-visible",
-      ":disabled"
+      ":focus-visible"
     ],
     "tokens": [
       "--dls-color-component-accordion-item-bg-hover",
       "--dls-color-component-accordion-item-bg-pressed",
-      "--dls-shadow-component-accordion-item-focus-ring",
-      "--dls-state-component-accordion-item-disabled-opacity"
+      "--dls-shadow-component-accordion-item-focus-ring"
     ]
   },
   "composition": {
@@ -119,7 +109,7 @@
       {
         "figmaProperty": "state",
         "reactProp": null,
-        "note": "Visual-only Figma property. In code, state comes from native CSS pseudo-classes. The option disabled is the React disabled prop."
+        "note": "Visual-only Figma property. In code, state comes from native CSS pseudo-classes."
       },
       {
         "figmaProperty": "title",
@@ -164,7 +154,7 @@
           {
             "figmaProperty": "state",
             "reactProp": null,
-            "note": "Visual-only Figma property. In code, state comes from native CSS pseudo-classes. The option disabled is the React disabled prop."
+            "note": "Visual-only Figma property. In code, state comes from native CSS pseudo-classes."
           },
           {
             "figmaProperty": "title",
@@ -246,7 +236,8 @@
     "Mutually exclusive views — use Tabs",
     "Required form steps — use Stepper or full-page flow",
     "Always-visible content — render inline",
-    "Nesting inside another Accordion (max depth = 1)"
+    "Nesting inside another Accordion (max depth = 1)",
+    "Sections that cannot be opened — there is no disabled state, leave the section out"
   ],
   "relations": [
     "Tabs",
@@ -254,8 +245,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-24T10:06:55.636Z",
+    "generatedAt": "2026-12-24T13:14:12.473Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "62f42976b2db1cef"
+    "sourceHash": "3b80eb8b76896567"
   }
 }

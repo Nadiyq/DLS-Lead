@@ -19,7 +19,6 @@ const meta = {
   ],
   argTypes: {
     title:       { control: 'text' },
-    disabled:    { control: 'boolean' },
     defaultOpen: { control: 'boolean' },
   },
   args: {
@@ -61,23 +60,6 @@ export const Open: Story = {
   },
 };
 
-export const Disabled: Story = {
-  args: {
-    title: 'Accordion title',
-    children: 'This is content text',
-    disabled: true,
-  },
-};
-
-export const DisabledOpen: Story = {
-  args: {
-    title: 'Accordion title',
-    children: 'This is content text',
-    defaultOpen: true,
-    disabled: true,
-  },
-};
-
 // ---------------------------------------------------------------------------
 // Group
 // ---------------------------------------------------------------------------
@@ -113,7 +95,7 @@ export const WithRichContent: Story = {
           Use semantic tokens (Layer 2) in components, not primitives.
         </AccordionItem>
         <AccordionItem title="What are the available states?">
-          Each AccordionItem supports normal, hover, focus, pressed, and disabled states,
+          Each AccordionItem supports normal, hover, focus, and pressed states,
           all driven by the design token system via CSS pseudo-classes.
         </AccordionItem>
       </Accordion>
