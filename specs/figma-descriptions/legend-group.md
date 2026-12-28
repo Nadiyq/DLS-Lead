@@ -30,7 +30,7 @@ list with proper ARIA labeling.
 ## Do NOT use for
 
 - Navigation lists → use List + ListItem.
-- Chip groups → use ChipInput or FilterChip.
+- Chip groups → use ChipField or FilterChip.
 - Tag lists → use Badge components.
 
 ## Figma → Code mapping

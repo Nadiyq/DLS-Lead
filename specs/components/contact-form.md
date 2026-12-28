@@ -37,7 +37,7 @@ Do not use it for:
 
 - Root and card: `.dls-contact-form`
 - Header: title and subtitle
-- Fields: `InputField` for name and email, topic select, `Textarea`, `Checkbox`
+- Fields: `TextField` for name and email, topic select, `Textarea`, `Checkbox`
 - Footer: cancel and submit `Button`
 
 ## Tokens Used
@@ -126,7 +126,7 @@ The card is a static surface. The native topic select has its own focus ring; ot
 ## Cross-References
 
 - [book-service-form.md](book-service-form.md)
-- [input-field.md](input-field.md)
+- [text-field.md](text-field.md)
 - [textarea.md](textarea.md)
 - [checkbox.md](checkbox.md)
 - [dropdown.md](dropdown.md)

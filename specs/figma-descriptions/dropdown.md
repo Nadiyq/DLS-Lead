@@ -59,7 +59,7 @@ avatar per option, label, hint, and error feedback.
 | (none)           | onChange         | Code-only. Callback when selection changes. |
 
 Notes:
-- Figma uses a single "field-dropdown+autocomplete" component set for
+- Figma uses a single "dropdown-field" component set for
   both Dropdown and DropdownAutocomplete. They are visually
   identical; the difference is behavioral (type-to-filter vs
   click-to-select). In code, they are separate components.
@@ -110,7 +110,7 @@ Notes:
 - Ref forwarded to root <div> wrapper.
 
 ## Tokens used
-L4 component tokens (trigger — shared with InputField):
+L4 component tokens (trigger — shared with TextField):
 - --dls-color-component-input-bg-base
 - --dls-color-component-input-bg-disabled
 - --dls-color-component-input-fg-base
@@ -179,7 +179,7 @@ disabled. No hover state in Figma.
 - Do not nest Dropdown inside another Dropdown.
 
 ## Known deviations
-- Figma uses a single "field-dropdown+autocomplete" component set
+- Figma uses a single "dropdown-field" component set
   for both Dropdown and DropdownAutocomplete. In code, they
   are separate components. Severity: low.
 - Figma component does not include label, hint, or listbox
@@ -204,7 +204,7 @@ disabled. No hover state in Figma.
 
 ## Cross-references
 - DropdownAutocomplete (searchable select)
-- InputField (shares input tokens)
+- TextField (shares input tokens)
 - ListItem (option rows)
 - FormField (form grouping)
 - specs/components/dropdown.md

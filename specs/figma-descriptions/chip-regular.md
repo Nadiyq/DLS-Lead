@@ -154,7 +154,7 @@ Resolved in this rollout:
 ## Cross-references
 - specs/components/chip.md
 - specs/components/filter-chip.md
-- specs/components/chip-input.md
+- specs/components/chip-field.md
 - specs/components/badge.md
 - specs/foundations/accessibility.md
 - specs/foundations/motion.md

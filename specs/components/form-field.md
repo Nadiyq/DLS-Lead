@@ -54,11 +54,11 @@ Horizontal: label+hint on the left, input on the right.
 
 ```tsx
 <FormField label="Email" hint="We'll never share this." orientation="vertical">
-  <InputField placeholder="name@company.com" />
+  <TextField placeholder="name@company.com" />
 </FormField>
 ```
 
 ## Cross-References
 
-- [input-field.md](input-field.md)
+- [text-field.md](text-field.md)
 - [dropdown.md](dropdown.md)

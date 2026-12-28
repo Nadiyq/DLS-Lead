@@ -54,7 +54,7 @@ For simple confirm/deny decisions, prefer `AlertDialog`.
 ```tsx
 <Dialog open={isOpen} title="Edit profile" onClose={() => setIsOpen(false)}
   actions={<Button variant="filled" intent="primary">Save</Button>}>
-  <FormField label="Name"><InputField /></FormField>
+  <FormField label="Name"><TextField /></FormField>
 </Dialog>
 ```
 

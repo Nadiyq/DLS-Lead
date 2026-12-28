@@ -181,7 +181,7 @@
     ],
     "forbiddenChildren": [
       "Button",
-      "InputField",
+      "TextField",
       "Dropdown",
       "Tooltip"
     ],
@@ -286,7 +286,7 @@
     "Chip",
     "FilterChip",
     "Badge",
-    "ChipInput"
+    "ChipField"
   ],
   "knownDeviations": [
     {

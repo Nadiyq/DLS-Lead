@@ -132,14 +132,14 @@
   "doNotUseFor": [
     "Single date selection — use Calendar",
     "Date range without presets — use CalendarRange",
-    "Date text input only — use DateInput or DateRangeInput"
+    "Date text input only — use DateField or DateRangeField"
   ],
   "relations": [
     "Calendar",
     "CalendarDay",
     "CalendarRange",
     "ListItem",
-    "DateRangeInput"
+    "DateRangeField"
   ],
   "knownDeviations": [
     {

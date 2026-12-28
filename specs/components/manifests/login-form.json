@@ -151,7 +151,7 @@
   ],
   "states": {
     "implementation": "none",
-    "rationale": "The card is a static surface. Only the forgot-password text button has its own hover and focus styling; other states belong to the composed InputField and Button.",
+    "rationale": "The card is a static surface. Only the forgot-password text button has its own hover and focus styling; other states belong to the composed TextField and Button.",
     "available": [
       "[data-type=1]",
       "[data-type=2]",
@@ -166,7 +166,8 @@
   },
   "composition": {
     "allowedChildren": [
-      "InputField",
+      "TextField",
+      "PasswordField",
       "Button"
     ],
     "forbiddenChildren": [
@@ -227,12 +228,13 @@
   "doNotUseFor": [
     "Registration → use SignupForm",
     "Verification codes → use OtpForm",
-    "Sign-in inside a modal → compose InputField and Button in Dialog"
+    "Sign-in inside a modal → compose TextField, PasswordField and Button in Dialog"
   ],
   "relations": [
     "SignupForm",
     "OtpForm",
-    "InputField",
+    "TextField",
+    "PasswordField",
     "Button"
   ],
   "knownDeviations": [
@@ -258,8 +260,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:36:26.000Z",
+    "generatedAt": "2026-12-28T12:19:34.547Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "fbae9d83f1d5ae48"
+    "sourceHash": "20d5ff625f87697e"
   }
 }

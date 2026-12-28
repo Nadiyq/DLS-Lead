@@ -21,7 +21,7 @@ Before implementing:
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/typography.md`, `specs/foundations/accessibility.md`, and `specs/foundations/motion.md`.
 - Use the `dls-lead-storybook` MCP server:
   - run `docs-list`
-  - run `docs-show` for `MessageComposer`, `Toolbar`, `Textarea`, `Button`, `ChipInput`, `Tabs`, `Avatar`, `Badge`, `BadgeNotification`, `List`, `ListItem`, `Item`, `Alert`, `Divider`, and `EmptyState`
+  - run `docs-show` for `MessageComposer`, `Toolbar`, `Textarea`, `Button`, `ChipField`, `Tabs`, `Avatar`, `Badge`, `BadgeNotification`, `List`, `ListItem`, `Item`, `Alert`, `Divider`, and `EmptyState`
   - run `docs-show-story` for MessageComposer SMS and Email variants
   - if a component is not documented, stop and ask before substituting
 
@@ -29,7 +29,7 @@ Screen requirements:
 - Use `MessageComposer` for rich message editing. Choose the correct channel (`sms` or `email`).
 - Use `Toolbar` for formatting controls (bold, italic, link). Do not build custom toolbar markup.
 - Use `Textarea` for plain-text message entry when `MessageComposer` is not needed.
-- Use `ChipInput` for recipient or tag entry.
+- Use `ChipField` for recipient or tag entry.
 - Use `List` + `ListItem` for message threads, inbox rows, or notification lists.
 - Use `Item` for standalone message or notification cards.
 - Use `Avatar` for sender/recipient images.

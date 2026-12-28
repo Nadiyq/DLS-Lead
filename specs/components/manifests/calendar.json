@@ -163,7 +163,7 @@
           {
             "figmaProperty": "type",
             "reactProp": null,
-            "note": "basic/range. Footer is not a separate React component — actions handled by consuming DateInput/CalendarRange."
+            "note": "basic/range. Footer is not a separate React component — actions handled by consuming DateField/CalendarRange."
           },
           {
             "figmaProperty": "timePicker",
@@ -181,21 +181,21 @@
   },
   "useWhen": [
     "Date selection in forms",
-    "Calendar dropdown in DateInput",
+    "Calendar dropdown in DateField",
     "Range selection in CalendarRange",
     "Standalone date picker"
   ],
   "doNotUseFor": [
     "Date range with two panels — use CalendarRange",
-    "Date text input only — use DateInput",
+    "Date text input only — use DateField",
     "Time-only selection — use time picker components"
   ],
   "relations": [
     "CalendarDay",
     "CalendarRange",
     "CalendarPeriods",
-    "DateInput",
-    "DateRangeInput"
+    "DateField",
+    "DateRangeField"
   ],
   "knownDeviations": [
     {
@@ -205,7 +205,7 @@
     },
     {
       "area": "figma-coverage",
-      "description": "Footer (time picker + actions) exists as Figma component (6597:19628) but is not a separate React component. Actions handled by consuming DateInput/CalendarRange.",
+      "description": "Footer (time picker + actions) exists as Figma component (6597:19628) but is not a separate React component. Actions handled by consuming DateField/CalendarRange.",
       "severity": "low"
     }
   ],

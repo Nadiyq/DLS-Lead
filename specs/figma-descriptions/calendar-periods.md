@@ -45,7 +45,7 @@ month calendars for custom range selection.
 
 - Single date selection -> use Calendar.
 - Date range without presets -> use CalendarRange.
-- Date text input only -> use DateInput or DateRangeInput.
+- Date text input only -> use DateField or DateRangeField.
 - Time-only selection -> use time picker components.
 
 ## Figma -> Code mapping

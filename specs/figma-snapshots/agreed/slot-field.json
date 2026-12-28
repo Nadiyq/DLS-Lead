@@ -1,0 +1,138 @@
+{
+  "agreedAt": "2026-12-28T12:21:17.671Z",
+  "figma": {
+    "6441:1431 name": "slot-field",
+    "6441:1431 look": "5930f2486cde6e60",
+    "6441:1431 matrix": "5 of 5 variants",
+    "6441:1431 property \"text\"": {
+      "type": "TEXT",
+      "default": "Text"
+    },
+    "6441:1431 property \"error-text\"": {
+      "type": "TEXT",
+      "default": "Error message"
+    },
+    "6441:1431 property \"error\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6441:1431 property \"placeholder\"": {
+      "type": "TEXT",
+      "default": "Type..."
+    },
+    "6441:1431 property \"slot-left-content\"": {
+      "type": "SLOT",
+      "preferredCount": 13,
+      "described": true
+    },
+    "6441:1431 property \"slot-right-content\"": {
+      "type": "SLOT",
+      "preferredCount": 13,
+      "described": true
+    },
+    "6441:1431 property \"slot-left\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6441:1431 property \"slot-right\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6441:1431 property \"icon-left\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6441:1431 property \"icon-right\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6441:1431 property \"change-icon-left\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 1468
+    },
+    "6441:1431 property \"change-icon-right\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 1468
+    },
+    "6441:1431 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "filled",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"hint\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"error\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"iconStart\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"iconEnd\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"slotLeft\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"slotRight\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"clearable\"": {
+      "type": "boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onClear\"": {
+      "type": "() => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"disabled\"": {
+      "type": "boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"value\"": {
+      "type": "string | number | readonly string[]",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"id\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "b655c01678e46149",
+    "styles": "fe55097aa8c0c4f9"
+  }
+}

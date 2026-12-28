@@ -1,6 +1,6 @@
 import React from 'react';
 import './otp-form.css';
-import { OtpInput } from '../otp-input/OtpInput';
+import { OtpField } from '../otp-field/OtpField';
 import { Button } from '../Button';
 
 /* ---------------------------------------------------------------------------
@@ -66,7 +66,7 @@ const FormContent = ({
       {/* Body: content + slot + footer */}
       <div className="dls-otp-form__body">
         <div className="dls-otp-form__content">
-          <OtpInput
+          <OtpField
             length={length}
             type="spacing"
             value={code}

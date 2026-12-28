@@ -1,0 +1,111 @@
+{
+  "agreedAt": "2026-12-28T12:21:17.291Z",
+  "figma": {
+    "124:9357 name": "chip-field",
+    "124:9357 look": "a677412dbd20e178",
+    "124:9357 matrix": "5 of 5 variants",
+    "124:9357 property \"text\"": {
+      "type": "TEXT",
+      "default": "Ite"
+    },
+    "124:9357 property \"error-text\"": {
+      "type": "TEXT",
+      "default": "Error message"
+    },
+    "124:9357 property \"error\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "124:9357 property \"tag-3\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "124:9357 property \"tag-2\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "124:9357 property \"tag-1\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "124:9357 property \"placeholder\"": {
+      "type": "TEXT",
+      "default": "Type..."
+    },
+    "124:9357 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "filled",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"options\"": {
+      "type": "ChipFieldOption[]",
+      "default": null,
+      "enum": null
+    },
+    "prop \"values\"": {
+      "type": "string[]",
+      "default": "[]",
+      "enum": null
+    },
+    "prop \"onValuesChange\"": {
+      "type": "(values: string[]) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"allowFreeText\"": {
+      "type": "boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"hint\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"error\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"placeholder\"": {
+      "type": "string",
+      "default": "Type...",
+      "enum": null
+    },
+    "prop \"disabled\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"aria-label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"id\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "5daf8eaf5046ed26",
+    "styles": "e52d4eb3d1208b85"
+  }
+}

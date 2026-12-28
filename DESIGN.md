@@ -330,7 +330,7 @@ Common component choices:
 | Surface container with title/content/footer | `Card` |
 | Zero-data, no-results, or onboarding gap | `EmptyState` |
 | Compact paired title and description | `Text` |
-| Single-line freeform text | `InputField` |
+| Single-line freeform text | `TextField` |
 | Predefined option selection | `Dropdown` |
 | List, menu, popover, command, or dropdown rows | `List` and `ListItem` |
 | Dense structured tabular data | `Table` with `TableColumn` |
@@ -350,7 +350,7 @@ Card:
 - Supports title, description, header icon, header content, content, and footer slots.
 - Use for intentional grouping, not for page-section decoration.
 
-InputField:
+TextField:
 
 - Use for single-line text entry.
 - Supports label, hint, error, clearable behavior, and leading/trailing icons.

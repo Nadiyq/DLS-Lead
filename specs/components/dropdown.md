@@ -91,6 +91,6 @@ Option shape:
 
 ## Cross-References
 
-- [input-field.md](input-field.md)
+- [text-field.md](text-field.md)
 - [list-item.md](list-item.md)
 - [../patterns/component-selection.md](../patterns/component-selection.md)

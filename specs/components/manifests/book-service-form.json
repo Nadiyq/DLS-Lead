@@ -173,8 +173,8 @@
   },
   "composition": {
     "allowedChildren": [
-      "InputField",
-      "DateInput",
+      "TextField",
+      "DateField",
       "Checkbox",
       "List",
       "ListItem",
@@ -232,13 +232,13 @@
   ],
   "doNotUseFor": [
     "General questions → use ContactForm",
-    "Date ranges → compose DateRangeInput with InputField and Button",
-    "Time slots → DateInput picks a day only"
+    "Date ranges → compose DateRangeField with TextField and Button",
+    "Time slots → DateField picks a day only"
   ],
   "relations": [
     "ContactForm",
-    "InputField",
-    "DateInput",
+    "TextField",
+    "DateField",
     "Dropdown",
     "Checkbox",
     "List",
@@ -268,8 +268,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:26:44.000Z",
+    "generatedAt": "2026-12-28T12:19:33.992Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "88fc6bdae67f9b90"
+    "sourceHash": "05a726edddb13430"
   }
 }

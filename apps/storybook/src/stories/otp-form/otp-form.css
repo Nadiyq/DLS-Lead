@@ -146,7 +146,7 @@
 }
 
 /* The field is left-aligned on its own; this template centers everything */
-.dls-otp-form__content .dls-otp-input {
+.dls-otp-form__content .dls-otp-field {
   align-items: center;
 }
 

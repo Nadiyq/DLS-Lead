@@ -17,7 +17,7 @@ source_of_truth:
 
 ## Overview
 
-Use `Calendar` for date selection. It supports single date, date range highlighting, and min/max constraints. Used internally by `DateInput` and `CalendarRange`.
+Use `Calendar` for date selection. It supports single date, date range highlighting, and min/max constraints. Used internally by `DateField` and `CalendarRange`.
 
 ## Anatomy
 
@@ -60,5 +60,5 @@ Use `Calendar` for date selection. It supports single date, date range highlight
 
 ## Cross-References
 
-- [date-input.md](date-input.md)
-- [date-range-input.md](date-range-input.md)
+- [date-field.md](date-field.md)
+- [date-range-field.md](date-range-field.md)

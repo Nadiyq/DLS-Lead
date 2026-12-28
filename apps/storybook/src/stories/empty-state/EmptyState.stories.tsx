@@ -12,7 +12,7 @@ import {
 import { EmptyState } from './EmptyState';
 import { IconShape } from '../icon-shape/IconShape';
 import { Button } from '../Button';
-import { InputField } from '../input-field/InputField';
+import { TextField } from '../text-field/TextField';
 
 const meta = {
   title: 'Components/EmptyState',
@@ -159,7 +159,7 @@ export const WithInput: Story = {
       description="When someone sends you a message, it will appear here."
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%' }}>
-        <InputField
+        <TextField
           label="Label"
           placeholder="Try searching..."
           iconStart={<SearchIcon />}

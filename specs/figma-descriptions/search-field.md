@@ -11,7 +11,7 @@ Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-1
 ## State implementation contract
 
 SearchField hover changes border color only — no background
-OKLCH shift or overlay. Same token-swap pattern as InputField.
+OKLCH shift or overlay. Same token-swap pattern as TextField.
 
 - Hover: border → `--dls-color-component-input-border-hover`
 - Focus-within: border → `--dls-color-component-input-border-focus`,
@@ -23,7 +23,7 @@ OKLCH shift or overlay. Same token-swap pattern as InputField.
 ## Purpose
 Search input with a built-in leading search icon and optional
 clear button. Purpose-built for search — simpler than
-InputField with no hint, error, or icon customization.
+TextField with no hint, error, or icon customization.
 
 ## Use when
 - Search or filter inputs where the search icon is always
@@ -32,7 +32,7 @@ InputField with no hint, error, or icon customization.
 - Simple search with no hint, error, or icon customization.
 
 ## Do NOT use for
-- General text entry -> use InputField.
+- General text entry -> use TextField.
 - Autocomplete search -> use DropdownAutocomplete.
 - Multi-line search or chat -> use Textarea or MessageComposer.
 
@@ -50,7 +50,7 @@ Notes:
   (icon + input + clear). In code, SearchField also renders
   an optional label row.
 - No error state in Figma or code. For search with error
-  feedback, use InputField with iconStart={<SearchIcon />}.
+  feedback, use TextField with iconStart={<SearchIcon />}.
 - Figma shows clear button only in focused state. In code,
   clear shows whenever the input has value and is not disabled.
 
@@ -81,7 +81,7 @@ Notes:
   fixed to "search").
 
 ## Tokens used
-L4 component tokens (shared with InputField, all in tokens.json):
+L4 component tokens (shared with TextField, all in tokens.json):
 - --dls-color-component-input-bg-base
 - --dls-color-component-input-bg-disabled
 - --dls-color-component-input-fg-base
@@ -148,6 +148,6 @@ disabled. No hover or error states in Figma.
 />
 
 ## Cross-references
-- InputField (general text input with more features)
+- TextField (general text input with more features)
 - DropdownAutocomplete (search with autocomplete)
 - specs/components/search-field.md

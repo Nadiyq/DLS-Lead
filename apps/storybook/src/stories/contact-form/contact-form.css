@@ -67,7 +67,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Form fields (uses DLS InputField, Textarea, Checkbox)
+   Form fields (uses DLS TextField, Textarea, Checkbox)
    --------------------------------------------------------------------------- */
 
 .dls-contact-form__form {

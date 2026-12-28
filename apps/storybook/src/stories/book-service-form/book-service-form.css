@@ -67,7 +67,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Form fields (uses DLS InputField — layout only)
+   Form fields (uses DLS TextField — layout only)
    --------------------------------------------------------------------------- */
 
 .dls-book-service-form__form {
@@ -152,7 +152,7 @@
   box-shadow: var(--dls-shadow-surface-md);
 }
 
-/* Date uses DLS DateInput component — no custom styles needed */
+/* Date uses DLS DateField component — no custom styles needed */
 /* Checkbox uses DLS Checkbox component — no custom styles needed */
 
 /* ---------------------------------------------------------------------------

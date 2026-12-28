@@ -75,7 +75,7 @@
     "forbiddenChildren": [
       "Button",
       "Link",
-      "InputField",
+      "TextField",
       "Dropdown",
       "Tooltip"
     ],

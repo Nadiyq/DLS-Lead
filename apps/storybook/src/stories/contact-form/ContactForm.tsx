@@ -1,7 +1,7 @@
 import React from 'react';
 import './contact-form.css';
 import { Button } from '../Button';
-import { InputField } from '../input-field/InputField';
+import { TextField } from '../text-field/TextField';
 import { Textarea } from '../textarea/Textarea';
 import { Checkbox } from '../checkbox/Checkbox';
 
@@ -99,14 +99,14 @@ export const ContactForm = React.forwardRef<HTMLDivElement, ContactFormProps>(
         <div className="dls-contact-form__body">
           {/* Form */}
           <div className="dls-contact-form__form">
-            <InputField
+            <TextField
               label={nameLabel}
               placeholder="Your name"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
 
-            <InputField
+            <TextField
               label={emailLabel}
               type="email"
               placeholder="you@example.com"

@@ -45,7 +45,7 @@ and a send button (with optional schedule-to-send via ButtonGroup).
 
 ## Do NOT use for
 - A standalone Textarea → use `Textarea`.
-- A pure plain-text input → use `InputField` / `Textarea`.
+- A pure plain-text input → use `TextField` / `Textarea`.
 - A persistent action bar without text entry → use `Toolbar`
   on its own or in a `Card` footer.
 - Modal forms → use `Dialog`.
@@ -64,7 +64,7 @@ and a send button (with optional schedule-to-send via ButtonGroup).
 | —                | subject             | Email-only string value                          |
 | —                | onSubjectChange     | Email-only string handler                        |
 | —                | subjectPlaceholder  | Email-only placeholder                           |
-| —                | recipients          | Email-only recipient chips slot (typically a `ChipInput`) |
+| —                | recipients          | Email-only recipient chips slot (typically a `ChipField`) |
 | —                | recipientsInputId   | DOM id wiring the "to:" label to the slot input  |
 | —                | placeholder         | string                                           |
 | —                | value, onChange     | Text value + handler                             |
@@ -165,10 +165,10 @@ at this layer.
   for SMS multi-record warning).
 - Subject row uses a real `<label htmlFor>` paired with the
   underlying `<input type="text">` (id generated via `React.useId`).
-- Recipient row uses `ChipInput` (role="combobox", autocomplete
+- Recipient row uses `ChipField` (role="combobox", autocomplete
   with avatars, removable chips with cross). When the consumer
   passes `recipientsInputId`, the "to:" label becomes a real
-  `<label htmlFor>` pointing at the ChipInput's input id.
+  `<label htmlFor>` pointing at the ChipField's input id.
 - Send button uses `ButtonGroup` so the primary "Send" and the
   schedule-send variant share a unified affordance.
 - Quick-action buttons (Emoji, Attach) use icon-only `Button`s

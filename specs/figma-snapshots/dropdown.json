@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-28T11:01:43.346Z",
+  "capturedAt": "2026-12-28T12:18:33.242Z",
   "page": "Fields",
   "sets": [
     {
-      "name": "field-dropdown+autocomplete",
+      "name": "dropdown-field",
       "nodeId": "124:8681",
       "key": "cf2e3ed7195ccc361c104e0af8238863e5d833b8",
-      "look": "9a32f99bdc0097d1",
+      "look": "a50fed866bd9c916",
       "properties": [
         {
           "name": "text",

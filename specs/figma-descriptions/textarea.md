@@ -35,7 +35,7 @@ feedback.
 - Description or bio fields needing usage feedback.
 
 ## Do NOT use for
-- Single-line text -> use InputField.
+- Single-line text -> use TextField.
 - Rich text editing -> use a rich text editor.
 - Chat-style messaging -> use MessageComposer.
 
@@ -47,15 +47,21 @@ feedback.
 | placeholder      | placeholder      | HTML attribute pass-through. |
 | error            | error            | Figma boolean. In code, error is a string — truthy = error state + message. |
 | error-text       | error            | Figma error text content -> React error string prop value. |
-| bottom-controls  | (none)           | Figma boolean toggles entire bottom bar. In code, visibility derived from showCount/maxLength/showUsedPercent/onSend. |
-| characters       | showCount        | Figma boolean -> code shows counter when showCount=true or maxLength is set. |
-| send-btn         | onSend           | Figma boolean -> code shows send button when onSend callback provided. |
-| used             | showUsedPercent  | Figma boolean -> React showUsedPercent prop (requires maxLength). |
+| counter          | (none)           | Shows the bottom row. In code it shows when showCount, maxLength, showUsedPercent or onSend is set. |
 | (none)           | label            | Code-only. Not in Figma component. |
 | (none)           | hint             | Code-only. Not in Figma component. |
 | (none)           | clearable        | Code-only. Clear button shown when clearable + filled + not disabled. |
 | (none)           | onClear          | Code-only. Callback for clear button. |
 | (none)           | maxLength        | Code-only. Sets character limit and enables counter. |
+
+Bottom row, Figma component .textarea-counter (7787:25329):
+| Figma property   | React prop       | Values / Notes |
+|------------------|------------------|----------------|
+| counter          | showCount        | Also shown when maxLength is set. |
+| counter-text     | (none)           | In code made from the value length and maxLength. |
+| used             | showUsedPercent  | Needs maxLength in code. |
+| used-text        | (none)           | Calculated in code. |
+| send             | onSend           | Shown when onSend is passed. |
 
 Notes:
 - Figma "text-area" component covers the bordered box +
@@ -107,7 +113,7 @@ Notes:
   standard HTML textarea attributes passed through.
 
 ## Tokens used
-L4 component tokens (shared with InputField, all in tokens.json):
+L4 component tokens (shared with TextField, all in tokens.json):
 - --dls-color-component-input-bg-base
 - --dls-color-component-input-bg-disabled
 - --dls-color-component-input-fg-base
@@ -194,7 +200,7 @@ disabled. No hover state in Figma.
 />
 
 ## Cross-references
-- InputField (shares input tokens)
+- TextField (shares input tokens)
 - FormField (form grouping with validation)
 - MessageComposer (chat-style messaging)
 - specs/components/textarea.md

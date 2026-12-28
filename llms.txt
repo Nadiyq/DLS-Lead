@@ -53,7 +53,7 @@ DLS-Lead is a design system built on a 4-layer token model (Primitives → Seman
 
 ### Component Manifests (machine-readable)
 
-102 component manifests in `specs/components/manifests/`. Each manifest contains: name, props, tokens, states, composition rules, accessibility contract, Figma mapping, usage guidance, and known deviations.
+104 component manifests in `specs/components/manifests/`. Each manifest contains: name, props, tokens, states, composition rules, accessibility contract, Figma mapping, usage guidance, and known deviations.
 
 ### Component Specs (human-readable)
 
@@ -122,12 +122,12 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - [CheckboxBox](specs/components/checkbox-box.md): `CheckboxBox` from `apps/storybook/src/stories/checkbox/CheckboxBox.tsx`
 - [Checkmark](specs/components/checkmark.md): `Checkmark` from `apps/storybook/src/stories/checkmark/Checkmark.tsx`
 - [Chip](specs/components/chip.md): `Chip` from `apps/storybook/src/stories/chip/Chip.tsx`
-- [ChipInput](specs/components/chip-input.md): `ChipInput` from `apps/storybook/src/stories/chip-input/ChipInput.tsx`
+- [ChipField](specs/components/chip-field.md): `ChipField` from `apps/storybook/src/stories/chip-field/ChipField.tsx`
 - [ChipRegular](specs/components/chip-regular.md): `ChipRegular` from `apps/storybook/src/stories/chip/ChipRegular.tsx`
 - [ContactForm](specs/components/contact-form.md): `ContactForm` from `apps/storybook/src/stories/contact-form/ContactForm.tsx`
 - [ContextMenu](specs/components/context-menu.md): `ContextMenu` from `apps/storybook/src/stories/context-menu/ContextMenu.tsx`; also exports `ContextMenuItem`, `ContextMenuSubmenu`, `ContextMenuDivider`, `ContextMenuLabel`
-- [DateInput](specs/components/date-input.md): `DateInput` from `apps/storybook/src/stories/date-input/DateInput.tsx`
-- [DateRangeInput](specs/components/date-range-input.md): `DateRangeInput` from `apps/storybook/src/stories/date-range-input/DateRangeInput.tsx`
+- [DateField](specs/components/date-field.md): `DateField` from `apps/storybook/src/stories/date-field/DateField.tsx`
+- [DateRangeField](specs/components/date-range-field.md): `DateRangeField` from `apps/storybook/src/stories/date-range-field/DateRangeField.tsx`
 - [Dialog](specs/components/dialog.md): `Dialog` from `apps/storybook/src/stories/dialog/Dialog.tsx`
 - DonutChart: `DonutChart` from `apps/storybook/src/stories/donut-chart/DonutChart.tsx`; also exports `DONUT_CHART_SEGMENT_IDS`, `DONUT_CHART_LEGEND_ITEMS`
 - Dot: `Dot` from `apps/storybook/src/stories/dot/Dot.tsx`; also exports `DOT_SIZES`, `DOT_INTENTS`
@@ -146,7 +146,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - [FormField](specs/components/form-field.md): `FormField` from `apps/storybook/src/stories/form-field/FormField.tsx`
 - Grid: `Grid` from `apps/storybook/src/stories/grid/Grid.tsx`
 - [IconShape](specs/components/icon-shape.md): `IconShape` from `apps/storybook/src/stories/icon-shape/IconShape.tsx`
-- [InputField](specs/components/input-field.md): `InputField` from `apps/storybook/src/stories/input-field/InputField.tsx`
+- [TextField](specs/components/text-field.md): `TextField` from `apps/storybook/src/stories/text-field/TextField.tsx`
 - [Item](specs/components/item.md): `Item` from `apps/storybook/src/stories/item/Item.tsx`
 - [Kbd](specs/components/kbd.md): `Kbd` from `apps/storybook/src/stories/kbd/Kbd.tsx`; also exports `KbdGroup`
 - LegendGroup: `LegendGroup` from `apps/storybook/src/stories/legend-group/LegendGroup.tsx`; also exports `LEGEND_GROUP_DEFAULT_ITEMS`
@@ -156,9 +156,10 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - [LoginForm](specs/components/login-form.md): `LoginForm` from `apps/storybook/src/stories/login-form/LoginForm.tsx`
 - [MessageComposer](specs/components/message-composer.md): `MessageComposer` from `apps/storybook/src/stories/message-composer/MessageComposer.tsx`
 - [OtpForm](specs/components/otp-form.md): `OtpForm` from `apps/storybook/src/stories/otp-form/OtpForm.tsx`
-- [OtpInput](specs/components/otp-input.md): `OtpInput` from `apps/storybook/src/stories/otp-input/OtpInput.tsx`
+- [OtpField](specs/components/otp-field.md): `OtpField` from `apps/storybook/src/stories/otp-field/OtpField.tsx`
 - [Pagination](specs/components/pagination.md): `Pagination` from `apps/storybook/src/stories/pagination/Pagination.tsx`; also exports `PageButton`, `ItemsPerPage`
-- [PhoneInput](specs/components/phone-input.md): `PhoneInput` from `apps/storybook/src/stories/phone-input/PhoneInput.tsx`
+- [PasswordField](specs/components/password-field.md): `PasswordField` from `apps/storybook/src/stories/password-field/PasswordField.tsx`
+- [PhoneField](specs/components/phone-field.md): `PhoneField` from `apps/storybook/src/stories/phone-field/PhoneField.tsx`
 - Pie: `Pie` from `apps/storybook/src/stories/pie/Pie.tsx`; also exports `PIE_SEGMENT_IDS`, `PIE_SEGMENTS`, `PIE_SEGMENT_PATHS`
 - PieChart: `PieChart` from `apps/storybook/src/stories/pie-chart/PieChart.tsx`; also exports `PIE_CHART_LEGEND_ITEMS`
 - PieChartLabels: `PieChartLabels` from `apps/storybook/src/stories/pie-chart-labels/PieChartLabels.tsx`; also exports `PIE_CHART_LABEL_SLOTS`, `PIE_CHART_LABEL_COLORS`, `PIE_CHART_LABEL_TONES`, `PIE_CHART_LABELS_DEFAULT_ITEMS`
@@ -175,7 +176,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - [Skeleton](specs/components/skeleton.md): `Skeleton` from `apps/storybook/src/stories/skeleton/Skeleton.tsx`
 - [Slider](specs/components/slider.md): `Slider` from `apps/storybook/src/stories/slider/Slider.tsx`
 - [SliderItem](specs/components/slider-item.md): `SliderItem` from `apps/storybook/src/stories/slider-item/SliderItem.tsx`
-- [SlotInput](specs/components/slot-input.md): `SlotInput` from `apps/storybook/src/stories/slot-input/SlotInput.tsx`
+- [SlotField](specs/components/slot-field.md): `SlotField` from `apps/storybook/src/stories/slot-field/SlotField.tsx`
 - [Spinner](specs/components/spinner.md): `Spinner` from `apps/storybook/src/stories/spinner/Spinner.tsx`
 - [Submenu](specs/components/submenu.md): `Submenu` from `apps/storybook/src/stories/submenu/Submenu.tsx`
 - SummaryItem: `SummaryItem` from `apps/storybook/src/stories/summary-item/SummaryItem.tsx`

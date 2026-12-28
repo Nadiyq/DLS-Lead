@@ -136,7 +136,7 @@
   "composition": {
     "allowedChildren": [
       "Button",
-      "InputField"
+      "TextField"
     ],
     "forbiddenChildren": [
       "FormField",
@@ -281,8 +281,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-28T10:29:10.019Z",
+    "generatedAt": "2026-12-28T12:19:33.916Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "604a62dc2490c14b"
+    "sourceHash": "f044cfa2e2392123"
   }
 }

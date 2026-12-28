@@ -38,7 +38,7 @@ error feedback.
 ## Do NOT use for
 - Simple select without filtering -> use Dropdown.
 - Multi-select -> use a dedicated multi-select component.
-- Free-form text input -> use InputField.
+- Free-form text input -> use TextField.
 - Command palette -> use a dedicated command component.
 
 ## Figma -> Code mapping
@@ -59,7 +59,7 @@ error feedback.
 | (none)           | onChange         | Code-only. Callback receiving value or undefined when cleared. |
 
 Notes:
-- Figma uses a single "field-dropdown+autocomplete" component set
+- Figma uses a single "dropdown-field" component set
   for both Dropdown and DropdownAutocomplete. They are visually
   identical; the difference is behavioral. In code, they are
   separate components.
@@ -113,7 +113,7 @@ Notes:
 - Ref forwarded to root <div> wrapper.
 
 ## Tokens used
-L4 component tokens (trigger — shared with InputField):
+L4 component tokens (trigger — shared with TextField):
 - --dls-color-component-input-bg-base
 - --dls-color-component-input-bg-disabled
 - --dls-color-component-input-fg-base
@@ -184,7 +184,7 @@ disabled. No hover state in Figma.
 - Do not nest DropdownAutocomplete inside another dropdown.
 
 ## Known deviations
-- Figma uses a single "field-dropdown+autocomplete" component set
+- Figma uses a single "dropdown-field" component set
   for both Dropdown and DropdownAutocomplete. In code, they
   are separate components. Severity: low.
 - Figma component does not include label, hint, or listbox
@@ -206,7 +206,7 @@ disabled. No hover state in Figma.
 
 ## Cross-references
 - Dropdown (non-searchable select)
-- InputField (shares input tokens)
+- TextField (shares input tokens)
 - ListItem (option rows)
 - FormField (form grouping)
 - specs/components/dropdown-autocomplete.md

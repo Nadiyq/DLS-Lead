@@ -90,7 +90,7 @@
   "composition": {
     "allowedChildren": [
       "FormField",
-      "InputField",
+      "TextField",
       "Textarea",
       "SearchField",
       "Checkbox",
@@ -164,11 +164,11 @@
     "Complex workflows that require extensive navigation → use a dedicated screen",
     "Large content pages better suited for dedicated screens"
   ],
-  "relations": ["AlertDialog", "FormField", "InputField", "Button"],
+  "relations": ["AlertDialog", "FormField", "TextField", "Button"],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:03.861Z",
+    "generatedAt": "2026-12-28T12:19:34.353Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "0cfbf7bf80b2753b"
+    "sourceHash": "e214efda9c54aa4e"
   }
 }

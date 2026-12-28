@@ -30,14 +30,14 @@ Use it for:
 Do not use it for:
 
 - General questions → use ContactForm
-- Date ranges → compose DateRangeInput with InputField and Button
-- Time slots → DateInput picks a day only
+- Date ranges → compose DateRangeField with TextField and Button
+- Time slots → DateField picks a day only
 
 ## Anatomy
 
 - Root and card: `.dls-book-service-form`
 - Header: title and subtitle
-- Fields: `InputField` for name and email, service select with `List` and `ListItem`, `DateInput`, `Checkbox`
+- Fields: `TextField` for name and email, service select with `List` and `ListItem`, `DateField`, `Checkbox`
 - Slot: `slotContent`
 - Footer: cancel and book `Button`
 
@@ -136,8 +136,8 @@ The card is a static surface. The service select has its own hover, focus and op
 ## Cross-References
 
 - [contact-form.md](contact-form.md)
-- [input-field.md](input-field.md)
-- [date-input.md](date-input.md)
+- [text-field.md](text-field.md)
+- [date-field.md](date-field.md)
 - [dropdown.md](dropdown.md)
 - [checkbox.md](checkbox.md)
 - [list.md](list.md)

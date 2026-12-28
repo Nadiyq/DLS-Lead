@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import React, { useState } from 'react';
 import { SearchField } from './SearchField';
 import { Card } from '../card/Card';
-import { DateRangeInput } from '../date-range-input/DateRangeInput';
+import { DateRangeField } from '../date-range-field/DateRangeField';
 import { DropdownAutocomplete } from '../dropdown-autocomplete/DropdownAutocomplete';
 
 const meta = {
@@ -154,7 +154,7 @@ const FilterAListTemplate = () => {
           <DropdownAutocomplete aria-label="Owner" placeholder="Owner" options={OWNERS} value={owner} onChange={setOwner} />
         </div>
         <div style={{ width: 400 }}>
-          <DateRangeInput
+          <DateRangeField
             startDate={start}
             endDate={end}
             onStartDateSelect={setStart}

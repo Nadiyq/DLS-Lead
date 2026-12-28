@@ -187,14 +187,14 @@
   "doNotUseFor": [
     "Passive progress indication - use ProgressBar",
     "Binary on/off choices - use Switcher",
-    "Precise typed numeric entry - use InputField",
+    "Precise typed numeric entry - use TextField",
     "Unbounded values or values without clear min/max"
   ],
   "relations": [
     "SliderItem",
     "ProgressBar",
     "Switcher",
-    "InputField"
+    "TextField"
   ],
   "knownDeviations": [
     {

@@ -132,7 +132,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Form fields (uses DLS InputField — layout only)
+   Form fields (uses DLS TextField — layout only)
    --------------------------------------------------------------------------- */
 
 .dls-signup__form {

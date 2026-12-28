@@ -37,7 +37,7 @@ or other input-adjacent actions.
 
 ## Do NOT use for
 - Search with icon — use SearchField.
-- Input with slot content (badges, labels) — use SlotInput.
+- Input with slot content (badges, labels) — use SlotField.
 - Multiple grouped buttons without input — use ButtonGroup.
 - Form field with label and hint — wrap in FormField.
 
@@ -95,7 +95,7 @@ Notes:
 - Extends Omit<React.InputHTMLAttributes, 'size'>.
 
 ## Tokens used
-L4 component tokens (shared with InputField):
+L4 component tokens (shared with TextField):
 - --dls-color-component-input-bg-base
 - --dls-color-component-input-bg-disabled
 - --dls-color-component-input-fg-base
@@ -151,7 +151,7 @@ only. Button states inherit from the button `variant=soft` styling.
 - For increment/decrement, use buttonLabel={['−', '+']}
   with location="both".
 - For single action, use location="start" or "end".
-- Do not use for input with icon slots — use SlotInput.
+- Do not use for input with icon slots — use SlotField.
 
 ## Known deviations
 - Figma shows fixed "Button" text. In code, buttonLabel
@@ -178,7 +178,7 @@ only. Button states inherit from the button `variant=soft` styling.
 ## Cross-references
 - Button (standalone action)
 - ButtonGroup (grouped buttons without input)
-- InputField (standalone input)
-- SlotInput (input with icon/content slots)
+- TextField (standalone input)
+- SlotField (input with icon/content slots)
 - FormField (label/hint wrapper)
 - specs/components/button-input-group.md

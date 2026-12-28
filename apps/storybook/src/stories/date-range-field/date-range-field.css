@@ -1,0 +1,123 @@
+/* ==========================================================================
+   DLS Date Range Field — two date fields with en-dash separator
+   Composes DateField (without chevron)
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Container
+   --------------------------------------------------------------------------- */
+
+.dls-date-range-field {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dls-spacing-2);
+  font-family: var(--dls-font-family);
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Label
+   --------------------------------------------------------------------------- */
+
+.dls-date-range-field__label {
+  font-size: var(--dls-text-s-font-size);
+  line-height: var(--dls-text-s-line-height);
+  font-weight: var(--dls-font-weight-normal);
+  color: var(--dls-color-text-secondary);
+}
+
+.dls-date-range-field__label[data-disabled] {
+  color: var(--dls-color-text-disabled);
+}
+
+/* ---------------------------------------------------------------------------
+   Row (start field + separator + end field)
+   --------------------------------------------------------------------------- */
+
+.dls-date-range-field__row {
+  display: flex;
+  align-items: center;
+  gap: var(--dls-spacing-1-5);
+  position: relative;
+}
+
+/* Each date field fills equally */
+.dls-date-range-field__row .dls-date-field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Hide the chevron in range mode */
+.dls-date-range-field__row .dls-date-field__chevron {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Separator (en-dash)
+   --------------------------------------------------------------------------- */
+
+.dls-date-range-field__separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--dls-color-border-strong);
+}
+
+.dls-date-range-field__separator svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Hint / Error message
+   --------------------------------------------------------------------------- */
+
+.dls-date-range-field__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--dls-spacing-1-5);
+  font-size: var(--dls-text-s-font-size);
+  line-height: var(--dls-text-s-line-height);
+  font-weight: var(--dls-font-weight-normal);
+  color: var(--dls-color-text-secondary);
+}
+
+.dls-date-range-field__hint[data-error] {
+  color: var(--dls-color-intent-danger-text);
+}
+
+.dls-date-range-field__hint-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+
+.dls-date-range-field__hint-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Calendar dropdown
+   --------------------------------------------------------------------------- */
+
+.dls-date-range-field__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  margin-top: var(--dls-spacing-1);
+}
+
+.dls-date-range-field__dropdown[data-field="end"] {
+  left: auto;
+  right: 0;
+}

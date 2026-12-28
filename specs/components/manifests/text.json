@@ -57,7 +57,7 @@
   },
   "composition": {
     "allowedChildren": [],
-    "forbiddenChildren": ["Text", "Button", "InputField", "Dropdown", "Dialog", "AlertDialog"],
+    "forbiddenChildren": ["Text", "Button", "TextField", "Dropdown", "Dialog", "AlertDialog"],
     "maxDepth": 1
   },
   "accessibility": {

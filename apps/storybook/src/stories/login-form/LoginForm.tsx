@@ -1,7 +1,8 @@
 import React from 'react';
 import './login-form.css';
 import { Button } from '../Button';
-import { InputField } from '../input-field/InputField';
+import { PasswordField } from '../password-field/PasswordField';
+import { TextField } from '../text-field/TextField';
 import { googleLogo } from '../assets/brand-logos';
 
 /* ---------------------------------------------------------------------------
@@ -100,7 +101,7 @@ const FormContent = ({
 
         {/* Form fields */}
         <form className="dls-login__form" onSubmit={handleSubmit}>
-          <InputField
+          <TextField
             label="Email"
             type="email"
             placeholder="m@example.com"
@@ -109,9 +110,8 @@ const FormContent = ({
           />
 
           <div className="dls-login__password-group">
-            <InputField
+            <PasswordField
               label="Password"
-              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />

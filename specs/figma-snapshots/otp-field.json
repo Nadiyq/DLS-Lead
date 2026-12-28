@@ -1,0 +1,64 @@
+{
+  "capturedAt": "2026-12-28T12:18:33.242Z",
+  "page": "Fields",
+  "sets": [
+    {
+      "name": "otp-field",
+      "nodeId": "6617:10709",
+      "key": "868aca4f8d7ab4e885803eb77c77082075135745",
+      "look": "082743c956ce39f4",
+      "properties": [
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "no-spacing",
+            "spacing",
+            "2-separator",
+            "1-separator"
+          ],
+          "default": "no-spacing"
+        }
+      ],
+      "matrix": {
+        "expected": 4,
+        "actual": 4,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".otp-field-slot",
+      "nodeId": "6617:11742",
+      "key": "6379382190243f6c44828309857d45ffdf252c41",
+      "look": "5d29cc279492d1f4",
+      "properties": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "1"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "focus",
+            "filled",
+            "error",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 5,
+        "actual": 5,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

@@ -1,16 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { Eye as EyeIcon, Lock as LockIcon, Search as SearchIcon } from 'lucide-react';
+import { Search as SearchIcon } from 'lucide-react';
 import { FormField } from './FormField';
 import { Card } from '../card/Card';
-import { ChipInput } from '../chip-input/ChipInput';
-import { DateInput } from '../date-input/DateInput';
-import { DateRangeInput } from '../date-range-input/DateRangeInput';
+import { ChipField } from '../chip-field/ChipField';
+import { DateField } from '../date-field/DateField';
+import { DateRangeField } from '../date-range-field/DateRangeField';
 import { Dropdown } from '../dropdown/Dropdown';
-import { InputField } from '../input-field/InputField';
-import { OtpInput } from '../otp-input/OtpInput';
-import { PhoneInput } from '../phone-input/PhoneInput';
-import { SlotInput } from '../slot-input/SlotInput';
+import { OtpField } from '../otp-field/OtpField';
+import { PasswordField } from '../password-field/PasswordField';
+import { PhoneField } from '../phone-field/PhoneField';
+import { SlotField } from '../slot-field/SlotField';
+import { TextField } from '../text-field/TextField';
 import { Textarea } from '../textarea/Textarea';
 
 const meta = {
@@ -53,7 +54,7 @@ export const Playground: Story = {
     label: 'Label',
     hint: 'Hint',
     orientation: 'vertical',
-    children: <SlotInput placeholder="Type..." />,
+    children: <SlotField placeholder="Type..." />,
   },
 };
 
@@ -64,23 +65,23 @@ export const Playground: Story = {
 export const Vertical: Story = {
   args: {
     label: 'Label',
-    children: <SlotInput placeholder="Type..." />,
+    children: <SlotField placeholder="Type..." />,
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: 364 }}>
       <Section title="Label only">
         <FormField label="Email">
-          <SlotInput placeholder="you@example.com" />
+          <SlotField placeholder="you@example.com" />
         </FormField>
       </Section>
       <Section title="Label + hint">
         <FormField label="Email" hint="We will never share your email.">
-          <SlotInput placeholder="you@example.com" />
+          <SlotField placeholder="you@example.com" />
         </FormField>
       </Section>
       <Section title="Label + info icon">
         <FormField label="Password" showInfo hint="Must be at least 8 characters.">
-          <SlotInput placeholder="Enter password" />
+          <SlotField placeholder="Enter password" />
         </FormField>
       </Section>
     </div>
@@ -94,23 +95,23 @@ export const Vertical: Story = {
 export const Horizontal: Story = {
   args: {
     label: 'Label',
-    children: <SlotInput placeholder="Type..." />,
+    children: <SlotField placeholder="Type..." />,
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: 364 }}>
       <Section title="Label only">
         <FormField label="Email" orientation="horizontal">
-          <SlotInput placeholder="you@example.com" />
+          <SlotField placeholder="you@example.com" />
         </FormField>
       </Section>
       <Section title="Label + hint">
         <FormField label="Email" hint="Required" orientation="horizontal">
-          <SlotInput placeholder="you@example.com" />
+          <SlotField placeholder="you@example.com" />
         </FormField>
       </Section>
       <Section title="Label + info icon">
         <FormField label="Password" showInfo orientation="horizontal">
-          <SlotInput placeholder="Enter password" />
+          <SlotField placeholder="Enter password" />
         </FormField>
       </Section>
     </div>
@@ -124,18 +125,18 @@ export const Horizontal: Story = {
 export const WithDifferentInputs: Story = {
   args: {
     label: 'Label',
-    children: <SlotInput placeholder="Type..." />,
+    children: <SlotField placeholder="Type..." />,
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: 364 }}>
       <Section title="With icon input">
         <FormField label="Search" hint="Find anything.">
-          <SlotInput iconStart={<SearchIcon />} placeholder="Search..." />
+          <SlotField iconStart={<SearchIcon />} placeholder="Search..." />
         </FormField>
       </Section>
       <Section title="With slot input">
         <FormField label="Amount" hint="Enter value in USD.">
-          <SlotInput
+          <SlotField
             placeholder="0.00"
             slotRight={
               <span style={{
@@ -160,7 +161,7 @@ export const Disabled: Story = {
     label: 'Email',
     hint: 'Contact email address.',
     disabled: true,
-    children: <SlotInput placeholder="you@example.com" disabled />,
+    children: <SlotField placeholder="you@example.com" disabled />,
   },
 };
 
@@ -193,8 +194,8 @@ const CreateAccount = () => {
   const [password, setPassword] = React.useState('');
   return (
     <Form>
-      <InputField label="Full name" value={name} onChange={(e) => setName(e.target.value)} />
-      <InputField
+      <TextField label="Full name" value={name} onChange={(e) => setName(e.target.value)} />
+      <TextField
         label="Work email"
         type="email"
         clearable
@@ -203,13 +204,10 @@ const CreateAccount = () => {
         onChange={(e) => setEmail(e.target.value)}
         onClear={() => setEmail('')}
       />
-      <SlotInput
+      <PasswordField
         label="Password"
-        type="password"
         placeholder="Enter a password"
         hint="At least 12 characters."
-        iconStart={<LockIcon />}
-        iconEnd={<EyeIcon />}
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
@@ -220,7 +218,7 @@ const CreateAccount = () => {
 const EnterCode = () => {
   const [code, setCode] = React.useState('48');
   return (
-    <OtpInput
+    <OtpField
       type="1-separator"
       label="Verification code"
       hint="Sent to priya.nair@northwind.com"
@@ -235,7 +233,7 @@ const ContactDetails = () => {
   const [zone, setZone] = React.useState<string>();
   return (
     <Form>
-      <PhoneInput
+      <PhoneField
         label="Phone"
         hint="We only call about deliveries."
         value={phone}
@@ -254,8 +252,8 @@ const AssignWork = () => {
   return (
     <Form>
       <Dropdown label="Assignee" options={PEOPLE} value={person} onChange={setPerson} />
-      <ChipInput label="Tags" values={tags} onValuesChange={setTags} />
-      <DateInput label="Due date" selectedDate={due} onDateSelect={setDue} onClear={() => setDue(undefined)} />
+      <ChipField label="Tags" values={tags} onValuesChange={setTags} />
+      <DateField label="Due date" selectedDate={due} onDateSelect={setDue} onClear={() => setDue(undefined)} />
     </Form>
   );
 };
@@ -265,7 +263,7 @@ const ChoosePeriod = () => {
   const [end, setEnd] = React.useState<Date | undefined>(new Date(2027, 2, 31));
   return (
     <Form>
-      <DateRangeInput
+      <DateRangeField
         label="Billing period"
         hint="Invoices are grouped by month."
         startDate={start}
@@ -303,16 +301,16 @@ const SettingsInRows = () => {
   return (
     <Form width={640}>
       <FormField orientation="horizontal" label="Workspace name" htmlFor="settings-name">
-        <InputField id="settings-name" value={name} onChange={(e) => setName(e.target.value)} />
+        <TextField id="settings-name" value={name} onChange={(e) => setName(e.target.value)} />
       </FormField>
       <FormField orientation="horizontal" label="Billing email" htmlFor="settings-email">
-        <InputField id="settings-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <TextField id="settings-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       </FormField>
       <FormField orientation="horizontal" label="Plan" htmlFor="settings-plan">
         <Dropdown id="settings-plan" options={PLANS} value={plan} onChange={setPlan} />
       </FormField>
       <FormField orientation="horizontal" label="Workspace ID" htmlFor="settings-id" disabled>
-        <InputField id="settings-id" value="nw-48213" readOnly disabled />
+        <TextField id="settings-id" value="nw-48213" readOnly disabled />
       </FormField>
     </Form>
   );

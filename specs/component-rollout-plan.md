@@ -11,20 +11,20 @@ applied to every component in the system — both Figma and code side.
 | Slash command (`/build-manifest`) | DONE | `.claude/commands/build-manifest.md` |
 | First manifest (Accordion) | DONE | `specs/components/manifests/accordion.json` |
 | Second manifest (Button) | DONE | `specs/components/manifests/button.json` |
-| Third manifest (InputField) | DONE | `specs/components/manifests/input-field.json` |
+| Third manifest (TextField) | DONE | `specs/components/manifests/text-field.json` |
 | Fourth manifest (Textarea) | DONE | `specs/components/manifests/textarea.json` |
 | Fifth manifest (SearchField) | DONE | `specs/components/manifests/search-field.json` |
-| Sixth manifest (PhoneInput) | DONE | `specs/components/manifests/phone-input.json` |
+| Sixth manifest (PhoneField) | DONE | `specs/components/manifests/phone-field.json` |
 | Seventh manifest (Dropdown) | DONE | `specs/components/manifests/dropdown.json` |
 | Eighth manifest (DropdownAutocomplete) | DONE | `specs/components/manifests/dropdown-autocomplete.json` |
-| Ninth manifest (ChipInput) | DONE | `specs/components/manifests/chip-input.json` |
-| Tenth manifest (OtpInput) | DONE | `specs/components/manifests/otp-input.json` |
+| Ninth manifest (ChipField) | DONE | `specs/components/manifests/chip-field.json` |
+| Tenth manifest (OtpField) | DONE | `specs/components/manifests/otp-field.json` |
 | Eleventh manifest (Badge) | DONE | `specs/components/manifests/badge.json` |
-| Twelfth manifest (DateInput) | DONE | `specs/components/manifests/date-input.json` |
+| Twelfth manifest (DateField) | DONE | `specs/components/manifests/date-field.json` |
 | Thirteenth manifest (BadgeCounter) | DONE | `specs/components/manifests/badge-counter.json` |
-| Fourteenth manifest (DateRangeInput) | DONE | `specs/components/manifests/date-range-input.json` |
+| Fourteenth manifest (DateRangeField) | DONE | `specs/components/manifests/date-range-field.json` |
 | Fifteenth manifest (BadgeNotification) | DONE | `specs/components/manifests/badge-notification.json` |
-| Sixteenth manifest (SlotInput) | DONE | `specs/components/manifests/slot-input.json` |
+| Sixteenth manifest (SlotField) | DONE | `specs/components/manifests/slot-field.json` |
 | Seventeenth manifest (FormField) | DONE | `specs/components/manifests/form-field.json` |
 | Eighteenth manifest (ButtonGroup) | DONE | `specs/components/manifests/button-group.json` |
 | Nineteenth manifest (ButtonInputGroup) | DONE | `specs/components/manifests/button-input-group.json` |
@@ -176,7 +176,7 @@ prevents cascading issues.
 |---|-----------|------|------------|------------------------|-------------------------|
 | 1 | **Accordion** | accordion.md | FIXED | FIXED | Yes (as `accordion-item`) |
 | 2 | **Button** | button.md | No | FIXED | Yes |
-| 3 | **InputField** | input-field.md | No | FIXED | Yes (as `input`) |
+| 3 | **TextField** | text-field.md | No | FIXED | Yes (as `input`) |
 | 4 | **List** | list.md | No | No | No |
 | 5 | **ListItem** | list-item.md | No | No | No |
 | 6 | **Text** | text.md | No | No | No |
@@ -205,12 +205,12 @@ prevents cascading issues.
 | 19 | **FormField** | form-field.md | No | FIXED | No |
 | 20 | **SearchField** | search-field.md | No | FIXED | No |
 | 21 | **Textarea** | textarea.md | No | FIXED | No |
-| 22 | **SlotInput** | slot-input.md | No | FIXED | No |
-| 23 | **OtpInput** | otp-input.md | No | FIXED | No |
-| 24 | **PhoneInput** | phone-input.md | No | FIXED | No |
-| 25 | **DateInput** | date-input.md | No | FIXED | No |
-| 26 | **DateRangeInput** | date-range-input.md | No | No | No |
-| 27 | **ChipInput** | chip-input.md | No | FIXED | No |
+| 22 | **SlotField** | slot-field.md | No | FIXED | No |
+| 23 | **OtpField** | otp-field.md | No | FIXED | No |
+| 24 | **PhoneField** | phone-field.md | No | FIXED | No |
+| 25 | **DateField** | date-field.md | No | FIXED | No |
+| 26 | **DateRangeField** | date-range-field.md | No | No | No |
+| 27 | **ChipField** | chip-field.md | No | FIXED | No |
 
 ### Tier 4 — Navigation and layout
 

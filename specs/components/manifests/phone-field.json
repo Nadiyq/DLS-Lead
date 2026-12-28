@@ -1,0 +1,235 @@
+{
+  "name": "PhoneField",
+  "kebabName": "phone-field",
+  "category": "form input",
+  "description": "International phone number input with country selector (flag + dial code + chevron), clear button, and optional label, hint, and error. Extends HTML input attributes (except size and type).",
+  "subComponents": [],
+  "variants": [],
+  "intents": [],
+  "sizes": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Label text above the input."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "description": "Hint text below the input."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "Error message — puts the field in error state."
+    },
+    {
+      "name": "country",
+      "type": "CountryOption",
+      "required": false,
+      "default": "{ code: 'US', dialCode: '+1', flag: '🇺🇸', name: 'United States' }",
+      "description": "Selected country object with code, dialCode, flag, and name."
+    },
+    {
+      "name": "onCountryClick",
+      "type": "React.MouseEventHandler",
+      "required": false,
+      "description": "Callback when the country selector is clicked."
+    },
+    {
+      "name": "onClear",
+      "type": "() => void",
+      "required": false,
+      "description": "Callback when clear button is clicked."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS class for the root element. Layout composition only — do NOT use for custom styling."
+    }
+  ],
+  "tokens": [
+    "--dls-color-component-input-bg-base",
+    "--dls-color-component-input-bg-disabled",
+    "--dls-color-component-input-fg-base",
+    "--dls-color-component-input-fg-placeholder",
+    "--dls-color-component-input-fg-disabled",
+    "--dls-color-component-input-border-base",
+    "--dls-color-component-input-border-hover",
+    "--dls-color-component-input-border-focus",
+    "--dls-color-component-input-border-disabled",
+    "--dls-radius-component-input",
+    "--dls-color-intent-danger-border",
+    "--dls-color-intent-danger-subtle",
+    "--dls-color-intent-danger-text",
+    "--dls-color-text-disabled",
+    "--dls-color-text-primary",
+    "--dls-color-text-secondary",
+    "--dls-font-family",
+    "--dls-font-weight-normal",
+    "--dls-spacing-1-5",
+    "--dls-spacing-2",
+    "--dls-spacing-3",
+    "--dls-state-focus-ring-color",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height",
+    "--dls-text-xl-font-size"
+  ],
+  "states": {
+    "implementation": "none",
+    "rationale": "PhoneField hover changes border color only — no background OKLCH shift or overlay. Same token-swap pattern as TextField.",
+    "available": [
+      ":hover:not(:disabled):not([data-disabled]):not([data-error])",
+      ":focus-within:not([data-disabled])",
+      "[data-error]",
+      "[data-disabled]"
+    ],
+    "tokens": [
+      "--dls-color-component-input-border-hover",
+      "--dls-color-component-input-border-focus",
+      "--dls-color-component-input-border-disabled",
+      "--dls-color-component-input-bg-disabled"
+    ]
+  },
+  "composition": {
+    "allowedChildren": [],
+    "forbiddenChildren": [],
+    "maxDepth": 1,
+    "minItems": 0,
+    "recommendedItems": 1
+  },
+  "accessibility": {
+    "semanticElement": "input[type=tel] inside div[role=group]",
+    "requiredAria": [
+      "aria-invalid",
+      "aria-describedby"
+    ],
+    "keyboard": {
+      "Tab": "Move focus between country button, input, and clear button",
+      "Enter/Space": "Activate country selector button"
+    },
+    "respectsReducedMotion": true,
+    "focusManagement": "natural tab order"
+  },
+  "figma": {
+    "nodeId": "6438:829",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6438-829",
+    "propertyMapping": [
+      {
+        "figmaProperty": "state",
+        "reactProp": null,
+        "note": "Visual-only Figma property. In code, states come from CSS pseudo-classes (:hover, :focus-within) and data attributes (data-error, data-disabled)."
+      },
+      {
+        "figmaProperty": "text",
+        "reactProp": "value",
+        "note": "Figma 'text' maps to the HTML input 'value' attribute passed through PhoneFieldProps."
+      },
+      {
+        "figmaProperty": "placeholder",
+        "reactProp": "placeholder",
+        "note": "HTML attribute pass-through. Default '000-000-0000' in both Figma and code."
+      },
+      {
+        "figmaProperty": "code",
+        "reactProp": "country",
+        "note": "Figma 'code' is a string (e.g. '+1'). In code, dial code is part of the CountryOption object: country.dialCode."
+      },
+      {
+        "figmaProperty": "error",
+        "reactProp": "error",
+        "valueMapping": {
+          "true": "string (truthy)",
+          "false": "undefined"
+        },
+        "note": "Figma 'error' is a boolean toggling the error row. In code, 'error' is a string — truthy = error state + message."
+      },
+      {
+        "figmaProperty": "error-text",
+        "reactProp": "error",
+        "note": "Figma 'error-text' content maps to the React 'error' string prop value."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "phone-field",
+        "nodeId": "6438:829",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6438-829",
+        "propertyMapping": [
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Visual-only Figma property. In code, states come from CSS pseudo-classes (:hover, :focus-within) and data attributes (data-error, data-disabled)."
+          },
+          {
+            "figmaProperty": "text",
+            "reactProp": "value",
+            "note": "Figma 'text' maps to the HTML input 'value' attribute passed through PhoneFieldProps."
+          },
+          {
+            "figmaProperty": "placeholder",
+            "reactProp": "placeholder",
+            "note": "HTML attribute pass-through. Default '000-000-0000' in both Figma and code."
+          },
+          {
+            "figmaProperty": "code",
+            "reactProp": "country",
+            "note": "Figma 'code' is a string (e.g. '+1'). In code, dial code is part of the CountryOption object: country.dialCode."
+          },
+          {
+            "figmaProperty": "error",
+            "reactProp": "error",
+            "valueMapping": {
+              "true": "string (truthy)",
+              "false": "undefined"
+            },
+            "note": "Figma 'error' is a boolean toggling the error row. In code, 'error' is a string — truthy = error state + message."
+          },
+          {
+            "figmaProperty": "error-text",
+            "reactProp": "error",
+            "note": "Figma 'error-text' content maps to the React 'error' string prop value."
+          }
+        ]
+      }
+    ]
+  },
+  "useWhen": [
+    "International phone number entry with country selection",
+    "Forms requiring phone numbers with dial code",
+    "Contact or registration forms with phone fields"
+  ],
+  "doNotUseFor": [
+    "General text input — use TextField",
+    "Non-phone number input — use TextField",
+    "Phone display only — render text directly"
+  ],
+  "relations": [
+    "TextField",
+    "FormField",
+    "Dropdown"
+  ],
+  "knownDeviations": [
+    {
+      "area": "figma-scope",
+      "description": "Figma 'phone' component does not include label or hint rows. In code, PhoneField renders label, field box, and hint/error as a single component. Label and hint are code-only props.",
+      "severity": "low"
+    },
+    {
+      "area": "figma-country-model",
+      "description": "Figma has a simple 'code' string property for dial code and a built-in US flag. In code, country is a full CountryOption object { code, dialCode, flag, name } supporting any country with flag emoji.",
+      "severity": "low"
+    }
+  ],
+  "_meta": {
+    "generatedAt": "2026-12-28T12:19:34.825Z",
+    "generator": "claude-code-manual@1.0.0",
+    "sourceHash": "69be9389303ea925"
+  }
+}

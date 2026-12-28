@@ -1,0 +1,267 @@
+/* ==========================================================================
+   DLS Phone Field — token-driven phone number input with country selector
+   States: normal | filled | focused | disabled | error
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Outer wrapper (vertical: field → error hint)
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dls-spacing-2);
+  font-family: var(--dls-font-family);
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Label
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__label {
+  font-size: var(--dls-text-s-font-size);
+  line-height: var(--dls-text-s-line-height);
+  font-weight: var(--dls-font-weight-normal);
+  color: var(--dls-color-text-secondary);
+}
+
+.dls-phone-field__label[data-disabled] {
+  color: var(--dls-color-text-disabled);
+}
+
+/* ---------------------------------------------------------------------------
+   Bordered container
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__box {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--dls-spacing-2);
+  width: 100%;
+  height: 32px;
+  padding: var(--dls-spacing-1-5) var(--dls-spacing-3) var(--dls-spacing-1-5) var(--dls-spacing-1-5);
+  background: var(--dls-color-component-input-bg-base);
+  border: 1px solid var(--dls-color-component-input-border-base);
+  border-radius: var(--dls-radius-component-input);
+  overflow: hidden;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+/* ---------------------------------------------------------------------------
+   Country selector (flag + chevron)
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__country {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dls-spacing-2);
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: var(--dls-radius-component-input);
+}
+
+.dls-phone-field__country:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
+}
+
+.dls-phone-field__flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 20px;
+  overflow: hidden;
+  font-size: var(--dls-text-xl-font-size);
+  line-height: 1;
+}
+
+.dls-phone-field__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--dls-color-text-secondary);
+}
+.dls-phone-field__chevron svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Dial code
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__code {
+  font-size: var(--dls-text-m-font-size);
+  line-height: var(--dls-text-m-line-height);
+  font-weight: var(--dls-font-weight-normal);
+  color: var(--dls-color-component-input-fg-placeholder);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dls-phone-field__box:focus-within .dls-phone-field__code,
+.dls-phone-field__box[data-filled] .dls-phone-field__code {
+  color: var(--dls-color-component-input-fg-base);
+}
+
+/* ---------------------------------------------------------------------------
+   The actual <input> element
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__input {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--dls-font-family);
+  font-size: var(--dls-text-m-font-size);
+  line-height: var(--dls-text-m-line-height);
+  font-weight: var(--dls-font-weight-normal);
+  color: var(--dls-color-component-input-fg-base);
+}
+
+.dls-phone-field__input::placeholder {
+  color: var(--dls-color-component-input-fg-placeholder);
+}
+
+.dls-phone-field__input:focus-visible {
+  outline: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Clear button
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__clear {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  color: var(--dls-color-text-secondary);
+  border-radius: var(--dls-radius-component-input);
+}
+
+.dls-phone-field__clear:hover:not(:disabled) {
+  color: var(--dls-color-text-primary);
+}
+
+.dls-phone-field__clear:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
+}
+
+.dls-phone-field__clear svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   State: Hover
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__box:hover:not(:disabled):not([data-disabled]):not([data-error]) {
+  border-color: var(--dls-color-component-input-border-hover);
+}
+
+/* ---------------------------------------------------------------------------
+   State: Focus-within
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__box:focus-within:not([data-disabled]) {
+  border-color: var(--dls-color-component-input-border-focus);
+  box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
+}
+
+/* ---------------------------------------------------------------------------
+   State: Disabled
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__box[data-disabled] {
+  background: var(--dls-color-component-input-bg-disabled);
+  border-color: var(--dls-color-component-input-border-disabled);
+  cursor: not-allowed;
+}
+
+.dls-phone-field__box[data-disabled] .dls-phone-field__input {
+  color: var(--dls-color-component-input-fg-disabled);
+  cursor: not-allowed;
+}
+
+.dls-phone-field__box[data-disabled] .dls-phone-field__code {
+  color: var(--dls-color-component-input-fg-disabled);
+}
+
+.dls-phone-field__box[data-disabled] .dls-phone-field__chevron {
+  color: var(--dls-color-text-disabled);
+}
+
+.dls-phone-field__box[data-disabled] .dls-phone-field__country {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------
+   State: Error
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__box[data-error] {
+  background: var(--dls-color-intent-danger-subtle);
+  border-color: var(--dls-color-intent-danger-border);
+}
+
+/* ---------------------------------------------------------------------------
+   Error / Hint message
+   --------------------------------------------------------------------------- */
+
+.dls-phone-field__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--dls-spacing-1-5);
+  font-size: var(--dls-text-s-font-size);
+  line-height: var(--dls-text-s-line-height);
+  font-weight: var(--dls-font-weight-normal);
+  color: var(--dls-color-text-secondary);
+}
+
+.dls-phone-field__hint[data-error] {
+  color: var(--dls-color-intent-danger-text);
+}
+
+.dls-phone-field__hint-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+.dls-phone-field__hint-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .dls-phone-field__box {
+    transition: none;
+  }
+}

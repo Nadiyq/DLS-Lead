@@ -14,7 +14,7 @@ Figma (slot content variants): https://www.figma.com/design/oKckNLXwLm5fYEmdXayn
 
 This component: NONE.
 EmptyState is a static display component. No interactive states.
-Interactive behavior comes from child components (Button, InputField, etc.).
+Interactive behavior comes from child components (Button, TextField, etc.).
 --------------------------------------------
 
 ## Purpose
@@ -62,7 +62,7 @@ Pre-built Figma compositions for the `slotContent` instance swap:
 | 2 buttons            | Two horizontal Button components (Cancel + Action)    |
 | 2 buttons vertical   | Two stacked full-width Button components              |
 | 3 buttons            | Two horizontal Buttons + link Button below            |
-| input + link         | InputField with search icon + help text with link     |
+| input + link         | TextField with search icon + help text with link     |
 
 In React, these are composed freely as children -- no separate component needed.
 
@@ -120,7 +120,7 @@ EmptyState (.dls-empty-state)
 ## States
 
 No interactive states. Static display component.
-All interactivity is delegated to child components (Button, InputField, etc.).
+All interactivity is delegated to child components (Button, TextField, etc.).
 
 ## Accessibility contract
 
@@ -134,12 +134,12 @@ All interactivity is delegated to child components (Button, InputField, etc.).
 ## Composition rules
 
 - Media slot typically contains an `IconShape` component with a semantic intent.
-- Actions area accepts any DLS components: Button (all variants), InputField, links.
+- Actions area accepts any DLS components: Button (all variants), TextField, links.
 - Pre-built Figma slot patterns:
   - **2 buttons horizontal** -- Cancel + primary action side by side.
   - **2 buttons vertical** -- Cancel + primary action stacked full-width.
   - **3 buttons** -- Cancel + primary action + link button below.
-  - **input + link** -- Search InputField with helper text.
+  - **input + link** -- Search TextField with helper text.
 - Do not nest EmptyState inside EmptyState.
 
 ## Known deviations
@@ -167,7 +167,7 @@ All interactivity is delegated to child components (Button, InputField, etc.).
   title="No messages yet"
   description="When someone sends you a message, it will appear here."
 >
-  <InputField placeholder="Try searching..." iconStart={<SearchIcon />} />
+  <TextField placeholder="Try searching..." iconStart={<SearchIcon />} />
 </EmptyState>
 ```
 
@@ -175,4 +175,4 @@ All interactivity is delegated to child components (Button, InputField, etc.).
 
 - [icon-shape.md](../components/icon-shape.md) -- typical media slot content
 - [button.md](../components/button.md) -- action buttons
-- [input-field.md](../components/input-field.md) -- search action
+- [text-field.md](../components/text-field.md) -- search action

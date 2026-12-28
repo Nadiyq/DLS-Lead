@@ -6,7 +6,7 @@ import { Actions } from './actions/Actions';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './card/Card';
-import { InputField } from './input-field/InputField';
+import { TextField } from './text-field/TextField';
 import type { AlertDialogIntent } from './AlertDialog';
 import { Section, Row } from './_helpers/StoryLayout';
 
@@ -344,7 +344,7 @@ export const UseCases: Story = {
           secondaryAction={<Button intent="danger">Cancel</Button>}
           primaryAction={<Button intent="danger">Delete workspace</Button>}
         >
-          <InputField aria-label="Workspace name" placeholder="Northwind" />
+          <TextField aria-label="Workspace name" placeholder="Northwind" />
         </InlinePanel>
       </Card>
 

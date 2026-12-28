@@ -1,0 +1,116 @@
+{
+  "agreedAt": "2026-12-28T12:21:16.459Z",
+  "figma": {
+    "6433:6439 name": "textarea",
+    "6433:6439 look": "89eb37c0adb080c8",
+    "6433:6439 matrix": "5 of 5 variants",
+    "6433:6439 property \"text\"": {
+      "type": "TEXT",
+      "default": "Text"
+    },
+    "6433:6439 property \"error-text\"": {
+      "type": "TEXT",
+      "default": "Error message"
+    },
+    "6433:6439 property \"error\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6433:6439 property \"placeholder\"": {
+      "type": "TEXT",
+      "default": "Type..."
+    },
+    "6433:6439 property \"counter\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6433:6439 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "filled",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "default": "normal"
+    },
+    "7787:25329 name": ".textarea-counter",
+    "7787:25329 look": "da684614ccb4e848",
+    "7787:25329 matrix": "1 of 1 variants",
+    "7787:25329 property \"counter\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7787:25329 property \"counter-text\"": {
+      "type": "TEXT",
+      "default": "0/280 characters"
+    },
+    "7787:25329 property \"used\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7787:25329 property \"used-text\"": {
+      "type": "TEXT",
+      "default": "52% used"
+    },
+    "7787:25329 property \"send\"": {
+      "type": "BOOLEAN",
+      "default": true
+    }
+  },
+  "code": {
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"hint\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"error\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"maxLength\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"showCount\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"showUsedPercent\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"clearable\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"onClear\"": {
+      "type": "() => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onSend\"": {
+      "type": "() => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "7e851130b08ca132",
+    "styles": "97c43a3ea64091f7"
+  }
+}

@@ -129,7 +129,7 @@
   ],
   "states": {
     "implementation": "none",
-    "rationale": "The card is a static surface. Interactive states belong to the composed OtpInput and Button.",
+    "rationale": "The card is a static surface. Interactive states belong to the composed OtpField and Button.",
     "available": [
       "[data-type=1]",
       "[data-type=2]",
@@ -140,7 +140,7 @@
   },
   "composition": {
     "allowedChildren": [
-      "OtpInput",
+      "OtpField",
       "Button"
     ],
     "forbiddenChildren": [
@@ -200,10 +200,10 @@
   ],
   "doNotUseFor": [
     "Entering a password → use LoginForm",
-    "A code input inside a larger form → use OtpInput"
+    "A code input inside a larger form → use OtpField"
   ],
   "relations": [
-    "OtpInput",
+    "OtpField",
     "LoginForm",
     "SignupForm",
     "Button"
@@ -231,8 +231,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-28T11:04:29.677Z",
+    "generatedAt": "2026-12-28T12:19:34.758Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "9661f9be3f6d27c3"
+    "sourceHash": "7cc90ea669b62658"
   }
 }

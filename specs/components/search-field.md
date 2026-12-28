@@ -16,7 +16,7 @@ source_of_truth:
 
 ## Overview
 
-Use `SearchField` for search inputs with a leading search icon and an optional clear button. Simpler than `InputField` — purpose-built for search.
+Use `SearchField` for search inputs with a leading search icon and an optional clear button. Simpler than `TextField` — purpose-built for search.
 
 ## Anatomy
 
@@ -54,4 +54,4 @@ Use `SearchField` for search inputs with a leading search icon and an optional c
 
 ## Cross-References
 
-- [input-field.md](input-field.md)
+- [text-field.md](text-field.md)

@@ -1,0 +1,79 @@
+{
+  "agreedAt": "2026-12-28T12:21:16.309Z",
+  "figma": {
+    "124:9046 name": "text-field",
+    "124:9046 look": "c506216b6ed026be",
+    "124:9046 matrix": "5 of 5 variants",
+    "124:9046 property \"text\"": {
+      "type": "TEXT",
+      "default": "Text"
+    },
+    "124:9046 property \"error-text\"": {
+      "type": "TEXT",
+      "default": "Error message"
+    },
+    "124:9046 property \"error\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "124:9046 property \"placeholder\"": {
+      "type": "TEXT",
+      "default": "Type..."
+    },
+    "124:9046 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "filled",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"hint\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"error\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"clearable\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"onClear\"": {
+      "type": "() => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"iconStart\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"iconEnd\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "3948916d21ef6922",
+    "styles": "fc69240a30d2d418"
+  }
+}

@@ -20,7 +20,7 @@ Before implementing:
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/accessibility.md`, `specs/foundations/grid.md`, `specs/patterns/component-selection.md`, `specs/patterns/composition.md`, and `specs/patterns/data-table.md`.
 - Use the `dls-lead-storybook` MCP server:
   - run `docs-list`
-  - run `docs-show` for `Table`, `TableColumn`, `Button`, `InputField` or `SearchField`, `Dropdown`, `FilterChip`, `Badge`, `List`, `ListItem`, `EmptyState`, and any documented table toolbar components
+  - run `docs-show` for `Table`, `TableColumn`, `Button`, `TextField` or `SearchField`, `Dropdown`, `FilterChip`, `Badge`, `List`, `ListItem`, `EmptyState`, and any documented table toolbar components
   - use `docs-show-story` for filter, empty, selected, pagination, and row-action examples
 
 Screen requirements:

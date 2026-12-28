@@ -98,17 +98,17 @@
   },
   "composition": {
     "allowedChildren": [
-      "InputField",
-      "SlotInput",
+      "TextField",
+      "SlotField",
       "Textarea",
       "SearchField",
-      "PhoneInput",
+      "PhoneField",
       "Dropdown",
       "DropdownAutocomplete",
-      "ChipInput",
-      "OtpInput",
-      "DateInput",
-      "DateRangeInput"
+      "ChipField",
+      "OtpField",
+      "DateField",
+      "DateRangeField"
     ],
     "forbiddenChildren": [],
     "maxDepth": 1,
@@ -166,7 +166,7 @@
     ],
     "componentSets": [
       {
-        "name": "input",
+        "name": "form-field",
         "nodeId": "6435:1554",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6435-1554",
         "propertyMapping": [
@@ -219,17 +219,17 @@
     "Form-level validation or submission — use a <form> element"
   ],
   "relations": [
-    "InputField",
-    "SlotInput",
+    "TextField",
+    "SlotField",
     "Textarea",
     "SearchField",
-    "PhoneInput",
+    "PhoneField",
     "Dropdown",
     "DropdownAutocomplete",
-    "ChipInput",
-    "OtpInput",
-    "DateInput",
-    "DateRangeInput"
+    "ChipField",
+    "OtpField",
+    "DateField",
+    "DateRangeField"
   ],
   "knownDeviations": [
     {
@@ -239,8 +239,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-28T11:02:56.665Z",
+    "generatedAt": "2026-12-28T12:19:34.479Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "e1b64b5cc7465ec8"
+    "sourceHash": "3b8056a61bd4e271"
   }
 }

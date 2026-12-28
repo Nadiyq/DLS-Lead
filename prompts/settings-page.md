@@ -20,13 +20,13 @@ First follow the base DLS-Lead contract:
 - Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/spacing.md`, `specs/foundations/color.md`, `specs/foundations/typography.md`, `specs/foundations/accessibility.md`, `specs/foundations/grid.md`, and `specs/patterns/composition.md`.
 - Use the `dls-lead-storybook` MCP server:
   - run `docs-list`
-  - run `docs-show` for `Sidebar`, `SidebarItem`, `Card`, `Text`, `Button`, `InputField`, `Dropdown`, `Tabs`, and any other component you plan to use
+  - run `docs-show` for `Sidebar`, `SidebarItem`, `Card`, `Text`, `Button`, `TextField`, `Dropdown`, `Tabs`, and any other component you plan to use
   - if a component is not documented, stop and ask before substituting
 
 Screen requirements:
 - Create a settings screen with left sidebar navigation and a main content area.
 - Sidebar items should use documented DLS sidebar components, not custom nav rows.
-- Main sections should use documented structural components such as `Card`, `Text`, `InputField`, `Dropdown`, `Button`, and `Tabs` when available.
+- Main sections should use documented structural components such as `Card`, `Text`, `TextField`, `Dropdown`, `Button`, and `Tabs` when available.
 - Use `lucide-react` icons only, aliased with an `Icon` suffix.
 - Use icon-only buttons only with `aria-label`.
 - Use native form labels, hints, errors, and disabled states as documented.

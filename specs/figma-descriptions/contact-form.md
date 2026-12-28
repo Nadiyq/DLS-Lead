@@ -45,7 +45,7 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 
 - Root and card: `.dls-contact-form`
 - Header: title and subtitle
-- Fields: `InputField` for name and email, topic select, `Textarea`, `Checkbox`
+- Fields: `TextField` for name and email, topic select, `Textarea`, `Checkbox`
 - Footer: cancel and submit `Button`
 
 ## Props / API
@@ -107,7 +107,7 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 
 ## Composition rules
 
-- Built from: InputField, Textarea, Checkbox, Button.
+- Built from: TextField, Textarea, Checkbox, Button.
 - Do not nest a form template inside another form template, or place a dialog inside it.
 
 ## Known deviations
@@ -133,7 +133,7 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 ## Cross-references
 
 - [book-service-form.md](../components/book-service-form.md)
-- [input-field.md](../components/input-field.md)
+- [text-field.md](../components/text-field.md)
 - [textarea.md](../components/textarea.md)
 - [checkbox.md](../components/checkbox.md)
 - [dropdown.md](../components/dropdown.md)

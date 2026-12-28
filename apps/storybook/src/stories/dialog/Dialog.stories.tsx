@@ -4,7 +4,7 @@ import { User as UserIcon, Lock as LockIcon, Eye as EyeIcon } from 'lucide-react
 import { Dialog } from './Dialog';
 import { Button } from '../Button';
 import { FormField } from '../form-field/FormField';
-import { InputField } from '../input-field/InputField';
+import { TextField } from '../text-field/TextField';
 
 const meta = {
   title: 'Components/Dialog',
@@ -105,10 +105,10 @@ export const DesktopWithForm: Story = {
       }
     >
       <FormField label="Name">
-        <InputField placeholder="Type..." iconStart={<UserIcon aria-hidden="true" />} />
+        <TextField placeholder="Type..." iconStart={<UserIcon aria-hidden="true" />} />
       </FormField>
       <FormField label="Password">
-        <InputField placeholder="Type..." iconStart={<LockIcon aria-hidden="true" />} iconEnd={<EyeIcon aria-hidden="true" />} />
+        <TextField placeholder="Type..." iconStart={<LockIcon aria-hidden="true" />} iconEnd={<EyeIcon aria-hidden="true" />} />
       </FormField>
     </Dialog>
   ),

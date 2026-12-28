@@ -31,7 +31,7 @@ Do not use it for:
 
 - Signing in → use LoginForm
 - Verification codes → use OtpForm
-- Multi-step onboarding → compose InputField and Button directly
+- Multi-step onboarding → compose TextField and Button directly
 
 ## Anatomy
 
@@ -40,7 +40,7 @@ Do not use it for:
 - Card: `.dls-signup__card`
 - Header: title and subtitle
 - Social button and "or" divider above the fields when `showOrDivider` is set
-- Fields: `InputField` for full name, email, password and confirm password
+- Fields: `TextField` for full name, email, password and confirm password
 - Strength bar: `.dls-signup__strength` with `data-level`
 - Slot: `slotContent`
 - Footer: primary `Button`, social `Button`, bottom text
@@ -125,11 +125,11 @@ Notes:
 - `[data-level=good]` (strength bar)
 - `[data-level=strong]` (strength bar)
 
-The card is a static surface. The strength bar reflects the typed password; hover, pressed and focus belong to the composed InputField and Button.
+The card is a static surface. The strength bar reflects the typed password; hover, pressed and focus belong to the composed TextField and Button.
 
 ## Accessibility
 
-- Every field label is tied to its input by InputField.
+- Every field label is tied to its input by TextField.
 - Strength is shown as text as well as color.
 - Title is an `h2`; place it under a page-level `h1`.
 - The strength segments drop their color transition under `prefers-reduced-motion: reduce`.
@@ -161,7 +161,7 @@ The card is a static surface. The strength bar reflects the typed password; hove
 
 - [login-form.md](login-form.md)
 - [otp-form.md](otp-form.md)
-- [input-field.md](input-field.md)
+- [text-field.md](text-field.md)
 - [button.md](button.md)
 - [progress-bar.md](progress-bar.md)
 - [../patterns/component-selection.md](../patterns/component-selection.md)

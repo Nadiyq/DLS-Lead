@@ -2,9 +2,9 @@ import React from 'react';
 import { ChevronDown as ChevronDownIcon } from 'lucide-react';
 import './book-service-form.css';
 import { Button } from '../Button';
-import { InputField } from '../input-field/InputField';
+import { TextField } from '../text-field/TextField';
 import { Checkbox } from '../checkbox/Checkbox';
-import { DateInput } from '../date-input/DateInput';
+import { DateField } from '../date-field/DateField';
 import { List } from '../list-item/List';
 import { ListItem } from '../list-item/ListItem';
 
@@ -146,7 +146,7 @@ export const BookServiceForm = React.forwardRef<HTMLDivElement, BookServiceFormP
           {/* Form */}
           <div className="dls-book-service-form__form">
             {/* Name */}
-            <InputField
+            <TextField
               label={nameLabel}
               placeholder={namePlaceholder}
               value={name}
@@ -154,7 +154,7 @@ export const BookServiceForm = React.forwardRef<HTMLDivElement, BookServiceFormP
             />
 
             {/* Email */}
-            <InputField
+            <TextField
               label={emailLabel}
               type="email"
               placeholder={emailPlaceholder}
@@ -195,7 +195,7 @@ export const BookServiceForm = React.forwardRef<HTMLDivElement, BookServiceFormP
             </div>
 
             {/* Date */}
-            <DateInput
+            <DateField
               label={dateLabel}
               placeholder="Select a date"
               selectedDate={selectedDate}

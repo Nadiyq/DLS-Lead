@@ -11,7 +11,7 @@ Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6890
 ## State implementation contract
 
 This component uses: NONE on the card, which is a static surface.
-The card is a static surface. Only the forgot-password text button has its own hover and focus styling; other states belong to the composed InputField and Button.
+The card is a static surface. Only the forgot-password text button has its own hover and focus styling; other states belong to the composed TextField and Button.
 See: specs/foundations/motion.md, specs/tokens/motion-tokens.md.
 --------------------------------------------
 
@@ -28,7 +28,7 @@ Ready-made sign-in card with email and password fields, a forgot-password action
 
 - Registration → use SignupForm
 - Verification codes → use OtpForm
-- Sign-in inside a modal → compose InputField and Button in Dialog
+- Sign-in inside a modal → compose TextField and Button in Dialog
 
 ## Figma → Code mapping
 
@@ -49,7 +49,7 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 - Card: `.dls-login__card`
 - Header: title and subtitle
 - Social button and "or" divider above the fields when `showOrDivider` is set
-- Fields: `InputField` for email and password, plus the forgot-password button
+- Fields: `TextField` for email, `PasswordField` for password, plus the forgot-password button
 - Slot: `slotContent`
 - Footer: primary `Button`, social `Button`, bottom text
 - Image panel: `image`, or placeholder text when omitted (types 2 and 4)
@@ -121,13 +121,13 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 
 ## Accessibility contract
 
-- Email and password labels are tied to their inputs by InputField.
+- Email and password labels are tied to their inputs by TextField and PasswordField.
 - Title is an `h2`; place it under a page-level `h1`.
-- The form has no transitions of its own. InputField and Button carry their own reduced-motion rules.
+- The form has no transitions of its own. TextField and Button carry their own reduced-motion rules.
 
 ## Composition rules
 
-- Built from: InputField, Button.
+- Built from: TextField, Button.
 - Do not nest a form template inside another form template, or place a dialog inside it.
 
 ## Known deviations
@@ -154,5 +154,5 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 
 - [signup-form.md](../components/signup-form.md)
 - [otp-form.md](../components/otp-form.md)
-- [input-field.md](../components/input-field.md)
+- [text-field.md](../components/text-field.md)
 - [button.md](../components/button.md)

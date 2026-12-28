@@ -716,11 +716,11 @@ code:`import { IconShape } from './icon-shape/IconShape'
   <StarIcon />
 </IconShape>`},
 
-'input-field':{desc:'Text input with label, hint, error message, icons, and clear button.',
-storybook:'components-inputfield',
-code:`import { InputField } from './input-field/InputField'
+'text-field':{desc:'Text input with label, hint, error message, icons, and clear button.',
+storybook:'components-textfield',
+code:`import { TextField } from './text-field/TextField'
 
-<InputField
+<TextField
   label="Email"
   hint="Enter your work email"
   error={errors.email}
@@ -1488,8 +1488,8 @@ function renderComponentDetail(slug){
 
     // Component tokens section
     if(tokens&&tokens.color&&tokens.color.component){
-      // Map slug → token key (e.g. 'input-field' → 'input', 'alert-dialog' → 'dialog')
-      const tokenKeyMap={'input-field':'input','alert-dialog':'dialog','list-item':'table','form-field':'input','search-field':'input','top-bar':'tab','badge-notification':'badge','badge-counter':'badge'};
+      // Map slug → token key (e.g. 'text-field' → 'input', 'alert-dialog' → 'dialog')
+      const tokenKeyMap={'text-field':'input','alert-dialog':'dialog','list-item':'table','form-field':'input','search-field':'input','top-bar':'tab','badge-notification':'badge','badge-counter':'badge'};
       const compKey=tokenKeyMap[slug]||slug.replace(/-/g,'');
       const compTokens=tokens.color.component[compKey];
       if(compTokens){
@@ -1862,7 +1862,7 @@ function renderInstallation(){
   docBlock(card,'Example: Button','');
   docCode(card,'Button.tsx','import \'./button.css\';\n\n<button\n  className="dls-button"\n  data-variant="filled"\n  data-intent="primary"\n  data-size="m"\n>\n  Get Started\n</button>');
   docBlock(card,'Example: Input Field','');
-  docCode(card,'InputField.tsx','import \'./input-field.css\';\n\n<div className="dls-input-field" data-size="m">\n  <label className="dls-input-field__label">Email</label>\n  <input className="dls-input-field__input" type="email" />\n</div>');
+  docCode(card,'TextField.tsx','import \'./text-field.css\';\n\n<div className="dls-text-field" data-size="m">\n  <label className="dls-text-field__label">Email</label>\n  <input className="dls-text-field__input" type="email" />\n</div>');
 
   /* ── AI Agent Integration ──────────── */
   docSection(card,'AI Agent Integration','install');

@@ -191,5 +191,5 @@ Thumb tokens:
 - SliderItem (thumb primitive)
 - ProgressBar (passive progress)
 - Switcher (binary toggle)
-- InputField (precise typed numeric entry)
+- TextField (precise typed numeric entry)
 - specs/components/slider.md

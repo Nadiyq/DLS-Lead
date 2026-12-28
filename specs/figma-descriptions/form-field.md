@@ -28,12 +28,12 @@ orientations.
 
 ## Do NOT use for
 - Rendering an input without label/hint — use the input
-  component directly (InputField, SlotInput, etc.).
+  component directly (TextField, SlotField, etc.).
 - Form-level validation or submission — use a <form> element.
 
 ## Figma → Code mapping
 
-### Figma component set: input (6435:1554)
+### Figma component set: form-field (6435:1554)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
 | orientation      | orientation      | Direct mapping: "vertical" or "horizontal". |
@@ -124,9 +124,9 @@ component has its own states.
 
 ## Composition rules
 - FormField wraps exactly one input component as children.
-- Compatible with: InputField, SlotInput, Textarea,
-  SearchField, PhoneInput, Dropdown, DropdownAutocomplete,
-  ChipInput, OtpInput, DateInput, DateRangeInput.
+- Compatible with: TextField, SlotField, Textarea,
+  SearchField, PhoneField, Dropdown, DropdownAutocomplete,
+  ChipField, OtpField, DateField, DateRangeField.
 - When using FormField, pass label/hint to FormField
   instead of the child input.
 - Do not nest FormField inside FormField.
@@ -138,14 +138,14 @@ component has its own states.
 
 ## Code example
 <FormField label="Email" hint="We'll never share this." orientation="vertical">
-  <InputField placeholder="name@company.com" />
+  <TextField placeholder="name@company.com" />
 </FormField>
 
 <FormField label="Search" showInfo orientation="horizontal">
-  <SlotInput iconStart={<SearchIcon />} placeholder="Search..." />
+  <SlotField iconStart={<SearchIcon />} placeholder="Search..." />
 </FormField>
 
 ## Cross-references
-- InputField, SlotInput, Textarea, SearchField, PhoneInput,
-  Dropdown, OtpInput, DateInput, DateRangeInput (children)
+- TextField, SlotField, Textarea, SearchField, PhoneField,
+  Dropdown, OtpField, DateField, DateRangeField (children)
 - specs/components/form-field.md

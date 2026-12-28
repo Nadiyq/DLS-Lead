@@ -59,5 +59,5 @@ Use `Textarea` for multi-line text entry with optional character counter, clear 
 
 ## Cross-References
 
-- [input-field.md](input-field.md)
+- [text-field.md](text-field.md)
 - [message-composer.md](message-composer.md)

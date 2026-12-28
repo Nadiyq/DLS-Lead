@@ -55,7 +55,7 @@ dialog actions, and compact inline actions.
   Button with iconOnly in code.
 - Passive status, labels, or tags -> use Badge or text label.
 - Navigation lists -> use SidebarItem, Tabs, Breadcrumbs, or links.
-- Form fields -> use InputField, ButtonInputGroup, or related form components.
+- Form fields -> use TextField, ButtonInputGroup, or related form components.
 - Menu rows -> use ListItem inside the relevant dropdown/menu component.
 
 ## Figma -> Code mapping

@@ -22,7 +22,7 @@ export interface MessageComposerProps {
   onSubjectChange?: (value: string) => void;
   /** Subject placeholder */
   subjectPlaceholder?: string;
-  /** Recipients slot (email only). Pass a ChipInput or a static node. */
+  /** Recipients slot (email only). Pass a ChipField or a static node. */
   recipients?: React.ReactNode;
   /** DOM id of the focusable recipients control inside the recipients slot. Wires the "to:" label via htmlFor. */
   recipientsInputId?: string;

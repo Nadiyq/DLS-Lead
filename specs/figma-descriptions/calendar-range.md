@@ -29,12 +29,12 @@ action buttons.
 
 ## Use when
 - Date range selection (check-in/check-out, start/end).
-- Calendar dropdown in DateRangeInput.
+- Calendar dropdown in DateRangeField.
 - Booking or scheduling date spans.
 
 ## Do NOT use for
 - Single date selection → use Calendar.
-- Date text input → use DateInput or DateRangeInput.
+- Date text input → use DateField or DateRangeField.
 
 ## Figma → Code mapping
 
@@ -170,7 +170,7 @@ Spacing:
 - Calendar (single date picker)
 - CalendarDay (day cell)
 - CalendarPeriods (period selector)
-- DateRangeInput (range input + dropdown)
+- DateRangeField (range input + dropdown)
 - Dropdown (time fields)
 - Tabs (AM/PM selector)
 - specs/components/calendar.md

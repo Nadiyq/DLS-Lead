@@ -134,7 +134,7 @@
   "relations": [
     "IconShape",
     "Button",
-    "InputField",
+    "TextField",
     "Card"
   ],
   "knownDeviations": [
@@ -145,8 +145,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:04.850Z",
+    "generatedAt": "2026-12-28T12:19:34.411Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "a4c66f4321301d6c"
+    "sourceHash": "7d410510478847f0"
   }
 }

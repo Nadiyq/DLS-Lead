@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-28T11:01:43.346Z",
+  "capturedAt": "2026-12-28T12:18:33.242Z",
   "page": "Fields",
   "sets": [
     {
       "name": "search-field",
       "nodeId": "59:10798",
       "key": "6bf11bcc585affb5bf4261961668853e4fe14c35",
-      "look": "367fe08f8860f8d3",
+      "look": "5135d8ddaa43a1d0",
       "properties": [
         {
           "name": "text",

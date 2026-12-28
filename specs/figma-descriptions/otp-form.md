@@ -11,7 +11,7 @@ Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6891
 ## State implementation contract
 
 This component uses: NONE on the card, which is a static surface.
-The card is a static surface. Interactive states belong to the composed OtpInput and Button.
+The card is a static surface. Interactive states belong to the composed OtpField and Button.
 See: specs/foundations/motion.md, specs/tokens/motion-tokens.md.
 --------------------------------------------
 
@@ -27,7 +27,7 @@ Ready-made verification card with a one-time code input, a verify button, a rese
 ## Do NOT use for
 
 - Entering a password → use LoginForm
-- A code input inside a larger form → use OtpInput
+- A code input inside a larger form → use OtpField
 
 ## Figma → Code mapping
 
@@ -47,7 +47,7 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 - Logo: `.dls-otp-form__logo` (types 3 and 4)
 - Card: `.dls-otp-form__card`
 - Header: title and subtitle
-- Code: `OtpInput` with hint
+- Code: `OtpField` with hint
 - Slot: `slotContent`
 - Footer: verify `Button` and resend text
 - Image panel: `image`, or placeholder text when omitted (types 2 and 4)
@@ -111,13 +111,13 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 
 ## Accessibility contract
 
-- OtpInput names each cell "Digit 1", "Digit 2" and so on.
+- OtpField names each cell "Digit 1", "Digit 2" and so on.
 - Title is an `h2`; place it under a page-level `h1`.
-- The form has no transitions of its own. OtpInput and Button carry their own reduced-motion rules.
+- The form has no transitions of its own. OtpField and Button carry their own reduced-motion rules.
 
 ## Composition rules
 
-- Built from: OtpInput, Button.
+- Built from: OtpField, Button.
 - Do not nest a form template inside another form template, or place a dialog inside it.
 
 ## Known deviations
@@ -141,7 +141,7 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 
 ## Cross-references
 
-- [otp-input.md](../components/otp-input.md)
+- [otp-field.md](../components/otp-field.md)
 - [login-form.md](../components/login-form.md)
 - [signup-form.md](../components/signup-form.md)
 - [button.md](../components/button.md)

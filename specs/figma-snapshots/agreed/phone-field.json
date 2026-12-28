@@ -1,0 +1,78 @@
+{
+  "agreedAt": "2026-12-28T12:21:16.740Z",
+  "figma": {
+    "6438:829 name": "phone-field",
+    "6438:829 look": "faeeb20b09323dd9",
+    "6438:829 matrix": "5 of 5 variants",
+    "6438:829 property \"text\"": {
+      "type": "TEXT",
+      "default": "202-111-1111"
+    },
+    "6438:829 property \"error-text\"": {
+      "type": "TEXT",
+      "default": "Error message"
+    },
+    "6438:829 property \"error\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6438:829 property \"placeholder\"": {
+      "type": "TEXT",
+      "default": "000-000-0000"
+    },
+    "6438:829 property \"code\"": {
+      "type": "TEXT",
+      "default": "+1"
+    },
+    "6438:829 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "filled",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"hint\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"error\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"country\"": {
+      "type": "CountryOption",
+      "default": "{ code: 'US', dialCode: '+1', flag: '🇺🇸', name: 'United States' }",
+      "enum": null
+    },
+    "prop \"onCountryClick\"": {
+      "type": "React.MouseEventHandler",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onClear\"": {
+      "type": "() => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "cf0144e02636700d",
+    "styles": "55713eb944c5934b"
+  }
+}

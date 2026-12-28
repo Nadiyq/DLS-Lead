@@ -177,28 +177,9 @@
         "note": "Figma 'error-text' content maps to the React 'error' string prop value."
       },
       {
-        "figmaProperty": "bottom-controls",
+        "figmaProperty": "counter",
         "reactProp": null,
-        "note": "Figma boolean toggles entire bottom bar. In code, bottom bar visibility is derived: shows when showCount, maxLength, showUsedPercent, or onSend is set."
-      },
-      {
-        "figmaProperty": "characters",
-        "reactProp": "showCount",
-        "valueMapping": {
-          "true": "true (or maxLength set)",
-          "false": "false"
-        },
-        "note": "Figma 'characters' toggles counter. In code, counter shows when showCount=true or maxLength is set."
-      },
-      {
-        "figmaProperty": "send-btn",
-        "reactProp": "onSend",
-        "note": "Figma boolean toggles send button. In code, send button renders when onSend callback is provided."
-      },
-      {
-        "figmaProperty": "used",
-        "reactProp": "showUsedPercent",
-        "note": "Figma boolean toggles 'used' text. Maps to React showUsedPercent prop (also requires maxLength)."
+        "note": "Shows the bottom row (.textarea-counter). In code the row shows when showCount, maxLength, showUsedPercent or onSend is set."
       }
     ],
     "componentSets": [
@@ -237,28 +218,41 @@
             "note": "Figma 'error-text' content maps to the React 'error' string prop value."
           },
           {
-            "figmaProperty": "bottom-controls",
+            "figmaProperty": "counter",
             "reactProp": null,
-            "note": "Figma boolean toggles entire bottom bar. In code, bottom bar visibility is derived: shows when showCount, maxLength, showUsedPercent, or onSend is set."
-          },
+            "note": "Shows the bottom row (.textarea-counter). In code the row shows when showCount, maxLength, showUsedPercent or onSend is set."
+          }
+        ]
+      },
+      {
+        "name": "textarea-counter",
+        "nodeId": "7787:25329",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7787-25329",
+        "propertyMapping": [
           {
-            "figmaProperty": "characters",
+            "figmaProperty": "counter",
             "reactProp": "showCount",
-            "valueMapping": {
-              "true": "true (or maxLength set)",
-              "false": "false"
-            },
-            "note": "Figma 'characters' toggles counter. In code, counter shows when showCount=true or maxLength is set."
+            "note": "Also shown when maxLength is set."
           },
           {
-            "figmaProperty": "send-btn",
-            "reactProp": "onSend",
-            "note": "Figma boolean toggles send button. In code, send button renders when onSend callback is provided."
+            "figmaProperty": "counter-text",
+            "reactProp": null,
+            "note": "In code the text is made from the value length and maxLength."
           },
           {
             "figmaProperty": "used",
             "reactProp": "showUsedPercent",
-            "note": "Figma boolean toggles 'used' text. Maps to React showUsedPercent prop (also requires maxLength)."
+            "note": "Needs maxLength in code."
+          },
+          {
+            "figmaProperty": "used-text",
+            "reactProp": null,
+            "note": "In code the percentage is calculated."
+          },
+          {
+            "figmaProperty": "send",
+            "reactProp": "onSend",
+            "note": "The button shows when onSend is passed."
           }
         ]
       }
@@ -270,12 +264,12 @@
     "Description or bio fields needing usage feedback"
   ],
   "doNotUseFor": [
-    "Single-line text — use InputField",
+    "Single-line text — use TextField",
     "Rich text editing — use a rich text editor",
     "Chat-style messaging — use MessageComposer"
   ],
   "relations": [
-    "InputField",
+    "TextField",
     "FormField",
     "MessageComposer"
   ],

@@ -148,7 +148,7 @@
   },
   "composition": {
     "allowedChildren": [
-      "InputField",
+      "TextField",
       "Textarea",
       "Checkbox",
       "Button"
@@ -206,7 +206,7 @@
   ],
   "relations": [
     "BookServiceForm",
-    "InputField",
+    "TextField",
     "Textarea",
     "Checkbox",
     "Dropdown",
@@ -240,8 +240,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:36:26.000Z",
+    "generatedAt": "2026-12-28T12:19:34.143Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "17c2a8f78be98576"
+    "sourceHash": "31369272652641e3"
   }
 }

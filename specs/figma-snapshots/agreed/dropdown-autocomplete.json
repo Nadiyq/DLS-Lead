@@ -1,0 +1,120 @@
+{
+  "agreedAt": "2026-12-28T12:21:17.145Z",
+  "figma": {
+    "124:8681 name": "dropdown-field",
+    "124:8681 look": "a50fed866bd9c916",
+    "124:8681 matrix": "15 of 15 variants",
+    "124:8681 property \"text\"": {
+      "type": "TEXT",
+      "default": "Item selected"
+    },
+    "124:8681 property \"error-text\"": {
+      "type": "TEXT",
+      "default": "Error message"
+    },
+    "124:8681 property \"error\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "124:8681 property \"placeholder\"": {
+      "type": "TEXT",
+      "default": "Select"
+    },
+    "124:8681 property \"chevron-down\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "124:8681 property \"clear\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "124:8681 property \"change-icon\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 1468
+    },
+    "124:8681 property \"type\"": {
+      "type": "VARIANT",
+      "options": [
+        "text",
+        "avatar",
+        "icon"
+      ],
+      "default": "text"
+    },
+    "124:8681 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "filled",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"options\"": {
+      "type": "DropdownAutocompleteOption[]",
+      "default": null,
+      "enum": null
+    },
+    "prop \"value\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onChange\"": {
+      "type": "(value: string | undefined) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"placeholder\"": {
+      "type": "string",
+      "default": "Select",
+      "enum": null
+    },
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"hint\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"error\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"leadingIcon\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"disabled\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"aria-label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"id\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "4698219703a47457",
+    "styles": "d4036ead994d5bcf"
+  }
+}

@@ -167,18 +167,18 @@
   },
   "useWhen": [
     "Date range selection (check-in/check-out, start/end)",
-    "Calendar dropdown in DateRangeInput",
+    "Calendar dropdown in DateRangeField",
     "Booking or scheduling date spans"
   ],
   "doNotUseFor": [
     "Single date selection — use Calendar",
-    "Date text input — use DateInput or DateRangeInput"
+    "Date text input — use DateField or DateRangeField"
   ],
   "relations": [
     "Calendar",
     "CalendarDay",
     "CalendarPeriods",
-    "DateRangeInput",
+    "DateRangeField",
     "Dropdown",
     "Tabs"
   ],

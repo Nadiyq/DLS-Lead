@@ -31,7 +31,7 @@ Do not use it for:
 
 - Registration → use SignupForm
 - Verification codes → use OtpForm
-- Sign-in inside a modal → compose InputField and Button in Dialog
+- Sign-in inside a modal → compose TextField and Button in Dialog
 
 ## Anatomy
 
@@ -40,7 +40,7 @@ Do not use it for:
 - Card: `.dls-login__card`
 - Header: title and subtitle
 - Social button and "or" divider above the fields when `showOrDivider` is set
-- Fields: `InputField` for email and password, plus the forgot-password button
+- Fields: `TextField` for email, `PasswordField` for password, plus the forgot-password button
 - Slot: `slotContent`
 - Footer: primary `Button`, social `Button`, bottom text
 - Image panel: `image`, or placeholder text when omitted (types 2 and 4)
@@ -115,13 +115,13 @@ Notes:
 - `:hover` (forgot-password button)
 - `:focus-visible` (forgot-password button)
 
-The card is a static surface. Only the forgot-password text button has its own hover and focus styling; other states belong to the composed InputField and Button.
+The card is a static surface. Only the forgot-password text button has its own hover and focus styling; other states belong to the composed TextField and Button.
 
 ## Accessibility
 
-- Email and password labels are tied to their inputs by InputField.
+- Email and password labels are tied to their inputs by TextField and PasswordField.
 - Title is an `h2`; place it under a page-level `h1`.
-- The form has no transitions of its own. InputField and Button carry their own reduced-motion rules.
+- The form has no transitions of its own. TextField and Button carry their own reduced-motion rules.
 
 ## Known Deviations
 
@@ -147,6 +147,6 @@ The card is a static surface. Only the forgot-password text button has its own h
 
 - [signup-form.md](signup-form.md)
 - [otp-form.md](otp-form.md)
-- [input-field.md](input-field.md)
+- [text-field.md](text-field.md)
 - [button.md](button.md)
 - [../patterns/component-selection.md](../patterns/component-selection.md)

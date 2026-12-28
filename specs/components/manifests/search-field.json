@@ -2,7 +2,7 @@
   "name": "SearchField",
   "kebabName": "search-field",
   "category": "form input",
-  "description": "Search input with a built-in search icon and optional clear button. Purpose-built for search — simpler than InputField. Extends HTML input attributes (except size and type).",
+  "description": "Search input with a built-in search icon and optional clear button. Purpose-built for search — simpler than TextField. Extends HTML input attributes (except size and type).",
   "subComponents": [],
   "variants": [],
   "intents": [],
@@ -54,7 +54,7 @@
   ],
   "states": {
     "implementation": "none",
-    "rationale": "SearchField hover changes border color only — no background OKLCH shift or overlay. Same token-swap pattern as InputField.",
+    "rationale": "SearchField hover changes border color only — no background OKLCH shift or overlay. Same token-swap pattern as TextField.",
     "available": [
       ":hover:not(:disabled):not([data-disabled])",
       ":focus-within:not([data-disabled])",
@@ -135,12 +135,12 @@
     "Simple search with no hint, error, or icon customization needed"
   ],
   "doNotUseFor": [
-    "General text entry — use InputField",
+    "General text entry — use TextField",
     "Autocomplete search — use DropdownAutocomplete",
     "Multi-line search or chat — use Textarea or MessageComposer"
   ],
   "relations": [
-    "InputField",
+    "TextField",
     "DropdownAutocomplete"
   ],
   "knownDeviations": [
@@ -156,8 +156,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-28T11:02:57.007Z",
+    "generatedAt": "2026-12-28T12:19:34.898Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "68a13c42251e51e4"
+    "sourceHash": "e69f933a2834a209"
   }
 }

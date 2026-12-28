@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-28T11:01:43.346Z",
+  "capturedAt": "2026-12-28T12:18:33.242Z",
   "page": "Fields",
   "sets": [
     {
       "name": "textarea",
       "nodeId": "6433:6439",
       "key": "8ea4e8774673d68848c88bbcbf63b2fe1e494964",
-      "look": "faf5341fa40af60d",
+      "look": "89eb37c0adb080c8",
       "properties": [
         {
           "name": "text",
@@ -29,22 +29,7 @@
           "default": "Type..."
         },
         {
-          "name": "send-btn",
-          "type": "BOOLEAN",
-          "default": true
-        },
-        {
-          "name": "used",
-          "type": "BOOLEAN",
-          "default": true
-        },
-        {
-          "name": "characters",
-          "type": "BOOLEAN",
-          "default": true
-        },
-        {
-          "name": "bottom-controls",
+          "name": "counter",
           "type": "BOOLEAN",
           "default": true
         },
@@ -64,6 +49,46 @@
       "matrix": {
         "expected": 5,
         "actual": 5,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".textarea-counter",
+      "nodeId": "7787:25329",
+      "key": "d236cdcbe9805d09ff6570c46c7142319f903802",
+      "look": "da684614ccb4e848",
+      "properties": [
+        {
+          "name": "counter",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "counter-text",
+          "type": "TEXT",
+          "default": "0/280 characters"
+        },
+        {
+          "name": "used",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "used-text",
+          "type": "TEXT",
+          "default": "52% used"
+        },
+        {
+          "name": "send",
+          "type": "BOOLEAN",
+          "default": true
+        }
+      ],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
         "missingCount": 0,
         "missing": [],
         "duplicates": []

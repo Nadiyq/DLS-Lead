@@ -26,7 +26,7 @@ import { ButtonGroup } from '../button-group/ButtonGroup';
 import { Divider } from '../divider/Divider';
 import { Tabs } from '../tabs/Tabs';
 import { ChipRegular } from '../chip/ChipRegular';
-import { ChipInput, type ChipInputOption } from '../chip-input/ChipInput';
+import { ChipField, type ChipFieldOption } from '../chip-field/ChipField';
 import { Alert } from '../Alert';
 import { DropdownOptions } from '../dropdown-options/DropdownOptions';
 import { List } from '../list-item/List';
@@ -306,7 +306,7 @@ const actionsRightSlot = (
 );
 
 // Stub avatars (deterministic, no network) for the recipients picker.
-const recipientOptions: ChipInputOption[] = [
+const recipientOptions: ChipFieldOption[] = [
   { value: 'anthony.bricks',  label: 'Anthony Bricks',  avatarInitials: 'AB' },
   { value: 'john.smith',      label: 'John Smith',      avatarInitials: 'JS' },
   { value: 'maria.gomez',     label: 'Maria Gomez',     avatarInitials: 'MG' },
@@ -315,7 +315,7 @@ const recipientOptions: ChipInputOption[] = [
   { value: 'oliver.park',     label: 'Oliver Park',     avatarInitials: 'OP' },
 ];
 
-// Stateful recipients chip-input. Each chip uses the cross (remove) action.
+// Stateful recipients chip-field. Each chip uses the cross (remove) action.
 const RecipientsField = ({
   initial = ['anthony.bricks', 'john.smith'],
   id,
@@ -325,7 +325,7 @@ const RecipientsField = ({
 }) => {
   const [values, setValues] = React.useState<string[]>(initial);
   return (
-    <ChipInput
+    <ChipField
       id={id}
       options={recipientOptions}
       values={values}

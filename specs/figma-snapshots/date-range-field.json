@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-12-28T12:18:33.242Z",
+  "page": "Fields",
+  "sets": [
+    {
+      "name": "date-range-field",
+      "nodeId": "124:8544",
+      "key": "00726f7c0db25485c1059656183e89a560c713cc",
+      "look": "ffae26c27fb7db90",
+      "properties": [
+        {
+          "name": "separator",
+          "type": "BOOLEAN",
+          "default": true
+        }
+      ],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

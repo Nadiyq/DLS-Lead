@@ -27,8 +27,8 @@ Ready-made booking card with name, email, service and date fields, an optional t
 ## Do NOT use for
 
 - General questions → use ContactForm
-- Date ranges → compose DateRangeInput with InputField and Button
-- Time slots → DateInput picks a day only
+- Date ranges → compose DateRangeField with TextField and Button
+- Time slots → DateField picks a day only
 
 ## Figma → Code mapping
 
@@ -45,7 +45,7 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 
 - Root and card: `.dls-book-service-form`
 - Header: title and subtitle
-- Fields: `InputField` for name and email, service select with `List` and `ListItem`, `DateInput`, `Checkbox`
+- Fields: `TextField` for name and email, service select with `List` and `ListItem`, `DateField`, `Checkbox`
 - Slot: `slotContent`
 - Footer: cancel and book `Button`
 
@@ -117,7 +117,7 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 
 ## Composition rules
 
-- Built from: InputField, DateInput, Checkbox, List, ListItem, Button.
+- Built from: TextField, DateField, Checkbox, List, ListItem, Button.
 - Do not nest a form template inside another form template, or place a dialog inside it.
 
 ## Known deviations
@@ -142,8 +142,8 @@ The card shadow is the Figma style `shadow/m`, which maps to `--dls-shadow-surfa
 ## Cross-references
 
 - [contact-form.md](../components/contact-form.md)
-- [input-field.md](../components/input-field.md)
-- [date-input.md](../components/date-input.md)
+- [text-field.md](../components/text-field.md)
+- [date-field.md](../components/date-field.md)
 - [dropdown.md](../components/dropdown.md)
 - [checkbox.md](../components/checkbox.md)
 - [list.md](../components/list.md)

@@ -1,0 +1,45 @@
+{
+  "agreedAt": "2026-12-28T12:21:16.604Z",
+  "figma": {
+    "59:10798 name": "search-field",
+    "59:10798 look": "5135d8ddaa43a1d0",
+    "59:10798 matrix": "4 of 4 variants",
+    "59:10798 property \"text\"": {
+      "type": "TEXT",
+      "default": "Item"
+    },
+    "59:10798 property \"placeholder\"": {
+      "type": "TEXT",
+      "default": "Search"
+    },
+    "59:10798 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "filled",
+        "focus",
+        "disabled"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onClear\"": {
+      "type": "() => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "638c9d5e98d7b2c6",
+    "styles": "3e07bc25b30af40b"
+  }
+}

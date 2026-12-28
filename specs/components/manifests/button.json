@@ -183,7 +183,7 @@
     "forbiddenChildren": [
       "Button",
       "Link",
-      "InputField",
+      "TextField",
       "Dropdown",
       "Tooltip"
     ],
@@ -385,7 +385,7 @@
     "Primary actions rendered as outline when paired with a secondary action in the same row",
     "Passive status, labels, or tags - use Badge or a text label",
     "Navigation lists - use SidebarItem, Tabs, Breadcrumbs, or links",
-    "Form fields - use InputField, ButtonInputGroup, or related form components",
+    "Form fields - use TextField, ButtonInputGroup, or related form components",
     "Menu rows - use ListItem inside the relevant dropdown or menu component"
   ],
   "relations": [

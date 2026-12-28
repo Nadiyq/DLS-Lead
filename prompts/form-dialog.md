@@ -17,10 +17,10 @@ Build `[form or dialog workflow]` in `[route/file path]` using DLS-Lead.
 
 Before implementing:
 - Read `specs/session-start.md`.
-- Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/accessibility.md`, `specs/foundations/color.md`, `specs/foundations/spacing.md`, `specs/foundations/motion.md`, `specs/components/button.md`, `specs/components/input-field.md`, and `specs/components/dropdown.md`.
+- Read `specs/tokens/README.md`, `specs/tokens/token-reference.md`, `specs/foundations/accessibility.md`, `specs/foundations/color.md`, `specs/foundations/spacing.md`, `specs/foundations/motion.md`, `specs/components/button.md`, `specs/components/text-field.md`, and `specs/components/dropdown.md`.
 - Use the `dls-lead-storybook` MCP server:
   - run `docs-list`
-  - run `docs-show` for `Dialog` or `AlertDialog`, `Button`, `InputField`, `Dropdown`, `Text`, and any documented form components such as `FormField`, `Checkbox`, `Radiobutton`, `Switcher`, or `OtpInput`
+  - run `docs-show` for `Dialog` or `AlertDialog`, `Button`, `TextField`, `Dropdown`, `Text`, and any documented form components such as `FormField`, `Checkbox`, `Radiobutton`, `Switcher`, or `OtpField`
   - use only documented props, variants, sizes, validation states, and examples
 
 Workflow requirements:

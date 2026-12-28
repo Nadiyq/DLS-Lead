@@ -157,7 +157,7 @@ on the action buttons inside the actions slot.
 - Mobile breakpoint stacks actions vertically; primary action
   on top, secondary below.
 - Content slot accepts any DLS components — typically FormField +
-  InputField for forms, or plain text using `.dls-dialog__subtitle`
+  TextField for forms, or plain text using `.dls-dialog__subtitle`
   and `.dls-dialog__body` helpers.
 
 ## Known deviations
@@ -171,7 +171,7 @@ on the action buttons inside the actions slot.
 import { Dialog } from './dialog/Dialog';
 import { Button } from './Button';
 import { FormField } from './form-field/FormField';
-import { InputField } from './input-field/InputField';
+import { TextField } from './text-field/TextField';
 
 <Dialog
   open={isOpen}
@@ -187,7 +187,7 @@ import { InputField } from './input-field/InputField';
   }
 >
   <FormField label="Name">
-    <InputField placeholder="Type..." />
+    <TextField placeholder="Type..." />
   </FormField>
 </Dialog>
 ```
@@ -196,7 +196,7 @@ import { InputField } from './input-field/InputField';
 
 - [alert-dialog.md](alert-dialog.md)
 - [form-field.md](../components/form-field.md)
-- [input-field.md](../components/input-field.md)
+- [text-field.md](../components/text-field.md)
 - [button.md](../components/button.md)
 - [../foundations/accessibility.md](../foundations/accessibility.md)
 - [../foundations/motion.md](../foundations/motion.md)

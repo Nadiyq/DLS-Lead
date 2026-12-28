@@ -1,0 +1,223 @@
+/* ==========================================================================
+   DLS Chip Field — token-driven multi-value input with removable chips
+   States: normal | filled | focused | disabled | error
+   Chips inside use ChipRegular (size=S, outline, neutral)
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Wrapper (vertical stack: label -> field -> hint/error)
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dls-spacing-2);
+  font-family: var(--dls-font-family);
+  width: 100%;
+}
+
+/* Field wrapper — anchors the listbox (position relative) */
+.dls-chip-field__field {
+  position: relative;
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Label
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field__label {
+  font-size: var(--dls-text-s-font-size);
+  line-height: var(--dls-text-s-line-height);
+  font-weight: var(--dls-font-weight-normal);
+  color: var(--dls-color-text-secondary);
+}
+
+.dls-chip-field__label[data-disabled] {
+  color: var(--dls-color-text-disabled);
+}
+
+/* ---------------------------------------------------------------------------
+   Container (the bordered box)
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field__box {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 32px;
+  padding: var(--dls-spacing-1-5) var(--dls-spacing-3);
+  overflow: hidden;
+  background: var(--dls-color-component-input-bg-base);
+  border: 1px solid var(--dls-color-component-input-border-base);
+  border-radius: var(--dls-radius-component-input);
+  cursor: text;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+/* With chips: zero vertical padding so 28px chip + 2px border = 32px total (matches Figma).
+   min-height lets the field grow when chips wrap to multiple rows. */
+.dls-chip-field__box[data-has-chips] {
+  height: auto;
+  min-height: 32px;
+  padding: 0 var(--dls-spacing-1) 0 var(--dls-spacing-0-5);
+}
+
+/* ---------------------------------------------------------------------------
+   Content area (wrapping chip + input flow)
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dls-spacing-1);
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   State: Hover
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field__box:hover:not(:disabled):not([data-disabled]):not([data-error]) {
+  border-color: var(--dls-color-component-input-border-hover);
+}
+
+/* ---------------------------------------------------------------------------
+   State: Focus-within / Open
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field__box:focus-within:not([data-disabled]),
+.dls-chip-field[data-open] .dls-chip-field__box:not([data-disabled]) {
+  border-color: var(--dls-color-component-input-border-focus);
+  box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
+}
+
+/* ---------------------------------------------------------------------------
+   State: Disabled
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field__box[data-disabled] {
+  background: var(--dls-color-component-input-bg-disabled);
+  border-color: var(--dls-color-component-input-border-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------------
+   State: Error
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field__box[data-error] {
+  background: var(--dls-color-intent-danger-subtle);
+  border-color: var(--dls-color-intent-danger-border);
+}
+
+/* ---------------------------------------------------------------------------
+   Inline text input
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field__input {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 0;
+  font-family: var(--dls-font-family);
+  font-size: var(--dls-text-m-font-size);
+  line-height: var(--dls-text-m-line-height);
+  font-weight: var(--dls-font-weight-normal);
+  color: var(--dls-color-component-input-fg-base);
+}
+
+/* When no chips, let input fill the row */
+.dls-chip-field__box:not([data-has-chips]) .dls-chip-field__input {
+  flex: 1 1 100%;
+}
+
+.dls-chip-field__input::placeholder {
+  color: var(--dls-color-component-input-fg-placeholder);
+}
+
+.dls-chip-field__input:disabled {
+  color: var(--dls-color-component-input-fg-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------------
+   Listbox (dropdown menu for autocomplete)
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field__listbox {
+  all: unset;
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin-top: var(--dls-spacing-1);
+  padding: var(--dls-spacing-1);
+  background: var(--dls-color-component-dropdown-bg);
+  border: 1px solid var(--dls-color-component-dropdown-border);
+  border-radius: var(--dls-radius-component-dropdown);
+  box-shadow: var(--dls-shadow-overlay);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.dls-chip-field[data-open] .dls-chip-field__listbox {
+  display: flex;
+}
+
+/* Keyboard highlight (ArrowUp/ArrowDown preview) */
+.dls-chip-field__listbox .dls-list-item[data-highlighted] {
+  background: var(--dls-state-hover-overlay);
+}
+
+/* ---------------------------------------------------------------------------
+   Hint / Error message
+   --------------------------------------------------------------------------- */
+
+.dls-chip-field__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--dls-spacing-1-5);
+  font-size: var(--dls-text-s-font-size);
+  line-height: var(--dls-text-s-line-height);
+  font-weight: var(--dls-font-weight-normal);
+  color: var(--dls-color-text-secondary);
+}
+
+.dls-chip-field__hint[data-error] {
+  color: var(--dls-color-intent-danger-text);
+}
+
+.dls-chip-field__hint-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+.dls-chip-field__hint-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .dls-chip-field__box {
+    transition: none;
+  }
+}

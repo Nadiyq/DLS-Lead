@@ -36,7 +36,8 @@ Use this file when multiple DLS components seem plausible.
 
 | Need | Use | Notes |
 |---|---|---|
-| Freeform single-line text | `InputField` | supports label, hint, error, clear, icons |
+| Password | `PasswordField` | eye button shows or hides the value |
+| Freeform single-line text | `TextField` | supports label, hint, error, clear, icons |
 | Select from options | `Dropdown` | supports autocomplete and clearable |
 | Tabbed local view switching | `Tabs` | not for global navigation |
 

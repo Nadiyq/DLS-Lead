@@ -31,17 +31,17 @@ Date picker panel supporting single date, date range
 highlighting, and min/max constraints. Three views:
 date grid (7×6), month picker (3×4), year picker (4×4).
 Header navigates months/years/year-ranges. Used internally
-by DateInput and CalendarRange.
+by DateField and CalendarRange.
 
 ## Use when
 - Date selection in forms.
-- Calendar dropdown in DateInput.
+- Calendar dropdown in DateField.
 - Range selection in CalendarRange.
 - Standalone date picker.
 
 ## Do NOT use for
 - Date range with two panels → use CalendarRange.
-- Date text input only → use DateInput.
+- Date text input only → use DateField.
 - Time-only selection → use time picker components.
 
 ## Figma → Code mapping
@@ -59,7 +59,7 @@ Composed view — not a component set. Shows header + weekdays
 ### Figma component set: footer (6597:19628)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
-| type           | —                | "basic" / "range". In code, footer is not a separate component — actions are part of consuming DateInput/CalendarRange. |
+| type           | —                | "basic" / "range". In code, footer is not a separate component — actions are part of consuming DateField/CalendarRange. |
 | timePicker     | —                | boolean. Time picker is a future feature. |
 | actions        | —                | boolean. Cancel/Confirm buttons. |
 
@@ -81,7 +81,7 @@ Notes:
 - Figma has three separate component sets (day, calendar,
   footer). In code, Calendar is a single component that
   renders day cells internally. Footer/actions are handled
-  by consuming components (DateInput, CalendarRange).
+  by consuming components (DateField, CalendarRange).
 - CalendarDay exists as a separate exported sub-component
   but Calendar renders its own internal day cells.
 - Navigation icons: lucide-react ChevronLeft/ChevronRight.
@@ -154,7 +154,7 @@ L3 state tokens:
 
 ## Composition rules
 - Calendar is self-contained. Renders all views internally.
-- Used inside DateInput dropdown and CalendarRange.
+- Used inside DateField dropdown and CalendarRange.
 - Footer (time picker + action buttons) is handled by
   consuming components, not by Calendar itself.
 - CalendarDay is a separate exported component for
@@ -167,7 +167,7 @@ L3 state tokens:
   Severity: low.
 - Footer (time picker, actions) exists as a Figma component
   (6597:19628) but is not a separate React component.
-  Actions are handled by DateInput/CalendarRange consumers.
+  Actions are handled by DateField/CalendarRange consumers.
   Severity: low.
 
 ## Code example
@@ -192,6 +192,6 @@ L3 state tokens:
 - CalendarDay (standalone day cell)
 - CalendarRange (dual-panel range picker)
 - CalendarPeriods (period selector)
-- DateInput (single date input + dropdown)
-- DateRangeInput (range input + dropdown)
+- DateField (single date input + dropdown)
+- DateRangeField (range input + dropdown)
 - specs/components/calendar.md

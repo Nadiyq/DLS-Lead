@@ -149,15 +149,15 @@
   ],
   "doNotUseFor": [
     "Search with icon — use SearchField",
-    "Input with slot content (badges, labels) — use SlotInput",
+    "Input with slot content (badges, labels) — use SlotField",
     "Multiple grouped buttons without an input — use ButtonGroup",
     "Form field with label and hint — wrap in FormField"
   ],
   "relations": [
     "Button",
     "ButtonGroup",
-    "InputField",
-    "SlotInput"
+    "TextField",
+    "SlotField"
   ],
   "knownDeviations": [
     {

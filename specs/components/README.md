@@ -38,19 +38,19 @@ These files document the DLS components that agents should reach for first. Stor
 
 | Need | Spec |
 |---|---|
-| Single-line text input | [input-field.md](input-field.md) |
-| Text input with slots | [slot-input.md](slot-input.md) |
+| Single-line text input | [text-field.md](text-field.md) |
+| Text input with slots | [slot-field.md](slot-field.md) |
 | Multi-line text input | [textarea.md](textarea.md) |
 | Search input | [search-field.md](search-field.md) |
-| Phone number input | [phone-input.md](phone-input.md) |
+| Phone number input | [phone-field.md](phone-field.md) |
 | Select / option picker | [dropdown.md](dropdown.md) |
-| Multi-value token input | [chip-input.md](chip-input.md) |
-| Single date picker | [date-input.md](date-input.md) |
-| Date range picker | [date-range-input.md](date-range-input.md) |
+| Multi-value token input | [chip-field.md](chip-field.md) |
+| Single date picker | [date-field.md](date-field.md) |
+| Date range picker | [date-range-field.md](date-range-field.md) |
 | Calendar widget | [calendar.md](calendar.md) |
 | Two-month range calendar | [calendar-range.md](calendar-range.md) |
 | Preset period + calendar | [calendar-periods.md](calendar-periods.md) |
-| OTP / verification code | [otp-input.md](otp-input.md) |
+| OTP / verification code | [otp-field.md](otp-field.md) |
 | Checkbox | [checkbox.md](checkbox.md) |
 | Checkbox card | [checkbox-box.md](checkbox-box.md) |
 | Radio button | [radiobutton.md](radiobutton.md) |
@@ -177,12 +177,12 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [CheckboxBox](checkbox-box.md): `CheckboxBox` from `apps/storybook/src/stories/checkbox/CheckboxBox.tsx`
 - [Checkmark](checkmark.md): `Checkmark` from `apps/storybook/src/stories/checkmark/Checkmark.tsx`
 - [Chip](chip.md): `Chip` from `apps/storybook/src/stories/chip/Chip.tsx`
-- [ChipInput](chip-input.md): `ChipInput` from `apps/storybook/src/stories/chip-input/ChipInput.tsx`
+- [ChipField](chip-field.md): `ChipField` from `apps/storybook/src/stories/chip-field/ChipField.tsx`
 - [ChipRegular](chip-regular.md): `ChipRegular` from `apps/storybook/src/stories/chip/ChipRegular.tsx`
 - [ContactForm](contact-form.md): `ContactForm` from `apps/storybook/src/stories/contact-form/ContactForm.tsx`
 - [ContextMenu](context-menu.md): `ContextMenu` from `apps/storybook/src/stories/context-menu/ContextMenu.tsx`; also exports `ContextMenuItem`, `ContextMenuSubmenu`, `ContextMenuDivider`, `ContextMenuLabel`
-- [DateInput](date-input.md): `DateInput` from `apps/storybook/src/stories/date-input/DateInput.tsx`
-- [DateRangeInput](date-range-input.md): `DateRangeInput` from `apps/storybook/src/stories/date-range-input/DateRangeInput.tsx`
+- [DateField](date-field.md): `DateField` from `apps/storybook/src/stories/date-field/DateField.tsx`
+- [DateRangeField](date-range-field.md): `DateRangeField` from `apps/storybook/src/stories/date-range-field/DateRangeField.tsx`
 - [Dialog](dialog.md): `Dialog` from `apps/storybook/src/stories/dialog/Dialog.tsx`
 - DonutChart: `DonutChart` from `apps/storybook/src/stories/donut-chart/DonutChart.tsx`; also exports `DONUT_CHART_SEGMENT_IDS`, `DONUT_CHART_LEGEND_ITEMS`
 - Dot: `Dot` from `apps/storybook/src/stories/dot/Dot.tsx`; also exports `DOT_SIZES`, `DOT_INTENTS`
@@ -201,7 +201,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [FormField](form-field.md): `FormField` from `apps/storybook/src/stories/form-field/FormField.tsx`
 - Grid: `Grid` from `apps/storybook/src/stories/grid/Grid.tsx`
 - [IconShape](icon-shape.md): `IconShape` from `apps/storybook/src/stories/icon-shape/IconShape.tsx`
-- [InputField](input-field.md): `InputField` from `apps/storybook/src/stories/input-field/InputField.tsx`
+- [TextField](text-field.md): `TextField` from `apps/storybook/src/stories/text-field/TextField.tsx`
 - [Item](item.md): `Item` from `apps/storybook/src/stories/item/Item.tsx`
 - [Kbd](kbd.md): `Kbd` from `apps/storybook/src/stories/kbd/Kbd.tsx`; also exports `KbdGroup`
 - LegendGroup: `LegendGroup` from `apps/storybook/src/stories/legend-group/LegendGroup.tsx`; also exports `LEGEND_GROUP_DEFAULT_ITEMS`
@@ -211,9 +211,10 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [LoginForm](login-form.md): `LoginForm` from `apps/storybook/src/stories/login-form/LoginForm.tsx`
 - [MessageComposer](message-composer.md): `MessageComposer` from `apps/storybook/src/stories/message-composer/MessageComposer.tsx`
 - [OtpForm](otp-form.md): `OtpForm` from `apps/storybook/src/stories/otp-form/OtpForm.tsx`
-- [OtpInput](otp-input.md): `OtpInput` from `apps/storybook/src/stories/otp-input/OtpInput.tsx`
+- [OtpField](otp-field.md): `OtpField` from `apps/storybook/src/stories/otp-field/OtpField.tsx`
 - [Pagination](pagination.md): `Pagination` from `apps/storybook/src/stories/pagination/Pagination.tsx`; also exports `PageButton`, `ItemsPerPage`
-- [PhoneInput](phone-input.md): `PhoneInput` from `apps/storybook/src/stories/phone-input/PhoneInput.tsx`
+- [PasswordField](password-field.md): `PasswordField` from `apps/storybook/src/stories/password-field/PasswordField.tsx`
+- [PhoneField](phone-field.md): `PhoneField` from `apps/storybook/src/stories/phone-field/PhoneField.tsx`
 - Pie: `Pie` from `apps/storybook/src/stories/pie/Pie.tsx`; also exports `PIE_SEGMENT_IDS`, `PIE_SEGMENTS`, `PIE_SEGMENT_PATHS`
 - PieChart: `PieChart` from `apps/storybook/src/stories/pie-chart/PieChart.tsx`; also exports `PIE_CHART_LEGEND_ITEMS`
 - PieChartLabels: `PieChartLabels` from `apps/storybook/src/stories/pie-chart-labels/PieChartLabels.tsx`; also exports `PIE_CHART_LABEL_SLOTS`, `PIE_CHART_LABEL_COLORS`, `PIE_CHART_LABEL_TONES`, `PIE_CHART_LABELS_DEFAULT_ITEMS`
@@ -230,7 +231,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [Skeleton](skeleton.md): `Skeleton` from `apps/storybook/src/stories/skeleton/Skeleton.tsx`
 - [Slider](slider.md): `Slider` from `apps/storybook/src/stories/slider/Slider.tsx`
 - [SliderItem](slider-item.md): `SliderItem` from `apps/storybook/src/stories/slider-item/SliderItem.tsx`
-- [SlotInput](slot-input.md): `SlotInput` from `apps/storybook/src/stories/slot-input/SlotInput.tsx`
+- [SlotField](slot-field.md): `SlotField` from `apps/storybook/src/stories/slot-field/SlotField.tsx`
 - [Spinner](spinner.md): `Spinner` from `apps/storybook/src/stories/spinner/Spinner.tsx`
 - [Submenu](submenu.md): `Submenu` from `apps/storybook/src/stories/submenu/Submenu.tsx`
 - SummaryItem: `SummaryItem` from `apps/storybook/src/stories/summary-item/SummaryItem.tsx`

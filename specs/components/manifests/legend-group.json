@@ -88,7 +88,7 @@
   ],
   "doNotUseFor": [
     "Navigation lists — use List + ListItem",
-    "Chip groups — use ChipInput or FilterChip"
+    "Chip groups — use ChipField or FilterChip"
   ],
   "relations": ["LegendItem"],
   "knownDeviations": [],

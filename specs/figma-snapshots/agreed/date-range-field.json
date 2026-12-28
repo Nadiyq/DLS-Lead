@@ -1,0 +1,116 @@
+{
+  "agreedAt": "2026-12-28T12:21:17.539Z",
+  "figma": {
+    "124:8544 name": "date-range-field",
+    "124:8544 look": "ffae26c27fb7db90",
+    "124:8544 matrix": "1 of 1 variants",
+    "124:8544 property \"separator\"": {
+      "type": "BOOLEAN",
+      "default": true
+    }
+  },
+  "code": {
+    "prop \"startValue\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"endValue\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"startDate\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"endDate\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onStartDateSelect\"": {
+      "type": "(date: Date) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onEndDateSelect\"": {
+      "type": "(date: Date) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onStartClick\"": {
+      "type": "React.MouseEventHandler",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onEndClick\"": {
+      "type": "React.MouseEventHandler",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onStartClear\"": {
+      "type": "React.MouseEventHandler",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onEndClear\"": {
+      "type": "React.MouseEventHandler",
+      "default": null,
+      "enum": null
+    },
+    "prop \"startPlaceholder\"": {
+      "type": "string",
+      "default": "MM / DD / YYYY",
+      "enum": null
+    },
+    "prop \"endPlaceholder\"": {
+      "type": "string",
+      "default": "MM / DD / YYYY",
+      "enum": null
+    },
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"hint\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"error\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"min\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"max\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"separator\"": {
+      "type": "boolean",
+      "default": true,
+      "enum": null
+    },
+    "prop \"disabled\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "fdb1673e881ddd2b",
+    "styles": "0f8abc2e550392ab"
+  }
+}

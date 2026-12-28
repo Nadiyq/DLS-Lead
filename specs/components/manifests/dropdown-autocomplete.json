@@ -221,7 +221,7 @@
     ],
     "componentSets": [
       {
-        "name": "field-dropdown+autocomplete",
+        "name": "dropdown-field",
         "nodeId": "124:8681",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=124-8681",
         "propertyMapping": [
@@ -286,19 +286,19 @@
   "doNotUseFor": [
     "Simple select without filtering — use Dropdown",
     "Multi-select — use a dedicated multi-select component",
-    "Free-form text input — use InputField",
+    "Free-form text input — use TextField",
     "Command palette — use a dedicated command component"
   ],
   "relations": [
     "Dropdown",
-    "InputField",
+    "TextField",
     "ListItem",
     "FormField"
   ],
   "knownDeviations": [
     {
       "area": "figma-shared-component",
-      "description": "Figma uses a single 'field-dropdown+autocomplete' component set for both Dropdown and DropdownAutocomplete. In code, they are separate components. This manifest covers only DropdownAutocomplete (searchable select).",
+      "description": "Figma uses a single 'dropdown-field' component set for both Dropdown and DropdownAutocomplete. In code, they are separate components. This manifest covers only DropdownAutocomplete (searchable select).",
       "severity": "low"
     },
     {

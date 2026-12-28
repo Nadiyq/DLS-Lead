@@ -15,7 +15,7 @@ import { Avatar } from '../Avatar';
 import { Button } from '../Button';
 import { Card } from '../card/Card';
 import { Dropdown, type DropdownOption } from '../dropdown/Dropdown';
-import { InputField } from '../input-field/InputField';
+import { TextField } from '../text-field/TextField';
 import { Sidebar } from '../sidebar/Sidebar';
 import { SidebarItem } from '../sidebar-item/SidebarItem';
 import { Switcher } from '../switcher/Switcher';
@@ -166,14 +166,14 @@ const SettingsPanel = ({ activeTab }: { activeTab: TabKey }) => {
       }
     >
       <div className="dls-settings-smoke__form-grid">
-        <InputField
+        <TextField
           label="Workspace name"
           value={workspaceName}
           onChange={(event) => setWorkspaceName(event.target.value)}
           iconStart={<BuildingIcon aria-hidden="true" />}
           hint="Shown in invoices, invites, and shared reports."
         />
-        <InputField
+        <TextField
           label="Primary contact"
           value={primaryContact}
           onChange={(event) => setPrimaryContact(event.target.value)}

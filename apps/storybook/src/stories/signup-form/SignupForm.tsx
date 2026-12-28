@@ -1,7 +1,7 @@
 import React from 'react';
 import './signup-form.css';
 import { Button } from '../Button';
-import { InputField } from '../input-field/InputField';
+import { TextField } from '../text-field/TextField';
 import { googleLogo } from '../assets/brand-logos';
 
 /* ---------------------------------------------------------------------------
@@ -158,14 +158,14 @@ const FormContent = (props: SignupFormProps) => {
         {showOrDivider && <div className="dls-signup__or">or</div>}
 
         <form className="dls-signup__form" onSubmit={handleSubmit}>
-          <InputField
+          <TextField
             label="Full name"
             placeholder="Enter..."
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
           />
 
-          <InputField
+          <TextField
             label="Email"
             type="email"
             placeholder="m@example.com"
@@ -174,7 +174,7 @@ const FormContent = (props: SignupFormProps) => {
           />
 
           <div className="dls-signup__password-field">
-            <InputField
+            <TextField
               label="Password"
               type="password"
               value={password}
@@ -184,7 +184,7 @@ const FormContent = (props: SignupFormProps) => {
             {showPasswordStrength && <StrengthBar password={password} />}
           </div>
 
-          <InputField
+          <TextField
             label="Confirm password"
             type="password"
             placeholder="Enter..."
