@@ -9,15 +9,8 @@
   all: unset;
   box-sizing: border-box;
   display: flex;
-  width: 100%;
-}
-
-/* Sizes */
-.dls-actions[data-size="m"] {
-  gap: var(--dls-spacing-3);
-}
-.dls-actions[data-size="s"] {
   gap: var(--dls-spacing-2);
+  width: 100%;
 }
 
 /* Horizontal */

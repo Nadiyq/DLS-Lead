@@ -1,8 +1,8 @@
 {
-  "agreedAt": "2026-12-24T09:20:14.837Z",
+  "agreedAt": "2026-12-28T10:29:10.379Z",
   "figma": {
     "7736:37074 name": "actions",
-    "7736:37074 look": "af8abe6843aef8cb",
+    "7736:37074 look": "de758bb52b39590e",
     "7736:37074 matrix": "16 of 16 variants",
     "7736:37074 property \"secondary-action\"": {
       "type": "BOOLEAN",
@@ -77,7 +77,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "002963cb8b5b9f82",
-    "styles": "c1fec680fbec1c56"
+    "component code": "dc7b41b050bd438e",
+    "styles": "6dd85726036f16b0"
   }
 }

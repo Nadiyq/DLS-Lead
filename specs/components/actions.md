@@ -31,8 +31,7 @@ Do not use it for joined buttons that work as one control, such as a view switch
 
 ## Tokens Used
 
-- `--dls-spacing-3` (gap, `m`)
-- `--dls-spacing-2` (gap, `s`)
+- `--dls-spacing-2` (gap)
 
 ## Props / API
 

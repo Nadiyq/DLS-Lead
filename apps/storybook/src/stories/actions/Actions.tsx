@@ -13,7 +13,7 @@ export interface ActionsProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   secondaryAction?: React.ReactNode;
   /** The primary action is last: on the right, or at the bottom. */
   orientation?: ActionsOrientation;
-  /** Size of both buttons and of the gap between them. */
+  /** Size of both buttons. */
   size?: ActionsSize;
   /** Where the buttons sit in the available width. `stretch` makes them fill it. */
   align?: ActionsAlign;

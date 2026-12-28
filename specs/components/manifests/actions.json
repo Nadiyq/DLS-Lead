@@ -43,7 +43,7 @@
         "m",
         "s"
       ],
-      "description": "Size of both buttons and of the gap between them."
+      "description": "Size of both buttons."
     },
     {
       "name": "align",
@@ -66,7 +66,6 @@
     }
   ],
   "tokens": [
-    "--dls-spacing-3",
     "--dls-spacing-2"
   ],
   "states": {
@@ -145,8 +144,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-24T10:07:09.635Z",
+    "generatedAt": "2026-12-28T10:29:10.243Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "08d59c6f5222e732"
+    "sourceHash": "c9003d31e04e7f2b"
   }
 }

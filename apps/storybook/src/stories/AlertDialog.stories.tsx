@@ -51,7 +51,7 @@ const InlinePanel = ({
       className="dls-alert-dialog"
       data-intent={intent}
       data-breakpoint={breakpoint || 'desktop'}
-      style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none' }}
+      style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: breakpoint === 'mobile' ? 343 : undefined }}
     >
       <div className="dls-alert-dialog__content">
         {icon && <span className="dls-alert-dialog__icon" aria-hidden="true">{icon}</span>}

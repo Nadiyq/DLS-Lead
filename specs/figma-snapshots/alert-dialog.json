@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-28T10:18:38.180Z",
+  "capturedAt": "2026-12-28T10:28:01.040Z",
   "page": "Alert Dialog",
   "sets": [
     {
       "name": "alert-dialog",
       "nodeId": "143:12251",
       "key": "9d61ef4ec042af03dcb719d4183d11cc37827990",
-      "look": "7d365c74ee10a413",
+      "look": "560538142adf1188",
       "properties": [
         {
           "name": "icon",

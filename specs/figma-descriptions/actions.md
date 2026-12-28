@@ -54,8 +54,7 @@ set them on the Button in each slot.
 3. primary-action: Button, filled by default.
 
 ## Tokens used
-- --dls-spacing-3 (gap, m)
-- --dls-spacing-2 (gap, s)
+- --dls-spacing-2 (gap)
 
 ## Accessibility contract
 - The DOM order is the visual order: secondary, then

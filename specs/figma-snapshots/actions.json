@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-24T09:18:10.477Z",
+  "capturedAt": "2026-12-28T10:28:01.040Z",
   "page": "Button ✅",
   "sets": [
     {
       "name": "actions",
       "nodeId": "7736:37074",
       "key": "0a5b78814a4093ec39e1d3182cc90b3d901abb35",
-      "look": "af8abe6843aef8cb",
+      "look": "de758bb52b39590e",
       "properties": [
         {
           "name": "secondary-action",
