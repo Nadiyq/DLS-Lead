@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { Search as SearchIcon } from 'lucide-react';
+import { CreditCard as CreditCardIcon, Globe as GlobeIcon, MapPin as MapPinIcon, Search as SearchIcon } from 'lucide-react';
 import { FormField } from './FormField';
 import { Card } from '../card/Card';
 import { ChipField } from '../chip-field/ChipField';
@@ -10,6 +10,7 @@ import { Dropdown } from '../dropdown/Dropdown';
 import { OtpField } from '../otp-field/OtpField';
 import { PasswordField } from '../password-field/PasswordField';
 import { PhoneField } from '../phone-field/PhoneField';
+import { SearchField } from '../search-field/SearchField';
 import { SlotField } from '../slot-field/SlotField';
 import { TextField } from '../text-field/TextField';
 import { Textarea } from '../textarea/Textarea';
@@ -316,6 +317,186 @@ const SettingsInRows = () => {
   );
 };
 
+const PayAnInvoice = () => {
+  const [card, setCard] = React.useState('4242 4242 4242 4242');
+  const [expires, setExpires] = React.useState('02/27');
+  const [code, setCode] = React.useState('');
+  return (
+    <Form>
+      <SlotField label="Card number" iconStart={<CreditCardIcon />} value={card} onChange={(e) => setCard(e.target.value)} />
+      <TextField
+        label="Expires"
+        error={expires === '02/27' ? 'This card expired in February' : undefined}
+        clearable
+        value={expires}
+        onChange={(e) => setExpires(e.target.value)}
+        onClear={() => setExpires('')}
+      />
+      <FormField label="Security code" hint="3 digits on the back of the card." showInfo htmlFor="pay-code">
+        <TextField id="pay-code" placeholder="123" value={code} onChange={(e) => setCode(e.target.value)} />
+      </FormField>
+    </Form>
+  );
+};
+
+const FixAWrongCode = () => {
+  const [code, setCode] = React.useState('482913');
+  const [backup, setBackup] = React.useState('71');
+  return (
+    <Form>
+      <OtpField
+        type="1-separator"
+        label="Verification code"
+        error={code === '482913' ? 'This code expired. Ask for a new one.' : undefined}
+        value={code}
+        onChange={setCode}
+      />
+      <OtpField type="spacing" label="Backup code" hint="One of the codes you saved at sign-up." value={backup} onChange={setBackup} />
+    </Form>
+  );
+};
+
+const ChangeThePassword = () => {
+  const [current, setCurrent] = React.useState('old-password');
+  const [next, setNext] = React.useState('harbour-lamp-42');
+  const [repeat, setRepeat] = React.useState('harbour-lamp');
+  return (
+    <Form>
+      <PasswordField label="Current password" value={current} onChange={(e) => setCurrent(e.target.value)} />
+      <FormField label="New password" hint="At least 12 characters." showInfo htmlFor="new-password">
+        <PasswordField id="new-password" defaultVisible value={next} onChange={(e) => setNext(e.target.value)} />
+      </FormField>
+      <PasswordField
+        label="Repeat new password"
+        error={repeat === next ? undefined : 'The passwords are different'}
+        value={repeat}
+        onChange={(e) => setRepeat(e.target.value)}
+      />
+    </Form>
+  );
+};
+
+const TOPICS = [
+  { value: 'billing', label: 'Billing' },
+  { value: 'access', label: 'Access' },
+];
+
+const ReportAProblem = () => {
+  const [topic, setTopic] = React.useState('billing');
+  const [text, setText] = React.useState('The March invoice shows 12 seats, we use 9.');
+  return (
+    <Form>
+      <Dropdown label="Topic" options={TOPICS} value={topic} onChange={setTopic} />
+      <Textarea
+        label="What happened"
+        hint="Don't include card numbers."
+        maxLength={280}
+        showCount
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+    </Form>
+  );
+};
+
+const ROLES = [
+  { value: 'editor', label: 'Editor' },
+  { value: 'viewer', label: 'Viewer' },
+];
+
+const InvitePeople = () => {
+  const [query, setQuery] = React.useState('pri');
+  const [people, setPeople] = React.useState(['Priya', 'Tom', 'Lena']);
+  const [role, setRole] = React.useState<string>();
+  return (
+    <Form>
+      <SearchField label="Find a person" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
+      <ChipField
+        label="Invited"
+        error={people.length > 2 ? 'Your plan has 2 free seats' : undefined}
+        values={people}
+        onValuesChange={setPeople}
+      />
+      <FormField label="Role" hint="You can change it later." showInfo htmlFor="invite-role">
+        <Dropdown id="invite-role" placeholder="Select a role" options={ROLES} value={role} onChange={setRole} />
+      </FormField>
+    </Form>
+  );
+};
+
+const VISIT_TIMES = [
+  { value: '10', label: '10:00' },
+  { value: '14', label: '14:00' },
+];
+
+const BookAVisit = () => {
+  const [office, setOffice] = React.useState('12 Harbour Street, Lisbon');
+  const [date, setDate] = React.useState<Date | undefined>(new Date(2027, 2, 14));
+  const [time, setTime] = React.useState<string>();
+  const closed = date?.getDay() === 0;
+  return (
+    <Form>
+      <SlotField label="Office" iconStart={<MapPinIcon />} value={office} onChange={(e) => setOffice(e.target.value)} />
+      <DateField
+        label="Date"
+        error={closed ? 'Closed on Sundays, pick another day' : undefined}
+        selectedDate={date}
+        onDateSelect={setDate}
+        onClear={() => setDate(undefined)}
+      />
+      <Dropdown
+        label="Time"
+        placeholder={closed || !date ? 'Select a date first' : 'Select a time'}
+        disabled={closed || !date}
+        options={VISIT_TIMES}
+        value={time}
+        onChange={setTime}
+      />
+    </Form>
+  );
+};
+
+const ProfileInRows = () => {
+  const [name, setName] = React.useState('Priya Nair');
+  const [phone, setPhone] = React.useState('202-555-0142');
+  const [site, setSite] = React.useState('northwind');
+  const [start, setStart] = React.useState<Date | undefined>(new Date(2027, 2, 1));
+  const [end, setEnd] = React.useState<Date | undefined>(new Date(2027, 2, 5));
+  const [about, setAbout] = React.useState('');
+  return (
+    <Form width={640}>
+      <FormField orientation="horizontal" label="Display name" hint="Your team sees it" htmlFor="profile-name">
+        <TextField id="profile-name" value={name} onChange={(e) => setName(e.target.value)} />
+      </FormField>
+      <FormField orientation="horizontal" label="Phone" showInfo htmlFor="profile-phone">
+        <PhoneField id="profile-phone" value={phone} onChange={(e) => setPhone(e.target.value)} />
+      </FormField>
+      <FormField orientation="horizontal" label="Website" htmlFor="profile-site">
+        <SlotField
+          id="profile-site"
+          iconStart={<GlobeIcon />}
+          error={/\.\w+$/.test(site) ? undefined : 'Add the ending, for example .com'}
+          value={site}
+          onChange={(e) => setSite(e.target.value)}
+        />
+      </FormField>
+      <FormField orientation="horizontal" label="Away" hint="Work is paused">
+        <DateRangeField
+          startDate={start}
+          endDate={end}
+          onStartDateSelect={setStart}
+          onEndDateSelect={setEnd}
+          onStartClear={() => setStart(undefined)}
+          onEndClear={() => setEnd(undefined)}
+        />
+      </FormField>
+      <FormField orientation="horizontal" label="About you" htmlFor="profile-about">
+        <Textarea id="profile-about" placeholder="A short introduction" value={about} onChange={(e) => setAbout(e.target.value)} />
+      </FormField>
+    </Form>
+  );
+};
+
 export const UseCases: Story = {
   args: { children: null },
   parameters: { layout: 'padded' },
@@ -346,9 +527,32 @@ export const UseCases: Story = {
       <Card type="outline" title="Write a message" description="Use a text area when the answer is longer than one line.">
         <WriteMessage />
       </Card>
+      <Card type="outline" title="Pay an invoice" description="The info icon explains what a short label can't.">
+        <PayAnInvoice />
+      </Card>
+      <Card type="outline" title="Fix a wrong code" description="Keep the typed code, so people can compare it with the message.">
+        <FixAWrongCode />
+      </Card>
+      <Card type="outline" title="Change the password" description="The hint gives the rule, the error says what is missing.">
+        <ChangeThePassword />
+      </Card>
+      <Card type="outline" title="Report a problem" description="The counter shows how much space is left.">
+        <ReportAProblem />
+      </Card>
+      <Card type="outline" title="Invite people" description="Search first, then collect the names as chips.">
+        <InvitePeople />
+      </Card>
+      <Card type="outline" title="Book a visit" description="A field that depends on another one stays disabled until then.">
+        <BookAVisit />
+      </Card>
       <div style={{ gridColumn: '1 / -1' }}>
         <Card type="outline" title="Settings in rows" description="Horizontal layout for wide pages. Labels share one left edge.">
           <SettingsInRows />
+        </Card>
+      </div>
+      <div style={{ gridColumn: '1 / -1' }}>
+        <Card type="outline" title="Profile in rows" description="A hint stays under its label, an error under its field.">
+          <ProfileInRows />
         </Card>
       </div>
     </div>
