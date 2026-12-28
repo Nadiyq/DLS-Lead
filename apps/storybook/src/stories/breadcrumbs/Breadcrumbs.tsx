@@ -2,13 +2,9 @@ import React from 'react';
 import {
   ChevronRight as ChevronRightIcon,
   ChevronDown as ChevronDownIcon,
-  Slash as SlashIcon,
   Ellipsis as EllipsisIcon,
 } from 'lucide-react';
 import './breadcrumbs.css';
-
-/* Re-export Slash icon for stories (separator variant) */
-export const Slash = SlashIcon;
 
 /* ---------------------------------------------------------------------------
    BreadcrumbItem types
@@ -25,12 +21,18 @@ export interface BreadcrumbItemDropdown {
   type: 'dropdown';
   label: string;
   href?: string;
+  /** Opens the menu. Render it with ContextMenu. */
   onClick?: React.MouseEventHandler;
+  /** Whether the menu is open, for screen readers. */
+  open?: boolean;
 }
 
 export interface BreadcrumbItemMore {
   type: 'more';
+  /** Opens the menu with the hidden levels. Render it with ContextMenu. */
   onClick?: React.MouseEventHandler;
+  /** Whether the menu is open, for screen readers. */
+  open?: boolean;
 }
 
 export interface BreadcrumbItemCurrent {
@@ -109,6 +111,8 @@ function BreadcrumbItemRenderer({ item, isLast }: { item: BreadcrumbItem; isLast
         className="dls-breadcrumbs__more"
         onClick={(item as BreadcrumbItemMore).onClick}
         aria-label="Show more breadcrumbs"
+        aria-haspopup="menu"
+        aria-expanded={(item as BreadcrumbItemMore).open}
       >
         <EllipsisIcon />
       </button>
@@ -118,6 +122,10 @@ function BreadcrumbItemRenderer({ item, isLast }: { item: BreadcrumbItem; isLast
   const { label, href, onClick } = item as BreadcrumbItemRegular | BreadcrumbItemDropdown;
   const Tag = href ? 'a' : 'button';
   const linkProps = href ? { href } : { type: 'button' as const };
+  const menuProps =
+    type === 'dropdown'
+      ? { 'aria-haspopup': 'menu' as const, 'aria-expanded': (item as BreadcrumbItemDropdown).open }
+      : {};
 
   return (
     <Tag
@@ -125,6 +133,7 @@ function BreadcrumbItemRenderer({ item, isLast }: { item: BreadcrumbItem; isLast
       onClick={onClick}
       aria-current={isLast ? 'page' : undefined}
       {...linkProps}
+      {...menuProps}
     >
       <span>{label}</span>
       {type === 'dropdown' && (

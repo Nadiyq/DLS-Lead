@@ -10,6 +10,10 @@ migrate consuming code.
 
 ## [Unreleased]
 
+### Breaking
+
+- `Breadcrumbs` no longer exports `Slash`. Import the icon from `lucide-react`.
+
 ### Added
 
 - Public API barrel `apps/storybook/src/stories/index.ts` that re-exports every
@@ -27,6 +31,8 @@ migrate consuming code.
 
 ### Changed
 
+- `Breadcrumbs` items of type `dropdown` and `more` announce a menu and accept
+  `open`. A path that does not fit wraps between items.
 - `build-manifest.mjs` validates sub-components and the full manifest schema, and
   no longer warns about inherited props, `type`-based variants, or composite
   typography tokens.

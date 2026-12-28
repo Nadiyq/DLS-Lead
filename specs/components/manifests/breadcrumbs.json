@@ -12,7 +12,7 @@
       "name": "items",
       "type": "BreadcrumbItem[]",
       "required": true,
-      "description": "Array of breadcrumb items to display"
+      "description": "Array of breadcrumb items to display. Items of type dropdown and more take `open`, which tells screen readers whether their menu is showing."
     },
     {
       "name": "separator",
@@ -51,11 +51,12 @@
   ],
   "states": {
     "implementation": "none",
-    "rationale": "Links change color on hover/focus using L2 semantic text tokens. No filled surface or overlay; color transitions only.",
+    "rationale": "Links change color and weight on hover and focus using L2 semantic text tokens. No filled surface or overlay. The current page is plain text without states.",
     "available": [
       ":hover:not(:disabled)",
       ":focus-visible",
-      "aria-current=\"page\""
+      "aria-current=\"page\"",
+      "aria-expanded"
     ],
     "tokens": [
       "--dls-state-focus-ring-color"
@@ -70,7 +71,12 @@
   },
   "accessibility": {
     "semanticElement": "nav[aria-label=\"Breadcrumb\"]",
-    "requiredAria": ["aria-label", "aria-current"],
+    "requiredAria": [
+      "aria-label",
+      "aria-current",
+      "aria-haspopup",
+      "aria-expanded"
+    ],
     "keyboard": {
       "Tab": "Moves focus between breadcrumb links and buttons in natural DOM order",
       "Enter/Space": "Activates the focused link or button",
@@ -80,64 +86,76 @@
     "focusManagement": "natural tab order; external focus ring via box-shadow on :focus-visible"
   },
   "figma": {
-    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6564-7317",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6564-7381",
     "componentSets": [
-      {
-        "name": "breadcrumb-item",
-        "nodeId": "6564:7317",
-        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6564-7317",
-        "propertyMapping": [
-          {
-            "figmaProperty": "state",
-            "reactProp": null,
-            "note": "Figma-only visual state (normal, focus, hover). In code, managed by CSS pseudo-classes."
-          },
-          {
-            "figmaProperty": "text",
-            "reactProp": "label",
-            "note": "Figma shows editable text instance. In code, label prop on BreadcrumbItem."
-          },
-          {
-            "figmaProperty": "type",
-            "reactProp": "type",
-            "note": "Direct mapping: regular, dropdown, more, current."
-          }
-        ]
-      },
       {
         "name": "breadcrumbs",
         "nodeId": "6564:7381",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6564-7381",
         "propertyMapping": [
           {
-            "figmaProperty": "change",
+            "figmaProperty": "item-1",
+            "reactProp": null,
+            "note": "Shows or hides one step. In code, controlled by the items array."
+          },
+          {
+            "figmaProperty": "item-2",
+            "reactProp": null,
+            "note": "Shows or hides one step. In code, controlled by the items array."
+          },
+          {
+            "figmaProperty": "item-3",
+            "reactProp": null,
+            "note": "Shows or hides one step. In code, controlled by the items array."
+          },
+          {
+            "figmaProperty": "item-4",
+            "reactProp": null,
+            "note": "Shows or hides one step. In code, controlled by the items array."
+          },
+          {
+            "figmaProperty": "item-5",
+            "reactProp": null,
+            "note": "Shows or hides one step. In code, controlled by the items array."
+          },
+          {
+            "figmaProperty": "change-icon",
             "reactProp": "separator",
-            "note": "Figma instance swap slot for separator icon. In code, separator prop accepts any ReactNode."
+            "note": "Swaps the separator icon. In code, separator accepts any ReactNode."
+          }
+        ]
+      },
+      {
+        "name": "breadcrumb-item",
+        "nodeId": "6564:7317",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6564-7317",
+        "propertyMapping": [
+          {
+            "figmaProperty": "type",
+            "reactProp": null,
+            "note": "Same options as `type` on a BreadcrumbItem: regular, dropdown, more. The fourth one, current, is breadcrumb-current."
           },
           {
-            "figmaProperty": "item1",
+            "figmaProperty": "state",
             "reactProp": null,
-            "note": "Boolean toggle showing/hiding item 1. In code, controlled by items array length."
+            "note": "Figma-only visual state (normal, hover, focus). In code, managed by CSS pseudo-classes."
           },
           {
-            "figmaProperty": "item2",
+            "figmaProperty": "label",
             "reactProp": null,
-            "note": "Boolean toggle showing/hiding item 2. In code, controlled by items array length."
-          },
+            "note": "`label` on a BreadcrumbItem of type regular or dropdown."
+          }
+        ]
+      },
+      {
+        "name": "breadcrumb-current",
+        "nodeId": "6564:7328",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6564-7328",
+        "propertyMapping": [
           {
-            "figmaProperty": "item3",
+            "figmaProperty": "label",
             "reactProp": null,
-            "note": "Boolean toggle showing/hiding item 3. In code, controlled by items array length."
-          },
-          {
-            "figmaProperty": "item4",
-            "reactProp": null,
-            "note": "Boolean toggle showing/hiding item 4. In code, controlled by items array length."
-          },
-          {
-            "figmaProperty": "item5",
-            "reactProp": null,
-            "note": "Boolean toggle showing/hiding item 5. In code, controlled by items array length."
+            "note": "`label` on a BreadcrumbItem of type current."
           }
         ]
       }
@@ -172,8 +190,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:23.435Z",
+    "generatedAt": "2026-12-28T09:59:07.201Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "bada9a7df29fd196"
+    "sourceHash": "cf115a5563358200"
   }
 }

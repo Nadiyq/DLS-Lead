@@ -1,0 +1,111 @@
+{
+  "capturedAt": "2026-12-28T09:58:47.931Z",
+  "page": "Breadcrumbs",
+  "sets": [
+    {
+      "name": "breadcrumbs",
+      "nodeId": "6564:7381",
+      "key": "5398f675287495693e3119b98a4aa5b27e1b8fa8",
+      "look": "af5c2c6439c548d2",
+      "properties": [
+        {
+          "name": "item-2",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "item-3",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "item-4",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "item-1",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "item-5",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "change-icon",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 2
+        }
+      ],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".breadcrumb-item",
+      "nodeId": "6564:7317",
+      "key": "c2ac740aab800770fe25d74f77bcde33b09cf857",
+      "look": "4ac84f1b73e119dc",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Breadcrumb"
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "regular",
+            "dropdown",
+            "more"
+          ],
+          "default": "regular"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "focus",
+            "hover"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 9,
+        "actual": 9,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".breadcrumb-current",
+      "nodeId": "6564:7328",
+      "key": "4da3da8f3fde5d484f868c7b43aef4c6d6b4c016",
+      "look": "dcfd9dc7fe815a97",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Breadcrumb"
+        }
+      ],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

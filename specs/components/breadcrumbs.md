@@ -25,9 +25,12 @@ Use `Breadcrumbs` for hierarchical page navigation. The last item is typically `
 - Breadcrumb items (links, buttons, or current text)
 - Separators between items (default: chevron)
 
+A path that does not fit wraps between items.
+
 ## Tokens Used
 
-- `--dls-color-component-breadcrumbs-*`
+- `--dls-color-text-*`
+- `--dls-radius-component-breadcrumb`
 - `--dls-spacing-*`
 
 ## Props / API
@@ -38,14 +41,18 @@ Use `Breadcrumbs` for hierarchical page navigation. The last item is typically `
 
 Item types:
 - `regular` — clickable link
-- `dropdown` — link with chevron for sub-nav
-- `more` — collapsed ellipsis
+- `dropdown` — opens a menu with the other pages on the same level
+- `more` — opens a menu with the hidden middle levels
 - `current` — non-interactive current page
+
+`dropdown` and `more` announce a menu (`aria-haspopup="menu"`). Render it with `ContextMenu` and pass `open` on the item, so screen readers hear whether it is showing.
+
+For a slash separator, pass the Lucide icon: `import { Slash as SlashIcon } from 'lucide-react'`.
 
 ## States
 
 - default
-- hover / focus on links
+- hover / focus on links: darker text, medium weight
 - current page (non-interactive)
 
 ## Code Example

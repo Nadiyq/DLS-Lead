@@ -1,9 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { Breadcrumbs, Slash, type BreadcrumbItem } from './Breadcrumbs';
+import { expect, userEvent } from 'storybook/test';
+import { Slash as SlashIcon } from 'lucide-react';
+import { Breadcrumbs, type BreadcrumbItem } from './Breadcrumbs';
 import { Actions } from '../actions/Actions';
 import { Button } from '../Button';
 import { Card } from '../card/Card';
+import { ContextMenu, ContextMenuItem } from '../context-menu/ContextMenu';
 
 const meta = {
   title: 'Components/Breadcrumbs',
@@ -87,6 +90,51 @@ export const WithCollapsed: Story = {
 };
 
 // ---------------------------------------------------------------------------
+// With a menu: `open` tells screen readers whether it is showing
+// ---------------------------------------------------------------------------
+
+const MenuExample = () => {
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <div
+      style={{ position: 'relative', minHeight: 160 }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setOpen(false);
+      }}
+    >
+      <Breadcrumbs items={[
+        { label: 'Home', href: '#' },
+        { type: 'more', open, onClick: () => setOpen(!open) },
+        { label: 'Invoices', href: '#' },
+        { type: 'current', label: 'INV-2048' },
+      ]} />
+      {open && (
+        <div style={{ position: 'absolute', insetBlockStart: 'var(--dls-spacing-6)', insetInlineStart: 'var(--dls-spacing-16)' }}>
+          <ContextMenu>
+            <ContextMenuItem label="Customers" onClick={() => setOpen(false)} />
+            <ContextMenuItem label="Northwind Trading" onClick={() => setOpen(false)} />
+          </ContextMenu>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const WithMenu: Story = {
+  args: { items: collapsedItems },
+  render: () => <MenuExample />,
+  play: async ({ canvas }) => {
+    const more = canvas.getByRole('button', { name: 'Show more breadcrumbs' });
+    await expect(more).toHaveAttribute('aria-haspopup', 'menu');
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(more);
+    await expect(more).toHaveAttribute('aria-expanded', 'true');
+    await expect(canvas.getByRole('menuitem', { name: 'Northwind Trading' })).toBeVisible();
+  },
+};
+
+// ---------------------------------------------------------------------------
 // Full example (matches Figma assembly)
 // ---------------------------------------------------------------------------
 
@@ -110,7 +158,7 @@ export const FullExample: Story = {
 export const SlashSeparator: Story = {
   args: {
     items: defaultItems,
-    separator: <Slash />,
+    separator: <SlashIcon />,
   },
 };
 
@@ -162,7 +210,7 @@ export const AllItemTypes: Story = {
         ]} />
       </Section>
       <Section title="Custom separator (slash)">
-        <Breadcrumbs aria-label="Breadcrumb: custom separator (slash)" separator={<Slash />} items={[
+        <Breadcrumbs aria-label="Breadcrumb: custom separator (slash)" separator={<SlashIcon />} items={[
           { label: 'Home', href: '#' },
           { label: 'Products', href: '#' },
           { type: 'current', label: 'Detail' },
@@ -231,7 +279,7 @@ export const UseCases: Story = {
       </Card>
 
       <Card type="outline" title="Slash as separator" description="For file paths, repositories and documentation.">
-        <Breadcrumbs aria-label="Breadcrumb: slash as separator" separator={<Slash />} items={[
+        <Breadcrumbs aria-label="Breadcrumb: slash as separator" separator={<SlashIcon />} items={[
           { label: 'docs', href: '#' },
           { label: 'api-reference', href: '#' },
           { type: 'current', label: 'webhooks.md' },

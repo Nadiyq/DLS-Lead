@@ -105,7 +105,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - BarChart: `BarChart` from `apps/storybook/src/stories/bar-chart/BarChart.tsx`; also exports `BAR_CHART_TYPES`
 - BarChartItem: `BarChartItem` from `apps/storybook/src/stories/bar-chart-item/BarChartItem.tsx`; also exports `BAR_CHART_ITEM_TYPES`
 - [BookServiceForm](specs/components/book-service-form.md): `BookServiceForm` from `apps/storybook/src/stories/book-service-form/BookServiceForm.tsx`
-- [Breadcrumbs](specs/components/breadcrumbs.md): `Breadcrumbs` from `apps/storybook/src/stories/breadcrumbs/Breadcrumbs.tsx`; also exports `Slash`
+- [Breadcrumbs](specs/components/breadcrumbs.md): `Breadcrumbs` from `apps/storybook/src/stories/breadcrumbs/Breadcrumbs.tsx`
 - [Button](specs/components/button.md): `Button` from `apps/storybook/src/stories/Button.tsx`; also exports `PlusIcon`
 - [ButtonGroup](specs/components/button-group.md): `ButtonGroup` from `apps/storybook/src/stories/button-group/ButtonGroup.tsx`
 - [ButtonInputGroup](specs/components/button-input-group.md): `ButtonInputGroup` from `apps/storybook/src/stories/button-input-group/ButtonInputGroup.tsx`

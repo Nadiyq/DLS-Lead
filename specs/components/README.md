@@ -160,7 +160,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - BarChart: `BarChart` from `apps/storybook/src/stories/bar-chart/BarChart.tsx`; also exports `BAR_CHART_TYPES`
 - BarChartItem: `BarChartItem` from `apps/storybook/src/stories/bar-chart-item/BarChartItem.tsx`; also exports `BAR_CHART_ITEM_TYPES`
 - [BookServiceForm](book-service-form.md): `BookServiceForm` from `apps/storybook/src/stories/book-service-form/BookServiceForm.tsx`
-- [Breadcrumbs](breadcrumbs.md): `Breadcrumbs` from `apps/storybook/src/stories/breadcrumbs/Breadcrumbs.tsx`; also exports `Slash`
+- [Breadcrumbs](breadcrumbs.md): `Breadcrumbs` from `apps/storybook/src/stories/breadcrumbs/Breadcrumbs.tsx`
 - [Button](button.md): `Button` from `apps/storybook/src/stories/Button.tsx`; also exports `PlusIcon`
 - [ButtonGroup](button-group.md): `ButtonGroup` from `apps/storybook/src/stories/button-group/ButtonGroup.tsx`
 - [ButtonInputGroup](button-input-group.md): `ButtonInputGroup` from `apps/storybook/src/stories/button-input-group/ButtonInputGroup.tsx`

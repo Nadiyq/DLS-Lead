@@ -1,11 +1,13 @@
 # Breadcrumbs
 
+Also known as: breadcrumb trail, path, navigation path
+
 Category: navigation
 React: <Breadcrumbs>
 Spec: specs/components/breadcrumbs.md
 TSX: apps/storybook/src/stories/breadcrumbs/Breadcrumbs.tsx
 Storybook: https://storybook.dlslead.com/?path=/docs/components-breadcrumbs--docs
-Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6564-7317
+Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6564-7381
 
 --------------------------------------------
 ## State implementation contract
@@ -21,7 +23,8 @@ only.
   color → `--dls-color-text-primary`
 - Current page: color → `--dls-color-text-primary`,
   weight → `--dls-font-weight-medium`
-- More button: same hover/focus as links
+- Link focus-visible weight → `--dls-font-weight-medium`
+- More button: same hover/focus colors as links
 --------------------------------------------
 
 ## Purpose
@@ -42,18 +45,27 @@ current page indicator.
 
 ## Figma → Code mapping
 
-### Figma component set: breadcrumb-item (6564:7317)
+### Figma component: breadcrumbs (6564:7381)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| state            | —                | Figma-only (normal/focus/hover). CSS pseudo-classes in code. |
-| text             | label            | Editable text in Figma. label prop on BreadcrumbItem in code. |
-| type             | type             | Direct mapping: regular, dropdown, more, current. |
+| item-1 to item-5 | —                | Show or hide one step. In code, the items array. |
+| change-icon      | separator        | Swaps the separator icon. ReactNode in code. |
 
-### Figma component set: breadcrumbs (6564:7381)
+### Figma component set: .breadcrumb-item (6564:7317)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| change           | separator        | Instance swap for separator icon. ReactNode in code. |
-| item1–item5      | —                | Boolean toggles in Figma. In code, items array length. |
+| type             | items[].type     | regular, dropdown, more. |
+| state            | —                | Figma-only (normal/hover/focus). CSS pseudo-classes in code. |
+| label            | items[].label    | regular and dropdown. |
+
+### Figma component: .breadcrumb-current (6564:7328)
+| Figma property   | React prop       | Values / Notes |
+|------------------|------------------|----------------|
+| label            | items[].label    | The item with type "current". No states. |
+
+The leading dot keeps the two parts out of the published
+library. Designers insert breadcrumbs and click a step to
+change its label or type.
 
 ### Code-only props
 | React prop       | Notes |
@@ -64,11 +76,11 @@ current page indicator.
 
 Notes:
 - In Figma, item count is controlled by boolean toggles
-  (item1–item5). In code, the items array is dynamic.
-- Figma has a state property on breadcrumb-item for visual
+  (item-1 to item-5). In code, the items array is dynamic.
+- Figma has a state property on .breadcrumb-item for visual
   states (normal/focus/hover). In code, CSS pseudo-classes
   handle these automatically.
-- Separator is an instance swap in Figma (change prop). In
+- Separator is an instance swap in Figma (change-icon). In
   code, separator prop accepts any ReactNode. Default is
   ChevronRight from lucide-react.
 
@@ -87,9 +99,9 @@ Notes:
 - Regular — <a> or <button class="dls-breadcrumbs__link">,
   clickable navigation link.
 - Dropdown — same as regular but with a ChevronDown icon
-  appended in __dropdown-icon span.
+  appended in __dropdown-icon span. Announces a menu.
 - More — <button class="dls-breadcrumbs__more">, ellipsis
-  icon for collapsed items.
+  icon for collapsed items. Announces a menu.
 - Current — <span class="dls-breadcrumbs__current"
   aria-current="page">, non-interactive current page.
 
@@ -103,8 +115,8 @@ Notes:
 
 ### BreadcrumbItem union
 - BreadcrumbItemRegular: { type?: 'regular', label, href?, onClick? }
-- BreadcrumbItemDropdown: { type: 'dropdown', label, href?, onClick? }
-- BreadcrumbItemMore: { type: 'more', onClick? }
+- BreadcrumbItemDropdown: { type: 'dropdown', label, href?, onClick?, open? }
+- BreadcrumbItemMore: { type: 'more', onClick?, open? }
 - BreadcrumbItemCurrent: { type: 'current', label }
 
 ## Tokens used
@@ -123,7 +135,7 @@ L2/L3 semantic tokens:
 - --dls-text-m-font-size
 - --dls-text-m-line-height
 - --dls-font-weight-normal (link default)
-- --dls-font-weight-medium (link hover, current)
+- --dls-font-weight-medium (link hover, link focus, current)
 
 ## States
 
@@ -131,12 +143,12 @@ L2/L3 semantic tokens:
 State property on the component set:
 - normal — default text color
 - hover — darker text color, medium weight
-- focus — focus ring + surface background
+- focus — focus ring, surface background, medium weight
 
 ### Code implementation
 - Link :hover:not(:disabled) — text-secondary + medium weight.
 - Link :focus-visible — box-shadow focus ring (0 0 0 3px),
-  surface-base bg, text-primary color.
+  surface-base bg, text-primary color, medium weight.
 - More :hover:not(:disabled) — text-secondary.
 - More :focus-visible — same as link focus.
 - Current — text-primary, medium weight. Non-interactive.
@@ -150,6 +162,9 @@ State property on the component set:
 - Separators have aria-hidden="true".
 - Current page has aria-current="page".
 - More button has aria-label="Show more breadcrumbs".
+- dropdown and more have aria-haspopup="menu". Pass `open` on
+  the item to set aria-expanded. Render the menu with
+  ContextMenu.
 - Links are <a> (with href) or <button type="button">.
 - Keyboard: Tab moves between links/buttons in DOM order.
   Enter/Space activates focused link/button.
@@ -160,8 +175,11 @@ State property on the component set:
 - Breadcrumbs is self-contained. Items are defined via
   the items prop array, not children.
 - Separator can be customized via separator prop.
-- For slash separator, use imported Slash component:
-  <Breadcrumbs separator={<Slash />} items={...} />
+- For a slash separator, use the Lucide icon:
+  import { Slash as SlashIcon } from 'lucide-react';
+  <Breadcrumbs separator={<SlashIcon />} items={...} />
+- A path that does not fit wraps between items. Hide middle
+  levels behind a more item before it gets that long.
 - Typically placed at top of page content area.
 - Do not nest Breadcrumbs inside other navigation components.
 
@@ -184,7 +202,7 @@ State property on the component set:
 ]} />
 
 <Breadcrumbs
-  separator={<Slash />}
+  separator={<SlashIcon />}
   items={[
     { label: "Home", href: "/" },
     { label: "Settings", href: "/settings" },

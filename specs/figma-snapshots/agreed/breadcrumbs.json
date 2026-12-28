@@ -1,0 +1,88 @@
+{
+  "agreedAt": "2026-12-28T10:00:23.398Z",
+  "figma": {
+    "6564:7381 name": "breadcrumbs",
+    "6564:7381 look": "af5c2c6439c548d2",
+    "6564:7381 matrix": "1 of 1 variants",
+    "6564:7381 property \"item-2\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6564:7381 property \"item-3\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6564:7381 property \"item-4\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6564:7381 property \"item-1\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6564:7381 property \"item-5\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6564:7381 property \"change-icon\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 2
+    },
+    "6564:7317 name": ".breadcrumb-item",
+    "6564:7317 look": "4ac84f1b73e119dc",
+    "6564:7317 matrix": "9 of 9 variants",
+    "6564:7317 property \"label\"": {
+      "type": "TEXT",
+      "default": "Breadcrumb"
+    },
+    "6564:7317 property \"type\"": {
+      "type": "VARIANT",
+      "options": [
+        "regular",
+        "dropdown",
+        "more"
+      ],
+      "default": "regular"
+    },
+    "6564:7317 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "focus",
+        "hover"
+      ],
+      "default": "normal"
+    },
+    "6564:7328 name": ".breadcrumb-current",
+    "6564:7328 look": "dcfd9dc7fe815a97",
+    "6564:7328 matrix": "1 of 1 variants",
+    "6564:7328 property \"label\"": {
+      "type": "TEXT",
+      "default": "Breadcrumb"
+    }
+  },
+  "code": {
+    "prop \"items\"": {
+      "type": "BreadcrumbItem[]",
+      "default": null,
+      "enum": null
+    },
+    "prop \"separator\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"aria-label\"": {
+      "type": "string",
+      "default": "Breadcrumb",
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "76f68a6666308e79",
+    "styles": "c6701660d590e495"
+  }
+}
