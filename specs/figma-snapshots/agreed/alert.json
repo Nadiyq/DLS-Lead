@@ -1,0 +1,119 @@
+{
+  "agreedAt": "2026-12-28T10:35:14.463Z",
+  "figma": {
+    "201:5623 name": "alert",
+    "201:5623 look": "3fb10a7365447628",
+    "201:5623 matrix": "12 of 12 variants",
+    "201:5623 property \"description-text\"": {
+      "type": "TEXT",
+      "default": "This is alert description"
+    },
+    "201:5623 property \"icon\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "201:5623 property \"title-text\"": {
+      "type": "TEXT",
+      "default": "Alert title"
+    },
+    "201:5623 property \"title\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "201:5623 property \"button\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "201:5623 property \"description\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "201:5623 property \"slot-content\"": {
+      "type": "SLOT",
+      "preferredCount": 2,
+      "described": true
+    },
+    "201:5623 property \"slot\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "201:5623 property \"change-icon\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 4
+    },
+    "201:5623 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "m",
+        "s"
+      ],
+      "default": "m"
+    },
+    "201:5623 property \"intent\"": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
+    }
+  },
+  "code": {
+    "prop \"intent\"": {
+      "type": "AlertIntent",
+      "default": "neutral",
+      "enum": [
+        "neutral",
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "prop \"size\"": {
+      "type": "AlertSize",
+      "default": "m",
+      "enum": [
+        "m",
+        "s"
+      ]
+    },
+    "prop \"icon\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"title\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"description\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"action\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "fec856108fc4ee3b",
+    "styles": "84918c4ae6a4abeb"
+  }
+}

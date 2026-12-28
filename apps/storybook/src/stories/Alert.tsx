@@ -16,6 +16,8 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string;
   /** Optional supporting alert description. */
   description?: string;
+  /** Optional content under the text, such as progress or a short list. */
+  children?: React.ReactNode;
   /** Optional trailing action, usually a single Button related to the message. */
   action?: React.ReactNode;
   /** Additional class name for the root alert. */
@@ -30,6 +32,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
       icon,
       title,
       description,
+      children,
       action,
       className,
       ...props
@@ -46,10 +49,15 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         {...props}
       >
         {icon && <span className="dls-alert__icon" aria-hidden="true">{icon}</span>}
-        {(title || description) && (
+        {(title || description || children) && (
           <div className="dls-alert__body">
-            {title && <div className="dls-alert__title">{title}</div>}
-            {description && <div className="dls-alert__description">{description}</div>}
+            {(title || description) && (
+              <div className="dls-alert__text">
+                {title && <div className="dls-alert__title">{title}</div>}
+                {description && <div className="dls-alert__description">{description}</div>}
+              </div>
+            )}
+            {children}
           </div>
         )}
         {action && <div className="dls-alert__action">{action}</div>}

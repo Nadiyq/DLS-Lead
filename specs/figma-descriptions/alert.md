@@ -54,32 +54,30 @@ should not block the page.
 
 | Figma property | React prop | Values / Notes |
 |---|---|---|
-| size | size | M -> `m`, S -> `s`. |
+| size | size | m, s. |
 | intent | intent | neutral, primary, info, success, warning, danger. |
-| icon | icon | true -> provide leading icon ReactNode; false -> omit `icon`. |
-| title | title | true -> provide `title`; false -> omit `title`. |
-| titleText | title | Text override maps to the code `title` string. |
-| description | description | true -> provide `description`; false -> omit `description`. |
-| text | description | Text override maps to the code `description` string. |
-| button | action | true -> provide action ReactNode; false -> omit `action`. |
+| icon | - | Shows or hides the icon. In React, leave `icon` out. |
+| change-icon | icon | Icon swap, lucide-react icons. |
+| title | - | Shows or hides the title. In React, leave `title` out. |
+| title-text | title | Text. |
+| description | - | Shows or hides the text. In React, leave `description` out. |
+| description-text | description | Text. |
+| slot | - | Shows or hides the slot. |
+| slot-content | children | Progress or a short list. |
+| button | action | Shows or hides the nested `actions` instance. In React, pass a Button, or Actions for two buttons. |
 | - | className | Code-only root class extension. |
 
 Notes:
-- Figma uses uppercase size values; React uses lowercase.
-- Figma separates slot visibility booleans from text override values.
-  React uses the presence or absence of `icon`, `title`,
-  `description`, and `action`.
 - Figma examples are fixed-width 364px. Code is fluid width.
-- Figma action examples use Button. Code accepts any ReactNode, but the
-  recommended action is one Button related to the alert message.
+- Buttons have the same size as the alert.
 
 ## Anatomy
 
 1. Root - `<div class="dls-alert" role="alert">`.
 2. Icon slot - optional leading decorative icon.
-3. Body - contains title and/or description.
-4. Title - semibold text.
-5. Description - normal text.
+3. Body - contains the text and the optional slot.
+4. Text - semibold title and normal description.
+5. Slot - optional `children` under the text.
 6. Action slot - optional trailing action.
 
 ## Props / API
@@ -91,6 +89,7 @@ Notes:
 - icon         ReactNode, optional. Leading decorative icon.
 - title        string, optional. Alert title.
 - description  string, optional. Supporting alert copy.
+- children     ReactNode, optional. Content under the text.
 - action       ReactNode, optional. Trailing action slot.
 - className    string, optional. Additional root class.
 - Ref forwarded to root `<div>`.
@@ -136,9 +135,10 @@ Foundation tokens:
 
 ### Figma representation
 
-- size: M / S
+- size: m / s
 - intent: neutral / primary / info / success / warning / danger
 - icon: true / false
+- slot: true / false
 - title: true / false
 - description: true / false
 - button: true / false
@@ -147,7 +147,7 @@ Foundation tokens:
 
 - `data-intent="neutral | primary | info | success | warning | danger"`
 - `data-size="m | s"`
-- `icon`, `title`, `description`, and `action` render only when
+- `icon`, `title`, `description`, `children`, and `action` render only when
   provided.
 - Alert root has no hover, pressed, disabled, selected, or focus state.
 - Action focus and keyboard behavior are owned by the action child.
@@ -169,8 +169,10 @@ Foundation tokens:
 
 - Keep title and description concise.
 - Pair intent color with an icon and explicit text.
-- Use one action at most.
-- Action content should normally be a DLS Button.
+- Use one primary action at most. For a second button, pass Actions.
+- Action content should normally be a DLS Button in the size of the
+  alert.
+- Keep `children` to progress or a short list.
 - Do not place forms, menus, or multiple competing actions inside
   Alert.
 - Use AlertDialog or Dialog when the user must decide before
@@ -200,7 +202,7 @@ Foundation tokens:
   icon={<XCircleIcon />}
   title="Could not save"
   description="Check the highlighted fields and try again."
-  action={<Button variant="filled" intent="danger" size="s">Review</Button>}
+  action={<Button variant="filled" intent="danger">Review</Button>}
 />
 ```
 

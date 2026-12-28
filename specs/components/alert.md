@@ -17,8 +17,9 @@ source_of_truth:
 - Variants: none
 - Intents: `neutral | primary | info | success | warning | danger`
 - Sizes: `m | s`
-- Figma properties: `size`, `intent`, `icon`, `title`,
-  `titleText`, `description`, `text`, `button`
+- Figma properties: `size`, `intent`, `icon`, `change-icon`, `title`,
+  `title-text`, `description`, `description-text`, `slot`,
+  `slot-content`, `button`
 
 ## Overview
 
@@ -36,7 +37,7 @@ surface.
 
 - Root - `<div class="dls-alert" role="alert">`
 - Icon slot - optional decorative leading icon
-- Body - title and/or description
+- Body - title and/or description, then optional `children`
 - Action slot - optional trailing action, usually one `Button`
 
 ## Tokens Used
@@ -64,7 +65,9 @@ surface.
 - `icon` - optional leading decorative icon
 - `title` - optional title text
 - `description` - optional supporting text
-- `action` - optional trailing action slot
+- `children` - optional content under the text, such as progress or a
+  short list
+- `action` - optional trailing action slot, a `Button` or `Actions`
 - `className` - additional CSS class on the root
 
 `AlertProps` extends `React.HTMLAttributes<HTMLDivElement>`, so
@@ -75,7 +78,8 @@ or `aria-label` when product context requires them.
 
 - Intent - `neutral | primary | info | success | warning | danger`
 - Size - `m | s`
-- Slot presence - icon, title, description, and action may be omitted
+- Slot presence - icon, title, description, children, and action may be
+  omitted
 
 Alert is not interactive and does not define hover, pressed, selected,
 disabled, or focus states on the root. Focus and keyboard behavior are
@@ -86,15 +90,15 @@ owned by interactive children placed in `action`.
 The Figma component set at node `201:5623` represents a matrix of six
 intents and two sizes:
 
-- `size=M` -> `size="m"`
-- `size=S` -> `size="s"`
+- `size=m | s`
 - `intent=neutral | primary | info | success | warning | danger`
 
 Figma also exposes content/slot controls that map to React slots:
 
-- `icon` -> provide or omit `icon`
-- `title` and `titleText` -> provide or omit `title`
-- `description` and `text` -> provide or omit `description`
+- `icon` and `change-icon` -> provide or omit `icon`
+- `title` and `title-text` -> provide or omit `title`
+- `description` and `description-text` -> provide or omit `description`
+- `slot` and `slot-content` -> provide or omit `children`
 - `button` -> provide or omit `action`
 
 Figma examples are fixed-width 364px compositions. Code is fluid and
@@ -114,7 +118,10 @@ uses the parent container's width.
 ## Composition Rules
 
 - Keep title and description concise.
-- Use at most one primary action in the action slot.
+- Use at most one primary action in the action slot. For a second
+  button, pass `Actions`.
+- Give buttons the same size as the alert.
+- Keep `children` to progress or a short list.
 - Use intent-specific icons from `lucide-react`.
 - Pair alert color with explicit text and iconography.
 - Do not place unrelated controls, menus, forms, or multiple competing
@@ -137,7 +144,7 @@ uses the parent container's width.
   icon={<AlertTriangleIcon />}
   title="Review required"
   description="Some fields need attention before you can continue."
-  action={<Button variant="filled" intent="warning" size="s">Review</Button>}
+  action={<Button variant="filled" intent="warning">Review</Button>}
 />
 ```
 

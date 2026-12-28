@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { Alert, InfoIcon, CheckCircleIcon, AlertTriangleIcon, XCircleIcon } from './Alert';
+import { Actions } from './actions/Actions';
+import { Badge } from './Badge';
 import { Button } from './Button';
+import { Card } from './card/Card';
+import { ProgressBar } from './progress-bar/ProgressBar';
 import type { AlertIntent } from './Alert';
 import { Section, Row } from './_helpers/StoryLayout';
 
@@ -59,7 +63,7 @@ export const Playground: Story = {
     icon: <InfoIcon />,
     title: 'Alert title',
     description: 'This is alert description',
-    action: <Button variant="filled" intent="neutral" size="s">Button</Button>,
+    action: <Button variant="filled" intent="neutral" size="m">Button</Button>,
   },
 };
 
@@ -78,7 +82,7 @@ export const AllIntents: Story = {
             icon={INTENT_ICONS[intent]}
             title="Alert title"
             description="This is alert description"
-            action={<Button variant="filled" intent={intent} size="s">Button</Button>}
+            action={<Button variant="filled" intent={intent} size="m">Button</Button>}
           />
         </Row>
       ))}
@@ -187,10 +191,121 @@ export const WithAction: Story = {
             icon={INTENT_ICONS[intent]}
             title="Alert title"
             description="This is alert description"
-            action={<Button variant="filled" intent={intent} size="s">Button</Button>}
+            action={<Button variant="filled" intent={intent} size="m">Button</Button>}
           />
         </Row>
       ))}
     </Section>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Use cases (same content as the Figma playground)
+// ---------------------------------------------------------------------------
+
+export const UseCases: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
+      <Card type="outline" title="Result of an action" description="Say what happened. No button when there is nothing to do.">
+        <Alert
+          intent="success"
+          icon={<CheckCircleIcon />}
+          title="Invoice sent"
+          description="INV-2048 went to billing@northwind.example. Payment is due 14 March."
+        />
+      </Card>
+
+      <Card type="outline" title="Something to fix soon" description="One button that leads straight to the fix.">
+        <Alert
+          intent="warning"
+          icon={<AlertTriangleIcon />}
+          title="Your card expires in 5 days"
+          description="Update it before 31 March to keep the Team plan."
+          action={<Button variant="filled" intent="warning">Update card</Button>}
+        />
+      </Card>
+
+      <Card type="outline" title="Something failed" description="Say what went wrong and offer a way to try again.">
+        <Alert
+          intent="danger"
+          icon={<XCircleIcon />}
+          title="Import failed"
+          description="The file has no email column. Add one and upload it again."
+          action={<Button variant="filled" intent="danger">Upload again</Button>}
+        />
+      </Card>
+
+      <Card type="outline" title="Extra detail in the slot" description="Progress or a short list, under the text.">
+        <Alert
+          intent="info"
+          icon={<InfoIcon />}
+          title="Importing contacts"
+          description="You can keep working. We email you when it is done."
+        >
+          <ProgressBar value={50} showLabel={false} />
+        </Alert>
+      </Card>
+
+      <Card type="outline" title="Long title and text" description="Both wrap. The icon and the button stay at the top.">
+        <Alert
+          intent="neutral"
+          icon={<InfoIcon />}
+          title="Scheduled maintenance on Sunday, 16 March, from 02:00 to 04:00 CET"
+          description="Reports, exports and the API are unavailable during this time. Scheduled exports run as soon as maintenance ends, so you don't need to start them again."
+          action={<Button variant="filled" intent="neutral">View status</Button>}
+        />
+      </Card>
+
+      <Card type="outline" title="Small, description only" description="Size s for tight places, such as above a field.">
+        <Alert
+          intent="warning"
+          size="s"
+          icon={<AlertTriangleIcon />}
+          description="This number belongs to 3 contacts. All of them will get the message."
+        />
+      </Card>
+    </div>
+  ),
+};
+
+const INVOICES = [
+  { name: 'INV-2051', detail: 'Northwind, $1,200.00', status: 'Overdue', intent: 'danger' },
+  { name: 'INV-2050', detail: 'Brightside Studio, $480.00', status: 'Overdue', intent: 'danger' },
+  { name: 'INV-2049', detail: 'Halden Logistics, $2,350.00', status: 'Sent', intent: 'info' },
+  { name: 'INV-2048', detail: 'Northwind, $1,200.00', status: 'Paid', intent: 'success' },
+  { name: 'INV-2047', detail: 'Kestrel Labs, $760.00', status: 'Paid', intent: 'success' },
+] as const;
+
+export const OnAPage: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <Card type="outline" title="Invoices">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', fontFamily: 'var(--dls-font-family)' }}>
+        <Alert
+          intent="danger"
+          icon={<XCircleIcon />}
+          title="2 invoices are overdue"
+          description="INV-2050 and INV-2051 were due last week. Together they are $1,680.00."
+          action={
+            <Actions
+              secondaryAction={<Button intent="danger">Download list</Button>}
+              primaryAction={<Button intent="danger">Send reminders</Button>}
+            />
+          }
+        />
+        {INVOICES.map((invoice) => (
+          <div key={invoice.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--dls-spacing-4)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-0-5)' }}>
+              <span style={{ fontSize: 'var(--dls-text-m-font-size)', lineHeight: 'var(--dls-text-m-line-height)', fontWeight: 'var(--dls-font-weight-medium)', color: 'var(--dls-color-text-primary)' }}>{invoice.name}</span>
+              <span style={{ fontSize: 'var(--dls-text-s-font-size)', lineHeight: 'var(--dls-text-s-line-height)', color: 'var(--dls-color-text-secondary)' }}>{invoice.detail}</span>
+            </div>
+            <div style={{ width: 'var(--dls-spacing-20)' }}>
+              <Badge variant="soft" size="s" intent={invoice.intent}>{invoice.status}</Badge>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Card>
   ),
 };

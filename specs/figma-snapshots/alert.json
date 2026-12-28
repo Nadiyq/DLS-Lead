@@ -1,0 +1,89 @@
+{
+  "capturedAt": "2026-12-28T10:33:36.102Z",
+  "page": "Alert",
+  "sets": [
+    {
+      "name": "alert",
+      "nodeId": "201:5623",
+      "key": "6ebd40821d0c8c3505b45b23068620410c3b82c6",
+      "look": "3fb10a7365447628",
+      "properties": [
+        {
+          "name": "description-text",
+          "type": "TEXT",
+          "default": "This is alert description"
+        },
+        {
+          "name": "icon",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "title-text",
+          "type": "TEXT",
+          "default": "Alert title"
+        },
+        {
+          "name": "title",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "button",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "slot-content",
+          "type": "SLOT",
+          "preferredCount": 2,
+          "described": true
+        },
+        {
+          "name": "slot",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "change-icon",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 4
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "m",
+            "s"
+          ],
+          "default": "m"
+        },
+        {
+          "name": "intent",
+          "type": "VARIANT",
+          "options": [
+            "neutral",
+            "primary",
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral"
+        }
+      ],
+      "matrix": {
+        "expected": 12,
+        "actual": 12,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

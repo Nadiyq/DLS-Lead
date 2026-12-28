@@ -63,6 +63,12 @@
       "description": "Optional supporting alert description."
     },
     {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional content under the text, such as progress or a short list."
+    },
+    {
       "name": "action",
       "type": "React.ReactNode",
       "required": false,
@@ -118,7 +124,9 @@
   },
   "composition": {
     "allowedChildren": [
-      "Button"
+      "Button",
+      "Actions",
+      "ProgressBar"
     ],
     "forbiddenChildren": [
       "FormField",
@@ -149,8 +157,8 @@
         "figmaProperty": "size",
         "reactProp": "size",
         "valueMapping": {
-          "M": "m",
-          "S": "s"
+          "m": "m",
+          "s": "s"
         }
       },
       {
@@ -167,49 +175,46 @@
       },
       {
         "figmaProperty": "icon",
+        "reactProp": null,
+        "note": "Shows or hides the part. In React, leave icon out."
+      },
+      {
+        "figmaProperty": "change-icon",
         "reactProp": "icon",
-        "valueMapping": {
-          "true": "provide icon ReactNode",
-          "false": "omit icon"
-        },
-        "note": "Visibility toggle for the leading decorative icon slot."
+        "note": "Icon swap. Use lucide-react icons."
       },
       {
         "figmaProperty": "title",
-        "reactProp": "title",
-        "valueMapping": {
-          "true": "provide title string",
-          "false": "omit title"
-        },
-        "note": "Figma boolean controls title slot visibility. Code uses the title string prop for both visibility and content."
+        "reactProp": null,
+        "note": "Shows or hides the part. In React, leave title out."
       },
       {
-        "figmaProperty": "titleText",
-        "reactProp": "title",
-        "note": "Figma text override maps to the code title string."
+        "figmaProperty": "title-text",
+        "reactProp": "title"
       },
       {
         "figmaProperty": "description",
-        "reactProp": "description",
-        "valueMapping": {
-          "true": "provide description string",
-          "false": "omit description"
-        },
-        "note": "Figma boolean controls description slot visibility. Code uses the description string prop for both visibility and content."
+        "reactProp": null,
+        "note": "Shows or hides the part. In React, leave description out."
       },
       {
-        "figmaProperty": "text",
-        "reactProp": "description",
-        "note": "Figma text override maps to the code description string."
+        "figmaProperty": "description-text",
+        "reactProp": "description"
+      },
+      {
+        "figmaProperty": "slot",
+        "reactProp": null,
+        "note": "Shows or hides the slot. In React, pass the content in children."
+      },
+      {
+        "figmaProperty": "slot-content",
+        "reactProp": "children",
+        "note": "Progress or a short list that supports the message."
       },
       {
         "figmaProperty": "button",
         "reactProp": "action",
-        "valueMapping": {
-          "true": "provide action ReactNode",
-          "false": "omit action"
-        },
-        "note": "Figma names the action slot button. Code accepts an action ReactNode, usually a Button."
+        "note": "Shows or hides the nested actions instance. In React, pass a Button, or Actions for two buttons."
       },
       {
         "figmaProperty": "(none)",
@@ -237,6 +242,7 @@
     "AlertDialog",
     "Dialog",
     "Button",
+    "Actions",
     "Badge",
     "ProgressBar"
   ],
@@ -248,8 +254,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:01.426Z",
+    "generatedAt": "2026-12-28T10:33:48.027Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "80ff3f25bfb223a7"
+    "sourceHash": "70e8661a48565e84"
   }
 }

@@ -104,10 +104,16 @@
 .dls-alert__body {
   display: flex;
   flex-direction: column;
-  gap: var(--dls-spacing-1);
+  gap: var(--dls-spacing-2);
   flex: 1;
   min-width: 0;
   justify-content: center;
+}
+
+.dls-alert__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dls-spacing-1);
 }
 
 .dls-alert__title {
