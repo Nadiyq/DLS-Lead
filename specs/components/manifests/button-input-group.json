@@ -70,9 +70,8 @@
     "--dls-color-component-input-border-base",
     "--dls-color-component-input-border-disabled",
     "--dls-radius-component-input",
-    "--dls-color-text-primary",
+    "--dls-color-intent-neutral-text",
     "--dls-color-text-disabled",
-    "--dls-color-surface-subtle",
     "--dls-state-hover-overlay",
     "--dls-state-pressed-overlay",
     "--dls-state-focus-ring-color",
@@ -80,6 +79,7 @@
     "--dls-font-weight-medium",
     "--dls-font-weight-normal",
     "--dls-spacing-2",
+    "--dls-spacing-2-5",
     "--dls-spacing-3",
     "--dls-text-m-font-size",
     "--dls-text-m-line-height",
@@ -88,7 +88,7 @@
   ],
   "states": {
     "implementation": "overlay",
-    "rationale": "Button segments use overlay tokens for hover/pressed since the button surface (surface-subtle) is a transparent/non-filled surface. Input segment has no hover state.",
+    "rationale": "Button segments use overlay tokens for hover/pressed since the button has no fill of its own. Input segment has no hover state.",
     "available": [
       ":hover:not(:disabled)",
       ":active:not(:disabled)",
@@ -134,10 +134,10 @@
         "figmaProperty": "size",
         "reactProp": "size",
         "valueMapping": {
-          "M": "m",
-          "S": "s"
+          "m": "m",
+          "s": "s"
         },
-        "note": "Figma uppercase. In code, lowercase."
+        "note": "Direct mapping."
       }
     ]
   },
@@ -167,8 +167,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:23.594Z",
+    "generatedAt": "2026-12-28T14:07:53.570Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "5b2b394096e28a8e"
+    "sourceHash": "6098ec6dd8b7e7fe"
   }
 }

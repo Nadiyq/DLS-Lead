@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { ButtonInputGroup } from './ButtonInputGroup';
+import { Card } from '../card/Card';
+import { Text } from '../text/Text';
 
 const meta = {
   title: 'Components/ButtonInputGroup',
@@ -8,11 +10,14 @@ const meta = {
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   decorators: [
-    (Story) => (
-      <div style={{ width: 320 }}>
+    (Story, { parameters }) =>
+      parameters.layout === 'padded' ? (
         <Story />
-      </div>
-    ),
+      ) : (
+        <div style={{ width: 320 }}>
+          <Story />
+        </div>
+      ),
   ],
 } satisfies Meta<typeof ButtonInputGroup>;
 
@@ -24,7 +29,7 @@ type Story = StoryObj<typeof meta>;
 // ---------------------------------------------------------------------------
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-3)' }}>
     <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600, fontFamily: 'var(--dls-font-family)', color: 'var(--dls-color-text-primary)' }}>
       {title}
     </h3>
@@ -55,7 +60,7 @@ export const AllLocations: Story = {
     placeholder: 'Type…',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
       <Section title="Start">
         <ButtonInputGroup buttonLabel="Button" location="start" placeholder="Type…" />
       </Section>
@@ -79,7 +84,7 @@ export const Sizes: Story = {
     placeholder: 'Type…',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
       <Section title="Medium (default)">
         <ButtonInputGroup buttonLabel="Button" size="m" placeholder="Type…" />
       </Section>
@@ -101,7 +106,7 @@ export const Disabled: Story = {
     disabled: true,
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
       <Section title="Fully disabled">
         <ButtonInputGroup buttonLabel="Button" location="start" placeholder="Type…" disabled />
       </Section>
@@ -127,7 +132,7 @@ export const Interactive: Story = {
   render: () => {
     const [value, setValue] = React.useState(0);
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)' }}>
         <ButtonInputGroup
           buttonLabel={['−', '+']}
           aria-label="Counter"
@@ -147,4 +152,52 @@ export const Interactive: Story = {
       </div>
     );
   },
+};
+
+// ---------------------------------------------------------------------------
+// Use cases (same content as the Figma playground)
+// ---------------------------------------------------------------------------
+
+const spread = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--dls-spacing-4)' } as const;
+
+export const UseCases: Story = {
+  args: { buttonLabel: 'Apply' },
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
+      <Card type="outline" title="Apply a code" description="The most common use: type a value, then press the button.">
+        <div style={spread}>
+          <Text title="Order summary" description="2 items, $148.00" />
+          <ButtonInputGroup location="end" buttonLabel="Apply" aria-label="Promo code" defaultValue="SPRING-20" />
+        </div>
+      </Card>
+
+      <Card type="outline" title="Copy a long value" description="The text is cut off, and the button stays in view.">
+        <div style={spread}>
+          <Text title="Share invoice" description="INV-1042" />
+          <ButtonInputGroup
+            location="end"
+            buttonLabel="Copy"
+            aria-label="Link to INV-1042"
+            defaultValue="https://app.northwind.example/invoices/INV-1042"
+            readOnly
+          />
+        </div>
+      </Card>
+
+      <Card type="outline" title="Disabled" description="Nothing can be typed or pressed until the plan changes.">
+        <div style={spread}>
+          <Text title="Custom domain" description="Available on the Business plan" />
+          <ButtonInputGroup location="end" buttonLabel="Verify" aria-label="Custom domain" defaultValue="app.meridian.example" disabled />
+        </div>
+      </Card>
+
+      <Card type="outline" title="Small, in a toolbar" description="Next to a table, where space is tight.">
+        <div style={spread}>
+          <Text title="Invoices" description="Page 3 of 24" />
+          <ButtonInputGroup size="s" location="end" buttonLabel="Go" aria-label="Go to page" inputMode="numeric" defaultValue="3" />
+        </div>
+      </Card>
+    </div>
+  ),
 };

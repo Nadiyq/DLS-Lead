@@ -33,16 +33,6 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Child resets — strip individual borders/radii from children
-   --------------------------------------------------------------------------- */
-
-.dls-button-input-group > * {
-  border-radius: 0 !important;
-  border: none !important;
-  box-shadow: none;
-}
-
-/* ---------------------------------------------------------------------------
    Button segment
    --------------------------------------------------------------------------- */
 
@@ -53,13 +43,13 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 0 var(--dls-spacing-3);
+  padding: 0 var(--dls-spacing-2-5);
   font-family: var(--dls-font-family);
   font-size: var(--dls-text-m-font-size);
   line-height: var(--dls-text-m-line-height);
   font-weight: var(--dls-font-weight-medium);
-  color: var(--dls-color-text-primary);
-  background: var(--dls-color-surface-subtle);
+  color: var(--dls-color-intent-neutral-text);
+  background: transparent;
   cursor: pointer;
   transition: background-color 150ms ease;
 }
@@ -79,7 +69,7 @@
 }
 
 .dls-button-input-group__button:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--dls-state-focus-ring-color) !important;
+  box-shadow: inset 0 0 0 2px var(--dls-state-focus-ring-color);
   z-index: 1;
   position: relative;
 }
@@ -117,6 +107,7 @@
   font-weight: var(--dls-font-weight-normal);
   color: var(--dls-color-component-input-fg-base);
   background: transparent;
+  text-overflow: ellipsis;
 }
 
 .dls-button-input-group[data-size="s"] .dls-button-input-group__input {
@@ -130,7 +121,7 @@
 }
 
 .dls-button-input-group__input:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--dls-state-focus-ring-color) !important;
+  box-shadow: inset 0 0 0 2px var(--dls-state-focus-ring-color);
   z-index: 1;
   position: relative;
 }

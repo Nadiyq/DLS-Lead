@@ -43,11 +43,11 @@ or other input-adjacent actions.
 
 ## Figma → Code mapping
 
-### Figma component set: button-input (6595:15608)
+### Figma component set: button-input-group (6595:15608)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
 | location         | location         | Direct mapping: start, end, both. |
-| size             | size             | Figma uppercase M/S. In code, lowercase m/s. |
+| size             | size             | Direct mapping: m, s. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -106,16 +106,15 @@ L4 component tokens (shared with TextField):
 - --dls-radius-component-input
 
 L2/L3 semantic tokens:
-- --dls-color-text-primary (button text)
+- --dls-color-intent-neutral-text (button text)
 - --dls-color-text-disabled (disabled button text)
-- --dls-color-surface-subtle (button background)
 - --dls-state-hover-overlay (button hover)
 - --dls-state-pressed-overlay (button pressed)
 - --dls-state-focus-ring-color (focus ring, inset)
 
 ## States
 
-### Figma representation (button-input)
+### Figma representation (button-input-group)
 No state property on the component. Location and size
 only. Button states inherit from the button `variant=soft` styling.
 
