@@ -69,10 +69,16 @@
       "description": "Optional content under the text, such as progress or a short list."
     },
     {
-      "name": "action",
+      "name": "primaryAction",
       "type": "React.ReactNode",
       "required": false,
-      "description": "Optional trailing action, usually a single Button related to the message."
+      "description": "Optional main action, a Button. It is filled and takes the size of the alert unless it sets its own."
+    },
+    {
+      "name": "secondaryAction",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional second action, a Button. It is outline and takes the size of the alert unless it sets its own."
     },
     {
       "name": "className",
@@ -125,7 +131,6 @@
   "composition": {
     "allowedChildren": [
       "Button",
-      "Actions",
       "ProgressBar"
     ],
     "forbiddenChildren": [
@@ -139,9 +144,9 @@
     "recommendedItems": 1
   },
   "accessibility": {
-    "semanticElement": "div[role=\"alert\"]",
+    "semanticElement": "div with role=\"alert\" for warning and danger, role=\"status\" for the other intents",
     "requiredAria": [
-      "role=\"alert\""
+      "role=\"alert\" or role=\"status\""
     ],
     "keyboard": {
       "Tab": "Moves to the action child if present; the alert root itself is not focusable"
@@ -212,9 +217,19 @@
         "note": "Progress or a short list that supports the message."
       },
       {
-        "figmaProperty": "button",
-        "reactProp": "action",
-        "note": "Shows or hides the nested actions instance. In React, pass a Button, or Actions for two buttons."
+        "figmaProperty": "actions",
+        "reactProp": null,
+        "note": "Shows or hides the buttons. In React, leave both actions out."
+      },
+      {
+        "figmaProperty": "(none)",
+        "reactProp": "primaryAction",
+        "note": "In Figma, the nested actions instance: primary-action."
+      },
+      {
+        "figmaProperty": "(none)",
+        "reactProp": "secondaryAction",
+        "note": "In Figma, the nested actions instance: secondary-action, with a switch to hide it."
       },
       {
         "figmaProperty": "(none)",
@@ -254,8 +269,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-28T10:33:48.027Z",
+    "generatedAt": "2026-12-28T10:46:11.874Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "70e8661a48565e84"
+    "sourceHash": "04b166e0856ad3e6"
   }
 }

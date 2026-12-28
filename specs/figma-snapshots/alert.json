@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-28T10:33:36.102Z",
+  "capturedAt": "2026-12-28T10:45:21.669Z",
   "page": "Alert",
   "sets": [
     {
       "name": "alert",
       "nodeId": "201:5623",
       "key": "6ebd40821d0c8c3505b45b23068620410c3b82c6",
-      "look": "3fb10a7365447628",
+      "look": "cba8437cff8782d7",
       "properties": [
         {
           "name": "description-text",
@@ -29,7 +29,7 @@
           "default": true
         },
         {
-          "name": "button",
+          "name": "actions",
           "type": "BOOLEAN",
           "default": true
         },

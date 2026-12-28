@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
+import { expect } from 'storybook/test';
 import { Alert, InfoIcon, CheckCircleIcon, AlertTriangleIcon, XCircleIcon } from './Alert';
-import { Actions } from './actions/Actions';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './card/Card';
@@ -63,7 +63,7 @@ export const Playground: Story = {
     icon: <InfoIcon />,
     title: 'Alert title',
     description: 'This is alert description',
-    action: <Button variant="filled" intent="neutral" size="m">Button</Button>,
+    primaryAction: <Button intent="neutral">Button</Button>,
   },
 };
 
@@ -82,7 +82,7 @@ export const AllIntents: Story = {
             icon={INTENT_ICONS[intent]}
             title="Alert title"
             description="This is alert description"
-            action={<Button variant="filled" intent={intent} size="m">Button</Button>}
+            primaryAction={<Button intent={intent}>Button</Button>}
           />
         </Row>
       ))}
@@ -105,7 +105,7 @@ export const AllIntentsSmall: Story = {
             icon={INTENT_ICONS[intent]}
             title="Alert title"
             description="This is alert description"
-            action={<Button variant="filled" intent={intent} size="s">Button</Button>}
+            primaryAction={<Button intent={intent}>Button</Button>}
           />
         </Row>
       ))}
@@ -191,12 +191,33 @@ export const WithAction: Story = {
             icon={INTENT_ICONS[intent]}
             title="Alert title"
             description="This is alert description"
-            action={<Button variant="filled" intent={intent} size="m">Button</Button>}
+            primaryAction={<Button intent={intent}>Button</Button>}
           />
         </Row>
       ))}
     </Section>
   ),
+};
+
+// ---------------------------------------------------------------------------
+// Announcements: warning and danger interrupt, the rest wait
+// ---------------------------------------------------------------------------
+
+export const Announcements: Story = {
+  render: () => (
+    <Section title="Announcements">
+      {INTENTS.map((intent) => (
+        <Row key={intent} label={intent} align="start">
+          <Alert intent={intent} icon={INTENT_ICONS[intent]} title="Alert title" />
+        </Row>
+      ))}
+    </Section>
+  ),
+  play: async ({ canvas }) => {
+    const intents = (role: string) => canvas.getAllByRole(role).map((el) => el.dataset.intent);
+    await expect(intents('status')).toEqual(['neutral', 'primary', 'info', 'success']);
+    await expect(intents('alert')).toEqual(['warning', 'danger']);
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -222,7 +243,7 @@ export const UseCases: Story = {
           icon={<AlertTriangleIcon />}
           title="Your card expires in 5 days"
           description="Update it before 31 March to keep the Team plan."
-          action={<Button variant="filled" intent="warning">Update card</Button>}
+          primaryAction={<Button intent="warning">Update card</Button>}
         />
       </Card>
 
@@ -232,7 +253,7 @@ export const UseCases: Story = {
           icon={<XCircleIcon />}
           title="Import failed"
           description="The file has no email column. Add one and upload it again."
-          action={<Button variant="filled" intent="danger">Upload again</Button>}
+          primaryAction={<Button intent="danger">Upload again</Button>}
         />
       </Card>
 
@@ -253,7 +274,7 @@ export const UseCases: Story = {
           icon={<InfoIcon />}
           title="Scheduled maintenance on Sunday, 16 March, from 02:00 to 04:00 CET"
           description="Reports, exports and the API are unavailable during this time. Scheduled exports run as soon as maintenance ends, so you don't need to start them again."
-          action={<Button variant="filled" intent="neutral">View status</Button>}
+          primaryAction={<Button intent="neutral">View status</Button>}
         />
       </Card>
 
@@ -287,12 +308,8 @@ export const OnAPage: Story = {
           icon={<XCircleIcon />}
           title="2 invoices are overdue"
           description="INV-2050 and INV-2051 were due last week. Together they are $1,680.00."
-          action={
-            <Actions
-              secondaryAction={<Button intent="danger">Download list</Button>}
-              primaryAction={<Button intent="danger">Send reminders</Button>}
-            />
-          }
+          secondaryAction={<Button intent="danger">Download list</Button>}
+          primaryAction={<Button intent="danger">Send reminders</Button>}
         />
         {INVOICES.map((invoice) => (
           <div key={invoice.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--dls-spacing-4)' }}>

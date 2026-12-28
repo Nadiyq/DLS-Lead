@@ -126,7 +126,7 @@
   color: var(--_fg);
 }
 
-.dls-alert__action {
+.dls-alert__actions {
   display: flex;
   align-items: flex-start;
   flex-shrink: 0;

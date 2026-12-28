@@ -1,8 +1,8 @@
 {
-  "agreedAt": "2026-12-28T10:35:14.463Z",
+  "agreedAt": "2026-12-28T10:46:37.782Z",
   "figma": {
     "201:5623 name": "alert",
-    "201:5623 look": "3fb10a7365447628",
+    "201:5623 look": "cba8437cff8782d7",
     "201:5623 matrix": "12 of 12 variants",
     "201:5623 property \"description-text\"": {
       "type": "TEXT",
@@ -20,7 +20,7 @@
       "type": "BOOLEAN",
       "default": true
     },
-    "201:5623 property \"button\"": {
+    "201:5623 property \"actions\"": {
       "type": "BOOLEAN",
       "default": true
     },
@@ -103,7 +103,12 @@
       "default": null,
       "enum": null
     },
-    "prop \"action\"": {
+    "prop \"primaryAction\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"secondaryAction\"": {
       "type": "React.ReactNode",
       "default": null,
       "enum": null
@@ -113,7 +118,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "fec856108fc4ee3b",
-    "styles": "84918c4ae6a4abeb"
+    "component code": "8a5c54448a044cba",
+    "styles": "b411dbad48a73f6e"
   }
 }

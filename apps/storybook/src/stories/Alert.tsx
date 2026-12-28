@@ -1,4 +1,5 @@
 import React from 'react';
+import { Actions } from './actions/Actions';
 import './alert.css';
 export { Info as InfoIcon, CheckCircle as CheckCircleIcon, AlertTriangle as AlertTriangleIcon, XCircle as XCircleIcon } from 'lucide-react';
 
@@ -18,11 +19,16 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   description?: string;
   /** Optional content under the text, such as progress or a short list. */
   children?: React.ReactNode;
-  /** Optional trailing action, usually a single Button related to the message. */
-  action?: React.ReactNode;
+  /** Optional main action, a Button. It is filled and takes the size of the alert unless it sets its own. */
+  primaryAction?: React.ReactNode;
+  /** Optional second action, a Button. It is outline and takes the size of the alert unless it sets its own. */
+  secondaryAction?: React.ReactNode;
   /** Additional class name for the root alert. */
   className?: string;
 }
+
+// Screen readers interrupt for these. The other intents wait until the user pauses.
+const INTERRUPTING_INTENTS: AlertIntent[] = ['warning', 'danger'];
 
 export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
@@ -33,7 +39,8 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
       title,
       description,
       children,
-      action,
+      primaryAction,
+      secondaryAction,
       className,
       ...props
     },
@@ -42,7 +49,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     return (
       <div
         ref={ref}
-        role="alert"
+        role={INTERRUPTING_INTENTS.includes(intent) ? 'alert' : 'status'}
         className={['dls-alert', className].filter(Boolean).join(' ')}
         data-intent={intent}
         data-size={size}
@@ -60,7 +67,11 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
             {children}
           </div>
         )}
-        {action && <div className="dls-alert__action">{action}</div>}
+        {(primaryAction || secondaryAction) && (
+          <div className="dls-alert__actions">
+            <Actions size={size} primaryAction={primaryAction} secondaryAction={secondaryAction} />
+          </div>
+        )}
       </div>
     );
   },

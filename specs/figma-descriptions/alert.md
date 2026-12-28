@@ -14,12 +14,13 @@ Alert is a passive, persistent inline status message. It has no
 interactive root states. Visual variation is controlled by intent,
 size, and slot presence.
 
-- Root: `role="alert"`
+- Root: `role="alert"` for warning and danger, `role="status"` for the
+  other intents
 - Intent colors: bg/fg/border -> `--dls-color-component-alert-*`
 - Radius: `--dls-radius-component-alert`
 - Typography: title semibold, description normal
 - Icon: decorative leading slot, hidden from assistive technology
-- Action: optional trailing slot, usually one Button
+- Actions: optional primary and secondary Button
 - Motion: none
 --------------------------------------------
 
@@ -64,7 +65,8 @@ should not block the page.
 | description-text | description | Text. |
 | slot | - | Shows or hides the slot. |
 | slot-content | children | Progress or a short list. |
-| button | action | Shows or hides the nested `actions` instance. In React, pass a Button, or Actions for two buttons. |
+| actions | - | Shows or hides the buttons. In React, leave both actions out. |
+| actions (nested) | primaryAction, secondaryAction | The `actions` instance: button texts, and a switch for the secondary button. |
 | - | className | Code-only root class extension. |
 
 Notes:
@@ -73,12 +75,12 @@ Notes:
 
 ## Anatomy
 
-1. Root - `<div class="dls-alert" role="alert">`.
+1. Root - `<div class="dls-alert">`, role `alert` or `status`.
 2. Icon slot - optional leading decorative icon.
 3. Body - contains the text and the optional slot.
 4. Text - semibold title and normal description.
 5. Slot - optional `children` under the text.
-6. Action slot - optional trailing action.
+6. Actions - optional primary and secondary button.
 
 ## Props / API
 
@@ -90,7 +92,8 @@ Notes:
 - title        string, optional. Alert title.
 - description  string, optional. Supporting alert copy.
 - children     ReactNode, optional. Content under the text.
-- action       ReactNode, optional. Trailing action slot.
+- primaryAction    ReactNode, optional. Main Button.
+- secondaryAction  ReactNode, optional. Second Button.
 - className    string, optional. Additional root class.
 - Ref forwarded to root `<div>`.
 - Extends `React.HTMLAttributes<HTMLDivElement>` for root attributes.
@@ -141,20 +144,21 @@ Foundation tokens:
 - slot: true / false
 - title: true / false
 - description: true / false
-- button: true / false
+- actions: true / false
 
 ### Code implementation
 
 - `data-intent="neutral | primary | info | success | warning | danger"`
 - `data-size="m | s"`
-- `icon`, `title`, `description`, `children`, and `action` render only when
+- `icon`, `title`, `description`, `children`, and the actions render only when
   provided.
 - Alert root has no hover, pressed, disabled, selected, or focus state.
-- Action focus and keyboard behavior are owned by the action child.
+- Action focus and keyboard behavior are owned by the Buttons.
 
 ## Accessibility contract
 
-- Root uses `role="alert"` for important inline status messages.
+- Root uses `role="alert"` for warning and danger, which interrupts
+  screen readers, and `role="status"` for the other intents, which waits.
 - Alert copy must communicate the status; do not rely on color alone.
 - Leading icon is decorative and hidden with `aria-hidden="true"`.
 - Action slot content must be keyboard accessible and directly related
@@ -169,7 +173,7 @@ Foundation tokens:
 
 - Keep title and description concise.
 - Pair intent color with an icon and explicit text.
-- Use one primary action at most. For a second button, pass Actions.
+- Use one primary action and at most one secondary action.
 - Action content should normally be a DLS Button in the size of the
   alert.
 - Keep `children` to progress or a short list.
@@ -202,7 +206,7 @@ Foundation tokens:
   icon={<XCircleIcon />}
   title="Could not save"
   description="Check the highlighted fields and try again."
-  action={<Button variant="filled" intent="danger">Review</Button>}
+  primaryAction={<Button intent="danger">Review</Button>}
 />
 ```
 
@@ -210,7 +214,8 @@ Foundation tokens:
 
 - AlertDialog (blocking confirmation)
 - Dialog (modal surfaces)
-- Button (alert action)
+- Button
+- Actions (lays out the buttons)
 - Badge (compact status metadata)
 - ProgressBar (passive progress)
 - specs/components/alert.md
