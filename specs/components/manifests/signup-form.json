@@ -151,7 +151,7 @@
   ],
   "states": {
     "implementation": "none",
-    "rationale": "The card is a static surface. The strength bar reflects the typed password; hover, pressed and focus belong to the composed TextField and Button.",
+    "rationale": "The card is a static surface. The strength bar reflects the typed password; hover, pressed and focus belong to the composed TextField, PasswordField and Button.",
     "available": [
       "[data-type=1]",
       "[data-type=2]",
@@ -168,6 +168,7 @@
   "composition": {
     "allowedChildren": [
       "TextField",
+      "PasswordField",
       "Button"
     ],
     "forbiddenChildren": [
@@ -228,12 +229,13 @@
   "doNotUseFor": [
     "Signing in → use LoginForm",
     "Verification codes → use OtpForm",
-    "Multi-step onboarding → compose TextField and Button directly"
+    "Multi-step onboarding → compose TextField, PasswordField and Button directly"
   ],
   "relations": [
     "LoginForm",
     "OtpForm",
     "TextField",
+    "PasswordField",
     "Button",
     "ProgressBar"
   ],
@@ -275,8 +277,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-28T12:19:34.968Z",
+    "generatedAt": "2026-12-28T12:22:02.505Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "836c233922fb9cee"
+    "sourceHash": "5e8473afa5608acf"
   }
 }
