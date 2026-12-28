@@ -18,7 +18,7 @@ These files document the DLS components that agents should reach for first. Stor
 | Direct action | [button.md](button.md) |
 | One or two buttons that finish a task | [actions.md](actions.md) |
 | Segmented button set | [button-group.md](button-group.md) |
-| Input with attached button | [button-input-group.md](button-input-group.md) |
+| Input with attached button | [input-group.md](input-group.md) |
 
 ## Data Display
 
@@ -163,7 +163,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [Breadcrumbs](breadcrumbs.md): `Breadcrumbs` from `apps/storybook/src/stories/breadcrumbs/Breadcrumbs.tsx`
 - [Button](button.md): `Button` from `apps/storybook/src/stories/Button.tsx`; also exports `PlusIcon`
 - [ButtonGroup](button-group.md): `ButtonGroup` from `apps/storybook/src/stories/button-group/ButtonGroup.tsx`
-- [ButtonInputGroup](button-input-group.md): `ButtonInputGroup` from `apps/storybook/src/stories/button-input-group/ButtonInputGroup.tsx`
+- [InputGroup](input-group.md): `InputGroup` from `apps/storybook/src/stories/input-group/InputGroup.tsx`
 - [Calendar](calendar.md): `Calendar` from `apps/storybook/src/stories/calendar/Calendar.tsx`
 - CalendarDay: `CalendarDay` from `apps/storybook/src/stories/calendar/CalendarDay.tsx`
 - [CalendarPeriods](calendar-periods.md): `CalendarPeriods` from `apps/storybook/src/stories/calendar/CalendarPeriods.tsx`

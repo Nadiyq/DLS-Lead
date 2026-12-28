@@ -132,7 +132,7 @@ have their own state property.
 - To mark the option that is on in an outline group, set
   variant="filled" and aria-pressed on that button.
 - Do not nest ButtonGroup inside ButtonGroup.
-- For button + input combinations, use ButtonInputGroup.
+- For button + input combinations, use InputGroup.
 
 ## Known deviations
 - Figma uses item-3/item-4/item-5 booleans for button
@@ -152,5 +152,5 @@ have their own state property.
 
 ## Cross-references
 - Button (child component)
-- ButtonInputGroup (button + input combination)
+- InputGroup (button + input combination)
 - specs/components/button-group.md

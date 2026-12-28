@@ -27,7 +27,7 @@ applied to every component in the system — both Figma and code side.
 | Sixteenth manifest (SlotField) | DONE | `specs/components/manifests/slot-field.json` |
 | Seventeenth manifest (FormField) | DONE | `specs/components/manifests/form-field.json` |
 | Eighteenth manifest (ButtonGroup) | DONE | `specs/components/manifests/button-group.json` |
-| Nineteenth manifest (ButtonInputGroup) | DONE | `specs/components/manifests/button-input-group.json` |
+| Nineteenth manifest (InputGroup) | DONE | `specs/components/manifests/input-group.json` |
 | Twentieth manifest (Breadcrumbs) | DONE | `specs/components/manifests/breadcrumbs.json` |
 | Twenty-first manifest (Kbd) | DONE | `specs/components/manifests/kbd.json` |
 | Twenty-second manifest (Avatar) | DONE | `specs/components/manifests/avatar.json` |
@@ -279,7 +279,7 @@ prevents cascading issues.
 | 68 | **CalendarRange** | calendar-range.md | FIXED | No | No |
 | 69 | **Carousel** | carousel.md | No | FIXED | No |
 | 70 | **ButtonGroup** | button-group.md | No | No | No |
-| 71 | **ButtonInputGroup** | button-input-group.md | No | FIXED | No |
+| 71 | **InputGroup** | input-group.md | No | FIXED | No |
 | 72 | **Filters** | filters.md | No | FIXED | No |
 | 73 | **MessageComposer** | message-composer.md | No | No | No |
 | 74 | **Resizable** | resizable.md | FIXED | FIXED | No |

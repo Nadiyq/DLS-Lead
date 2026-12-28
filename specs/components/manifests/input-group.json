@@ -1,0 +1,259 @@
+{
+  "name": "InputGroup",
+  "kebabName": "input-group",
+  "category": "input / compound",
+  "description": "Input with attached action buttons on one or both sides, in one shared border. Used for apply, copy, send, a unit, or increment/decrement.",
+  "subComponents": [],
+  "variants": [],
+  "intents": [],
+  "sizes": [
+    "m",
+    "s"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Label text above the group"
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "description": "Hint text below the group"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "Error message. Puts the group in error state"
+    },
+    {
+      "name": "buttonLabel",
+      "type": "string | [string, string]",
+      "required": true,
+      "description": "Button label(s): string for one side, [start, end] for both"
+    },
+    {
+      "name": "buttonIcon",
+      "type": "ReactElement | [ReactElement?, ReactElement?]",
+      "required": false,
+      "description": "Icon before the button label: one for one side, [start, end] for both"
+    },
+    {
+      "name": "buttonIconEnd",
+      "type": "ReactElement | [ReactElement?, ReactElement?]",
+      "required": false,
+      "description": "Icon after the button label: one for one side, [start, end] for both"
+    },
+    {
+      "name": "buttonIconOnly",
+      "type": "boolean",
+      "required": false,
+      "description": "Show only the icons in the buttons. buttonLabel stays as the accessible name"
+    },
+    {
+      "name": "location",
+      "type": "\"start\" | \"end\" | \"both\"",
+      "required": false,
+      "default": "start",
+      "enum": [
+        "start",
+        "end",
+        "both"
+      ],
+      "description": "Button position relative to input"
+    },
+    {
+      "name": "size",
+      "type": "\"s\" | \"m\"",
+      "required": false,
+      "default": "m",
+      "enum": [
+        "s",
+        "m"
+      ],
+      "description": "Size"
+    },
+    {
+      "name": "iconStart",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Leading icon or short sign inside the field"
+    },
+    {
+      "name": "iconEnd",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Trailing icon or short sign inside the field"
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "required": false,
+      "description": "Show a clear button when the input has a value"
+    },
+    {
+      "name": "onClear",
+      "type": "() => void",
+      "required": false,
+      "description": "Clear button click"
+    },
+    {
+      "name": "onStartClick",
+      "type": "React.MouseEventHandler",
+      "required": false,
+      "description": "Start button click"
+    },
+    {
+      "name": "onEndClick",
+      "type": "React.MouseEventHandler",
+      "required": false,
+      "description": "End button click"
+    },
+    {
+      "name": "startDisabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Start button disabled"
+    },
+    {
+      "name": "endDisabled",
+      "type": "boolean",
+      "required": false,
+      "description": "End button disabled"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS class for the root element. Layout composition only."
+    }
+  ],
+  "tokens": [
+    "--dls-color-component-input-bg-base",
+    "--dls-color-component-input-bg-disabled",
+    "--dls-color-component-input-border-base",
+    "--dls-color-component-input-border-disabled",
+    "--dls-color-component-input-border-focus",
+    "--dls-color-component-input-border-hover",
+    "--dls-color-component-input-fg-base",
+    "--dls-color-component-input-fg-disabled",
+    "--dls-color-component-input-fg-placeholder",
+    "--dls-color-intent-danger-border",
+    "--dls-color-intent-danger-subtle",
+    "--dls-color-intent-neutral-text",
+    "--dls-color-text-disabled",
+    "--dls-color-text-primary",
+    "--dls-color-text-secondary",
+    "--dls-font-family",
+    "--dls-font-weight-medium",
+    "--dls-font-weight-normal",
+    "--dls-radius-component-input",
+    "--dls-spacing-1",
+    "--dls-spacing-2",
+    "--dls-spacing-2-5",
+    "--dls-spacing-3",
+    "--dls-state-focus-ring-color",
+    "--dls-state-hover-overlay",
+    "--dls-state-pressed-overlay",
+    "--dls-text-m-font-size",
+    "--dls-text-m-line-height",
+    "--dls-text-s-font-size",
+    "--dls-text-s-line-height"
+  ],
+  "states": {
+    "implementation": "overlay",
+    "rationale": "Buttons use overlay tokens for hover/pressed since they have no fill of their own. Focus on the input and errors show on the whole group, as in Figma.",
+    "available": [
+      ":hover:not(:disabled)",
+      ":active:not(:disabled)",
+      ":focus-visible",
+      ":has(:focus-visible)",
+      ":disabled",
+      "[data-error]",
+      "[data-disabled]"
+    ],
+    "tokens": [
+      "--dls-color-component-input-bg-disabled",
+      "--dls-color-component-input-border-disabled",
+      "--dls-color-component-input-border-focus",
+      "--dls-color-component-input-fg-disabled",
+      "--dls-state-focus-ring-color",
+      "--dls-state-hover-overlay",
+      "--dls-state-pressed-overlay"
+    ]
+  },
+  "composition": {
+    "allowedChildren": [],
+    "forbiddenChildren": [],
+    "maxDepth": 1,
+    "minItems": 0,
+    "recommendedItems": 1
+  },
+  "accessibility": {
+    "semanticElement": "div",
+    "requiredAria": [],
+    "keyboard": {
+      "Tab": "Focus moves between buttons and input naturally",
+      "Enter/Space": "Activates the focused button"
+    },
+    "respectsReducedMotion": true,
+    "focusManagement": "natural tab order; ring around the group when the input has focus, inset ring on a focused button"
+  },
+  "figma": {
+    "nodeId": "6595:15608",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6595-15608",
+    "propertyMapping": [
+      {
+        "figmaProperty": "location",
+        "reactProp": "location",
+        "note": "Direct mapping: start, end, both."
+      },
+      {
+        "figmaProperty": "size",
+        "reactProp": "size",
+        "valueMapping": {
+          "m": "m",
+          "s": "s"
+        },
+        "note": "Direct mapping."
+      },
+      {
+        "figmaProperty": "state",
+        "reactProp": null,
+        "note": "Visual-only Figma property. In code, focus comes from CSS, filled from value, error and disabled from the props of the same name."
+      }
+    ]
+  },
+  "useWhen": [
+    "Input with attached action button (apply, copy, go)",
+    "Increment/decrement stepper control",
+    "Input with action on one or both sides",
+    "Compact input + button combination in tight layouts"
+  ],
+  "doNotUseFor": [
+    "Search with icon — use SearchField",
+    "Input with slot content (badges, labels) — use SlotField",
+    "Multiple grouped buttons without an input — use ButtonGroup"
+  ],
+  "relations": [
+    "Button",
+    "ButtonGroup",
+    "TextField",
+    "SlotField"
+  ],
+  "knownDeviations": [
+    {
+      "area": "two-buttons-on-one-side",
+      "description": "The Figma example 'Set a size with its unit' is a button-group with a slot-field and two step buttons at the end. InputGroup has one button per side, so the story puts one step on each side.",
+      "severity": "low"
+    }
+  ],
+  "_meta": {
+    "generatedAt": "2026-12-28T14:42:17.176Z",
+    "generator": "claude-code-manual@1.0.0",
+    "sourceHash": "e258de4c3d93a2c6"
+  }
+}

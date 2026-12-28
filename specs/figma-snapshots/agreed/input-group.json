@@ -1,0 +1,137 @@
+{
+  "agreedAt": "2026-12-28T14:42:17.310Z",
+  "figma": {
+    "6595:15608 name": "input-group",
+    "6595:15608 look": "c1aa5390b22f0be3",
+    "6595:15608 matrix": "30 of 30 variants",
+    "6595:15608 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "m",
+        "s"
+      ],
+      "default": "m"
+    },
+    "6595:15608 property \"location\"": {
+      "type": "VARIANT",
+      "options": [
+        "start",
+        "both",
+        "end"
+      ],
+      "default": "start"
+    },
+    "6595:15608 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "filled",
+        "focus",
+        "error",
+        "disabled",
+        "normal"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"hint\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"error\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"buttonLabel\"": {
+      "type": "string | [string, string]",
+      "default": null,
+      "enum": null
+    },
+    "prop \"buttonIcon\"": {
+      "type": "ReactElement | [ReactElement?, ReactElement?]",
+      "default": null,
+      "enum": null
+    },
+    "prop \"buttonIconEnd\"": {
+      "type": "ReactElement | [ReactElement?, ReactElement?]",
+      "default": null,
+      "enum": null
+    },
+    "prop \"buttonIconOnly\"": {
+      "type": "boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"location\"": {
+      "type": "\"start\" | \"end\" | \"both\"",
+      "default": "start",
+      "enum": [
+        "start",
+        "end",
+        "both"
+      ]
+    },
+    "prop \"size\"": {
+      "type": "\"s\" | \"m\"",
+      "default": "m",
+      "enum": [
+        "s",
+        "m"
+      ]
+    },
+    "prop \"iconStart\"": {
+      "type": "ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"iconEnd\"": {
+      "type": "ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"clearable\"": {
+      "type": "boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onClear\"": {
+      "type": "() => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onStartClick\"": {
+      "type": "React.MouseEventHandler",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onEndClick\"": {
+      "type": "React.MouseEventHandler",
+      "default": null,
+      "enum": null
+    },
+    "prop \"startDisabled\"": {
+      "type": "boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"endDisabled\"": {
+      "type": "boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "6bf73be3b674264f",
+    "styles": "945f3b5778c7dcaa"
+  }
+}

@@ -15,7 +15,7 @@ export * from './bar/Bar';
 export * from './book-service-form/BookServiceForm';
 export * from './breadcrumbs/Breadcrumbs';
 export * from './button-group/ButtonGroup';
-export * from './button-input-group/ButtonInputGroup';
+export * from './input-group/InputGroup';
 export * from './calendar/Calendar';
 export * from './calendar/CalendarDay';
 export * from './calendar/CalendarPeriods';

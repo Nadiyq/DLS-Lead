@@ -55,7 +55,7 @@ dialog actions, and compact inline actions.
   Button with iconOnly in code.
 - Passive status, labels, or tags -> use Badge or text label.
 - Navigation lists -> use SidebarItem, Tabs, Breadcrumbs, or links.
-- Form fields -> use TextField, ButtonInputGroup, or related form components.
+- Form fields -> use TextField, InputGroup, or related form components.
 - Menu rows -> use ListItem inside the relevant dropdown/menu component.
 
 ## Figma -> Code mapping
@@ -156,7 +156,7 @@ is only a tooling-compatible representation.
 - Do not pass inline size or color to lucide icons; the slot owns
   icon dimensions and color.
 - Use ButtonGroup when buttons form a segmented set.
-- Use ButtonInputGroup when an input and button are coupled.
+- Use InputGroup when an input and button are coupled.
 
 ## Known deviations from system rules
 Known Figma/code naming deviations:
@@ -196,6 +196,6 @@ Resolved code deviations after Phase 2 cleanup:
 - specs/tokens/motion-tokens.md
 - specs/patterns/component-selection.md
 - specs/components/button-group.md
-- specs/components/button-input-group.md
+- specs/components/input-group.md
 - specs/components/badge.md
 - specs/components/chip.md

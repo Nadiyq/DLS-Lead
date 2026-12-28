@@ -8,13 +8,19 @@ import {
   Bold as BoldIcon,
   Calendar as CalendarIcon,
   ChevronDown as ChevronDownIcon,
+  Copy as CopyIcon,
   Download as DownloadIcon,
+  Ellipsis as EllipsisIcon,
   Eye as EyeIcon,
+  Heart as HeartIcon,
   Italic as ItalicIcon,
   Kanban as KanbanIcon,
   Link as LinkIcon,
   List as ListIcon,
   Minus as MinusIcon,
+  Search as SearchIcon,
+  Star as StarIcon,
+  Trash2 as TrashIcon,
   Underline as UnderlineIcon,
 } from 'lucide-react';
 import { ButtonGroup } from './ButtonGroup';
@@ -265,6 +271,161 @@ export const UseCases: Story = {
             <Button>Approve and notify the team</Button>
             <Button>Approve without a message</Button>
             <Button>Ask for other dates</Button>
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Act now, or see more" description="A main action with a menu of related ones.">
+        <div style={spread}>
+          <Text title="Deploy failed" description="web-app, 4 minutes ago" />
+          <ButtonGroup variant="soft" aria-label="Alert actions">
+            <Button>Snooze</Button>
+            <Button icon={<EllipsisIcon />} iconOnly aria-label="More alert actions" />
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Create something new" description="The arrow offers other things to create.">
+        <div style={spread}>
+          <Text title="Projects" description="12 active" />
+          <ButtonGroup variant="soft" aria-label="Add a project">
+            <Button icon={<PlusIcon />}>Add New</Button>
+            <Button icon={<ChevronDownIcon />} iconOnly aria-label="More things to create" />
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Follow, with options" description="The arrow holds choices such as muted or all updates.">
+        <div style={spread}>
+          <Text title="Design systems weekly" description="4,210 readers" />
+          <ButtonGroup variant="soft" aria-label="Follow the newsletter">
+            <Button>Follow</Button>
+            <Button icon={<ChevronDownIcon />} iconOnly aria-label="Follow options" />
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Filter a small list" description="Filled and small, with a way to add a filter.">
+        <div style={spread}>
+          <Text title="Tasks" description="18 open" />
+          <ButtonGroup size="s" aria-label="Task filters">
+            <Button>All</Button>
+            <Button>Mine</Button>
+            <Button>Done</Button>
+            <Button icon={<PlusIcon />} iconOnly aria-label="Add a filter" />
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Move between views" description="Outline, with a way to add a view.">
+        <div style={spread}>
+          <Text title="Website redesign" description="Kickoff 12 January" />
+          <ButtonGroup variant="outline" aria-label="Project views">
+            <Button>Plan</Button>
+            <Button>Files</Button>
+            <Button>Notes</Button>
+            <Button icon={<PlusIcon />} iconOnly aria-label="Add a view" />
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Pages and arrows" description="Two groups side by side: pages, then previous and next.">
+        <div style={spread}>
+          <Text title="Customers" description="1 to 25 of 100" />
+          <div style={{ display: 'flex', gap: 'var(--dls-spacing-2)' }}>
+            <ButtonGroup variant="soft" aria-label="Pages">
+              <Button>1</Button>
+              <Button>2</Button>
+              <Button>3</Button>
+              <Button>4</Button>
+              <Button icon={<PlusIcon />} iconOnly aria-label="More pages" />
+            </ButtonGroup>
+            <ButtonGroup variant="soft" aria-label="Previous and next page">
+              <Button icon={<ArrowLeftIcon />} iconOnly aria-label="Previous page" />
+              <Button icon={<ArrowRightIcon />} iconOnly aria-label="Next page" />
+            </ButtonGroup>
+          </div>
+        </div>
+      </Card>
+
+      <Card type="outline" title="One step up or down" description="Filled icon buttons for a main control.">
+        <div style={spread}>
+          <Text title="Presentation" description="Text size 24" />
+          <ButtonGroup aria-label="Text size">
+            <Button icon={<PlusIcon />} iconOnly aria-label="Larger text" />
+            <Button icon={<MinusIcon />} iconOnly aria-label="Smaller text" />
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Two equal choices" description="Filled, when both answers matter the same.">
+        <div style={spread}>
+          <Text title="Expense report" description="Olivia Hart, $312.40" />
+          <ButtonGroup aria-label="Answer the report">
+            <Button>Approve</Button>
+            <Button>Decline</Button>
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Steps in a narrow space" description="Vertical, next to a value that is easy to read.">
+        <div style={spread}>
+          <Text title="2 guests" description="Check-in 16 January" />
+          <ButtonGroup variant="soft" orientation="vertical" aria-label="Guests">
+            <Button icon={<PlusIcon />} iconOnly aria-label="Add a guest" />
+            <Button icon={<MinusIcon />} iconOnly aria-label="Remove a guest" />
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Steps in a row" description="Horizontal, in a list or a cart.">
+        <div style={spread}>
+          <Text title="Desk lamp" description="3 in cart" />
+          <ButtonGroup variant="soft" aria-label="Quantity">
+            <Button icon={<PlusIcon />} iconOnly aria-label="Add one" />
+            <Button icon={<MinusIcon />} iconOnly aria-label="Remove one" />
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Tools at the edge" description="Vertical icons beside an image or a canvas.">
+        <div style={spread}>
+          <Text title="Floor plan" description="Rotterdam.png" />
+          <ButtonGroup variant="soft" orientation="vertical" aria-label="Image tools">
+            <Button icon={<SearchIcon />} iconOnly aria-label="Zoom" />
+            <Button icon={<CopyIcon />} iconOnly aria-label="Copy image" />
+            <Button icon={<DownloadIcon />} iconOnly aria-label="Download image" />
+            <Button icon={<TrashIcon />} iconOnly aria-label="Delete image" />
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Steps with words" description="Icon and label, when the icon alone is not clear.">
+        <div style={spread}>
+          <Text title="Print contrast" description="40%" />
+          <ButtonGroup variant="soft" orientation="vertical" aria-label="Contrast">
+            <Button icon={<PlusIcon />}>Increase</Button>
+            <Button icon={<MinusIcon />}>Decrease</Button>
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Action with a count" description="The count sits next to the action it belongs to.">
+        <div style={spread}>
+          <Text title="Release notes 4.2" description="Published 12 January" />
+          <ButtonGroup variant="soft" aria-label="Likes">
+            <Button icon={<HeartIcon />}>Like</Button>
+            <Button aria-label="1.5K likes, show who">1.5K</Button>
+          </ButtonGroup>
+        </div>
+      </Card>
+
+      <Card type="outline" title="Icon with a count" description="The same pattern with an icon alone.">
+        <div style={spread}>
+          <Text title="dls-lead" description="Updated 2 hours ago" />
+          <ButtonGroup variant="soft" aria-label="Stars">
+            <Button icon={<StarIcon />} iconOnly aria-label="Star dls-lead" />
+            <Button aria-label="1.5K stars, show who">1.5K</Button>
           </ButtonGroup>
         </div>
       </Card>

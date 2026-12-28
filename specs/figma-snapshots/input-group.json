@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-12-28T14:41:02.701Z",
+  "page": "Button Group",
+  "sets": [
+    {
+      "name": "input-group",
+      "nodeId": "6595:15608",
+      "key": "d7ed5d2f91cf3605db950203c0c0898fe0d3a8de",
+      "look": "c1aa5390b22f0be3",
+      "properties": [
+        { "name": "size", "type": "VARIANT", "options": ["m", "s"], "default": "m" },
+        { "name": "location", "type": "VARIANT", "options": ["start", "both", "end"], "default": "start" },
+        { "name": "state", "type": "VARIANT", "options": ["filled", "focus", "error", "disabled", "normal"], "default": "normal" }
+      ],
+      "matrix": { "expected": 30, "actual": 30, "missingCount": 0, "missing": [], "duplicates": [] }
+    }
+  ]
+}
