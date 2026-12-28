@@ -17,9 +17,8 @@ source_of_truth:
 - Variants: none
 - Intents: `neutral | primary | info | success | warning | danger`
 - Breakpoints: `desktop | mobile`
-- Figma properties: `breakpoint`, `intent`, `icon`, `title`,
-  `description`, `subtitle`, `actions`, `action-primary`,
-  `action-secondary`, `slot`, `slot-content`
+- Figma properties: `breakpoint`, `intent`, `title`, `description`,
+  `description-text`, `icon`, `change-icon`, `slot`, `slot-content`
 
 ## Overview
 
@@ -34,12 +33,14 @@ feedback. Do not use it for complex forms or multi-step workflows; use
 
 ## Anatomy
 
-- Root - native `<dialog class="dls-alert-dialog">`
+- Root - native `<dialog class="dls-alert-dialog" role="alertdialog">`
 - Backdrop - native dialog `::backdrop`
-- Content row - icon and text block
+- Content row - icon and body
 - Icon slot - optional decorative leading icon
 - Text block - title and optional description
-- Actions row - optional primary and/or secondary action
+- Slot - optional `children` under the text, such as one field
+- Actions row - `Actions` with an optional primary and secondary action:
+  right-aligned on desktop, stacked and stretched on mobile
 
 ## Tokens Used
 
@@ -54,7 +55,6 @@ feedback. Do not use it for complex forms or multi-step workflows; use
 - `--dls-font-weight-semibold`
 - `--dls-font-weight-normal`
 - `--dls-spacing-1`
-- `--dls-spacing-2`
 - `--dls-spacing-3`
 - `--dls-spacing-4`
 - `--dls-spacing-6`
@@ -66,17 +66,19 @@ feedback. Do not use it for complex forms or multi-step workflows; use
 ## Props / API
 
 - `intent` - semantic intent, default `neutral`
-- `breakpoint` - optional layout override, `desktop | mobile`
+- `breakpoint` - optional layout override, `desktop | mobile`. Follows the
+  screen width when omitted
 - `open` - whether the native dialog is shown with `showModal()`,
   default `false`
 - `icon` - optional leading decorative icon
 - `title` - optional dialog title and accessible name source
 - `description` - optional supporting text and accessible description
   source
-- `primaryAction` - optional primary action slot, usually a filled
-  Button
-- `secondaryAction` - optional secondary action slot, usually an
-  outline Button
+- `children` - optional content between the description and the actions
+- `primaryAction` - optional primary action slot, a Button. Filled unless
+  it sets its own variant
+- `secondaryAction` - optional secondary action slot, a Button. Outline
+  unless it sets its own variant
 - `onClose` - called when native cancel, such as Escape, requests close
 - `className` - additional CSS class on the root
 
@@ -106,26 +108,21 @@ intents and two breakpoints:
 - `breakpoint=desktop | mobile`
 - `intent=neutral | primary | info | success | warning | danger`
 
-Figma also exposes slot and content controls:
+Figma also exposes content controls:
 
-- `icon` -> provide or omit `icon`
-- `title` -> provide `title`
-- `description` -> provide `description`
-- `subtitle` -> controls supporting text visibility in Figma; code
-  uses `description` presence
-- `actions` -> controls action row visibility in Figma; code renders
-  the row when `primaryAction` or `secondaryAction` exists
-- `action-primary` -> provide or omit `primaryAction`
-- `action-secondary` -> provide or omit `secondaryAction`
-- `slot` and `slot-content` -> Figma-only content slot; code does not
-  expose an arbitrary content slot
+- `title` -> `title`
+- `description` switches the text, `description-text` -> `description`
+- `icon` switches the icon, `change-icon` -> `icon`
+- `slot` switches the slot, `slot-content` -> `children`
+- nested `actions` -> `primaryAction` and `secondaryAction`
 
 Figma examples are static component panels. Code uses a native modal
 `<dialog>` and a controlled `open` prop.
 
 ## Accessibility Contract
 
-- Root is a native modal `<dialog>` opened with `showModal()`.
+- Root is a native modal `<dialog>` with `role="alertdialog"`, opened with
+  `showModal()`.
 - Escape triggers native cancel, prevents the browser default close,
   and calls `onClose` so the controlled `open` state remains the source
   of truth.
@@ -149,16 +146,13 @@ Figma examples are static component panels. Code uses a native modal
   generic labels such as "OK".
 - Pair danger intent with destructive or irreversible decisions.
 - Keep title and description concise and focused on one decision.
-- Do not place forms, long content, menus, or nested dialogs inside
-  AlertDialog.
+- Put at most one field or a short list in `children`. Do not place full
+  forms, long content, menus, or nested dialogs inside AlertDialog.
 - Use `Dialog` for rich modal content and `Alert` for non-blocking
   messages.
 
 ## Known Deviations
 
-- Figma exposes `slot` and `slot-content` for arbitrary inserted
-  content. Code does not expose a general content slot; it supports
-  title, description, icon, primary action, and secondary action only.
 - Figma renders static panels for documentation. Code uses native
   modal dialog behavior through `showModal()`.
 
@@ -180,5 +174,6 @@ Figma examples are static component panels. Code uses a native modal
 
 - [alert.md](alert.md)
 - [dialog.md](dialog.md)
+- [actions.md](actions.md)
 - [button.md](button.md)
 - [../foundations/accessibility.md](../foundations/accessibility.md)

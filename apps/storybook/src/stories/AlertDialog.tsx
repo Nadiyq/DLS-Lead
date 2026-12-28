@@ -1,4 +1,5 @@
 import React from 'react';
+import { Actions } from './actions/Actions';
 import './alert-dialog.css';
 export { Info as InfoIcon, CheckCircle as CheckCircleIcon, AlertTriangle as AlertTriangleIcon, XCircle as XCircleIcon } from 'lucide-react';
 
@@ -9,7 +10,7 @@ export interface AlertDialogProps
   extends Omit<React.DialogHTMLAttributes<HTMLDialogElement>, 'open' | 'onClose'> {
   /** Semantic intent that controls icon color and action button intent. */
   intent?: AlertDialogIntent;
-  /** Layout mode for desktop or stacked mobile compositions. */
+  /** Desktop or stacked mobile layout. Follows the screen width when omitted. */
   breakpoint?: AlertDialogBreakpoint;
   /** Whether the native dialog is shown with showModal(). */
   open?: boolean;
@@ -19,9 +20,11 @@ export interface AlertDialogProps
   title?: string;
   /** Optional supporting text used as the accessible description when present. */
   description?: string;
-  /** Primary action slot, usually a filled Button. */
+  /** Optional content between the description and the actions, such as one field. */
+  children?: React.ReactNode;
+  /** Primary action slot, a Button. It is filled unless it sets its own variant. */
   primaryAction?: React.ReactNode;
-  /** Secondary action slot, usually an outline Button. */
+  /** Secondary action slot, a Button. It is outline unless it sets its own variant. */
   secondaryAction?: React.ReactNode;
   /** Called when native cancel, such as Escape, requests the dialog to close. */
   onClose?: () => void;
@@ -38,6 +41,7 @@ export const AlertDialog = React.forwardRef<HTMLDialogElement, AlertDialogProps>
       icon,
       title,
       description,
+      children,
       primaryAction,
       secondaryAction,
       onClose,
@@ -49,6 +53,8 @@ export const AlertDialog = React.forwardRef<HTMLDialogElement, AlertDialogProps>
   ) => {
     const dialogRef = React.useRef<HTMLDialogElement>(null);
     const mergedRef = useMergedRef(ref, dialogRef);
+    const isSmallScreen = useSmallScreen();
+    const layout = breakpoint ?? (isSmallScreen ? 'mobile' : 'desktop');
     const reactId = React.useId();
     const titleId = `${reactId}-title`;
     const descriptionId = `${reactId}-description`;
@@ -75,10 +81,11 @@ export const AlertDialog = React.forwardRef<HTMLDialogElement, AlertDialogProps>
 
     return (
       <dialog
+        role="alertdialog"
         ref={mergedRef}
         className={['dls-alert-dialog', className].filter(Boolean).join(' ')}
         data-intent={intent}
-        data-breakpoint={breakpoint || undefined}
+        data-breakpoint={layout}
         {...props}
         onCancel={handleCancel}
         aria-labelledby={labelledBy}
@@ -86,22 +93,27 @@ export const AlertDialog = React.forwardRef<HTMLDialogElement, AlertDialogProps>
       >
         <div className="dls-alert-dialog__content">
           {icon && <span className="dls-alert-dialog__icon" aria-hidden="true">{icon}</span>}
-          {(title || description) && (
-            <div className="dls-alert-dialog__text">
-              {title && <div className="dls-alert-dialog__title" id={titleId}>{title}</div>}
-              {description && (
-                <div className="dls-alert-dialog__description" id={descriptionId}>
-                  {description}
-                </div>
-              )}
-            </div>
-          )}
+          <div className="dls-alert-dialog__body">
+            {(title || description) && (
+              <div className="dls-alert-dialog__text">
+                {title && <div className="dls-alert-dialog__title" id={titleId}>{title}</div>}
+                {description && (
+                  <div className="dls-alert-dialog__description" id={descriptionId}>
+                    {description}
+                  </div>
+                )}
+              </div>
+            )}
+            {children}
+          </div>
         </div>
         {hasActions && (
-          <div className="dls-alert-dialog__actions">
-            {secondaryAction}
-            {primaryAction}
-          </div>
+          <Actions
+            orientation={layout === 'mobile' ? 'vertical' : 'horizontal'}
+            align={layout === 'mobile' ? 'stretch' : 'right'}
+            primaryAction={primaryAction}
+            secondaryAction={secondaryAction}
+          />
         )}
       </dialog>
     );
@@ -109,6 +121,22 @@ export const AlertDialog = React.forwardRef<HTMLDialogElement, AlertDialogProps>
 );
 
 AlertDialog.displayName = 'AlertDialog';
+
+const SMALL_SCREEN = '(max-width: 480px)';
+
+function subscribeToScreen(onChange: () => void) {
+  const query = window.matchMedia(SMALL_SCREEN);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function useSmallScreen() {
+  return React.useSyncExternalStore(
+    subscribeToScreen,
+    () => window.matchMedia(SMALL_SCREEN).matches,
+    () => false,
+  );
+}
 
 function useMergedRef<T>(
   ...refs: (React.Ref<T> | undefined)[]

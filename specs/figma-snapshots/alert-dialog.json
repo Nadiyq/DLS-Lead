@@ -1,0 +1,79 @@
+{
+  "capturedAt": "2026-12-28T10:18:38.180Z",
+  "page": "Alert Dialog",
+  "sets": [
+    {
+      "name": "alert-dialog",
+      "nodeId": "143:12251",
+      "key": "9d61ef4ec042af03dcb719d4183d11cc37827990",
+      "look": "7d365c74ee10a413",
+      "properties": [
+        {
+          "name": "icon",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "Alert Dialog Title"
+        },
+        {
+          "name": "description-text",
+          "type": "TEXT",
+          "default": "This is alert dialog description"
+        },
+        {
+          "name": "slot-content",
+          "type": "SLOT",
+          "preferredCount": 2,
+          "described": true
+        },
+        {
+          "name": "slot",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "change-icon",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 1
+        },
+        {
+          "name": "breakpoint",
+          "type": "VARIANT",
+          "options": [
+            "desktop",
+            "mobile"
+          ],
+          "default": "desktop"
+        },
+        {
+          "name": "intent",
+          "type": "VARIANT",
+          "options": [
+            "neutral",
+            "success",
+            "info",
+            "warning",
+            "danger",
+            "primary"
+          ],
+          "default": "neutral"
+        }
+      ],
+      "matrix": {
+        "expected": 12,
+        "actual": 12,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

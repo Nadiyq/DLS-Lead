@@ -14,11 +14,11 @@ AlertDialog is a blocking modal decision surface. It uses the native
 HTML `<dialog>` element and synchronizes its modal state from the
 controlled `open` prop.
 
-- Root: native `<dialog class="dls-alert-dialog">`
+- Root: native `<dialog class="dls-alert-dialog" role="alertdialog">`
 - Open state: `open=true` calls `showModal()`
 - Close request: native cancel, such as Escape, calls `onClose`
-- Layout: `data-breakpoint="desktop | mobile"` or responsive CSS when
-  no breakpoint is provided
+- Layout: `data-breakpoint="desktop | mobile"`, taken from the screen
+  width when no breakpoint is provided
 - Intent: `data-intent`, used for decorative icon color and action
   Button intent in stories
 - Surface: shared Dialog L4 tokens for overlay, panel bg, and border
@@ -55,17 +55,16 @@ blocking decisions with significant consequences.
 
 | Figma property | React prop | Values / Notes |
 |---|---|---|
-| breakpoint | breakpoint | desktop, mobile. Code omits the attribute for responsive auto-detect when no prop is provided. |
+| breakpoint | breakpoint | desktop, mobile. Code follows the screen width when no prop is provided. |
 | intent | intent | neutral, primary, info, success, warning, danger. |
-| icon | icon | true -> provide leading icon ReactNode; false -> omit `icon`. |
-| title | title | Text override maps to the code `title` string. |
-| description | description | Text override maps to the code `description` string. |
-| subtitle | description | Figma boolean controls supporting text/text block visibility. Code uses `description` presence. |
-| actions | - | Figma boolean controls the action row. Code renders actions when `primaryAction` or `secondaryAction` exists. |
-| action-primary | primaryAction | true -> provide primary action ReactNode; false -> omit `primaryAction`. |
-| action-secondary | secondaryAction | true -> provide secondary action ReactNode; false -> omit `secondaryAction`. |
-| slot | - | Figma-only arbitrary content slot toggle. Code does not expose a general content slot. |
-| slot-content | - | Figma slot target for inserted content. Code does not expose a general content slot. |
+| title | title | Text. |
+| description | - | Shows or hides the text. In React, leave `description` out. |
+| description-text | description | Text. |
+| icon | - | Shows or hides the icon. In React, leave `icon` out. |
+| change-icon | icon | Icon swap, lucide-react icons. |
+| slot | - | Shows or hides the slot. |
+| slot-content | children | One field or a short list. |
+| actions (nested) | primaryAction, secondaryAction | The `actions` instance: button texts, and a switch for the secondary button. |
 | - | open | Code-only controlled native dialog state. |
 | - | onClose | Code-only close request callback. |
 | - | className | Code-only root class extension. |
@@ -73,9 +72,6 @@ blocking decisions with significant consequences.
 Notes:
 - Figma examples are static component panels; code uses native modal
   behavior with `showModal()`.
-- Figma separates action-row visibility from individual action slots.
-  React derives action-row visibility from `primaryAction` and
-  `secondaryAction`.
 - Figma uses `component/modal`, `surface/base`, `border/subtle`, and
   `shadow/l`; code maps these to DLS tokens
   `--dls-radius-component-modal`,
@@ -87,23 +83,25 @@ Notes:
 
 1. Root - native `<dialog class="dls-alert-dialog">`.
 2. Backdrop - native `::backdrop`, using dialog overlay token.
-3. Content row - icon and text block.
+3. Content row - icon and body.
 4. Icon slot - optional decorative leading icon.
 5. Text block - title and optional description.
-6. Actions row - optional secondary and primary actions.
+6. Slot - optional `children` under the text.
+7. Actions - optional secondary and primary actions.
 
 ## Props / API
 
 - intent       AlertDialogIntent, optional. Default `neutral`.
   Values: neutral, primary, info, success, warning, danger.
 - breakpoint   AlertDialogBreakpoint, optional.
-  Values: desktop, mobile. Omit for responsive CSS auto-detect.
+  Values: desktop, mobile. Omit to follow the screen width.
 - open         boolean, optional. Default `false`.
 - icon         ReactNode, optional. Leading decorative icon.
 - title        string, optional. Dialog title and accessible name
   source when present.
 - description  string, optional. Supporting text and accessible
   description source when present.
+- children     ReactNode, optional. Content above the actions.
 - primaryAction    ReactNode, optional. Primary action slot.
 - secondaryAction  ReactNode, optional. Secondary action slot.
 - onClose      function, optional. Called when native cancel requests
@@ -136,7 +134,6 @@ Foundation tokens:
 - --dls-font-weight-semibold
 - --dls-font-weight-normal
 - --dls-spacing-1
-- --dls-spacing-2
 - --dls-spacing-3
 - --dls-spacing-4
 - --dls-spacing-6
@@ -151,27 +148,23 @@ Foundation tokens:
 
 - breakpoint: desktop / mobile
 - intent: neutral / primary / info / success / warning / danger
-- icon: true / false
-- subtitle: true / false
-- actions: true / false
-- action-primary: true / false
-- action-secondary: true / false
-- slot: true / false
+- description, icon, slot: true / false
 
 ### Code implementation
 
 - `open=true` calls `showModal()` on the native dialog.
 - `open=false` closes the native dialog when it is currently open.
 - `data-intent="neutral | primary | info | success | warning | danger"`
-- `data-breakpoint="desktop | mobile"` only when explicitly provided.
-- Omitted breakpoint uses responsive CSS at max-width 480px.
+- `data-breakpoint="desktop | mobile"` is always set. Without the prop it
+  is mobile at a screen width of 480px and below.
 - Root has no hover, pressed, selected, disabled, or focus visual
   state.
 - Action states are owned by Button children.
 
 ## Accessibility contract
 
-- Root is a native modal `<dialog>` opened with `showModal()`.
+- Root is a native modal `<dialog>` with `role="alertdialog"`, opened with
+  `showModal()`.
 - Escape triggers native cancel, prevents uncontrolled close, and calls
   `onClose`.
 - Title receives a generated id and is connected with
@@ -195,16 +188,12 @@ Foundation tokens:
 - Use action labels that describe outcomes, such as "Delete project" or
   "Keep draft".
 - Keep title and description concise.
-- Do not place forms, menus, long content, or nested overlays inside
-  AlertDialog.
+- Put at most one field or a short list in the slot. Do not place full
+  forms, menus, long content, or nested overlays inside AlertDialog.
 - Use Dialog for complex modal workflows.
 
 ## Known deviations
 
-- Figma exposes `slot` and `slot-content` for arbitrary inserted
-  content. Code does not expose a general content slot; it supports
-  title, description, icon, primary action, and secondary action only.
-  Severity: medium.
 - Figma examples are static panels for documentation. Code uses native
   modal dialog behavior through `showModal()`. Severity: low.
 
@@ -241,7 +230,8 @@ Foundation tokens:
 
 - Alert (non-blocking inline feedback)
 - Dialog (rich modal content)
-- Button (actions)
+- Actions (the two buttons)
+- Button
 - specs/components/alert-dialog.md
 - specs/foundations/accessibility.md
 - specs/tokens/token-reference.md

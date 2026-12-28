@@ -36,7 +36,6 @@
   transform: translate(-50%, -50%);
 
   --_icon-color: var(--dls-color-intent-neutral-text);
-  --_intent: neutral;
 }
 
 /* Closed state — only hide native <dialog> elements */
@@ -78,12 +77,18 @@ dialog.dls-alert-dialog:not([open]) {
   height: 100%;
 }
 
+.dls-alert-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dls-spacing-3);
+  flex: 1;
+  min-width: 0;
+}
+
 .dls-alert-dialog__text {
   display: flex;
   flex-direction: column;
   gap: var(--dls-spacing-1);
-  flex: 1;
-  min-width: 0;
 }
 
 .dls-alert-dialog__title {
@@ -98,17 +103,6 @@ dialog.dls-alert-dialog:not([open]) {
   line-height: var(--dls-text-m-line-height);
   font-weight: var(--dls-font-weight-normal);
   color: var(--dls-color-text-primary);
-}
-
-/* ---------------------------------------------------------------------------
-   Actions — desktop: horizontal right-aligned, mobile: vertical stacked
-   --------------------------------------------------------------------------- */
-
-.dls-alert-dialog__actions {
-  display: flex;
-  gap: var(--dls-spacing-2);
-  justify-content: flex-end;
-  align-items: center;
 }
 
 /* ---------------------------------------------------------------------------
@@ -129,37 +123,6 @@ dialog.dls-alert-dialog:not([open]) {
   padding-top: 0;
 }
 
-.dls-alert-dialog[data-breakpoint="mobile"] .dls-alert-dialog__text {
-  align-items: center;
-}
-
-.dls-alert-dialog[data-breakpoint="mobile"] .dls-alert-dialog__actions {
-  flex-direction: column;
-}
-.dls-alert-dialog[data-breakpoint="mobile"] .dls-alert-dialog__actions > * {
+.dls-alert-dialog[data-breakpoint="mobile"] .dls-alert-dialog__body {
   width: 100%;
-}
-
-/* Responsive auto-detect (when no explicit breakpoint set) */
-@media (max-width: 480px) {
-  .dls-alert-dialog:not([data-breakpoint]) {
-    padding: var(--dls-spacing-6);
-  }
-  .dls-alert-dialog:not([data-breakpoint]) .dls-alert-dialog__content {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .dls-alert-dialog:not([data-breakpoint]) .dls-alert-dialog__icon {
-    padding-top: 0;
-  }
-  .dls-alert-dialog:not([data-breakpoint]) .dls-alert-dialog__text {
-    align-items: center;
-  }
-  .dls-alert-dialog:not([data-breakpoint]) .dls-alert-dialog__actions {
-    flex-direction: column;
-  }
-  .dls-alert-dialog:not([data-breakpoint]) .dls-alert-dialog__actions > * {
-    width: 100%;
-  }
 }

@@ -38,7 +38,7 @@
         "desktop",
         "mobile"
       ],
-      "description": "Layout mode for desktop or stacked mobile compositions."
+      "description": "Desktop or stacked mobile layout. Follows the screen width when omitted."
     },
     {
       "name": "open",
@@ -66,16 +66,22 @@
       "description": "Optional supporting text used as the accessible description when present."
     },
     {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional content between the description and the actions, such as one field."
+    },
+    {
       "name": "primaryAction",
       "type": "React.ReactNode",
       "required": false,
-      "description": "Primary action slot, usually a filled Button."
+      "description": "Primary action slot, a Button. It is filled unless it sets its own variant."
     },
     {
       "name": "secondaryAction",
       "type": "React.ReactNode",
       "required": false,
-      "description": "Secondary action slot, usually an outline Button."
+      "description": "Secondary action slot, a Button. It is outline unless it sets its own variant."
     },
     {
       "name": "onClose",
@@ -107,7 +113,6 @@
     "--dls-radius-component-modal",
     "--dls-shadow-surface-lg",
     "--dls-spacing-1",
-    "--dls-spacing-2",
     "--dls-spacing-3",
     "--dls-spacing-4",
     "--dls-spacing-6",
@@ -130,7 +135,8 @@
   },
   "composition": {
     "allowedChildren": [
-      "Button"
+      "Button",
+      "InputField"
     ],
     "forbiddenChildren": [
       "FormField",
@@ -148,7 +154,7 @@
     "recommendedItems": 2
   },
   "accessibility": {
-    "semanticElement": "dialog",
+    "semanticElement": "dialog with role=\"alertdialog\"",
     "requiredAria": [
       "aria-labelledby when title is present",
       "aria-describedby when description is present"
@@ -173,7 +179,7 @@
           "desktop": "desktop",
           "mobile": "mobile"
         },
-        "note": "Code may omit breakpoint to use responsive CSS auto-detect."
+        "note": "Code may omit breakpoint to follow the screen width (mobile at 480px and below)."
       },
       {
         "figmaProperty": "intent",
@@ -188,67 +194,47 @@
         }
       },
       {
-        "figmaProperty": "icon",
-        "reactProp": "icon",
-        "valueMapping": {
-          "true": "provide icon ReactNode",
-          "false": "omit icon"
-        },
-        "note": "Visibility toggle for the leading decorative icon slot."
-      },
-      {
         "figmaProperty": "title",
-        "reactProp": "title",
-        "note": "Figma text override maps to the code title string."
+        "reactProp": "title"
       },
       {
         "figmaProperty": "description",
-        "reactProp": "description",
-        "note": "Figma text override maps to the code description string."
-      },
-      {
-        "figmaProperty": "subtitle",
-        "reactProp": "description",
-        "valueMapping": {
-          "true": "provide description string",
-          "false": "omit description"
-        },
-        "note": "Figma boolean controls supporting text visibility. Code uses the description prop for both content and visibility."
-      },
-      {
-        "figmaProperty": "actions",
         "reactProp": null,
-        "valueMapping": {
-          "true": "provide primaryAction and/or secondaryAction",
-          "false": "omit both action props"
-        },
-        "note": "Figma controls the action row directly. Code derives row visibility from primaryAction or secondaryAction presence."
+        "note": "Shows or hides the text. In React, leave description out."
       },
       {
-        "figmaProperty": "action-primary",
-        "reactProp": "primaryAction",
-        "valueMapping": {
-          "true": "provide primary action ReactNode",
-          "false": "omit primaryAction"
-        }
+        "figmaProperty": "description-text",
+        "reactProp": "description"
       },
       {
-        "figmaProperty": "action-secondary",
-        "reactProp": "secondaryAction",
-        "valueMapping": {
-          "true": "provide secondary action ReactNode",
-          "false": "omit secondaryAction"
-        }
+        "figmaProperty": "icon",
+        "reactProp": null,
+        "note": "Shows or hides the icon. In React, leave icon out."
+      },
+      {
+        "figmaProperty": "change-icon",
+        "reactProp": "icon",
+        "note": "Icon swap. Use lucide-react icons."
       },
       {
         "figmaProperty": "slot",
         "reactProp": null,
-        "note": "Figma-only arbitrary content slot toggle. Code does not expose a general content slot."
+        "note": "Shows or hides the slot. In React, pass the content in children."
       },
       {
         "figmaProperty": "slot-content",
-        "reactProp": null,
-        "note": "Figma-only slot target. Code does not expose a general content slot."
+        "reactProp": "children",
+        "note": "One field or a short list that supports the decision."
+      },
+      {
+        "figmaProperty": "(none)",
+        "reactProp": "primaryAction",
+        "note": "In Figma, the nested actions instance: primary-action."
+      },
+      {
+        "figmaProperty": "(none)",
+        "reactProp": "secondaryAction",
+        "note": "In Figma, the nested actions instance: secondary-action, with a switch to hide it."
       },
       {
         "figmaProperty": "(none)",
@@ -284,14 +270,10 @@
   "relations": [
     "Alert",
     "Dialog",
+    "Actions",
     "Button"
   ],
   "knownDeviations": [
-    {
-      "area": "figma-slot-content",
-      "description": "Figma exposes slot and slot-content for arbitrary inserted content. Code does not expose a general content slot; it supports title, description, icon, primary action, and secondary action only.",
-      "severity": "medium"
-    },
     {
       "area": "figma-static-preview",
       "description": "Figma examples are static panels for documentation. Code uses native modal dialog behavior through showModal().",
@@ -299,8 +281,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-24T09:18:19.890Z",
+    "generatedAt": "2026-12-28T10:19:09.008Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "47bb938a6668930f"
+    "sourceHash": "3b699ed55179c4b3"
   }
 }

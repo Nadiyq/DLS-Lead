@@ -1,0 +1,126 @@
+{
+  "agreedAt": "2026-12-28T10:20:03.621Z",
+  "figma": {
+    "143:12251 name": "alert-dialog",
+    "143:12251 look": "7d365c74ee10a413",
+    "143:12251 matrix": "12 of 12 variants",
+    "143:12251 property \"icon\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "143:12251 property \"title\"": {
+      "type": "TEXT",
+      "default": "Alert Dialog Title"
+    },
+    "143:12251 property \"description-text\"": {
+      "type": "TEXT",
+      "default": "This is alert dialog description"
+    },
+    "143:12251 property \"slot-content\"": {
+      "type": "SLOT",
+      "preferredCount": 2,
+      "described": true
+    },
+    "143:12251 property \"slot\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "143:12251 property \"description\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "143:12251 property \"change-icon\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 1
+    },
+    "143:12251 property \"breakpoint\"": {
+      "type": "VARIANT",
+      "options": [
+        "desktop",
+        "mobile"
+      ],
+      "default": "desktop"
+    },
+    "143:12251 property \"intent\"": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "success",
+        "info",
+        "warning",
+        "danger",
+        "primary"
+      ],
+      "default": "neutral"
+    }
+  },
+  "code": {
+    "prop \"intent\"": {
+      "type": "AlertDialogIntent",
+      "default": "neutral",
+      "enum": [
+        "neutral",
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "prop \"breakpoint\"": {
+      "type": "AlertDialogBreakpoint",
+      "default": null,
+      "enum": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    "prop \"open\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"icon\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"title\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"description\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"primaryAction\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"secondaryAction\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onClose\"": {
+      "type": "() => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "58d7de49263c031e",
+    "styles": "0cccfe05867f06b7"
+  }
+}
