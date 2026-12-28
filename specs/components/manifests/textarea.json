@@ -172,12 +172,12 @@
         "note": "Figma 'error' is a boolean toggling the error row. In code, 'error' is a string — truthy string = error state + message."
       },
       {
-        "figmaProperty": "errorText",
+        "figmaProperty": "error-text",
         "reactProp": "error",
-        "note": "Figma 'errorText' content maps to the React 'error' string prop value."
+        "note": "Figma 'error-text' content maps to the React 'error' string prop value."
       },
       {
-        "figmaProperty": "bottomControls",
+        "figmaProperty": "bottom-controls",
         "reactProp": null,
         "note": "Figma boolean toggles entire bottom bar. In code, bottom bar visibility is derived: shows when showCount, maxLength, showUsedPercent, or onSend is set."
       },
@@ -191,14 +191,76 @@
         "note": "Figma 'characters' toggles counter. In code, counter shows when showCount=true or maxLength is set."
       },
       {
-        "figmaProperty": "sendBtn",
+        "figmaProperty": "send-btn",
         "reactProp": "onSend",
         "note": "Figma boolean toggles send button. In code, send button renders when onSend callback is provided."
       },
       {
         "figmaProperty": "used",
         "reactProp": "showUsedPercent",
-        "note": "Figma boolean toggles '% used' text. Maps to React showUsedPercent prop (also requires maxLength)."
+        "note": "Figma boolean toggles 'used' text. Maps to React showUsedPercent prop (also requires maxLength)."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "textarea",
+        "nodeId": "6433:6439",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6433-6439",
+        "propertyMapping": [
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Visual-only Figma property. In code, states come from CSS pseudo-classes (:hover, :focus-within) and data attributes (data-error, data-disabled)."
+          },
+          {
+            "figmaProperty": "text",
+            "reactProp": "value",
+            "note": "Figma 'text' maps to the HTML textarea 'value' attribute passed through TextareaProps."
+          },
+          {
+            "figmaProperty": "placeholder",
+            "reactProp": "placeholder",
+            "note": "HTML attribute pass-through from Omit<React.TextareaHTMLAttributes, 'children'>."
+          },
+          {
+            "figmaProperty": "error",
+            "reactProp": "error",
+            "valueMapping": {
+              "true": "string (truthy)",
+              "false": "undefined"
+            },
+            "note": "Figma 'error' is a boolean toggling the error row. In code, 'error' is a string — truthy string = error state + message."
+          },
+          {
+            "figmaProperty": "error-text",
+            "reactProp": "error",
+            "note": "Figma 'error-text' content maps to the React 'error' string prop value."
+          },
+          {
+            "figmaProperty": "bottom-controls",
+            "reactProp": null,
+            "note": "Figma boolean toggles entire bottom bar. In code, bottom bar visibility is derived: shows when showCount, maxLength, showUsedPercent, or onSend is set."
+          },
+          {
+            "figmaProperty": "characters",
+            "reactProp": "showCount",
+            "valueMapping": {
+              "true": "true (or maxLength set)",
+              "false": "false"
+            },
+            "note": "Figma 'characters' toggles counter. In code, counter shows when showCount=true or maxLength is set."
+          },
+          {
+            "figmaProperty": "send-btn",
+            "reactProp": "onSend",
+            "note": "Figma boolean toggles send button. In code, send button renders when onSend callback is provided."
+          },
+          {
+            "figmaProperty": "used",
+            "reactProp": "showUsedPercent",
+            "note": "Figma boolean toggles 'used' text. Maps to React showUsedPercent prop (also requires maxLength)."
+          }
+        ]
       }
     ]
   },
@@ -225,8 +287,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:25.895Z",
+    "generatedAt": "2026-12-28T11:02:57.157Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "3f4b5a9e387fc896"
+    "sourceHash": "a583dac8a65263d6"
   }
 }

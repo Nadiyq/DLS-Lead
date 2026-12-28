@@ -57,7 +57,7 @@
   border-color: var(--dls-color-component-input-border-hover);
 }
 
-.dls-input-field__field:focus-within:not(:disabled):not([data-disabled]):not([data-error]) {
+.dls-input-field__field:focus-within:not(:disabled):not([data-disabled]) {
   border-color: var(--dls-color-component-input-border-focus);
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
 }
@@ -178,8 +178,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 .dls-input-field__hint-icon svg {
   width: 100%;

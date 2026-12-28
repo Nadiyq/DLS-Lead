@@ -73,6 +73,8 @@
    --------------------------------------------------------------------------- */
 
 .dls-form-field__info {
+  all: unset;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;

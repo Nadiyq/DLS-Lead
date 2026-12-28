@@ -36,13 +36,13 @@ orientations.
 ### Figma component set: input (6435:1554)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| vertical         | orientation      | Figma boolean. true→"vertical", false→"horizontal". |
+| orientation      | orientation      | Direct mapping: "vertical" or "horizontal". |
 | label            | (none)           | Figma boolean toggle. In code, derived from !!label string. |
-| labelText        | label            | Figma text string. Maps to label prop. |
+| label-text       | label            | Figma text string. Maps to label prop. |
 | hint             | (none)           | Figma boolean toggle. In code, derived from !!hint string. |
-| hintText         | hint             | Figma text string. Maps to hint prop. |
-| infoIcon         | showInfo         | Direct boolean mapping. |
-| changeInput      | children         | Figma instance swap. In code, ReactNode children — any input component. |
+| hint-text        | hint             | Figma text string. Maps to hint prop. |
+| info-icon        | showInfo         | Direct boolean mapping. |
+| change-field     | children         | Figma instance swap. In code, ReactNode children — any input component. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -54,11 +54,9 @@ orientations.
 
 Notes:
 - Figma uses boolean toggles for label/hint visibility with
-  separate text properties (label + labelText, hint + hintText).
+  separate text properties (label + label-text, hint + hint-text).
   In code, a single string prop serves both — truthy means
   visible.
-- Figma "vertical" boolean maps to orientation prop with
-  "vertical" | "horizontal" values.
 
 ## Anatomy
 1. Root wrapper — <div class="dls-form-field">,
@@ -67,9 +65,8 @@ Notes:
    flex row for label text + optional info icon.
 3. Label — <label class="dls-form-field__label">,
    htmlFor links to child input id.
-4. Info icon — <span class="dls-form-field__info">,
-   InfoIcon from lucide-react. role="button", tabIndex=0,
-   aria-label="More info". 12×12px.
+4. Info icon — <button class="dls-form-field__info">,
+   InfoIcon from lucide-react. aria-label="More info". 12×12px.
 5. Input area — <div class="dls-form-field__input">,
    flex: 1. Contains children (any input component).
 6. Hint — <span class="dls-form-field__hint">, hint text.
@@ -120,7 +117,7 @@ component has its own states.
 ## Accessibility contract
 - Root is a <div> — no implicit ARIA role.
 - <label> linked to child input via htmlFor/id.
-- Info icon has role="button", tabIndex=0, and
+- Info icon is a native <button> with
   aria-label="More info".
 - Info icon is keyboard-accessible (Tab, Enter/Space).
 - Respects prefers-reduced-motion.
@@ -138,9 +135,6 @@ component has its own states.
 - Figma uses separate boolean + text properties for
   label/hint visibility. In code, a single string prop
   serves both. Severity: low.
-- Figma uses a "vertical" boolean. In code, orientation
-  uses string values "vertical" | "horizontal".
-  Severity: low.
 
 ## Code example
 <FormField label="Email" hint="We'll never share this." orientation="vertical">

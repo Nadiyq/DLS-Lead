@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-12-28T11:01:43.346Z",
+  "page": "Fields",
+  "sets": [
+    {
+      "name": "search-field",
+      "nodeId": "59:10798",
+      "key": "6bf11bcc585affb5bf4261961668853e4fe14c35",
+      "look": "367fe08f8860f8d3",
+      "properties": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "Item"
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT",
+          "default": "Search"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "filled",
+            "focus",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 4,
+        "actual": 4,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

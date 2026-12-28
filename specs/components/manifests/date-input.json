@@ -149,7 +149,9 @@
     ]
   },
   "composition": {
-    "allowedChildren": ["Calendar"],
+    "allowedChildren": [
+      "Calendar"
+    ],
     "forbiddenChildren": [],
     "maxDepth": 1,
     "minItems": 0,
@@ -191,7 +193,7 @@
         "note": "Direct mapping."
       },
       {
-        "figmaProperty": "chevronDown",
+        "figmaProperty": "chevron-down",
         "reactProp": null,
         "note": "Figma toggle for chevron visibility. In code, chevron is always shown."
       },
@@ -201,9 +203,48 @@
         "note": "Figma boolean toggle. In code, derived from !!error prop string."
       },
       {
-        "figmaProperty": "errorText",
+        "figmaProperty": "error-text",
         "reactProp": "error",
         "note": "Figma error text string. Maps to error prop in code."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "date-field",
+        "nodeId": "124:8432",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=124-8432",
+        "propertyMapping": [
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Visual-only. In code, states come from CSS pseudo-classes (:hover, :focus-visible, :disabled, [data-open]) and data attributes ([data-error])."
+          },
+          {
+            "figmaProperty": "text",
+            "reactProp": "value",
+            "note": "Figma display text. In code, use value prop or derived from selectedDate."
+          },
+          {
+            "figmaProperty": "placeholder",
+            "reactProp": "placeholder",
+            "note": "Direct mapping."
+          },
+          {
+            "figmaProperty": "chevron-down",
+            "reactProp": null,
+            "note": "Figma toggle for chevron visibility. In code, chevron is always shown."
+          },
+          {
+            "figmaProperty": "error",
+            "reactProp": null,
+            "note": "Figma boolean toggle. In code, derived from !!error prop string."
+          },
+          {
+            "figmaProperty": "error-text",
+            "reactProp": "error",
+            "note": "Figma error text string. Maps to error prop in code."
+          }
+        ]
       }
     ]
   },
@@ -230,13 +271,13 @@
     },
     {
       "area": "figma-chevron-toggle",
-      "description": "Figma has a chevronDown boolean property to show/hide the chevron icon. In code, the chevron is always rendered.",
+      "description": "Figma has a chevron-down boolean property to show/hide the chevron icon. In code, the chevron is always rendered.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:03.696Z",
+    "generatedAt": "2026-12-28T11:02:56.342Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "88153ac016051adb"
+    "sourceHash": "243d7360f320bce8"
   }
 }

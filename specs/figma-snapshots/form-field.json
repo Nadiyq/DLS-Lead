@@ -1,0 +1,60 @@
+{
+  "capturedAt": "2026-12-28T11:01:43.346Z",
+  "page": "Input",
+  "sets": [
+    {
+      "name": "input",
+      "nodeId": "6435:1554",
+      "key": "f0756df1e7add47268ef1a3d1494db40ba8b2695",
+      "look": "6fad94d509e1de92",
+      "properties": [
+        {
+          "name": "hint",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "info-icon",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "label",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "change-field",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 10
+        },
+        {
+          "name": "label-text",
+          "type": "TEXT",
+          "default": "Label"
+        },
+        {
+          "name": "hint-text",
+          "type": "TEXT",
+          "default": "Hint"
+        },
+        {
+          "name": "orientation",
+          "type": "VARIANT",
+          "options": [
+            "vertical",
+            "horizontal"
+          ],
+          "default": "vertical"
+        }
+      ],
+      "matrix": {
+        "expected": 2,
+        "actual": 2,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

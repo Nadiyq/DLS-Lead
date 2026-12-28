@@ -48,9 +48,9 @@ dropdown for date selection.
 | state            | (none)           | Visual-only. In code: :hover, :focus-visible, :disabled, [data-open], [data-error]. |
 | text             | value            | Figma display text. In code, value prop or derived from selectedDate. |
 | placeholder      | placeholder      | Direct mapping. Default "MM / DD / YYYY". |
-| chevronDown      | (none)           | Figma toggle for chevron visibility. In code, chevron is always shown. |
+| chevron-down     | (none)           | Figma toggle for chevron visibility. In code, chevron is always shown. |
 | error            | (none)           | Figma boolean toggle. In code, derived from !!error string. |
-| errorText        | error            | Figma error text string. Maps to error prop. |
+| error-text       | error            | Figma error text string. Maps to error prop. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -141,7 +141,7 @@ L2/L3 semantic tokens also used:
 ## States
 
 ### Figma representation (date)
-state property with values: normal, filled, focused, error,
+state property with values: normal, filled, focus, error,
 disabled.
 
 ### Code implementation

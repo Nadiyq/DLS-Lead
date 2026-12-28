@@ -58,7 +58,7 @@
   border-color: var(--dls-color-component-input-border-hover);
 }
 
-.dls-textarea__box:focus-within:not([data-disabled]):not([data-error]) {
+.dls-textarea__box:focus-within:not([data-disabled]) {
   border-color: var(--dls-color-component-input-border-focus);
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
 }

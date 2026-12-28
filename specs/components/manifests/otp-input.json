@@ -20,7 +20,12 @@
       "type": "\"spacing\" | \"no-spacing\" | \"1-separator\" | \"2-separator\"",
       "required": false,
       "default": "spacing",
-      "enum": ["spacing", "no-spacing", "1-separator", "2-separator"],
+      "enum": [
+        "spacing",
+        "no-spacing",
+        "1-separator",
+        "2-separator"
+      ],
       "description": "Visual type controlling slot layout and grouping."
     },
     {
@@ -124,6 +129,8 @@
   "accessibility": {
     "semanticElement": "input[type=text][inputMode=numeric]",
     "requiredAria": [
+      "role=group",
+      "aria-labelledby",
       "aria-label",
       "aria-invalid",
       "aria-describedby"
@@ -145,36 +152,24 @@
       {
         "figmaProperty": "type",
         "reactProp": "type",
-        "valueMapping": {
-          "no spacing": "no-spacing",
-          "spacing": "spacing",
-          "1-separator": "1-separator",
-          "2-separator": "2-separator"
-        },
-        "note": "Figma 'no spacing' uses space, code uses hyphenated 'no-spacing'. Other values match directly."
+        "note": "Direct mapping. Controls slot layout and grouping."
       }
     ],
     "componentSets": [
       {
-        "name": "otp",
+        "name": "otp-field",
         "nodeId": "6617:10709",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6617-10709",
         "propertyMapping": [
           {
             "figmaProperty": "type",
             "reactProp": "type",
-            "valueMapping": {
-              "no spacing": "no-spacing",
-              "spacing": "spacing",
-              "1-separator": "1-separator",
-              "2-separator": "2-separator"
-            },
-            "note": "Controls slot layout and grouping."
+            "note": "Direct mapping. Controls slot layout and grouping."
           }
         ]
       },
       {
-        "name": "otp-slot",
+        "name": "otp-field-slot",
         "nodeId": "6617:11742",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6617-11742",
         "propertyMapping": [
@@ -211,13 +206,13 @@
   "knownDeviations": [
     {
       "area": "figma-scope",
-      "description": "Figma otp component does not include label or hint/error rows. In code, OtpInput renders label, field, and hint/error as a single component.",
+      "description": "Figma otp-field component does not include label or hint/error rows. In code, OtpInput renders label, field, and hint/error as a single component.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:06.111Z",
+    "generatedAt": "2026-12-28T11:02:56.837Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "9d893ec02f8b24dc"
+    "sourceHash": "3a601c9b208e1c77"
   }
 }

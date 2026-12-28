@@ -145,6 +145,11 @@
   text-align: center;
 }
 
+/* The field is left-aligned on its own; this template centers everything */
+.dls-otp-form__content .dls-otp-input {
+  align-items: center;
+}
+
 /* ---------------------------------------------------------------------------
    Footer
    --------------------------------------------------------------------------- */

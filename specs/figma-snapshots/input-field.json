@@ -1,0 +1,53 @@
+{
+  "capturedAt": "2026-12-28T11:01:43.346Z",
+  "page": "Fields",
+  "sets": [
+    {
+      "name": "text-field",
+      "nodeId": "124:9046",
+      "key": "6aaea2231bdd59e5079ce73590e7f2adbf5f4c9f",
+      "look": "004e6d8d593b1cc2",
+      "properties": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "Text"
+        },
+        {
+          "name": "error-text",
+          "type": "TEXT",
+          "default": "Error message"
+        },
+        {
+          "name": "error",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT",
+          "default": "Type..."
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "filled",
+            "focus",
+            "error",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 5,
+        "actual": 5,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

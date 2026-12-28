@@ -1,0 +1,73 @@
+{
+  "capturedAt": "2026-12-28T11:01:43.346Z",
+  "page": "Fields",
+  "sets": [
+    {
+      "name": "textarea",
+      "nodeId": "6433:6439",
+      "key": "8ea4e8774673d68848c88bbcbf63b2fe1e494964",
+      "look": "faf5341fa40af60d",
+      "properties": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "Text"
+        },
+        {
+          "name": "error-text",
+          "type": "TEXT",
+          "default": "Error message"
+        },
+        {
+          "name": "error",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT",
+          "default": "Type..."
+        },
+        {
+          "name": "send-btn",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "used",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "characters",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "bottom-controls",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "filled",
+            "focus",
+            "error",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 5,
+        "actual": 5,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

@@ -46,10 +46,10 @@ feedback.
 | text             | value            | Figma text -> HTML textarea value attribute. |
 | placeholder      | placeholder      | HTML attribute pass-through. |
 | error            | error            | Figma boolean. In code, error is a string — truthy = error state + message. |
-| errorText        | error            | Figma error text content -> React error string prop value. |
-| bottomControls   | (none)           | Figma boolean toggles entire bottom bar. In code, visibility derived from showCount/maxLength/showUsedPercent/onSend. |
+| error-text       | error            | Figma error text content -> React error string prop value. |
+| bottom-controls  | (none)           | Figma boolean toggles entire bottom bar. In code, visibility derived from showCount/maxLength/showUsedPercent/onSend. |
 | characters       | showCount        | Figma boolean -> code shows counter when showCount=true or maxLength is set. |
-| sendBtn          | onSend           | Figma boolean -> code shows send button when onSend callback provided. |
+| send-btn         | onSend           | Figma boolean -> code shows send button when onSend callback provided. |
 | used             | showUsedPercent  | Figma boolean -> React showUsedPercent prop (requires maxLength). |
 | (none)           | label            | Code-only. Not in Figma component. |
 | (none)           | hint             | Code-only. Not in Figma component. |
@@ -138,7 +138,7 @@ L2/L3 semantic tokens also used:
 ## States
 
 ### Figma representation
-state property with values: normal, filled, focused, error,
+state property with values: normal, filled, focus, error,
 disabled. No hover state in Figma.
 
 ### Code implementation

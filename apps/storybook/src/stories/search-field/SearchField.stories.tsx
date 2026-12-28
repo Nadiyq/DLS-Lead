@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React, { useState } from 'react';
 import { SearchField } from './SearchField';
+import { Card } from '../card/Card';
+import { DateRangeInput } from '../date-range-input/DateRangeInput';
+import { DropdownAutocomplete } from '../dropdown-autocomplete/DropdownAutocomplete';
 
 const meta = {
   title: 'Components/SearchField',
@@ -107,4 +110,72 @@ export const Disabled: Story = {
     placeholder: 'Search',
     disabled: true,
   },
+};
+
+// ---------------------------------------------------------------------------
+// Use case — the same example as in the Figma playground
+// ---------------------------------------------------------------------------
+
+const STATUSES = [
+  { value: 'overdue', label: 'Overdue' },
+  { value: 'paid', label: 'Paid' },
+];
+const OWNERS = [
+  { value: 'priya', label: 'Priya Nair', avatarSrc: 'https://i.pravatar.cc/300?img=5' },
+  { value: 'tom', label: 'Tom Becker', avatarInitials: 'TB' },
+];
+
+const FilterAListTemplate = () => {
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState<string | undefined>('overdue');
+  const [owner, setOwner] = useState<string | undefined>('priya');
+  const [start, setStart] = useState<Date | undefined>(new Date(2027, 2, 1));
+  const [end, setEnd] = useState<Date | undefined>(new Date(2027, 2, 31));
+  return (
+    <Card
+      type="outline"
+      title="Filter a list"
+      description="In a toolbar the fields need no label, because the placeholder and the value say what they are."
+    >
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dls-spacing-2)' }}>
+        <div style={{ width: 320 }}>
+          <SearchField
+            aria-label="Search invoices"
+            placeholder="Search invoices"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onClear={() => setQuery('')}
+          />
+        </div>
+        <div style={{ width: 200 }}>
+          <DropdownAutocomplete aria-label="Status" placeholder="Status" options={STATUSES} value={status} onChange={setStatus} />
+        </div>
+        <div style={{ width: 240 }}>
+          <DropdownAutocomplete aria-label="Owner" placeholder="Owner" options={OWNERS} value={owner} onChange={setOwner} />
+        </div>
+        <div style={{ width: 400 }}>
+          <DateRangeInput
+            startDate={start}
+            endDate={end}
+            onStartDateSelect={setStart}
+            onEndDateSelect={setEnd}
+            onStartClear={() => setStart(undefined)}
+            onEndClear={() => setEnd(undefined)}
+          />
+        </div>
+      </div>
+    </Card>
+  );
+};
+
+export const FilterAList: Story = {
+  parameters: { layout: 'padded' },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 'calc(100vw - 2 * var(--dls-spacing-8))' }}>
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => <FilterAListTemplate />,
 };

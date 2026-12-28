@@ -45,7 +45,7 @@ and optional label, hint, and error feedback.
 | placeholder    | placeholder      | Default "000-000-0000" in both Figma and code. |
 | code           | country          | Figma string ("+1"). In code, part of CountryOption object: country.dialCode. |
 | error          | error            | Figma boolean. In code, error is a string — truthy = error state + message. |
-| errorText      | error            | Figma error text -> React error string prop value. |
+| error-text     | error            | Figma error text -> React error string prop value. |
 | (none)         | label            | Code-only. Optional label above the field. |
 | (none)         | hint             | Code-only. Optional hint text below the field. |
 | (none)         | country          | Code-only object: { code, dialCode, flag, name }. |
@@ -118,7 +118,7 @@ L2/L3 semantic tokens also used:
 ## States
 
 ### Figma representation
-state property with values: normal, filled, focused, error,
+state property with values: normal, filled, focus, error,
 disabled. No hover state in Figma.
 
 ### Code implementation

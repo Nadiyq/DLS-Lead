@@ -171,32 +171,32 @@
         "note": "Direct mapping."
       },
       {
-        "figmaProperty": "iconLeft",
+        "figmaProperty": "icon-left",
         "reactProp": "iconStart",
-        "note": "Figma 'iconLeft' boolean maps to 'iconStart' ReactNode prop."
+        "note": "Figma 'icon-left' boolean maps to 'iconStart' ReactNode prop."
       },
       {
-        "figmaProperty": "iconRight",
+        "figmaProperty": "icon-right",
         "reactProp": "iconEnd",
-        "note": "Figma 'iconRight' boolean maps to 'iconEnd' ReactNode prop."
+        "note": "Figma 'icon-right' boolean maps to 'iconEnd' ReactNode prop."
       },
       {
-        "figmaProperty": "slotLeft",
+        "figmaProperty": "slot-left",
         "reactProp": "slotLeft",
         "note": "Figma boolean toggle. In code, ReactNode — truthy means visible."
       },
       {
-        "figmaProperty": "slotRight",
+        "figmaProperty": "slot-right",
         "reactProp": "slotRight",
         "note": "Figma boolean toggle. In code, ReactNode — truthy means visible."
       },
       {
-        "figmaProperty": "slotLeftContent",
+        "figmaProperty": "slot-left-content",
         "reactProp": "slotLeft",
         "note": "Figma content swap. In code, slotLeft accepts any ReactNode directly."
       },
       {
-        "figmaProperty": "slotRightContent",
+        "figmaProperty": "slot-right-content",
         "reactProp": "slotRight",
         "note": "Figma content swap. In code, slotRight accepts any ReactNode directly."
       },
@@ -206,9 +206,93 @@
         "note": "Figma boolean toggle. In code, derived from !!error string."
       },
       {
-        "figmaProperty": "errorText",
+        "figmaProperty": "error-text",
         "reactProp": "error",
         "note": "Figma error text string. Maps to error prop in code."
+      },
+      {
+        "figmaProperty": "change-icon-left",
+        "reactProp": "iconStart",
+        "note": "Icon selector. In React, pass the matching lucide-react node to iconStart."
+      },
+      {
+        "figmaProperty": "change-icon-right",
+        "reactProp": "iconEnd",
+        "note": "Icon selector. In React, pass the matching lucide-react node to iconEnd."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "field-with-slots",
+        "nodeId": "6441:1431",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6441-1431",
+        "propertyMapping": [
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Visual-only. In code, states come from CSS pseudo-classes (:hover, :focus-within, :disabled) and data attributes ([data-error], [data-disabled])."
+          },
+          {
+            "figmaProperty": "text",
+            "reactProp": "value",
+            "note": "Figma display text. In code, standard input value prop."
+          },
+          {
+            "figmaProperty": "placeholder",
+            "reactProp": "placeholder",
+            "note": "Direct mapping."
+          },
+          {
+            "figmaProperty": "icon-left",
+            "reactProp": "iconStart",
+            "note": "Figma 'icon-left' boolean maps to 'iconStart' ReactNode prop."
+          },
+          {
+            "figmaProperty": "icon-right",
+            "reactProp": "iconEnd",
+            "note": "Figma 'icon-right' boolean maps to 'iconEnd' ReactNode prop."
+          },
+          {
+            "figmaProperty": "slot-left",
+            "reactProp": "slotLeft",
+            "note": "Figma boolean toggle. In code, ReactNode — truthy means visible."
+          },
+          {
+            "figmaProperty": "slot-right",
+            "reactProp": "slotRight",
+            "note": "Figma boolean toggle. In code, ReactNode — truthy means visible."
+          },
+          {
+            "figmaProperty": "slot-left-content",
+            "reactProp": "slotLeft",
+            "note": "Figma content swap. In code, slotLeft accepts any ReactNode directly."
+          },
+          {
+            "figmaProperty": "slot-right-content",
+            "reactProp": "slotRight",
+            "note": "Figma content swap. In code, slotRight accepts any ReactNode directly."
+          },
+          {
+            "figmaProperty": "error",
+            "reactProp": null,
+            "note": "Figma boolean toggle. In code, derived from !!error string."
+          },
+          {
+            "figmaProperty": "error-text",
+            "reactProp": "error",
+            "note": "Figma error text string. Maps to error prop in code."
+          },
+          {
+            "figmaProperty": "change-icon-left",
+            "reactProp": "iconStart",
+            "note": "Icon selector. In React, pass the matching lucide-react node to iconStart."
+          },
+          {
+            "figmaProperty": "change-icon-right",
+            "reactProp": "iconEnd",
+            "note": "Icon selector. In React, pass the matching lucide-react node to iconEnd."
+          }
+        ]
       }
     ]
   },
@@ -233,18 +317,18 @@
   "knownDeviations": [
     {
       "area": "figma-scope",
-      "description": "Figma with-slots component does not include label or hint/error rows. In code, SlotInput renders label, field, and hint/error as a single component.",
+      "description": "Figma field-with-slots component does not include label or hint/error rows. In code, SlotInput renders label, field, and hint/error as a single component.",
       "severity": "low"
     },
     {
       "area": "figma-slot-toggle",
-      "description": "Figma uses separate boolean + content swap properties for slots (slotLeft + slotLeftContent). In code, a single ReactNode prop serves both purposes — truthy means visible.",
+      "description": "Figma uses separate boolean + content swap properties for slots (slot-left + slot-left-content). In code, a single ReactNode prop serves both purposes — truthy means visible.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:25.367Z",
+    "generatedAt": "2026-12-28T11:02:57.078Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "2fb97f5e8228a55f"
+    "sourceHash": "295ed1b55ecde9be"
   }
 }

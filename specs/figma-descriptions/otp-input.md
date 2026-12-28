@@ -45,12 +45,12 @@ with auto-advance, backspace navigation, and paste support.
 
 This component maps to TWO Figma component sets:
 
-### Figma component set: otp (6617:10709)
+### Figma component set: otp-field (6617:10709)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| type             | type             | "no spacing" -> "no-spacing", "spacing" -> "spacing", "1-separator" -> "1-separator", "2-separator" -> "2-separator". |
+| type             | type             | Same values: "no-spacing", "spacing", "1-separator", "2-separator". |
 
-### Figma component set: otp-slot (6617:11742)
+### Figma component set: otp-field-slot (6617:11742)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
 | state            | (none)           | Visual-only. In code: :focus-visible, :disabled, data-filled, data-error. |
@@ -67,17 +67,16 @@ This component maps to TWO Figma component sets:
 | disabled         | Disables all slots. |
 
 Notes:
-- Figma uses two component sets: "otp" for the group layout
-  and "otp-slot" for individual cells. In code, OtpInput is
+- Figma uses two component sets: "otp-field" for the group layout
+  and "otp-field-slot" for individual cells. In code, OtpInput is
   a single component that renders both.
-- Figma "otp" does not include label or hint/error rows.
-- Figma "no spacing" uses space in the name; code uses
-  hyphenated "no-spacing".
+- Figma "otp-field" does not include label or hint/error rows.
 
 ## Anatomy
 1. Root wrapper — <div class="dls-otp-input">, vertical
    stack: label -> field -> hint/error.
-2. Label — <label class="dls-otp-input__label">, optional.
+2. Label — <span class="dls-otp-input__label">, optional.
+   Names the root, which has role="group".
 3. Field — <div class="dls-otp-input__field">, holds slots
    with data-type controlling layout.
 4. Groups (separator types) — <div class="dls-otp-input__group">,
@@ -135,7 +134,7 @@ L2/L3 semantic tokens also used:
 
 ## States
 
-### Figma representation (otp-slot)
+### Figma representation (otp-field-slot)
 state property with values: normal, focus, filled, error.
 
 ### Code implementation
@@ -156,6 +155,8 @@ state property with values: normal, focus, filled, error.
 
 ## Accessibility contract
 - Each slot is a native <input type="text" inputMode="numeric">.
+- With a label, the root has role="group" and is named by the
+  label through aria-labelledby.
 - Each slot has aria-label="Digit N" for screen readers.
 - Hint and error text connected via aria-describedby on
   all slots.
@@ -176,7 +177,7 @@ state property with values: normal, focus, filled, error.
   patterns.
 
 ## Known deviations
-- Figma "otp" component does not include label or hint/error
+- Figma "otp-field" component does not include label or hint/error
   rows. In code, OtpInput renders all sections as a single
   component. Severity: low.
 

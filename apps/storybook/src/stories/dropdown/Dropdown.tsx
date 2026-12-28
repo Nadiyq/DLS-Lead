@@ -71,7 +71,7 @@ export const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
     const hasError = !!error;
     const hintId = `${triggerId}-hint`;
     const selected = options.find((o) => o.value === value);
-    const hasLeading = !!(leadingIcon || selected?.icon || selected?.avatarSrc || selected?.avatarInitials);
+    const hasAvatar = !selected?.icon && !!(selected?.avatarSrc || selected?.avatarInitials);
 
     useEffect(() => {
       if (!isOpen) return;
@@ -163,7 +163,7 @@ export const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
           className="dls-dropdown__trigger"
           disabled={disabled}
           data-error={hasError || undefined}
-          data-has-leading={hasLeading || undefined}
+          data-has-avatar={hasAvatar || undefined}
           onClick={() => (isOpen ? close() : open())}
           aria-haspopup="listbox"
           aria-expanded={isOpen}

@@ -1,0 +1,78 @@
+{
+  "capturedAt": "2026-12-28T11:01:43.346Z",
+  "page": "Fields",
+  "sets": [
+    {
+      "name": "field-dropdown+autocomplete",
+      "nodeId": "124:8681",
+      "key": "cf2e3ed7195ccc361c104e0af8238863e5d833b8",
+      "look": "9a32f99bdc0097d1",
+      "properties": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "Item selected"
+        },
+        {
+          "name": "error-text",
+          "type": "TEXT",
+          "default": "Error message"
+        },
+        {
+          "name": "error",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT",
+          "default": "Select"
+        },
+        {
+          "name": "chevron-down",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "clear",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "change-icon",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 1468
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "text",
+            "avatar",
+            "icon"
+          ],
+          "default": "text"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "filled",
+            "focus",
+            "error",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 15,
+        "actual": 15,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

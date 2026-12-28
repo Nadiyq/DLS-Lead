@@ -103,6 +103,30 @@
         "reactProp": "placeholder",
         "note": "HTML attribute pass-through. Default 'Search' in both Figma and code."
       }
+    ],
+    "componentSets": [
+      {
+        "name": "search-field",
+        "nodeId": "59:10798",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-10798",
+        "propertyMapping": [
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Visual-only Figma property. In code, states come from CSS pseudo-classes (:hover, :focus-within) and data-disabled attribute."
+          },
+          {
+            "figmaProperty": "text",
+            "reactProp": "value",
+            "note": "Figma 'text' maps to the HTML input 'value' attribute passed through SearchFieldProps."
+          },
+          {
+            "figmaProperty": "placeholder",
+            "reactProp": "placeholder",
+            "note": "HTML attribute pass-through. Default 'Search' in both Figma and code."
+          }
+        ]
+      }
     ]
   },
   "useWhen": [
@@ -132,8 +156,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:07.025Z",
+    "generatedAt": "2026-12-28T11:02:57.007Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "06f358d72ebe0257"
+    "sourceHash": "68a13c42251e51e4"
   }
 }

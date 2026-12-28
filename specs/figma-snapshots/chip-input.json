@@ -1,0 +1,83 @@
+{
+  "capturedAt": "2026-12-28T11:01:43.346Z",
+  "page": "Fields",
+  "sets": [
+    {
+      "name": "field-with-chips",
+      "nodeId": "124:9357",
+      "key": "f1faf4d2602f31aa982d35166ba2afca2dd99047",
+      "look": "88a600772a68b998",
+      "properties": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "Ite"
+        },
+        {
+          "name": "error-text",
+          "type": "TEXT",
+          "default": "Error message"
+        },
+        {
+          "name": "error",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "tag-3",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "tag-2",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "tag-1",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT",
+          "default": "Type..."
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "filled",
+            "focus",
+            "error",
+            "disabled"
+          ],
+          "default": "normal"
+        },
+        {
+          "name": "empty",
+          "type": "VARIANT",
+          "options": [
+            "no",
+            "yes"
+          ],
+          "default": "yes"
+        }
+      ],
+      "matrix": {
+        "expected": 10,
+        "actual": 5,
+        "missingCount": 5,
+        "missing": [
+          "state=normal, empty=no",
+          "state=filled, empty=yes",
+          "state=focus, empty=yes",
+          "state=error, empty=yes",
+          "state=disabled, empty=yes"
+        ],
+        "duplicates": []
+      }
+    }
+  ]
+}

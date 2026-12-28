@@ -67,7 +67,8 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
   ) => {
     const hasError = !!error;
     const hasValue = value !== undefined && value !== '';
-    const inputId = id || React.useId();
+    const reactId = React.useId();
+    const inputId = id || reactId;
     const hintId = `${inputId}-hint`;
 
     return (

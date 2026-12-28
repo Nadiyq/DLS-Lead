@@ -151,9 +151,52 @@
         "note": "Figma 'error' is a boolean toggling the error row. In code, 'error' is a string — truthy = error state + message."
       },
       {
-        "figmaProperty": "errorText",
+        "figmaProperty": "error-text",
         "reactProp": "error",
-        "note": "Figma 'errorText' content maps to the React 'error' string prop value."
+        "note": "Figma 'error-text' content maps to the React 'error' string prop value."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "phone-field",
+        "nodeId": "6438:829",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6438-829",
+        "propertyMapping": [
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Visual-only Figma property. In code, states come from CSS pseudo-classes (:hover, :focus-within) and data attributes (data-error, data-disabled)."
+          },
+          {
+            "figmaProperty": "text",
+            "reactProp": "value",
+            "note": "Figma 'text' maps to the HTML input 'value' attribute passed through PhoneInputProps."
+          },
+          {
+            "figmaProperty": "placeholder",
+            "reactProp": "placeholder",
+            "note": "HTML attribute pass-through. Default '000-000-0000' in both Figma and code."
+          },
+          {
+            "figmaProperty": "code",
+            "reactProp": "country",
+            "note": "Figma 'code' is a string (e.g. '+1'). In code, dial code is part of the CountryOption object: country.dialCode."
+          },
+          {
+            "figmaProperty": "error",
+            "reactProp": "error",
+            "valueMapping": {
+              "true": "string (truthy)",
+              "false": "undefined"
+            },
+            "note": "Figma 'error' is a boolean toggling the error row. In code, 'error' is a string — truthy = error state + message."
+          },
+          {
+            "figmaProperty": "error-text",
+            "reactProp": "error",
+            "note": "Figma 'error-text' content maps to the React 'error' string prop value."
+          }
+        ]
       }
     ]
   },
@@ -185,8 +228,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:24.915Z",
+    "generatedAt": "2026-12-28T11:02:56.927Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "42f414ee1d7ecec9"
+    "sourceHash": "1b3b29b35671b551"
   }
 }

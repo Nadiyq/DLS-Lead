@@ -50,7 +50,7 @@ dropdown patterns for multi-select use cases.
 | text             | (none)           | Figma shows typed text. In code, managed by internal search state. |
 | placeholder      | placeholder      | Direct mapping. Default "Type..." in both. |
 | error            | error            | Figma boolean. In code, error is a string — truthy = error state + message. |
-| errorText        | error            | Figma error text -> React error string prop value. |
+| error-text       | error            | Figma error text -> React error string prop value. |
 | tag1/tag2/tag3   | values           | Figma booleans toggle individual chips. In code, chips driven by dynamic values array. |
 | (none)           | label            | Code-only. Optional label above the field. |
 | (none)           | hint             | Code-only. Optional hint text below the field. |
@@ -141,7 +141,7 @@ L2/L3 semantic tokens also used:
 ## States
 
 ### Figma representation
-state property with values: normal, filled, focused, error,
+state property with values: normal, filled, focus, error,
 disabled. empty boolean toggles between placeholder and chips.
 
 ### Code implementation

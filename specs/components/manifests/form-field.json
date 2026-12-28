@@ -37,7 +37,10 @@
       "type": "\"vertical\" | \"horizontal\"",
       "required": false,
       "default": "vertical",
-      "enum": ["vertical", "horizontal"],
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
       "description": "Layout orientation"
     },
     {
@@ -126,13 +129,9 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6435-1554",
     "propertyMapping": [
       {
-        "figmaProperty": "vertical",
+        "figmaProperty": "orientation",
         "reactProp": "orientation",
-        "valueMapping": {
-          "true": "vertical",
-          "false": "horizontal"
-        },
-        "note": "Figma boolean. In code, orientation prop with 'vertical' | 'horizontal' values."
+        "note": "Direct mapping: vertical or horizontal."
       },
       {
         "figmaProperty": "label",
@@ -140,7 +139,7 @@
         "note": "Figma boolean toggle. In code, derived from !!label string."
       },
       {
-        "figmaProperty": "labelText",
+        "figmaProperty": "label-text",
         "reactProp": "label",
         "note": "Figma text string. Maps to label prop."
       },
@@ -150,19 +149,63 @@
         "note": "Figma boolean toggle. In code, derived from !!hint string."
       },
       {
-        "figmaProperty": "hintText",
+        "figmaProperty": "hint-text",
         "reactProp": "hint",
         "note": "Figma text string. Maps to hint prop."
       },
       {
-        "figmaProperty": "infoIcon",
+        "figmaProperty": "info-icon",
         "reactProp": "showInfo",
         "note": "Direct boolean mapping."
       },
       {
-        "figmaProperty": "changeInput",
+        "figmaProperty": "change-field",
         "reactProp": "children",
         "note": "Figma instance swap. In code, ReactNode children — any input component."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "input",
+        "nodeId": "6435:1554",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6435-1554",
+        "propertyMapping": [
+          {
+            "figmaProperty": "orientation",
+            "reactProp": "orientation",
+            "note": "Direct mapping: vertical or horizontal."
+          },
+          {
+            "figmaProperty": "label",
+            "reactProp": null,
+            "note": "Figma boolean toggle. In code, derived from !!label string."
+          },
+          {
+            "figmaProperty": "label-text",
+            "reactProp": "label",
+            "note": "Figma text string. Maps to label prop."
+          },
+          {
+            "figmaProperty": "hint",
+            "reactProp": null,
+            "note": "Figma boolean toggle. In code, derived from !!hint string."
+          },
+          {
+            "figmaProperty": "hint-text",
+            "reactProp": "hint",
+            "note": "Figma text string. Maps to hint prop."
+          },
+          {
+            "figmaProperty": "info-icon",
+            "reactProp": "showInfo",
+            "note": "Direct boolean mapping."
+          },
+          {
+            "figmaProperty": "change-field",
+            "reactProp": "children",
+            "note": "Figma instance swap. In code, ReactNode children — any input component."
+          }
+        ]
       }
     ]
   },
@@ -191,18 +234,13 @@
   "knownDeviations": [
     {
       "area": "figma-visibility-toggle",
-      "description": "Figma uses separate boolean toggles + text properties for label/hint visibility (label + labelText, hint + hintText). In code, a single string prop serves both — truthy means visible.",
-      "severity": "low"
-    },
-    {
-      "area": "figma-orientation",
-      "description": "Figma uses a 'vertical' boolean (true/false). In code, orientation prop uses string values 'vertical' | 'horizontal'.",
+      "description": "Figma uses separate boolean toggles + text properties for label/hint visibility (label + label-text, hint + hint-text). In code, a single string prop serves both — truthy means visible.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:05.112Z",
+    "generatedAt": "2026-12-28T11:02:56.665Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "13792383b88baed4"
+    "sourceHash": "e1b64b5cc7465ec8"
   }
 }

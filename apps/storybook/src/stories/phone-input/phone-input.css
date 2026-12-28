@@ -248,8 +248,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 .dls-phone-input__hint-icon svg {
   width: 100%;

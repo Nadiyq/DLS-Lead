@@ -37,7 +37,7 @@ Selecting a start date auto-advances focus to the end field.
 ### Figma component set: date-range (124:8544)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| line             | separator        | Figma "line" maps to "separator" prop. Both boolean, default true. |
+| separator        | separator        | Direct mapping. Boolean, default true. |
 
 ### Code-only props
 | React prop         | Notes |
@@ -65,8 +65,8 @@ Notes:
 - Figma "date-range" component does not include label or
   hint/error rows. In code, DateRangeInput renders all
   sections as a single component.
-- Figma "line" maps to code "separator" prop. Both boolean,
-  default true.
+- Figma "separator" and the code prop have the same name.
+  Both boolean, default true.
 - Figma date-range has no state property. States are shown
   on child date component instances.
 

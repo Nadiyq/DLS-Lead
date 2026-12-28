@@ -56,7 +56,7 @@
 }
 
 /* Avatar type: tighter left padding */
-.dls-dropdown__trigger[data-has-leading] {
+.dls-dropdown__trigger[data-has-avatar] {
   padding-left: var(--dls-spacing-1-5);
 }
 
@@ -69,6 +69,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-right: calc(var(--dls-spacing-0-5) * -1);
 }
 
 .dls-dropdown__leading-icon {
@@ -233,8 +234,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 .dls-dropdown__hint-icon svg {
   width: 100%;

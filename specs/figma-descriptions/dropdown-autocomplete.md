@@ -49,17 +49,17 @@ error feedback.
 | text             | value            | Figma text -> selected item label. In code, resolved from options by matching value. When open, input shows search text. |
 | placeholder      | placeholder      | Direct mapping. Default "Select" in both. |
 | error            | error            | Figma boolean. In code, error is a string — truthy = error state + message. |
-| errorText        | error            | Figma error text -> React error string prop value. |
+| error-text       | error            | Figma error text -> React error string prop value. |
 | clear            | (none)           | Figma boolean toggles clear button. In code, clear shows automatically when selected or searching (not disabled). |
-| chevronDown      | (none)           | Figma boolean toggles chevron. In code, chevron is always rendered. |
-| change           | leadingIcon      | Figma icon swap slot -> leadingIcon prop or option.icon. |
+| chevron-down     | (none)           | Figma boolean toggles chevron. In code, chevron is always rendered. |
+| change-icon      | leadingIcon      | Figma icon swap slot -> leadingIcon prop or option.icon. |
 | (none)           | label            | Code-only. Optional label above trigger. |
 | (none)           | hint             | Code-only. Optional hint text below trigger. |
 | (none)           | options          | Code-only. Array of { value, label, icon?, avatarSrc?, avatarInitials? }. |
 | (none)           | onChange         | Code-only. Callback receiving value or undefined when cleared. |
 
 Notes:
-- Figma uses a single "dropdown+autocomplete" component set
+- Figma uses a single "field-dropdown+autocomplete" component set
   for both Dropdown and DropdownAutocomplete. They are visually
   identical; the difference is behavioral. In code, they are
   separate components.
@@ -73,7 +73,7 @@ Notes:
    optional, associated via htmlFor.
 3. Trigger — <div class="dls-dropdown-autocomplete__trigger">,
    bordered container wrapping input + clear + chevron.
-   Uses data-disabled, data-error, data-has-leading.
+   Uses data-disabled, data-error, data-has-avatar.
 4. Leading content — optional avatar or icon from option data
    or leadingIcon prop.
 5. Input — <input type="text" role="combobox">, drives
@@ -145,7 +145,7 @@ L2/L3 semantic tokens also used:
 ## States
 
 ### Figma representation
-state property with values: normal, filled, focused, error,
+state property with values: normal, filled, focus, error,
 disabled. No hover state in Figma.
 
 ### Code implementation
@@ -184,7 +184,7 @@ disabled. No hover state in Figma.
 - Do not nest DropdownAutocomplete inside another dropdown.
 
 ## Known deviations
-- Figma uses a single "dropdown+autocomplete" component set
+- Figma uses a single "field-dropdown+autocomplete" component set
   for both Dropdown and DropdownAutocomplete. In code, they
   are separate components. Severity: low.
 - Figma component does not include label, hint, or listbox

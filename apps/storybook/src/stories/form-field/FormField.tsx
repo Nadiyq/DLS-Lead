@@ -56,15 +56,14 @@ export const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
           {label}
         </label>
         {showInfo && (
-          <span
+          <button
+            type="button"
             className="dls-form-field__info"
-            role="button"
-            tabIndex={0}
             onClick={onInfoClick}
             aria-label="More info"
           >
             <InfoIcon aria-hidden="true" />
-          </span>
+          </button>
         )}
       </div>
     );

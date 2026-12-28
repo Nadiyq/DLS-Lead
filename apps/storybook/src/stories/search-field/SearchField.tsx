@@ -28,7 +28,8 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
     ref,
   ) => {
     const hasValue = value !== undefined && value !== '';
-    const inputId = id || React.useId();
+    const reactId = React.useId();
+    const inputId = id || reactId;
 
     return (
       <div className={['dls-search-field', className].filter(Boolean).join(' ')}>

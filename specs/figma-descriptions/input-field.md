@@ -47,7 +47,7 @@ feedback, clear action, and leading/trailing icon slots.
 | text           | value       | Figma text -> HTML input value attribute. |
 | placeholder    | placeholder | HTML attribute pass-through. |
 | error          | error       | Figma boolean. In code, error is a string — truthy = error state + message. |
-| errorText      | error       | Figma error text content -> React error string prop value. |
+| error-text     | error       | Figma error text content -> React error string prop value. |
 | (none)         | label       | Code-only. Not in Figma component. |
 | (none)         | hint        | Code-only. Not in Figma component. |
 | (none)         | clearable   | Code-only. Clear button shown when clearable + filled + not disabled. |
@@ -56,7 +56,7 @@ feedback, clear action, and leading/trailing icon slots.
 | (none)         | iconEnd     | Code-only. Trailing icon ReactNode. |
 
 Notes:
-- Figma "field" component covers the bordered box + error row
+- Figma "text-field" component covers the bordered box + error row
   only. In code, InputField also renders label and hint rows
   as a single component.
 - No Figma variants, intents, or sizes. The single component
@@ -120,7 +120,7 @@ L2/L3 semantic tokens also used:
 ## States
 
 ### Figma representation
-state property with values: normal, filled, focused, error,
+state property with values: normal, filled, focus, error,
 disabled. No hover state in Figma — hover is code-only via
 CSS pseudo-class.
 
@@ -156,7 +156,7 @@ CSS pseudo-class.
 - Do not nest InputField inside another InputField.
 
 ## Known deviations
-- Figma "field" component does not include label or hint
+- Figma "text-field" component does not include label or hint
   rows. In code, InputField renders label, field, and
   hint/error as a single component. Label and hint are
   code-only props with no Figma property counterpart.

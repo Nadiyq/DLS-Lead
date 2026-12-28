@@ -49,6 +49,7 @@ export const OtpInput = React.forwardRef<HTMLDivElement, OtpInputProps>(
     const hasError = !!error;
     const reactId = React.useId();
     const hintId = `${reactId}-hint`;
+    const labelId = `${reactId}-label`;
     const inputsRef = useRef<(HTMLInputElement | null)[]>([]);
 
     const digits = value.split('').concat(Array(length).fill('')).slice(0, length);
@@ -191,11 +192,16 @@ export const OtpInput = React.forwardRef<HTMLDivElement, OtpInputProps>(
     };
 
     return (
-      <div ref={ref} className={['dls-otp-input', className].filter(Boolean).join(' ')}>
+      <div
+        ref={ref}
+        className={['dls-otp-input', className].filter(Boolean).join(' ')}
+        role="group"
+        aria-labelledby={label ? labelId : undefined}
+      >
         {label && (
-          <label className="dls-otp-input__label" data-disabled={disabled || undefined}>
+          <span id={labelId} className="dls-otp-input__label" data-disabled={disabled || undefined}>
             {label}
-          </label>
+          </span>
         )}
 
         {renderField()}

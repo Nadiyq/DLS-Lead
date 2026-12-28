@@ -77,7 +77,7 @@ export const DropdownAutocomplete = React.forwardRef<HTMLDivElement, DropdownAut
     const hasError = !!error;
     const hintId = `${triggerId}-hint`;
     const selected = options.find((o) => o.value === value);
-    const hasLeading = !!(leadingIcon || selected?.icon || selected?.avatarSrc || selected?.avatarInitials);
+    const hasAvatar = !selected?.icon && !!(selected?.avatarSrc || selected?.avatarInitials);
 
     const filtered = search
       ? options.filter((o) => o.label.toLowerCase().includes(search.toLowerCase()))
@@ -184,7 +184,7 @@ export const DropdownAutocomplete = React.forwardRef<HTMLDivElement, DropdownAut
           className="dls-dropdown-autocomplete__trigger"
           data-disabled={disabled || undefined}
           data-error={hasError || undefined}
-          data-has-leading={hasLeading || undefined}
+          data-has-avatar={hasAvatar || undefined}
           onClick={() => {
             if (disabled) return;
             if (!isOpen) open();

@@ -1,0 +1,58 @@
+{
+  "capturedAt": "2026-12-28T11:01:43.346Z",
+  "page": "Fields",
+  "sets": [
+    {
+      "name": "date-field",
+      "nodeId": "124:8432",
+      "key": "f6352a5ea9669b19427a7f74e9367e91f72996e6",
+      "look": "024d12434db5d0cf",
+      "properties": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "10 Sep 2023"
+        },
+        {
+          "name": "error-text",
+          "type": "TEXT",
+          "default": "Error message"
+        },
+        {
+          "name": "error",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT",
+          "default": "MM / DD / YYYY"
+        },
+        {
+          "name": "chevron-down",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "filled",
+            "focus",
+            "error",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 5,
+        "actual": 5,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

@@ -102,7 +102,7 @@ L2/L3 semantic tokens also used:
 ## States
 
 ### Figma representation
-state property with values: normal, filled, focused,
+state property with values: normal, filled, focus,
 disabled. No hover or error states in Figma.
 
 ### Code implementation

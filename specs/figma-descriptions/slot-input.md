@@ -41,20 +41,20 @@ Extends InputField with configurable slot composition.
 
 ## Figma → Code mapping
 
-### Figma component set: with-slots (6441:1431)
+### Figma component set: field-with-slots (6441:1431)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
 | state            | (none)           | Visual-only. In code: :hover, :focus-within, :disabled, [data-error], [data-disabled]. |
 | text             | value            | Figma display text. In code, standard input value prop. |
 | placeholder      | placeholder      | Direct mapping. |
-| iconLeft         | iconStart        | Figma boolean toggle. In code, ReactNode — truthy means visible. |
-| iconRight        | iconEnd          | Figma boolean toggle. In code, ReactNode — truthy means visible. |
-| slotLeft         | slotLeft         | Figma boolean toggle. In code, ReactNode — truthy means visible. |
-| slotRight        | slotRight        | Figma boolean toggle. In code, ReactNode — truthy means visible. |
-| slotLeftContent  | slotLeft         | Figma content swap. In code, slotLeft accepts any ReactNode directly. |
-| slotRightContent | slotRight        | Figma content swap. In code, slotRight accepts any ReactNode directly. |
+| icon-left        | iconStart        | Figma boolean toggle. In code, ReactNode — truthy means visible. |
+| icon-right       | iconEnd          | Figma boolean toggle. In code, ReactNode — truthy means visible. |
+| slot-left        | slotLeft         | Figma boolean toggle. In code, ReactNode — truthy means visible. |
+| slot-right       | slotRight        | Figma boolean toggle. In code, ReactNode — truthy means visible. |
+| slot-left-content | slotLeft         | Figma content swap. In code, slotLeft accepts any ReactNode directly. |
+| slot-right-content | slotRight        | Figma content swap. In code, slotRight accepts any ReactNode directly. |
 | error            | (none)           | Figma boolean toggle. In code, derived from !!error string. |
-| errorText        | error            | Figma error text string. Maps to error prop. |
+| error-text       | error            | Figma error text string. Maps to error prop. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -141,7 +141,7 @@ L2/L3 semantic tokens also used:
 ## States
 
 ### Figma representation (with-slots)
-state property with values: normal, filled, focused,
+state property with values: normal, filled, focus,
 error, disabled.
 
 ### Code implementation

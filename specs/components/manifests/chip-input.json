@@ -136,7 +136,10 @@
     ]
   },
   "composition": {
-    "allowedChildren": ["ChipRegular", "ListItem"],
+    "allowedChildren": [
+      "ChipRegular",
+      "ListItem"
+    ],
     "forbiddenChildren": [],
     "maxDepth": 2,
     "minItems": 0,
@@ -197,24 +200,82 @@
         "note": "Figma boolean. In code, error is a string — truthy = error state + message."
       },
       {
-        "figmaProperty": "errorText",
+        "figmaProperty": "error-text",
         "reactProp": "error",
-        "note": "Figma errorText content maps to the React error string prop value."
+        "note": "Figma error-text content maps to the React error string prop value."
       },
       {
-        "figmaProperty": "tag1",
+        "figmaProperty": "tag-1",
         "reactProp": "values",
         "note": "Figma booleans tag1/tag2/tag3 toggle individual chips. In code, chips are driven by the values array."
       },
       {
-        "figmaProperty": "tag2",
+        "figmaProperty": "tag-2",
         "reactProp": "values",
         "note": "See tag1 note."
       },
       {
-        "figmaProperty": "tag3",
+        "figmaProperty": "tag-3",
         "reactProp": "values",
         "note": "See tag1 note."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "field-with-chips",
+        "nodeId": "124:9357",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=124-9357",
+        "propertyMapping": [
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Visual-only Figma property. In code, states come from CSS pseudo-classes and data attributes (data-error, data-disabled, data-open, data-has-chips)."
+          },
+          {
+            "figmaProperty": "empty",
+            "reactProp": null,
+            "note": "Figma boolean. In code, empty state is derived from values.length === 0."
+          },
+          {
+            "figmaProperty": "text",
+            "reactProp": null,
+            "note": "Figma text shows typed search text. In code, managed by internal search state."
+          },
+          {
+            "figmaProperty": "placeholder",
+            "reactProp": "placeholder",
+            "note": "Direct mapping. Default 'Type...' in both Figma and code."
+          },
+          {
+            "figmaProperty": "error",
+            "reactProp": "error",
+            "valueMapping": {
+              "true": "string (truthy)",
+              "false": "undefined"
+            },
+            "note": "Figma boolean. In code, error is a string — truthy = error state + message."
+          },
+          {
+            "figmaProperty": "error-text",
+            "reactProp": "error",
+            "note": "Figma error-text content maps to the React error string prop value."
+          },
+          {
+            "figmaProperty": "tag-1",
+            "reactProp": "values",
+            "note": "Figma booleans tag1/tag2/tag3 toggle individual chips. In code, chips are driven by the values array."
+          },
+          {
+            "figmaProperty": "tag-2",
+            "reactProp": "values",
+            "note": "See tag1 note."
+          },
+          {
+            "figmaProperty": "tag-3",
+            "reactProp": "values",
+            "note": "See tag1 note."
+          }
+        ]
       }
     ]
   },
@@ -245,13 +306,13 @@
     },
     {
       "area": "figma-chip-model",
-      "description": "Figma uses boolean toggles (tag1, tag2, tag3) for up to 3 chips. In code, chips are driven by a dynamic values array with unlimited entries and wrapping.",
+      "description": "Figma uses boolean toggles (tag-1, tag-2, tag-3) for up to 3 chips. In code, chips are driven by a dynamic values array with unlimited entries and wrapping.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:24.024Z",
+    "generatedAt": "2026-12-28T11:02:56.264Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "02f050947f046828"
+    "sourceHash": "b294647a3c7a7c17"
   }
 }

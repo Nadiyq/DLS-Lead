@@ -49,17 +49,17 @@ avatar per option, label, hint, and error feedback.
 | text             | value            | Figma text -> selected item label. In code, resolved from options array by matching value prop. |
 | placeholder      | placeholder      | Direct mapping. Default "Select" in both. |
 | error            | error            | Figma boolean. In code, error is a string — truthy = error state + message. |
-| errorText        | error            | Figma error text -> React error string prop value. |
+| error-text       | error            | Figma error text -> React error string prop value. |
 | clear            | (none)           | Figma boolean toggles clear button. Dropdown in code does not support clearable — only DropdownAutocomplete has clear. |
-| chevronDown      | (none)           | Figma boolean toggles chevron. In code, chevron is always rendered. |
-| change           | leadingIcon      | Figma icon swap slot -> leadingIcon prop or option.icon. |
+| chevron-down     | (none)           | Figma boolean toggles chevron. In code, chevron is always rendered. |
+| change-icon      | leadingIcon      | Figma icon swap slot -> leadingIcon prop or option.icon. |
 | (none)           | label            | Code-only. Optional label above trigger. |
 | (none)           | hint             | Code-only. Optional hint text below trigger. |
 | (none)           | options          | Code-only. Array of { value, label, icon?, avatarSrc?, avatarInitials? }. |
 | (none)           | onChange         | Code-only. Callback when selection changes. |
 
 Notes:
-- Figma uses a single "dropdown+autocomplete" component set for
+- Figma uses a single "field-dropdown+autocomplete" component set for
   both Dropdown and DropdownAutocomplete. They are visually
   identical; the difference is behavioral (type-to-filter vs
   click-to-select). In code, they are separate components.
@@ -141,7 +141,7 @@ L2/L3 semantic tokens also used:
 ## States
 
 ### Figma representation
-state property with values: normal, filled, focused, error,
+state property with values: normal, filled, focus, error,
 disabled. No hover state in Figma.
 
 ### Code implementation
@@ -179,7 +179,7 @@ disabled. No hover state in Figma.
 - Do not nest Dropdown inside another Dropdown.
 
 ## Known deviations
-- Figma uses a single "dropdown+autocomplete" component set
+- Figma uses a single "field-dropdown+autocomplete" component set
   for both Dropdown and DropdownAutocomplete. In code, they
   are separate components. Severity: low.
 - Figma component does not include label, hint, or listbox

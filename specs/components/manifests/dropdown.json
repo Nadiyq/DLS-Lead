@@ -78,6 +78,7 @@
     }
   ],
   "tokens": [
+    "--dls-spacing-0-5",
     "--dls-color-component-input-bg-base",
     "--dls-color-component-input-bg-disabled",
     "--dls-color-component-input-fg-base",
@@ -128,7 +129,9 @@
     ]
   },
   "composition": {
-    "allowedChildren": ["ListItem"],
+    "allowedChildren": [
+      "ListItem"
+    ],
     "forbiddenChildren": [],
     "maxDepth": 2,
     "minItems": 0,
@@ -186,9 +189,9 @@
         "note": "Figma boolean. In code, error is a string — truthy = error state + message."
       },
       {
-        "figmaProperty": "errorText",
+        "figmaProperty": "error-text",
         "reactProp": "error",
-        "note": "Figma errorText content maps to the React error string prop value."
+        "note": "Figma error-text content maps to the React error string prop value."
       },
       {
         "figmaProperty": "clear",
@@ -196,14 +199,72 @@
         "note": "Figma boolean toggles clear button. Dropdown in code does not support clearable — only DropdownAutocomplete has clear."
       },
       {
-        "figmaProperty": "chevronDown",
+        "figmaProperty": "chevron-down",
         "reactProp": null,
         "note": "Figma boolean toggles chevron. In code, chevron is always rendered."
       },
       {
-        "figmaProperty": "change",
+        "figmaProperty": "change-icon",
         "reactProp": "leadingIcon",
-        "note": "Figma 'change' is an icon swap slot. In code, mapped to the leadingIcon prop or option.icon."
+        "note": "Figma 'change-icon' is an icon swap slot. In code, mapped to the leadingIcon prop or option.icon."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "field-dropdown+autocomplete",
+        "nodeId": "124:8681",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=124-8681",
+        "propertyMapping": [
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Visual-only Figma property. In code, states come from CSS pseudo-classes (:hover, :focus-visible, :disabled) and data attributes (data-error, data-open)."
+          },
+          {
+            "figmaProperty": "type",
+            "reactProp": null,
+            "note": "Figma 'type' (text | avatar | icon) controls leading content. In code, leading content is determined by option.icon, option.avatarSrc/avatarInitials, or the leadingIcon prop."
+          },
+          {
+            "figmaProperty": "text",
+            "reactProp": "value",
+            "note": "Figma 'text' shows selected item label. In code, resolved from options array by matching value prop."
+          },
+          {
+            "figmaProperty": "placeholder",
+            "reactProp": "placeholder",
+            "note": "Direct mapping. Default 'Select' in both Figma and code."
+          },
+          {
+            "figmaProperty": "error",
+            "reactProp": "error",
+            "valueMapping": {
+              "true": "string (truthy)",
+              "false": "undefined"
+            },
+            "note": "Figma boolean. In code, error is a string — truthy = error state + message."
+          },
+          {
+            "figmaProperty": "error-text",
+            "reactProp": "error",
+            "note": "Figma error-text content maps to the React error string prop value."
+          },
+          {
+            "figmaProperty": "clear",
+            "reactProp": null,
+            "note": "Figma boolean toggles clear button. Dropdown in code does not support clearable — only DropdownAutocomplete has clear."
+          },
+          {
+            "figmaProperty": "chevron-down",
+            "reactProp": null,
+            "note": "Figma boolean toggles chevron. In code, chevron is always rendered."
+          },
+          {
+            "figmaProperty": "change-icon",
+            "reactProp": "leadingIcon",
+            "note": "Figma 'change-icon' is an icon swap slot. In code, mapped to the leadingIcon prop or option.icon."
+          }
+        ]
       }
     ]
   },
@@ -227,7 +288,7 @@
   "knownDeviations": [
     {
       "area": "figma-shared-component",
-      "description": "Figma uses a single 'dropdown+autocomplete' component set for both Dropdown and DropdownAutocomplete. In code, they are separate components. This manifest covers only Dropdown (non-searchable select).",
+      "description": "Figma uses a single 'field-dropdown+autocomplete' component set for both Dropdown and DropdownAutocomplete. In code, they are separate components. This manifest covers only Dropdown (non-searchable select).",
       "severity": "low"
     },
     {
@@ -242,8 +303,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:04.771Z",
+    "generatedAt": "2026-12-28T11:04:09.367Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "0cb6bd254e4a3836"
+    "sourceHash": "aded3b48cd077f06"
   }
 }
