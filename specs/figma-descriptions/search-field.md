@@ -57,7 +57,7 @@ Notes:
 ## Anatomy
 1. Root wrapper — <div class="dls-search-field">, vertical
    stack: label -> box.
-2. Label — <label class="dls-search-field__label">, optional,
+2. Label — <label class="dls-form-field__label">, optional,
    associated via htmlFor.
 3. Box — <div class="dls-search-field__box">, bordered
    container with icon + input + clear.

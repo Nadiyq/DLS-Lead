@@ -1,5 +1,6 @@
 import React, { useRef, useCallback } from 'react';
-import { Minus as MinusIcon, TriangleAlert as TriangleAlertIcon } from 'lucide-react';
+import { Minus as MinusIcon } from 'lucide-react';
+import { FieldLabel, FieldMessage } from '../internal/FieldText';
 import './otp-field.css';
 
 /* ---------------------------------------------------------------------------
@@ -35,7 +36,7 @@ export const OtpField = React.forwardRef<HTMLDivElement, OtpFieldProps>(
   (
     {
       length = 6,
-      type = 'spacing',
+      type = 'no-spacing',
       value = '',
       onChange,
       label,
@@ -198,24 +199,11 @@ export const OtpField = React.forwardRef<HTMLDivElement, OtpFieldProps>(
         role="group"
         aria-labelledby={label ? labelId : undefined}
       >
-        {label && (
-          <span id={labelId} className="dls-otp-field__label" data-disabled={disabled || undefined}>
-            {label}
-          </span>
-        )}
+        <FieldLabel id={labelId} disabled={disabled}>{label}</FieldLabel>
 
         {renderField()}
 
-        {(hint || hasError) && (
-          <div id={hintId} className="dls-otp-field__hint" data-error={hasError || undefined}>
-            {hasError && (
-              <span className="dls-otp-field__hint-icon" aria-hidden="true">
-                <TriangleAlertIcon />
-              </span>
-            )}
-            <span>{error || hint}</span>
-          </div>
-        )}
+        <FieldMessage id={hintId} hint={hint} error={error} />
       </div>
     );
   },

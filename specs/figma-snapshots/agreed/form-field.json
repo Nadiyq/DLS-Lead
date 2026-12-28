@@ -1,0 +1,92 @@
+{
+  "agreedAt": "2026-12-28T14:03:23.922Z",
+  "figma": {
+    "6435:1554 name": "form-field",
+    "6435:1554 look": "eabea9ccb0333eeb",
+    "6435:1554 matrix": "2 of 2 variants",
+    "6435:1554 property \"hint\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6435:1554 property \"info-icon\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6435:1554 property \"label\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6435:1554 property \"change-field\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 11
+    },
+    "6435:1554 property \"label-text\"": {
+      "type": "TEXT",
+      "default": "Label"
+    },
+    "6435:1554 property \"hint-text\"": {
+      "type": "TEXT",
+      "default": "Hint"
+    },
+    "6435:1554 property \"orientation\"": {
+      "type": "VARIANT",
+      "options": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical"
+    }
+  },
+  "code": {
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"hint\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"showInfo\"": {
+      "type": "boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onInfoClick\"": {
+      "type": "React.MouseEventHandler",
+      "default": null,
+      "enum": null
+    },
+    "prop \"orientation\"": {
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "vertical",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ]
+    },
+    "prop \"htmlFor\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"disabled\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "f0ad2166f94d1126",
+    "styles": "1a8923287aeafa0a"
+  }
+}

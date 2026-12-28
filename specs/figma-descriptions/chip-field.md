@@ -68,7 +68,7 @@ Notes:
 ## Anatomy
 1. Root wrapper — <div class="dls-chip-field">, vertical
    stack: label -> field -> hint/error.
-2. Label — <label class="dls-chip-field__label">, optional,
+2. Label — <label class="dls-form-field__label">, optional,
    associated via htmlFor.
 3. Field wrapper — <div class="dls-chip-field__field">,
    position relative for listbox positioning.

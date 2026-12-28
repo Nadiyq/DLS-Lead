@@ -1,9 +1,9 @@
 import React from 'react';
 import {
   X as XIcon,
-  TriangleAlert as TriangleAlertIcon,
   Send as SendIcon,
 } from 'lucide-react';
+import { FieldLabel, FieldMessage } from '../internal/FieldText';
 import './textarea.css';
 
 /* ---------------------------------------------------------------------------
@@ -65,15 +65,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     return (
       <div className={['dls-textarea', className].filter(Boolean).join(' ')}>
-        {label && (
-          <label
-            className="dls-textarea__label"
-            htmlFor={inputId}
-            data-disabled={disabled || undefined}
-          >
-            {label}
-          </label>
-        )}
+        <FieldLabel htmlFor={inputId} disabled={disabled}>{label}</FieldLabel>
 
         <div
           className="dls-textarea__box"
@@ -107,7 +99,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           </div>
 
           {showBottom && (
-            <div className="dls-textarea__bottom">
+            <div className="dls-textarea__footer">
               {showCounter && (
                 <span className="dls-textarea__counter">
                   {maxLength !== undefined
@@ -137,20 +129,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           )}
         </div>
 
-        {(hint || hasError) && (
-          <div
-            id={hintId}
-            className="dls-textarea__hint"
-            data-error={hasError || undefined}
-          >
-            {hasError && (
-              <span className="dls-textarea__hint-icon" aria-hidden="true">
-                <TriangleAlertIcon />
-              </span>
-            )}
-            <span>{error || hint}</span>
-          </div>
-        )}
+        <FieldMessage id={hintId} hint={hint} error={error} />
       </div>
     );
   },

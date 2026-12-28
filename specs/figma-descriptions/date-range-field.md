@@ -73,7 +73,7 @@ Notes:
 ## Anatomy
 1. Root wrapper — <div class="dls-date-range-field">,
    vertical stack: label -> row -> hint/error.
-2. Label — <label class="dls-date-range-field__label">,
+2. Label — <label class="dls-form-field__label">,
    optional.
 3. Row — <div class="dls-date-range-field__row"
    role="group">, holds start DateField + separator + end

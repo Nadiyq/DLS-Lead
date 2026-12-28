@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-28T12:21:17.671Z",
+  "agreedAt": "2026-12-28T14:03:23.775Z",
   "figma": {
     "6441:1431 name": "slot-field",
     "6441:1431 look": "5930f2486cde6e60",
@@ -132,7 +132,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "b655c01678e46149",
-    "styles": "fe55097aa8c0c4f9"
+    "component code": "2b72ef74d7c0b7da",
+    "styles": "23616360721415cf"
   }
 }

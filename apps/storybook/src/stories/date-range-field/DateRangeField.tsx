@@ -1,7 +1,8 @@
 import React from 'react';
-import { Minus as MinusIcon, TriangleAlert as TriangleAlertIcon } from 'lucide-react';
+import { Minus as MinusIcon } from 'lucide-react';
 import { DateField } from '../date-field/DateField';
 import { Calendar } from '../calendar/Calendar';
+import { FieldLabel, FieldMessage } from '../internal/FieldText';
 import './date-range-field.css';
 
 /* ---------------------------------------------------------------------------
@@ -148,14 +149,7 @@ export const DateRangeField = React.forwardRef<HTMLDivElement, DateRangeFieldPro
         }}
         className={['dls-date-range-field', className].filter(Boolean).join(' ')}
       >
-        {label && (
-          <label
-            className="dls-date-range-field__label"
-            data-disabled={disabled || undefined}
-          >
-            {label}
-          </label>
-        )}
+        <FieldLabel disabled={disabled}>{label}</FieldLabel>
 
         <div
           className="dls-date-range-field__row"
@@ -200,16 +194,7 @@ export const DateRangeField = React.forwardRef<HTMLDivElement, DateRangeFieldPro
           )}
         </div>
 
-        {(hint || hasError) && (
-          <div id={hintId} className="dls-date-range-field__hint" data-error={hasError || undefined}>
-            {hasError && (
-              <span className="dls-date-range-field__hint-icon" aria-hidden="true">
-                <TriangleAlertIcon />
-              </span>
-            )}
-            <span>{error || hint}</span>
-          </div>
-        )}
+        <FieldMessage id={hintId} hint={hint} error={error} />
       </div>
     );
   },

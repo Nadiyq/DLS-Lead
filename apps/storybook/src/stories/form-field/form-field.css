@@ -31,7 +31,7 @@
 
 .dls-form-field[data-orientation="horizontal"] {
   flex-direction: row;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--dls-spacing-1);
 }
 
@@ -45,6 +45,8 @@
   gap: var(--dls-spacing-1);
   flex-shrink: 0;
   width: 140px;
+  /* Puts the label on the same line as the text inside the field */
+  padding: var(--dls-spacing-2) 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -111,18 +113,39 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Hint text
+   Hint / error message (shared by all fields)
    --------------------------------------------------------------------------- */
 
 .dls-form-field__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--dls-spacing-1-5);
   font-size: var(--dls-text-s-font-size);
   line-height: var(--dls-text-s-line-height);
   font-weight: var(--dls-font-weight-normal);
   color: var(--dls-color-text-secondary);
 }
 
+.dls-form-field__hint[data-error] {
+  color: var(--dls-color-intent-danger-text);
+}
+
 .dls-form-field__hint[data-disabled] {
   color: var(--dls-color-text-disabled);
+}
+
+.dls-form-field__hint-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+
+.dls-form-field__hint-icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 /* ---------------------------------------------------------------------------

@@ -19,21 +19,6 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Label
-   --------------------------------------------------------------------------- */
-
-.dls-otp-field__label {
-  font-size: var(--dls-text-s-font-size);
-  line-height: var(--dls-text-s-line-height);
-  font-weight: var(--dls-font-weight-normal);
-  color: var(--dls-color-text-secondary);
-}
-
-.dls-otp-field__label[data-disabled] {
-  color: var(--dls-color-text-disabled);
-}
-
-/* ---------------------------------------------------------------------------
    Field row (holds slot groups + separators)
    --------------------------------------------------------------------------- */
 
@@ -238,38 +223,6 @@
 }
 
 .dls-otp-field__separator svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* ---------------------------------------------------------------------------
-   Hint / Error message
-   --------------------------------------------------------------------------- */
-
-.dls-otp-field__hint {
-  display: flex;
-  align-items: center;
-  gap: var(--dls-spacing-1-5);
-  font-size: var(--dls-text-s-font-size);
-  line-height: var(--dls-text-s-line-height);
-  font-weight: var(--dls-font-weight-normal);
-  color: var(--dls-color-text-secondary);
-}
-
-.dls-otp-field__hint[data-error] {
-  color: var(--dls-color-intent-danger-text);
-}
-
-.dls-otp-field__hint-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 12px;
-  height: 12px;
-}
-
-.dls-otp-field__hint-icon svg {
   width: 100%;
   height: 100%;
 }

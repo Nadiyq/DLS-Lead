@@ -61,7 +61,7 @@ Notes:
 ## Anatomy
 1. Root wrapper — <div class="dls-phone-field">, vertical
    stack: label -> box -> hint/error.
-2. Label — <label class="dls-phone-field__label">, optional,
+2. Label — <label class="dls-form-field__label">, optional,
    associated via htmlFor.
 3. Box — <div class="dls-phone-field__box">, bordered container
    with country button + dial code + input + clear.

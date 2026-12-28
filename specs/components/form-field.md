@@ -27,7 +27,7 @@ Use `FormField` to wrap any input component with a consistent label, hint, and o
 - Hint text (optional)
 
 Vertical: label → input → hint stacked.
-Horizontal: label+hint on the left, input on the right.
+Horizontal: label+hint on the left, input on the right. The label sits on the same line as the text inside the field.
 
 ## Tokens Used
 

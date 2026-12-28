@@ -77,7 +77,7 @@ Notes:
 ## Anatomy
 1. Root wrapper — <div class="dls-date-field">, vertical
    stack: label -> trigger -> dropdown -> hint/error.
-2. Label — <label class="dls-date-field__label">, optional.
+2. Label — <label class="dls-form-field__label">, optional.
 3. Trigger — <div class="dls-date-field__trigger">,
    bordered container holding trigger button, clear, chevron.
 3a. Trigger button — <button class="dls-date-field__trigger-btn">,

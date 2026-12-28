@@ -80,7 +80,9 @@
     "--dls-spacing-1",
     "--dls-spacing-2",
     "--dls-text-s-font-size",
-    "--dls-text-s-line-height"
+    "--dls-text-s-line-height",
+    "--dls-color-intent-danger-text",
+    "--dls-spacing-1-5"
   ],
   "states": {
     "implementation": "none",
@@ -239,8 +241,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-28T12:19:34.479Z",
+    "generatedAt": "2026-12-28T14:02:27.418Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "3b8056a61bd4e271"
+    "sourceHash": "e69dc7e9cf269e6b"
   }
 }

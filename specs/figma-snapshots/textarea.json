@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-28T12:18:33.242Z",
+  "capturedAt": "2026-12-28T13:54:58.875Z",
   "page": "Fields",
   "sets": [
     {
@@ -29,7 +29,7 @@
           "default": "Type..."
         },
         {
-          "name": "counter",
+          "name": "footer",
           "type": "BOOLEAN",
           "default": true
         },
@@ -55,7 +55,7 @@
       }
     },
     {
-      "name": ".textarea-counter",
+      "name": ".textarea-footer",
       "nodeId": "7787:25329",
       "key": "d236cdcbe9805d09ff6570c46c7142319f903802",
       "look": "da684614ccb4e848",

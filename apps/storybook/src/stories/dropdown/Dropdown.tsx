@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   ChevronDown as ChevronDownIcon,
-  TriangleAlert as TriangleAlertIcon,
 } from 'lucide-react';
+import { FieldLabel, FieldMessage } from '../internal/FieldText';
 import './dropdown.css';
 import { ListItem } from '../list-item/ListItem';
 import { Avatar } from '../Avatar';
@@ -147,15 +147,7 @@ export const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
         data-open={isOpen || undefined}
         onKeyDown={handleKeyDown}
       >
-        {label && (
-          <label
-            className="dls-dropdown__label"
-            htmlFor={triggerId}
-            data-disabled={disabled || undefined}
-          >
-            {label}
-          </label>
-        )}
+        <FieldLabel htmlFor={triggerId} disabled={disabled}>{label}</FieldLabel>
 
         <button
           type="button"
@@ -221,16 +213,7 @@ export const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
           )}
         </div>
 
-        {(hint || hasError) && (
-          <div id={hintId} className="dls-dropdown__hint" data-error={hasError || undefined}>
-            {hasError && (
-              <span className="dls-dropdown__hint-icon" aria-hidden="true">
-                <TriangleAlertIcon />
-              </span>
-            )}
-            <span>{error || hint}</span>
-          </div>
-        )}
+        <FieldMessage id={hintId} hint={hint} error={error} />
       </div>
     );
   },

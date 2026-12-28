@@ -69,7 +69,7 @@ Notes:
 1. Root wrapper — <div class="dls-dropdown-autocomplete">,
    vertical stack: label -> trigger -> listbox -> hint/error.
    Position relative for listbox positioning.
-2. Label — <label class="dls-dropdown-autocomplete__label">,
+2. Label — <label class="dls-form-field__label">,
    optional, associated via htmlFor.
 3. Trigger — <div class="dls-dropdown-autocomplete__trigger">,
    bordered container wrapping input + clear + chevron.

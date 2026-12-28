@@ -18,21 +18,6 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Label
-   --------------------------------------------------------------------------- */
-
-.dls-search-field__label {
-  font-size: var(--dls-text-s-font-size);
-  line-height: var(--dls-text-s-line-height);
-  font-weight: var(--dls-font-weight-normal);
-  color: var(--dls-color-text-secondary);
-}
-
-.dls-search-field__label[data-disabled] {
-  color: var(--dls-color-text-disabled);
-}
-
-/* ---------------------------------------------------------------------------
    Bordered container
    --------------------------------------------------------------------------- */
 

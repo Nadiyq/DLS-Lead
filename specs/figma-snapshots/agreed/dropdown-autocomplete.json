@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-28T12:21:17.145Z",
+  "agreedAt": "2026-12-28T14:03:22.923Z",
   "figma": {
     "124:8681 name": "dropdown-field",
     "124:8681 look": "a50fed866bd9c916",
@@ -114,7 +114,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "4698219703a47457",
-    "styles": "d4036ead994d5bcf"
+    "component code": "626f011933a81246",
+    "styles": "9c767b20f80bbc8a"
   }
 }

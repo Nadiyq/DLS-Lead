@@ -25,21 +25,6 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Label
-   --------------------------------------------------------------------------- */
-
-.dls-chip-field__label {
-  font-size: var(--dls-text-s-font-size);
-  line-height: var(--dls-text-s-line-height);
-  font-weight: var(--dls-font-weight-normal);
-  color: var(--dls-color-text-secondary);
-}
-
-.dls-chip-field__label[data-disabled] {
-  color: var(--dls-color-text-disabled);
-}
-
-/* ---------------------------------------------------------------------------
    Container (the bordered box)
    --------------------------------------------------------------------------- */
 
@@ -179,37 +164,6 @@
 /* Keyboard highlight (ArrowUp/ArrowDown preview) */
 .dls-chip-field__listbox .dls-list-item[data-highlighted] {
   background: var(--dls-state-hover-overlay);
-}
-
-/* ---------------------------------------------------------------------------
-   Hint / Error message
-   --------------------------------------------------------------------------- */
-
-.dls-chip-field__hint {
-  display: flex;
-  align-items: center;
-  gap: var(--dls-spacing-1-5);
-  font-size: var(--dls-text-s-font-size);
-  line-height: var(--dls-text-s-line-height);
-  font-weight: var(--dls-font-weight-normal);
-  color: var(--dls-color-text-secondary);
-}
-
-.dls-chip-field__hint[data-error] {
-  color: var(--dls-color-intent-danger-text);
-}
-
-.dls-chip-field__hint-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 12px;
-  height: 12px;
-}
-.dls-chip-field__hint-icon svg {
-  width: 100%;
-  height: 100%;
 }
 
 /* ---------------------------------------------------------------------------

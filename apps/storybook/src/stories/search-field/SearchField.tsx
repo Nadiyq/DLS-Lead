@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search as SearchIcon, X as XIcon } from 'lucide-react';
+import { FieldLabel } from '../internal/FieldText';
 import './search-field.css';
 
 /* ---------------------------------------------------------------------------
@@ -33,15 +34,7 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
 
     return (
       <div className={['dls-search-field', className].filter(Boolean).join(' ')}>
-        {label && (
-          <label
-            className="dls-search-field__label"
-            htmlFor={inputId}
-            data-disabled={disabled || undefined}
-          >
-            {label}
-          </label>
-        )}
+        <FieldLabel htmlFor={inputId} disabled={disabled}>{label}</FieldLabel>
 
         <div
           className="dls-search-field__box"

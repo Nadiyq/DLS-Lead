@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-28T12:21:16.459Z",
+  "agreedAt": "2026-12-28T14:03:22.174Z",
   "figma": {
     "6433:6439 name": "textarea",
     "6433:6439 look": "89eb37c0adb080c8",
@@ -20,7 +20,7 @@
       "type": "TEXT",
       "default": "Type..."
     },
-    "6433:6439 property \"counter\"": {
+    "6433:6439 property \"footer\"": {
       "type": "BOOLEAN",
       "default": true
     },
@@ -35,7 +35,7 @@
       ],
       "default": "normal"
     },
-    "7787:25329 name": ".textarea-counter",
+    "7787:25329 name": ".textarea-footer",
     "7787:25329 look": "da684614ccb4e848",
     "7787:25329 matrix": "1 of 1 variants",
     "7787:25329 property \"counter\"": {
@@ -110,7 +110,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "7e851130b08ca132",
-    "styles": "97c43a3ea64091f7"
+    "component code": "f2eea859cd9445d6",
+    "styles": "b0fca8094478b173"
   }
 }

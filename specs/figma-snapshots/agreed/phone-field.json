@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-28T12:21:16.740Z",
+  "agreedAt": "2026-12-28T14:03:22.491Z",
   "figma": {
     "6438:829 name": "phone-field",
     "6438:829 look": "faeeb20b09323dd9",
@@ -72,7 +72,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "cf0144e02636700d",
-    "styles": "55713eb944c5934b"
+    "component code": "971917b119a5147d",
+    "styles": "bb27fb7160b6f6ae"
   }
 }

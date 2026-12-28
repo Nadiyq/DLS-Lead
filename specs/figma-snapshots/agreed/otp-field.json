@@ -1,0 +1,90 @@
+{
+  "agreedAt": "2026-12-28T14:03:23.270Z",
+  "figma": {
+    "6617:10709 name": "otp-field",
+    "6617:10709 look": "082743c956ce39f4",
+    "6617:10709 matrix": "4 of 4 variants",
+    "6617:10709 property \"type\"": {
+      "type": "VARIANT",
+      "options": [
+        "no-spacing",
+        "spacing",
+        "2-separator",
+        "1-separator"
+      ],
+      "default": "no-spacing"
+    },
+    "6617:11742 name": ".otp-field-slot",
+    "6617:11742 look": "5d29cc279492d1f4",
+    "6617:11742 matrix": "5 of 5 variants",
+    "6617:11742 property \"text\"": {
+      "type": "TEXT",
+      "default": "1"
+    },
+    "6617:11742 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "focus",
+        "filled",
+        "error",
+        "disabled"
+      ],
+      "default": "normal"
+    }
+  },
+  "code": {
+    "prop \"length\"": {
+      "type": "number",
+      "default": 6,
+      "enum": null
+    },
+    "prop \"type\"": {
+      "type": "\"spacing\" | \"no-spacing\" | \"1-separator\" | \"2-separator\"",
+      "default": "no-spacing",
+      "enum": [
+        "spacing",
+        "no-spacing",
+        "1-separator",
+        "2-separator"
+      ]
+    },
+    "prop \"value\"": {
+      "type": "string",
+      "default": "",
+      "enum": null
+    },
+    "prop \"onChange\"": {
+      "type": "(value: string) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"hint\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"error\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"disabled\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "a4883b5019816978",
+    "styles": "8aeb5a4a7e344cbf"
+  }
+}

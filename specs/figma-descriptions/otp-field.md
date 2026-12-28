@@ -75,7 +75,7 @@ Notes:
 ## Anatomy
 1. Root wrapper — <div class="dls-otp-field">, vertical
    stack: label -> field -> hint/error.
-2. Label — <span class="dls-otp-field__label">, optional.
+2. Label — <span class="dls-form-field__label">, optional.
    Names the root, which has role="group".
 3. Field — <div class="dls-otp-field__field">, holds slots
    with data-type controlling layout.
@@ -97,7 +97,7 @@ Notes:
 
 ## Props / API
 - length        number, optional, default 6. Digit count.
-- type          OtpFieldType, optional, default "spacing".
+- type          OtpFieldType, optional, default "no-spacing".
                 "spacing" | "no-spacing" | "1-separator" |
                 "2-separator".
 - value         string, optional, default "". Current value.

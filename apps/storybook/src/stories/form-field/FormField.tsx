@@ -1,5 +1,6 @@
 import React from 'react';
 import { Info as InfoIcon } from 'lucide-react';
+import { FieldLabel, FieldMessage } from '../internal/FieldText';
 import './form-field.css';
 
 /* ---------------------------------------------------------------------------
@@ -48,13 +49,7 @@ export const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
   ) => {
     const labelContent = label && (
       <div className="dls-form-field__label-row">
-        <label
-          className="dls-form-field__label"
-          htmlFor={htmlFor}
-          data-disabled={disabled || undefined}
-        >
-          {label}
-        </label>
+        <FieldLabel htmlFor={htmlFor} disabled={disabled}>{label}</FieldLabel>
         {showInfo && (
           <button
             type="button"
@@ -68,11 +63,7 @@ export const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
       </div>
     );
 
-    const hintContent = hint && (
-      <span className="dls-form-field__hint" data-disabled={disabled || undefined}>
-        {hint}
-      </span>
-    );
+    const hintContent = <FieldMessage hint={hint} disabled={disabled} />;
 
     if (orientation === 'horizontal') {
       return (

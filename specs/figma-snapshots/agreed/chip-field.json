@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-28T12:21:17.291Z",
+  "agreedAt": "2026-12-28T14:03:23.071Z",
   "figma": {
     "124:9357 name": "chip-field",
     "124:9357 look": "a677412dbd20e178",
@@ -105,7 +105,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "5daf8eaf5046ed26",
-    "styles": "e52d4eb3d1208b85"
+    "component code": "11ca5311c7e617e1",
+    "styles": "828e57faf287213b"
   }
 }

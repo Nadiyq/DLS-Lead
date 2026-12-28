@@ -19,7 +19,7 @@
       "name": "type",
       "type": "\"spacing\" | \"no-spacing\" | \"1-separator\" | \"2-separator\"",
       "required": false,
-      "default": "spacing",
+      "default": "no-spacing",
       "enum": [
         "spacing",
         "no-spacing",
@@ -211,8 +211,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-28T12:19:34.685Z",
+    "generatedAt": "2026-12-28T14:02:27.074Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "28fdad4893983b0f"
+    "sourceHash": "fd57a74a95a54118"
   }
 }

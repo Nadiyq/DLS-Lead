@@ -71,7 +71,7 @@ Notes:
 1. Root wrapper — <div class="dls-dropdown">, vertical stack:
    label -> trigger -> listbox -> hint/error. Position relative
    for listbox absolute positioning.
-2. Label — <label class="dls-dropdown__label">, optional,
+2. Label — <label class="dls-form-field__label">, optional,
    associated via htmlFor.
 3. Trigger — <button class="dls-dropdown__trigger">, bordered
    container with leading content + value text + chevron.

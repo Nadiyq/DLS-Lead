@@ -2,8 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import {
   ChevronDown as ChevronDownIcon,
   X as XIcon,
-  TriangleAlert as TriangleAlertIcon,
 } from 'lucide-react';
+import { FieldLabel, FieldMessage } from '../internal/FieldText';
 import './dropdown-autocomplete.css';
 import { ListItem } from '../list-item/ListItem';
 import { Avatar } from '../Avatar';
@@ -170,15 +170,7 @@ export const DropdownAutocomplete = React.forwardRef<HTMLDivElement, DropdownAut
         data-open={isOpen || undefined}
         onKeyDown={handleKeyDown}
       >
-        {label && (
-          <label
-            className="dls-dropdown-autocomplete__label"
-            htmlFor={triggerId}
-            data-disabled={disabled || undefined}
-          >
-            {label}
-          </label>
-        )}
+        <FieldLabel htmlFor={triggerId} disabled={disabled}>{label}</FieldLabel>
 
         <div
           className="dls-dropdown-autocomplete__trigger"
@@ -265,16 +257,7 @@ export const DropdownAutocomplete = React.forwardRef<HTMLDivElement, DropdownAut
           )}
         </div>
 
-        {(hint || hasError) && (
-          <div id={hintId} className="dls-dropdown-autocomplete__hint" data-error={hasError || undefined}>
-            {hasError && (
-              <span className="dls-dropdown-autocomplete__hint-icon" aria-hidden="true">
-                <TriangleAlertIcon />
-              </span>
-            )}
-            <span>{error || hint}</span>
-          </div>
-        )}
+        <FieldMessage id={hintId} hint={hint} error={error} />
       </div>
     );
   },

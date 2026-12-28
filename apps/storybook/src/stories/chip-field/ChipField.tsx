@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { TriangleAlert as TriangleAlertIcon } from 'lucide-react';
 import { ChipRegular } from '../chip/ChipRegular';
 import { ListItem } from '../list-item/ListItem';
 import { Avatar } from '../Avatar';
+import { FieldLabel, FieldMessage } from '../internal/FieldText';
 import './chip-field.css';
 
 /* ---------------------------------------------------------------------------
@@ -178,15 +178,7 @@ export const ChipField = React.forwardRef<HTMLInputElement, ChipFieldProps>(
         className={['dls-chip-field', className].filter(Boolean).join(' ')}
         data-open={showListbox || undefined}
       >
-        {label && (
-          <label
-            className="dls-chip-field__label"
-            htmlFor={inputId}
-            data-disabled={disabled || undefined}
-          >
-            {label}
-          </label>
-        )}
+        <FieldLabel htmlFor={inputId} disabled={disabled}>{label}</FieldLabel>
 
         <div className="dls-chip-field__field">
           <div
@@ -284,20 +276,7 @@ export const ChipField = React.forwardRef<HTMLInputElement, ChipFieldProps>(
           )}
         </div>
 
-        {(hint || hasError) && (
-          <div
-            id={hintId}
-            className="dls-chip-field__hint"
-            data-error={hasError || undefined}
-          >
-            {hasError && (
-              <span className="dls-chip-field__hint-icon" aria-hidden="true">
-                <TriangleAlertIcon />
-              </span>
-            )}
-            <span>{error || hint}</span>
-          </div>
-        )}
+        <FieldMessage id={hintId} hint={hint} error={error} />
       </div>
     );
   },

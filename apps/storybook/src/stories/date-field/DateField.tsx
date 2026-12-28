@@ -3,8 +3,8 @@ import {
   Calendar as CalendarIcon,
   ChevronDown as ChevronDownIcon,
   X as XIcon,
-  TriangleAlert as TriangleAlertIcon,
 } from 'lucide-react';
+import { FieldLabel, FieldMessage } from '../internal/FieldText';
 import './date-field.css';
 import { Calendar } from '../calendar/Calendar';
 
@@ -138,15 +138,7 @@ export const DateField = React.forwardRef<HTMLButtonElement, DateFieldProps>(
         ref={wrapperRef}
         className={['dls-date-field', className].filter(Boolean).join(' ')}
       >
-        {label && (
-          <label
-            className="dls-date-field__label"
-            htmlFor={triggerId}
-            data-disabled={disabled || undefined}
-          >
-            {label}
-          </label>
-        )}
+        <FieldLabel htmlFor={triggerId} disabled={disabled}>{label}</FieldLabel>
 
         {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
         <div
@@ -207,16 +199,7 @@ export const DateField = React.forwardRef<HTMLButtonElement, DateFieldProps>(
           </div>
         )}
 
-        {(hint || errorText) && (
-          <div id={hintId} className="dls-date-field__hint" data-error={hasError || undefined}>
-            {errorText && (
-              <span className="dls-date-field__hint-icon" aria-hidden="true">
-                <TriangleAlertIcon />
-              </span>
-            )}
-            <span>{errorText || hint}</span>
-          </div>
-        )}
+        <FieldMessage id={hintId} hint={hint} error={errorText} />
       </div>
     );
   },

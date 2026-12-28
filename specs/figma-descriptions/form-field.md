@@ -69,11 +69,16 @@ Notes:
    InfoIcon from lucide-react. aria-label="More info". 12×12px.
 5. Input area — <div class="dls-form-field__input">,
    flex: 1. Contains children (any input component).
-6. Hint — <span class="dls-form-field__hint">, hint text.
+6. Hint — <div class="dls-form-field__hint">, hint text.
 
 Vertical layout: label row → input → hint (stacked).
 Horizontal layout: left column (label + hint, 140px fixed) →
 input area (flex: 1).
+The label sits on the same line as the text inside the field.
+
+Every field renders its label, hint and error with the same
+two parts (internal/FieldText.tsx), so they look the same with
+or without FormField.
 
 ## Props / API
 - label         string, optional. Label text.

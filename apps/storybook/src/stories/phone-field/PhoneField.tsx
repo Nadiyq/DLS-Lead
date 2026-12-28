@@ -2,8 +2,8 @@ import React from 'react';
 import {
   ChevronDown as ChevronDownIcon,
   X as XIcon,
-  TriangleAlert as TriangleAlertIcon,
 } from 'lucide-react';
+import { FieldLabel, FieldMessage } from '../internal/FieldText';
 import './phone-field.css';
 
 /* ---------------------------------------------------------------------------
@@ -73,15 +73,7 @@ export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
 
     return (
       <div className={['dls-phone-field', className].filter(Boolean).join(' ')}>
-        {label && (
-          <label
-            className="dls-phone-field__label"
-            htmlFor={inputId}
-            data-disabled={disabled || undefined}
-          >
-            {label}
-          </label>
-        )}
+        <FieldLabel htmlFor={inputId} disabled={disabled}>{label}</FieldLabel>
 
         <div
           className="dls-phone-field__box"
@@ -131,20 +123,7 @@ export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
           )}
         </div>
 
-        {(hint || hasError) && (
-          <div
-            id={hintId}
-            className="dls-phone-field__hint"
-            data-error={hasError || undefined}
-          >
-            {hasError && (
-              <span className="dls-phone-field__hint-icon" aria-hidden="true">
-                <TriangleAlertIcon />
-              </span>
-            )}
-            <span>{error || hint}</span>
-          </div>
-        )}
+        <FieldMessage id={hintId} hint={hint} error={error} />
       </div>
     );
   },

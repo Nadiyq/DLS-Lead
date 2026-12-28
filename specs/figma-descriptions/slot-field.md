@@ -77,7 +77,7 @@ Notes:
 ## Anatomy
 1. Root wrapper — <div class="dls-slot-field">, vertical
    stack: label → field → hint/error.
-2. Label — <label class="dls-slot-field__label">, optional.
+2. Label — <label class="dls-form-field__label">, optional.
    htmlFor links to input id.
 3. Field — <div class="dls-slot-field__field">, bordered
    container for icon/slot/input elements.
@@ -94,7 +94,7 @@ Notes:
    trailing icon. aria-hidden="true".
 9. Slot right — <span class="dls-slot-field__slot">,
    trailing slot content (after icon end).
-10. Hint/Error row — <div class="dls-slot-field__hint">,
+10. Hint/Error row — <div class="dls-form-field__hint">,
     shows error with TriangleAlert icon or hint text.
 
 ## Props / API

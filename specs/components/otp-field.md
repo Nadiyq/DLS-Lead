@@ -13,7 +13,7 @@ source_of_truth:
 ## Metadata
 
 - Category: form input
-- Types: `spacing | no-spacing | 1-separator | 2-separator`
+- Types: `no-spacing | spacing | 1-separator | 2-separator`, default `no-spacing`
 
 ## Overview
 

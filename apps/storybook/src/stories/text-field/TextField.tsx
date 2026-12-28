@@ -1,5 +1,6 @@
 import React from 'react';
-import { X as XIcon, TriangleAlert as TriangleAlertIcon } from 'lucide-react';
+import { X as XIcon } from 'lucide-react';
+import { FieldLabel, FieldMessage } from '../internal/FieldText';
 import './text-field.css';
 
 /* ---------------------------------------------------------------------------
@@ -50,15 +51,7 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
 
     return (
       <div className={['dls-text-field', className].filter(Boolean).join(' ')}>
-        {label && (
-          <label
-            className="dls-text-field__label"
-            htmlFor={inputId}
-            data-disabled={disabled || undefined}
-          >
-            {label}
-          </label>
-        )}
+        <FieldLabel htmlFor={inputId} disabled={disabled}>{label}</FieldLabel>
 
         <div
           className="dls-text-field__field"
@@ -98,20 +91,7 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
           )}
         </div>
 
-        {(hint || hasError) && (
-          <div
-            id={hintId}
-            className="dls-text-field__hint"
-            data-error={hasError || undefined}
-          >
-            {hasError && (
-              <span className="dls-text-field__hint-icon" aria-hidden="true">
-                <TriangleAlertIcon />
-              </span>
-            )}
-            <span>{error || hint}</span>
-          </div>
-        )}
+        <FieldMessage id={hintId} hint={hint} error={error} />
       </div>
     );
   },

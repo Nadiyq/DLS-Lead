@@ -65,7 +65,7 @@ Notes:
 ## Anatomy
 1. Root wrapper — <div class="dls-text-field">, vertical
    stack: label -> field -> hint/error.
-2. Label — <label class="dls-text-field__label">,
+2. Label — <label class="dls-form-field__label">,
    associated via htmlFor.
 3. Field — <div class="dls-text-field__field">, bordered
    box with icon slots + input.
@@ -74,7 +74,7 @@ Notes:
    element with forwarded ref.
 6. Clear button or Icon end — clear button (when clearable +
    filled) replaces trailing icon.
-7. Hint/Error row — <div class="dls-text-field__hint">,
+7. Hint/Error row — <div class="dls-form-field__hint">,
    shows error with TriangleAlert icon or hint text.
 
 ## Props / API

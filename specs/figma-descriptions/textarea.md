@@ -47,14 +47,14 @@ feedback.
 | placeholder      | placeholder      | HTML attribute pass-through. |
 | error            | error            | Figma boolean. In code, error is a string — truthy = error state + message. |
 | error-text       | error            | Figma error text content -> React error string prop value. |
-| counter          | (none)           | Shows the bottom row. In code it shows when showCount, maxLength, showUsedPercent or onSend is set. |
+| footer           | (none)           | Shows the bottom row. In code it shows when showCount, maxLength, showUsedPercent or onSend is set. |
 | (none)           | label            | Code-only. Not in Figma component. |
 | (none)           | hint             | Code-only. Not in Figma component. |
 | (none)           | clearable        | Code-only. Clear button shown when clearable + filled + not disabled. |
 | (none)           | onClear          | Code-only. Callback for clear button. |
 | (none)           | maxLength        | Code-only. Sets character limit and enables counter. |
 
-Bottom row, Figma component .textarea-counter (7787:25329):
+Bottom row, Figma component .textarea-footer (7787:25329):
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
 | counter          | showCount        | Also shown when maxLength is set. |
@@ -73,7 +73,7 @@ Notes:
 ## Anatomy
 1. Root wrapper — <div class="dls-textarea">, vertical
    stack: label -> box -> hint/error.
-2. Label — <label class="dls-textarea__label">, associated
+2. Label — <label class="dls-form-field__label">, associated
    via htmlFor.
 3. Box — <div class="dls-textarea__box">, bordered container
    holding field row + bottom bar.

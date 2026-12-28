@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-28T12:21:17.539Z",
+  "agreedAt": "2026-12-28T14:03:23.588Z",
   "figma": {
     "124:8544 name": "date-range-field",
     "124:8544 look": "ffae26c27fb7db90",
@@ -110,7 +110,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "fdb1673e881ddd2b",
-    "styles": "0f8abc2e550392ab"
+    "component code": "7b4b2fd11e6e84dd",
+    "styles": "0783f71dbb2197db"
   }
 }

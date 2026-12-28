@@ -177,9 +177,9 @@
         "note": "Figma 'error-text' content maps to the React 'error' string prop value."
       },
       {
-        "figmaProperty": "counter",
+        "figmaProperty": "footer",
         "reactProp": null,
-        "note": "Shows the bottom row (.textarea-counter). In code the row shows when showCount, maxLength, showUsedPercent or onSend is set."
+        "note": "Shows the bottom row (.textarea-footer). In code the row shows when showCount, maxLength, showUsedPercent or onSend is set."
       }
     ],
     "componentSets": [
@@ -218,14 +218,14 @@
             "note": "Figma 'error-text' content maps to the React 'error' string prop value."
           },
           {
-            "figmaProperty": "counter",
+            "figmaProperty": "footer",
             "reactProp": null,
-            "note": "Shows the bottom row (.textarea-counter). In code the row shows when showCount, maxLength, showUsedPercent or onSend is set."
+            "note": "Shows the bottom row (.textarea-footer). In code the row shows when showCount, maxLength, showUsedPercent or onSend is set."
           }
         ]
       },
       {
-        "name": "textarea-counter",
+        "name": "textarea-footer",
         "nodeId": "7787:25329",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7787-25329",
         "propertyMapping": [
@@ -281,8 +281,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-28T11:02:57.157Z",
+    "generatedAt": "2026-12-28T14:02:26.509Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "a583dac8a65263d6"
+    "sourceHash": "f0f282fb0f4ed2de"
   }
 }
