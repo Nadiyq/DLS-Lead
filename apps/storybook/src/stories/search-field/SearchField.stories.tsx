@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React, { useState } from 'react';
 import { SearchField } from './SearchField';
+import { Fit } from '../_helpers/StoryLayout';
 import { Card } from '../card/Card';
 import { DateRangeField } from '../date-range-field/DateRangeField';
 import { DropdownAutocomplete } from '../dropdown-autocomplete/DropdownAutocomplete';
@@ -138,7 +139,7 @@ const FilterAListTemplate = () => {
       description="In a toolbar the fields need no label, because the placeholder and the value say what they are."
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dls-spacing-2)' }}>
-        <div style={{ width: 320 }}>
+        <Fit steps={6}>
           <SearchField
             aria-label="Search invoices"
             placeholder="Search invoices"
@@ -146,14 +147,14 @@ const FilterAListTemplate = () => {
             onChange={(e) => setQuery(e.target.value)}
             onClear={() => setQuery('')}
           />
-        </div>
-        <div style={{ width: 200 }}>
+        </Fit>
+        <Fit steps={4}>
           <DropdownAutocomplete aria-label="Status" placeholder="Status" options={STATUSES} value={status} onChange={setStatus} />
-        </div>
-        <div style={{ width: 240 }}>
+        </Fit>
+        <Fit steps={5}>
           <DropdownAutocomplete aria-label="Owner" placeholder="Owner" options={OWNERS} value={owner} onChange={setOwner} />
-        </div>
-        <div style={{ width: 400 }}>
+        </Fit>
+        <div style={{ width: 'calc(var(--dls-spacing-10) * 10)', maxWidth: '100%' }}>
           <DateRangeField
             startDate={start}
             endDate={end}

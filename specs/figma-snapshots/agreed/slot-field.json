@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-28T14:03:23.775Z",
+  "agreedAt": "2026-12-28T15:05:26.582Z",
   "figma": {
     "6441:1431 name": "slot-field",
     "6441:1431 look": "5930f2486cde6e60",
@@ -44,7 +44,7 @@
     },
     "6441:1431 property \"icon-right\"": {
       "type": "BOOLEAN",
-      "default": true
+      "default": false
     },
     "6441:1431 property \"change-icon-left\"": {
       "type": "INSTANCE_SWAP",

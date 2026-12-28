@@ -29,6 +29,10 @@ Use `FormField` to wrap any input component with a consistent label, hint, and o
 Vertical: label → input → hint stacked.
 Horizontal: label+hint on the left, input on the right. The label sits on the same line as the text inside the field.
 
+## Width
+
+The field is as wide as the content it is expected to hold. See [composition.md, Field Width](../patterns/composition.md#recipe-field-width).
+
 ## Tokens Used
 
 - `--dls-color-component-form-field-*`

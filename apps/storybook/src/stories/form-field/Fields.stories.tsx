@@ -9,6 +9,7 @@ import {
   Mail as MailIcon,
   MapPin as MapPinIcon,
 } from 'lucide-react';
+import { Fit } from '../_helpers/StoryLayout';
 import { Card } from '../card/Card';
 import { ChipField } from '../chip-field/ChipField';
 import { DateField } from '../date-field/DateField';
@@ -129,55 +130,119 @@ export const UseCases: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
       <Example title="Text" description="One short answer. The error says how to fix the value.">
-        <OneLine aria-label="Company name" placeholder="Company name" />
-        <OneLine aria-label="Company name, filled" value="Northwind Traders" />
-        <OneLine aria-label="Company name, error" clearable value="northwind@" error="Use letters and numbers only" />
-        <OneLine aria-label="Workspace ID" disabled value="nw-48213" />
+        <Fit steps={6}>
+          <OneLine aria-label="Company name" placeholder="Company name" />
+        </Fit>
+        <Fit steps={6}>
+          <OneLine aria-label="Company name, filled" value="Northwind Traders" />
+        </Fit>
+        <Fit steps={6}>
+          <OneLine aria-label="Company name, error" clearable value="northwind@" error="Use letters and numbers only" />
+        </Fit>
+        <Fit steps={3}>
+          <OneLine aria-label="Workspace ID" disabled value="nw-48213" />
+        </Fit>
       </Example>
       <Example title="Amounts and units" description="Put the currency or the unit in a slot, so people type only the number.">
-        <Slot aria-label="Amount in dollars" slotLeft={<Text description="$" />} slotRight={<Text description="USD" />} iconEnd={<CheckIcon />} value="200" />
-        <Slot aria-label="Amount in euros" slotLeft={<Text description="€" />} slotRight={<Text description="EUR" />} value="1,250.00" />
-        <Slot aria-label="Weight" slotRight={<Text description="kg" />} value="72.5" />
+        <Fit steps={4}>
+          <Slot aria-label="Amount in dollars" slotLeft={<Text description="$" />} slotRight={<Text description="USD" />} value="200" />
+        </Fit>
+        <Fit steps={4}>
+          <Slot aria-label="Amount in euros" slotLeft={<Text description="€" />} slotRight={<Text description="EUR" />} value="1,250.00" />
+        </Fit>
+        <Fit steps={3}>
+          <Slot aria-label="Weight" slotRight={<Text description="kg" />} value="72.5" />
+        </Fit>
         <Slot aria-label="Website" slotLeft={<Text description="https://" />} value="northwind.com/careers" />
       </Example>
       <Example title="Saving and checking" description="Show that the value is being checked, saved or refused.">
-        <Slot aria-label="Processing" iconEnd={<CheckIcon />} slotRight={<Spinner size="20" />} value="Processing..." />
-        <Slot aria-label="Saving" iconStart={<LoaderIcon />} value="Saving..." />
-        <Slot aria-label="Saved" iconEnd={<CheckIcon />} value="Saved" />
-        <Slot aria-label="Card number" clearable value="4242 4242 4242" error="Card number is too short" />
+        <Fit steps={5}>
+          <Slot aria-label="Processing" slotRight={<Spinner size="20" />} value="Processing..." />
+        </Fit>
+        <Fit steps={5}>
+          <Slot aria-label="Saving" iconStart={<LoaderIcon />} value="Saving..." />
+        </Fit>
+        <Fit steps={5}>
+          <Slot aria-label="Saved" iconEnd={<CheckIcon />} value="Saved" />
+        </Fit>
+        <Fit steps={6}>
+          <Slot aria-label="Card number" clearable value="4242 4242 4242" error="Card number is too short" />
+        </Fit>
       </Example>
       <Example title="Icons in fields" description="An icon at the start says what kind of value is expected.">
         <Slot aria-label="Work email" iconStart={<MailIcon />} placeholder="Work email" />
-        <Slot aria-label="Card number" iconStart={<CreditCardIcon />} value="4242 42" />
+        <Fit steps={6}>
+          <Slot aria-label="Card number" iconStart={<CreditCardIcon />} value="4242 42" />
+        </Fit>
         <Slot aria-label="Address" iconStart={<MapPinIcon />} value="12 Harbour Street, Lisbon" />
-        <Slot aria-label="Domain" iconStart={<LockIcon />} disabled value="Managed by your admin" />
+        <Fit steps={6}>
+          <Slot aria-label="Domain" iconStart={<LockIcon />} disabled value="Managed by your admin" />
+        </Fit>
       </Example>
       <Example title="Password" description="Hidden at first. The eye shows what was typed.">
-        <Password aria-label="New password" placeholder="Enter a password" />
-        <Password aria-label="Password, hidden" value="harbour-lamp-42" />
-        <Password aria-label="Password, shown" defaultVisible value="harbour-lamp-42" />
-        <Password aria-label="Password, error" clearable value="harbour" error="Use at least 12 characters" />
-        <Password aria-label="Password, disabled" disabled value="harbour-lamp-42" />
+        <Fit steps={6}>
+          <Password aria-label="New password" placeholder="Enter a password" />
+        </Fit>
+        <Fit steps={6}>
+          <Password aria-label="Password, hidden" value="harbour-lamp-42" />
+        </Fit>
+        <Fit steps={6}>
+          <Password aria-label="Password, shown" defaultVisible value="harbour-lamp-42" />
+        </Fit>
+        <Fit steps={6}>
+          <Password aria-label="Password, error" clearable value="harbour" error="Use at least 12 characters" />
+        </Fit>
+        <Fit steps={6}>
+          <Password aria-label="Password, disabled" disabled value="harbour-lamp-42" />
+        </Fit>
       </Example>
       <Example title="Phone" description="The country sets the code and the number format.">
-        <Phone aria-label="Phone" placeholder="202-555-0100" />
-        <Phone aria-label="Phone, filled" value="202-555-0142" />
-        <Phone aria-label="Phone in Ukraine" country={UKRAINE} value="44 555 0142" />
-        <Phone aria-label="Phone, error" value="202-55" error="Add the last 5 digits" />
-        <Phone aria-label="Phone, disabled" disabled value="202-555-0142" />
+        <Fit steps={6}>
+          <Phone aria-label="Phone" placeholder="202-555-0100" />
+        </Fit>
+        <Fit steps={6}>
+          <Phone aria-label="Phone, filled" value="202-555-0142" />
+        </Fit>
+        <Fit steps={6}>
+          <Phone aria-label="Phone in Ukraine" country={UKRAINE} value="44 555 0142" />
+        </Fit>
+        <Fit steps={6}>
+          <Phone aria-label="Phone, error" value="202-55" error="Add the last 5 digits" />
+        </Fit>
+        <Fit steps={6}>
+          <Phone aria-label="Phone, disabled" disabled value="202-555-0142" />
+        </Fit>
       </Example>
       <Example title="Search" description="Say in the placeholder what can be found.">
-        <Search aria-label="Search invoices" placeholder="Search invoices" />
-        <Search aria-label="Search invoices, filled" value="Invoice 2041" />
-        <Search aria-label="Search archive" placeholder="Search archive" disabled />
+        <Fit steps={6}>
+          <Search aria-label="Search invoices" placeholder="Search invoices" />
+        </Fit>
+        <Fit steps={6}>
+          <Search aria-label="Search invoices, filled" value="Invoice 2041" />
+        </Fit>
+        <Fit steps={6}>
+          <Search aria-label="Search archive" placeholder="Search archive" disabled />
+        </Fit>
       </Example>
       <Example title="Choose one" description="Add an avatar for people and an icon for types.">
-        <Choice aria-label="Time zone" placeholder="Select a time zone" options={TIME_ZONES} />
-        <Choice aria-label="Time zone, filled" options={TIME_ZONES} value="kyiv" />
-        <Choice aria-label="Assignee" options={PEOPLE} value="priya" />
-        <Choice aria-label="Channel" options={CHANNELS} value="email" />
-        <Choice aria-label="Plan" options={PLANS} value="free" error="This plan allows 3 people" />
-        <Choice aria-label="Project" options={[]} placeholder="Select a team first" disabled />
+        <Fit steps={6}>
+          <Choice aria-label="Time zone" placeholder="Select a time zone" options={TIME_ZONES} />
+        </Fit>
+        <Fit steps={6}>
+          <Choice aria-label="Time zone, filled" options={TIME_ZONES} value="kyiv" />
+        </Fit>
+        <Fit steps={5}>
+          <Choice aria-label="Assignee" options={PEOPLE} value="priya" />
+        </Fit>
+        <Fit steps={4}>
+          <Choice aria-label="Channel" options={CHANNELS} value="email" />
+        </Fit>
+        <Fit steps={4}>
+          <Choice aria-label="Plan" options={PLANS} value="free" error="Up to 3 people" />
+        </Fit>
+        <Fit steps={6}>
+          <Choice aria-label="Project" options={[]} placeholder="Select a team first" disabled />
+        </Fit>
       </Example>
       <Example title="Tags" description="Several values in one field, each one can be removed.">
         <Tags aria-label="Tags" placeholder="Add tags" />
@@ -186,10 +251,18 @@ export const UseCases: Story = {
         <Tags aria-label="Tags, disabled" initial={['Archived', 'Q1']} disabled />
       </Example>
       <Example title="Dates" description="The error names the first date that works.">
-        <Day />
-        <Day initial={new Date(1990, 0, 1)} />
-        <Day initial={new Date(2027, 2, 1)} min={new Date(2027, 2, 15)} error="Pick a date after 14 Mar 2027" />
-        <Day initial={new Date(2027, 2, 31)} disabled />
+        <Fit steps={5}>
+          <Day />
+        </Fit>
+        <Fit steps={5}>
+          <Day initial={new Date(1990, 0, 1)} />
+        </Fit>
+        <Fit steps={5}>
+          <Day initial={new Date(2027, 2, 1)} min={new Date(2027, 2, 15)} error="Use 15 Mar or later" />
+        </Fit>
+        <Fit steps={5}>
+          <Day initial={new Date(2027, 2, 31)} disabled />
+        </Fit>
       </Example>
       <Example title="Period" description="The calendar opens under the date that is being chosen.">
         <Period from={new Date(2027, 2, 1)} to={new Date(2027, 2, 31)} />
@@ -219,18 +292,18 @@ export const UseCases: Story = {
       <div style={{ gridColumn: '1 / -1' }}>
         <Card type="outline" title="Add a payment" description="Different fields in one row share the same height and gap.">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dls-spacing-2)' }}>
-            <div style={{ width: 240 }}>
+            <Fit steps={5}>
               <Choice aria-label="Receiver" options={PEOPLE} value="priya" />
-            </div>
-            <div style={{ width: 200 }}>
+            </Fit>
+            <Fit steps={4}>
               <Slot aria-label="Amount" slotLeft={<Text description="€" />} slotRight={<Text description="EUR" />} value="1,250.00" />
-            </div>
-            <div style={{ width: 200 }}>
+            </Fit>
+            <Fit steps={5}>
               <Day initial={new Date(2027, 2, 14)} />
-            </div>
-            <div style={{ width: 320 }}>
+            </Fit>
+            <Fit steps={8}>
               <OneLine aria-label="Note" placeholder="Note for the receiver" />
-            </div>
+            </Fit>
           </div>
         </Card>
       </div>

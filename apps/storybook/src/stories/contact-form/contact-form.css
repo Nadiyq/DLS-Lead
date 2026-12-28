@@ -95,7 +95,8 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  width: 100%;
+  width: calc(var(--dls-spacing-10) * 5);
+  max-width: 100%;
   height: 32px;
   padding: var(--dls-spacing-1-5) var(--dls-spacing-3);
   border-radius: var(--dls-radius-component-input);

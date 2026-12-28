@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { CreditCard as CreditCardIcon, Globe as GlobeIcon, MapPin as MapPinIcon, Search as SearchIcon } from 'lucide-react';
 import { FormField } from './FormField';
+import { Fit } from '../_helpers/StoryLayout';
 import { Card } from '../card/Card';
 import { ChipField } from '../chip-field/ChipField';
 import { DateField } from '../date-field/DateField';
@@ -234,14 +235,18 @@ const ContactDetails = () => {
   const [zone, setZone] = React.useState<string>();
   return (
     <Form>
-      <PhoneField
-        label="Phone"
-        hint="We only call about deliveries."
-        value={phone}
-        onChange={(e) => setPhone(e.target.value)}
-        onClear={() => setPhone('')}
-      />
-      <Dropdown label="Time zone" placeholder="Select a time zone" options={TIME_ZONES} value={zone} onChange={setZone} />
+      <Fit steps={6}>
+        <PhoneField
+          label="Phone"
+          hint="We only call about deliveries."
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          onClear={() => setPhone('')}
+        />
+      </Fit>
+      <Fit steps={6}>
+        <Dropdown label="Time zone" placeholder="Select a time zone" options={TIME_ZONES} value={zone} onChange={setZone} />
+      </Fit>
     </Form>
   );
 };
@@ -252,9 +257,13 @@ const AssignWork = () => {
   const [due, setDue] = React.useState<Date | undefined>(new Date(2027, 2, 14));
   return (
     <Form>
-      <Dropdown label="Assignee" options={PEOPLE} value={person} onChange={setPerson} />
+      <Fit steps={5}>
+        <Dropdown label="Assignee" options={PEOPLE} value={person} onChange={setPerson} />
+      </Fit>
       <ChipField label="Tags" values={tags} onValuesChange={setTags} />
-      <DateField label="Due date" selectedDate={due} onDateSelect={setDue} onClear={() => setDue(undefined)} />
+      <Fit steps={5}>
+        <DateField label="Due date" selectedDate={due} onDateSelect={setDue} onClear={() => setDue(undefined)} />
+      </Fit>
     </Form>
   );
 };
@@ -302,16 +311,24 @@ const SettingsInRows = () => {
   return (
     <Form width={640}>
       <FormField orientation="horizontal" label="Workspace name" htmlFor="settings-name">
-        <TextField id="settings-name" value={name} onChange={(e) => setName(e.target.value)} />
+        <Fit steps={6}>
+          <TextField id="settings-name" value={name} onChange={(e) => setName(e.target.value)} />
+        </Fit>
       </FormField>
       <FormField orientation="horizontal" label="Billing email" htmlFor="settings-email">
-        <TextField id="settings-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Fit steps={6}>
+          <TextField id="settings-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        </Fit>
       </FormField>
       <FormField orientation="horizontal" label="Plan" htmlFor="settings-plan">
-        <Dropdown id="settings-plan" options={PLANS} value={plan} onChange={setPlan} />
+        <Fit steps={6}>
+          <Dropdown id="settings-plan" options={PLANS} value={plan} onChange={setPlan} />
+        </Fit>
       </FormField>
       <FormField orientation="horizontal" label="Workspace ID" htmlFor="settings-id" disabled>
-        <TextField id="settings-id" value="nw-48213" readOnly disabled />
+        <Fit steps={3}>
+          <TextField id="settings-id" value="nw-48213" readOnly disabled />
+        </Fit>
       </FormField>
     </Form>
   );
@@ -323,18 +340,24 @@ const PayAnInvoice = () => {
   const [code, setCode] = React.useState('');
   return (
     <Form>
-      <SlotField label="Card number" iconStart={<CreditCardIcon />} value={card} onChange={(e) => setCard(e.target.value)} />
-      <TextField
-        label="Expires"
-        error={expires === '02/27' ? 'This card expired in February' : undefined}
-        clearable
-        value={expires}
-        onChange={(e) => setExpires(e.target.value)}
-        onClear={() => setExpires('')}
-      />
-      <FormField label="Security code" hint="3 digits on the back of the card." showInfo htmlFor="pay-code">
-        <TextField id="pay-code" placeholder="123" value={code} onChange={(e) => setCode(e.target.value)} />
-      </FormField>
+      <Fit steps={6}>
+        <SlotField label="Card number" iconStart={<CreditCardIcon />} value={card} onChange={(e) => setCard(e.target.value)} />
+      </Fit>
+      <Fit steps={3}>
+        <TextField
+          label="Expires"
+          error={expires === '02/27' ? 'Card expired' : undefined}
+          clearable
+          value={expires}
+          onChange={(e) => setExpires(e.target.value)}
+          onClear={() => setExpires('')}
+        />
+      </Fit>
+      <Fit steps={3}>
+        <FormField label="Security code" hint="On the back" showInfo htmlFor="pay-code">
+          <TextField id="pay-code" placeholder="123" value={code} onChange={(e) => setCode(e.target.value)} />
+        </FormField>
+      </Fit>
     </Form>
   );
 };
@@ -362,16 +385,22 @@ const ChangeThePassword = () => {
   const [repeat, setRepeat] = React.useState('harbour-lamp');
   return (
     <Form>
-      <PasswordField label="Current password" value={current} onChange={(e) => setCurrent(e.target.value)} />
-      <FormField label="New password" hint="At least 12 characters." showInfo htmlFor="new-password">
-        <PasswordField id="new-password" defaultVisible value={next} onChange={(e) => setNext(e.target.value)} />
-      </FormField>
-      <PasswordField
-        label="Repeat new password"
-        error={repeat === next ? undefined : 'The passwords are different'}
-        value={repeat}
-        onChange={(e) => setRepeat(e.target.value)}
-      />
+      <Fit steps={6}>
+        <PasswordField label="Current password" value={current} onChange={(e) => setCurrent(e.target.value)} />
+      </Fit>
+      <Fit steps={6}>
+        <FormField label="New password" hint="At least 12 characters." showInfo htmlFor="new-password">
+          <PasswordField id="new-password" defaultVisible value={next} onChange={(e) => setNext(e.target.value)} />
+        </FormField>
+      </Fit>
+      <Fit steps={6}>
+        <PasswordField
+          label="Repeat new password"
+          error={repeat === next ? undefined : 'The passwords are different'}
+          value={repeat}
+          onChange={(e) => setRepeat(e.target.value)}
+        />
+      </Fit>
     </Form>
   );
 };
@@ -386,7 +415,9 @@ const ReportAProblem = () => {
   const [text, setText] = React.useState('The March invoice shows 12 seats, we use 9.');
   return (
     <Form>
-      <Dropdown label="Topic" options={TOPICS} value={topic} onChange={setTopic} />
+      <Fit steps={4}>
+        <Dropdown label="Topic" options={TOPICS} value={topic} onChange={setTopic} />
+      </Fit>
       <Textarea
         label="What happened"
         hint="Don't include card numbers."
@@ -410,16 +441,20 @@ const InvitePeople = () => {
   const [role, setRole] = React.useState<string>();
   return (
     <Form>
-      <SearchField label="Find a person" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
+      <Fit steps={6}>
+        <SearchField label="Find a person" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
+      </Fit>
       <ChipField
         label="Invited"
         error={people.length > 2 ? 'Your plan has 2 free seats' : undefined}
         values={people}
         onValuesChange={setPeople}
       />
-      <FormField label="Role" hint="You can change it later." showInfo htmlFor="invite-role">
-        <Dropdown id="invite-role" placeholder="Select a role" options={ROLES} value={role} onChange={setRole} />
-      </FormField>
+      <Fit steps={4}>
+        <FormField label="Role" hint="Change it any time" showInfo htmlFor="invite-role">
+          <Dropdown id="invite-role" placeholder="Select a role" options={ROLES} value={role} onChange={setRole} />
+        </FormField>
+      </Fit>
     </Form>
   );
 };
@@ -437,21 +472,25 @@ const BookAVisit = () => {
   return (
     <Form>
       <SlotField label="Office" iconStart={<MapPinIcon />} value={office} onChange={(e) => setOffice(e.target.value)} />
-      <DateField
-        label="Date"
-        error={closed ? 'Closed on Sundays, pick another day' : undefined}
-        selectedDate={date}
-        onDateSelect={setDate}
-        onClear={() => setDate(undefined)}
-      />
-      <Dropdown
-        label="Time"
-        placeholder={closed || !date ? 'Select a date first' : 'Select a time'}
-        disabled={closed || !date}
-        options={VISIT_TIMES}
-        value={time}
-        onChange={setTime}
-      />
+      <Fit steps={5}>
+        <DateField
+          label="Date"
+          error={closed ? 'Closed on Sundays' : undefined}
+          selectedDate={date}
+          onDateSelect={setDate}
+          onClear={() => setDate(undefined)}
+        />
+      </Fit>
+      <Fit steps={4}>
+        <Dropdown
+          label="Time"
+          placeholder={closed || !date ? 'Pick a date' : 'Pick a time'}
+          disabled={closed || !date}
+          options={VISIT_TIMES}
+          value={time}
+          onChange={setTime}
+        />
+      </Fit>
     </Form>
   );
 };
@@ -466,29 +505,37 @@ const ProfileInRows = () => {
   return (
     <Form width={640}>
       <FormField orientation="horizontal" label="Display name" hint="Your team sees it" htmlFor="profile-name">
-        <TextField id="profile-name" value={name} onChange={(e) => setName(e.target.value)} />
+        <Fit steps={6}>
+          <TextField id="profile-name" value={name} onChange={(e) => setName(e.target.value)} />
+        </Fit>
       </FormField>
       <FormField orientation="horizontal" label="Phone" showInfo htmlFor="profile-phone">
-        <PhoneField id="profile-phone" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        <Fit steps={6}>
+          <PhoneField id="profile-phone" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        </Fit>
       </FormField>
       <FormField orientation="horizontal" label="Website" htmlFor="profile-site">
-        <SlotField
-          id="profile-site"
-          iconStart={<GlobeIcon />}
-          error={/\.\w+$/.test(site) ? undefined : 'Add the ending, for example .com'}
-          value={site}
-          onChange={(e) => setSite(e.target.value)}
-        />
+        <Fit steps={7}>
+          <SlotField
+            id="profile-site"
+            iconStart={<GlobeIcon />}
+            error={/\.\w+$/.test(site) ? undefined : 'Add the ending, for example .com'}
+            value={site}
+            onChange={(e) => setSite(e.target.value)}
+          />
+        </Fit>
       </FormField>
       <FormField orientation="horizontal" label="Away" hint="Work is paused">
-        <DateRangeField
-          startDate={start}
-          endDate={end}
-          onStartDateSelect={setStart}
-          onEndDateSelect={setEnd}
-          onStartClear={() => setStart(undefined)}
-          onEndClear={() => setEnd(undefined)}
-        />
+        <Fit steps={9}>
+          <DateRangeField
+            startDate={start}
+            endDate={end}
+            onStartDateSelect={setStart}
+            onEndDateSelect={setEnd}
+            onStartClear={() => setStart(undefined)}
+            onEndClear={() => setEnd(undefined)}
+          />
+        </Fit>
       </FormField>
       <FormField orientation="horizontal" label="About you" htmlFor="profile-about">
         <Textarea id="profile-about" placeholder="A short introduction" value={about} onChange={(e) => setAbout(e.target.value)} />

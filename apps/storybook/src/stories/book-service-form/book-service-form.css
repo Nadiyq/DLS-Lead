@@ -83,6 +83,13 @@
   position: relative;
 }
 
+/* Short values: the field is as wide as its content (specs/patterns/composition.md) */
+.dls-book-service-form__field,
+.dls-book-service-form__form > .dls-date-field {
+  width: calc(var(--dls-spacing-10) * 5);
+  max-width: 100%;
+}
+
 .dls-book-service-form__label {
   font-size: var(--dls-text-s-font-size);
   line-height: var(--dls-text-s-line-height);

@@ -45,6 +45,7 @@ Use this checklist at the start of every UI task.
 - Use `data-*` attributes and native states, not class-based variants.
 - Dropdowns, menus, and popovers are composed with `List` and `ListItem`.
 - Icons come from `lucide-react` only.
+- A field is as wide as the content it is expected to hold: [patterns/composition.md](patterns/composition.md), Field Width.
 - Focus uses `:focus-visible` and a ring, never `outline` styling as the visual treatment.
 - Use semantic HTML and accessible names for every interactive element.
 - Test UI by role and accessible name instead of `getByTestId`.

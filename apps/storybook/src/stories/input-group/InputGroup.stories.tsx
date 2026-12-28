@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { expect, fn } from 'storybook/test';
 import {
-  Check as CheckIcon,
   ChevronDown as ChevronDownIcon,
   Minus as MinusIcon,
   Plus as PlusIcon,
@@ -11,6 +10,7 @@ import {
   User as UserIcon,
 } from 'lucide-react';
 import { InputGroup } from './InputGroup';
+import { Fit } from '../_helpers/StoryLayout';
 import { Card } from '../card/Card';
 import { Text } from '../text/Text';
 
@@ -223,108 +223,108 @@ export const UseCases: Story = {
       <Card type="outline" title="Apply a code" description="The most common use: type a value, then press the button.">
         <div style={spread}>
           <Text title="Order summary" description="2 items, $148.00" />
-          <div style={{ width: 258, maxWidth: '100%' }}>
+          <Fit steps={5}>
             <InputGroup location="end" buttonLabel="Apply" aria-label="Promo code" defaultValue="SPRING-20" />
-          </div>
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Copy a long value" description="The text is cut off, and the button stays in view.">
         <div style={spread}>
           <Text title="Share invoice" description="INV-1042" />
-          <div style={{ width: 250, maxWidth: '100%' }}>
+          <Fit steps={6}>
             <InputGroup location="end" buttonLabel="Copy" aria-label="Link to INV-1042" defaultValue="https://app.northwind.example/invoices/INV-1042" readOnly />
-          </div>
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Search with an icon button" description="The icon alone, for an action people know by sight.">
         <div style={spread}>
           <Text title="Customers" description="1,284 active" />
-          <div style={{ width: 228, maxWidth: '100%' }}>
+          <Fit steps={5}>
             <InputGroup buttonLabel="Search" buttonIcon={<SearchIcon />} buttonIconOnly aria-label="Search customers" placeholder="Search customers" />
-          </div>
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Send an invite" description="Icons in the field and in the button.">
         <div style={spread}>
           <Text title="Team members" description="6 of 10 seats used" />
-          <div style={{ width: 274, maxWidth: '100%' }}>
-            <InputGroup location="end" buttonLabel="Send" buttonIcon={<SendIcon />} iconStart={<UserIcon />} iconEnd={<CheckIcon />} type="email" aria-label="Email address" placeholder="Email address" />
-          </div>
+          <Fit steps={7}>
+            <InputGroup location="end" buttonLabel="Send" buttonIcon={<SendIcon />} iconStart={<UserIcon />} type="email" aria-label="Email address" placeholder="Email address" />
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Choose the unit first" description="A button in front changes what the value means.">
         <div style={spread}>
           <Text title="Monthly budget" description="Marketing, January" />
-          <div style={{ width: 266, maxWidth: '100%' }}>
-            <InputGroup buttonLabel="USD" buttonIconEnd={<ChevronDownIcon />} iconStart="$" iconEnd={<CheckIcon />} inputMode="decimal" aria-label="Monthly budget" placeholder="10" />
-          </div>
+          <Fit steps={4}>
+            <InputGroup buttonLabel="USD" buttonIconEnd={<ChevronDownIcon />} iconStart="$" inputMode="decimal" aria-label="Monthly budget" placeholder="10" />
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Change a number" description="One button on each side, for small steps.">
         <div style={spread}>
           <Text title="Seats" description="$12.00 per seat" />
-          <div style={{ width: 260, maxWidth: '100%' }}>
+          <Fit steps={3}>
             <InputGroup location="both" buttonLabel={['Remove a seat', 'Add a seat']} buttonIcon={[<MinusIcon />, <PlusIcon />]} buttonIconOnly inputMode="numeric" aria-label="Seats" defaultValue="10" />
-          </div>
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Show an error" description="The value was not accepted. The button stays active.">
         <div style={spread}>
           <Text title="Gift card" description="Balance $0.00" />
-          <div style={{ width: 267, maxWidth: '100%' }}>
+          <Fit steps={5}>
             <InputGroup location="end" buttonLabel="Redeem" aria-label="Gift card code" value="GIFT-0042" clearable error="Code has expired" onChange={() => {}} />
-          </div>
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Disabled" description="Nothing can be typed or pressed until the plan changes.">
         <div style={spread}>
           <Text title="Custom domain" description="Available on the Business plan" />
-          <div style={{ width: 267, maxWidth: '100%' }}>
+          <Fit steps={7}>
             <InputGroup location="end" buttonLabel="Verify" aria-label="Custom domain" defaultValue="app.meridian.example" disabled />
-          </div>
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Small, in a toolbar" description="Next to a table, where space is tight.">
         <div style={spread}>
           <Text title="Invoices" description="Page 3 of 24" />
-          <div style={{ width: 214, maxWidth: '100%' }}>
+          <Fit steps={2}>
             <InputGroup size="s" location="end" buttonLabel="Go" aria-label="Go to page" inputMode="numeric" defaultValue="3" />
-          </div>
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Small, on both sides" description="Steps for a value that can also be typed.">
         <div style={spread}>
           <Text title="Floor plan" description="Warehouse, Rotterdam" />
-          <div style={{ width: 231, maxWidth: '100%' }}>
+          <Fit steps={3}>
             <InputGroup size="s" location="both" buttonLabel={['Zoom out', 'Zoom in']} buttonIcon={[<MinusIcon />, <PlusIcon />]} buttonIconOnly aria-label="Zoom" defaultValue="100%" />
-          </div>
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Set a size with its unit" description="Letter and unit in the field, steps on both sides.">
         <div style={spread}>
           <Text title="Banner image" description="Home page" />
-          <div style={{ width: 204, maxWidth: '100%' }}>
+          <Fit steps={4}>
             <InputGroup location="both" buttonLabel={['Narrower', 'Wider']} buttonIcon={[<MinusIcon />, <PlusIcon />]} buttonIconOnly iconStart="W" iconEnd="px" inputMode="numeric" aria-label="Width in pixels" placeholder="320" />
-          </div>
+          </Fit>
         </div>
       </Card>
 
       <Card type="outline" title="Small, with the button first" description="A unit in front, in a dense form.">
         <div style={spread}>
           <Text title="Package weight" description="Order 1042" />
-          <div style={{ width: 243, maxWidth: '100%' }}>
+          <Fit steps={2}>
             <InputGroup size="s" buttonLabel="kg" inputMode="decimal" aria-label="Package weight" defaultValue="24.5" />
-          </div>
+          </Fit>
         </div>
       </Card>
     </div>

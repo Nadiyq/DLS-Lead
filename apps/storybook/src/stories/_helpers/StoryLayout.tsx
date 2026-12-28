@@ -133,3 +133,18 @@ export const Row = ({
     {children}
   </div>
 );
+
+export interface FitProps {
+  /**
+   * Width in steps of 40px (`--dls-spacing-10`). Take the longest value the
+   * field is expected to hold, add its padding and icons, round up.
+   * Leave it out for long values: the field then fills its form.
+   */
+  steps?: number;
+  children: React.ReactNode;
+}
+
+/** Gives a field the width of its content. See specs/patterns/composition.md, Field Width. */
+export const Fit = ({ steps, children }: FitProps) => (
+  <div style={{ width: steps ? `calc(var(--dls-spacing-10) * ${steps})` : '100%', maxWidth: '100%' }}>{children}</div>
+);
