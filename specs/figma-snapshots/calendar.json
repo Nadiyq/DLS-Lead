@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-29T12:52:55.865Z",
+  "capturedAt": "2026-12-29T13:08:26.454Z",
   "page": "Calendar",
   "sets": [
     {
@@ -51,7 +51,7 @@
       "name": ".calendar-day",
       "nodeId": "143:11729",
       "key": "1c0b706f30dc0b8f39c12f0d638cbab1d849933f",
-      "look": "c5e59048b324b377",
+      "look": "e74822d1a8f7cf35",
       "properties": [
         {
           "name": "date",
