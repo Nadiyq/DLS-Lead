@@ -19,7 +19,7 @@
       "name": "headerIcon",
       "type": "React.ReactNode",
       "required": false,
-      "description": "Header icon (16×16)"
+      "description": "Header icon, shown at 24×24"
     },
     {
       "name": "headerContent",
@@ -64,6 +64,7 @@
     "--dls-spacing-2",
     "--dls-spacing-3",
     "--dls-spacing-4",
+    "--dls-spacing-6",
     "--dls-color-border-base",
     "--dls-color-surface-muted",
     "--dls-color-border-subtle",
@@ -108,19 +109,24 @@
         }
       },
       {
-        "figmaProperty": "header",
-        "reactProp": null,
-        "note": "Figma boolean toggle. In React, header renders when headerIcon or headerContent is truthy."
-      },
-      {
         "figmaProperty": "icon",
         "reactProp": "headerIcon",
-        "note": "Figma boolean toggle. React uses ReactNode: truthy renders icon."
+        "note": "Figma boolean. In React the icon shows when headerIcon is set."
       },
       {
-        "figmaProperty": "headerContent",
+        "figmaProperty": "change-icon",
+        "reactProp": "headerIcon",
+        "note": "Icon swap. Use lucide-react icons."
+      },
+      {
+        "figmaProperty": "header slot",
+        "reactProp": null,
+        "note": "Figma boolean. In React the header content shows when headerContent is set."
+      },
+      {
+        "figmaProperty": "header-content",
         "reactProp": "headerContent",
-        "note": "Figma instance swap slot."
+        "note": "Slot. The nested badge is part of headerContent too."
       },
       {
         "figmaProperty": "title",
@@ -129,27 +135,31 @@
       {
         "figmaProperty": "description",
         "reactProp": null,
-        "note": "Figma boolean toggle for visibility. In React, description prop truthy = visible."
+        "note": "Figma boolean. In React the description shows when it is set."
       },
       {
-        "figmaProperty": "descriptionText",
-        "reactProp": "description",
-        "note": "Figma text string maps to React description prop."
+        "figmaProperty": "description-text",
+        "reactProp": "description"
       },
       {
-        "figmaProperty": "content",
-        "reactProp": "children",
-        "note": "Figma instance swap slot maps to React children."
-      },
-      {
-        "figmaProperty": "footer",
+        "figmaProperty": "slot",
         "reactProp": null,
-        "note": "Figma boolean toggle. In React, footer prop truthy = visible."
+        "note": "Figma boolean. In React the slot shows when children are set."
       },
       {
-        "figmaProperty": "footerContent",
+        "figmaProperty": "slot-content",
+        "reactProp": "children",
+        "note": "Slot."
+      },
+      {
+        "figmaProperty": "footer slot",
+        "reactProp": null,
+        "note": "Figma boolean. In React the footer shows when footer is set."
+      },
+      {
+        "figmaProperty": "footer-content",
         "reactProp": "footer",
-        "note": "Figma instance swap slot maps to React footer ReactNode."
+        "note": "Slot. The nested button is part of footer too."
       }
     ]
   },
@@ -180,8 +190,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:02.711Z",
+    "generatedAt": "2026-12-29T13:14:18.437Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "c4a8b4b6ec0d2e3b"
+    "sourceHash": "be51180ee22c32bf"
   }
 }

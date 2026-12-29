@@ -23,8 +23,8 @@ Do not use a raw bordered container when a card pattern is intended.
 ## Anatomy
 
 - Root surface
-- Optional header icon
-- Optional header content
+- Optional header icon, 24px
+- Optional header content, on the right
 - Title and description block
 - Content slot
 - Optional footer
@@ -34,7 +34,7 @@ Do not use a raw bordered container when a card pattern is intended.
 - `--dls-color-surface-*`
 - `--dls-color-border-*`
 - `--dls-radius-component-card`
-- `--dls-shadow-surface-*`
+- `--dls-color-text-primary`, `--dls-color-text-secondary`
 
 ## Props / API
 

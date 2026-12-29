@@ -1,0 +1,112 @@
+{
+  "agreedAt": "2026-12-29T13:16:01.583Z",
+  "figma": {
+    "6953:8834 name": "card",
+    "6953:8834 look": "a7b44015c8fe4579",
+    "6953:8834 matrix": "3 of 3 variants",
+    "6953:8834 property \"description\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6953:8834 property \"description-text\"": {
+      "type": "TEXT",
+      "default": "Description"
+    },
+    "6953:8834 property \"title\"": {
+      "type": "TEXT",
+      "default": "Title"
+    },
+    "6953:8834 property \"footer slot\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6953:8834 property \"footer-content\"": {
+      "type": "SLOT",
+      "preferredCount": 5,
+      "described": true
+    },
+    "6953:8834 property \"icon\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6953:8834 property \"slot-content\"": {
+      "type": "SLOT",
+      "preferredCount": 5,
+      "described": true
+    },
+    "6953:8834 property \"header-content\"": {
+      "type": "SLOT",
+      "preferredCount": 4,
+      "described": true
+    },
+    "6953:8834 property \"header slot\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6953:8834 property \"change-icon\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 1
+    },
+    "6953:8834 property \"slot\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6953:8834 property \"type\"": {
+      "type": "VARIANT",
+      "options": [
+        "regular",
+        "outline",
+        "muted"
+      ],
+      "default": "regular"
+    }
+  },
+  "code": {
+    "prop \"type\"": {
+      "type": "\"regular\" | \"outline\" | \"muted\"",
+      "default": "regular",
+      "enum": [
+        "regular",
+        "outline",
+        "muted"
+      ]
+    },
+    "prop \"headerIcon\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"headerContent\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"title\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"description\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"footer\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "b3b150ebbb1b9a07",
+    "styles": "bd13aa7fed25cfea"
+  }
+}

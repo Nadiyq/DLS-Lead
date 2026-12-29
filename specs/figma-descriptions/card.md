@@ -43,18 +43,17 @@ control how the card separates from its surrounding context.
 
 ## Figma -> Code mapping
 
-| Figma property  | React prop       | Values / notes                                    |
-|-----------------|------------------|---------------------------------------------------|
-| type            | type             | "regular" \| "outline" \| "muted"                 |
-| header          | (computed)       | Figma boolean. In React, header renders if headerIcon or headerContent is truthy. |
-| icon            | headerIcon       | Figma boolean -> React ReactNode (truthy = visible) |
-| headerContent   | headerContent    | Figma instance swap -> React ReactNode             |
-| title           | title            | string                                             |
-| description     | (controls visibility) | Figma boolean -> React: description prop truthy/falsy |
-| descriptionText | description      | Figma string -> React `description` string prop    |
-| content         | children         | Figma instance swap -> React ReactNode             |
-| footer          | (controls visibility) | Figma boolean -> React: footer prop truthy/falsy  |
-| footerContent   | footer           | Figma instance swap -> React ReactNode (footer)    |
+| Figma property    | React prop     | Values / notes |
+|-------------------|----------------|----------------|
+| type              | type           | "regular" \| "outline" \| "muted" |
+| icon, change-icon | headerIcon     | Toggle and icon swap. In React the icon shows when `headerIcon` is set. |
+| badge (nested)    | headerContent  | Built-in badge on the right of the header |
+| header slot, header-content | headerContent | Toggle and slot |
+| title             | title          | string |
+| description, description-text | description | Toggle and text |
+| slot, slot-content | children      | Toggle and slot |
+| button (nested)   | footer         | Built-in button on the right of the footer |
+| footer slot, footer-content | footer | Toggle and slot |
 
 ## Anatomy
 
@@ -77,7 +76,7 @@ Root (.dls-card) [data-type="regular|outline|muted"]
 | Prop           | Type             | Required | Default   | Description                               |
 |----------------|------------------|----------|-----------|-------------------------------------------|
 | type           | CardType         | no       | "regular" | Visual type                               |
-| headerIcon     | React.ReactNode  | no       | --        | Header icon (16x16)                       |
+| headerIcon     | React.ReactNode  | no       | --        | Header icon, shown at 24x24                       |
 | headerContent  | React.ReactNode  | no       | --        | Custom header content (slot)              |
 | title          | string           | no       | --        | Card title                                |
 | description    | string           | no       | --        | Card description                          |
@@ -99,9 +98,10 @@ type CardType = 'regular' | 'outline' | 'muted';
 |-------|-----|
 | `--dls-radius-component-card` | Container border-radius |
 | `--dls-font-family` | Container font family |
+| `--dls-spacing-6` | Header icon size, header minimum height |
 | `--dls-spacing-4` | Container padding, container gap |
 | `--dls-spacing-3` | Content area gap |
-| `--dls-spacing-2` | Icon margin-right, footer gap |
+| `--dls-spacing-2` | Header gap, footer gap |
 | `--dls-spacing-1` | Text block gap (title-description) |
 
 ### Color
@@ -111,8 +111,8 @@ type CardType = 'regular' | 'outline' | 'muted';
 | `--dls-color-border-base` | Outline type border |
 | `--dls-color-surface-muted` | Muted type background |
 | `--dls-color-border-subtle` | Muted type border |
-| `--dls-color-text-primary` | Icon color, title color |
-| `--dls-color-text-secondary` | Description color |
+| `--dls-color-text-primary` | Title color |
+| `--dls-color-text-secondary` | Description color, icon color |
 
 ### Typography
 
@@ -143,8 +143,9 @@ All interactivity is delegated to child components (Button, Badge, etc.).
 - Card is a top-level grouping container.
 - May contain any DLS components as children (Button, Badge, Avatar, Table, etc.).
 - Do not nest Card inside Card.
-- Header icon should be a 16x16 lucide-react icon.
-- Footer typically contains Button components for actions.
+- Header icon is a lucide-react icon, shown at 24x24. Leave it out when it adds no meaning.
+- Header content sits on the right, also without an icon.
+- Footer content sits on the right. Use `Actions` with `align="right"` for two buttons.
 
 ## Known deviations
 

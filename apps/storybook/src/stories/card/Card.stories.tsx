@@ -1,10 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { Folder as FolderIcon, Image as ImageIcon } from 'lucide-react';
+import {
+  CreditCard as CreditCardIcon,
+  FolderOpen as FolderOpenIcon,
+  Folder as FolderIcon,
+  Image as ImageIcon,
+  ShieldCheck as ShieldCheckIcon,
+} from 'lucide-react';
 import { Card } from './Card';
 import { Button } from '../Button';
 import { Badge } from '../Badge';
 import { Avatar } from '../Avatar';
+import { Actions } from '../actions/Actions';
+import { ProgressBar } from '../progress-bar/ProgressBar';
+import { Switcher } from '../switcher/Switcher';
+import { Text } from '../text/Text';
+import { Section } from '../_helpers/StoryLayout';
 
 const meta = {
   title: 'Components/Card',
@@ -15,20 +26,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-    <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600, fontFamily: 'var(--dls-font-family)', color: 'var(--dls-color-text-primary)' }}>
-      {title}
-    </h3>
-    {children}
-  </div>
-);
-
 
 // ---------------------------------------------------------------------------
 // Playground
@@ -63,7 +60,7 @@ export const AllTypes: Story = {
     description: 'Description',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
       <Section title="Regular (no background, no border)">
         <Card
           type="regular"
@@ -109,7 +106,7 @@ export const WithHeaderContent: Story = {
     title: 'Title',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
       <Section title="Icon + Badge">
         <Card
           type="outline"
@@ -143,7 +140,7 @@ export const ContentVariations: Story = {
   },
   parameters: { layout: 'centered' },
   render: () => (
-    <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
+    <div style={{ display: 'flex', gap: 'var(--dls-spacing-6)', alignItems: 'flex-start' }}>
       {/* Card 1: outline — name + role footer */}
       <div style={{ width: 276, flexShrink: 0 }}>
         <Card
@@ -153,8 +150,8 @@ export const ContentVariations: Story = {
           title="AI learning platform"
           description="Learn at your own pace at any time"
           footer={
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', paddingTop: 12 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', paddingTop: 'var(--dls-spacing-3)' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-1)' }}>
                 <span style={{ fontSize: 'var(--dls-text-m-font-size)', lineHeight: 'var(--dls-text-m-line-height)', fontWeight: 'var(--dls-font-weight-normal)', color: 'var(--dls-color-text-primary)', fontFamily: 'var(--dls-font-family)' }}>John Smith</span>
                 <span style={{ fontSize: 'var(--dls-text-s-font-size)', lineHeight: 'var(--dls-text-s-line-height)', color: 'var(--dls-color-text-secondary)', fontFamily: 'var(--dls-font-family)' }}>Mentor</span>
               </div>
@@ -173,7 +170,7 @@ export const ContentVariations: Story = {
           title="App design"
           description="Learn at your own pace at any time"
           footer={
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', paddingTop: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', paddingTop: 'var(--dls-spacing-3)' }}>
               <span style={{ fontSize: 'var(--dls-text-s-font-size)', lineHeight: 'var(--dls-text-s-line-height)', color: 'var(--dls-color-text-secondary)', fontFamily: 'var(--dls-font-family)' }}>5/12 subtasks</span>
               <Avatar size="32" circle dot src="https://i.pravatar.cc/64?img=5" />
             </div>
@@ -190,7 +187,7 @@ export const ContentVariations: Story = {
           title="Photo gallery"
           description="Share the album"
           footer={
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', paddingTop: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', paddingTop: 'var(--dls-spacing-3)' }}>
               <span style={{ fontSize: 'var(--dls-text-s-font-size)', lineHeight: 'var(--dls-text-s-line-height)', color: 'var(--dls-color-text-secondary)', fontFamily: 'var(--dls-font-family)' }}>120 photos</span>
               <Avatar size="32" circle dot src="https://i.pravatar.cc/64?img=8" />
             </div>
@@ -219,7 +216,7 @@ export const WithFooter: Story = {
     description: 'Description',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
       <Section title="Single action">
         <Card
           type="outline"
@@ -255,4 +252,162 @@ export const Minimal: Story = {
     type: 'outline',
     title: 'Just a title',
   },
+};
+
+// ---------------------------------------------------------------------------
+// Use cases (same content as the Figma playground)
+// ---------------------------------------------------------------------------
+
+const UseCase = ({ title, description, children }: { title: string; description: string; children: React.ReactNode }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
+    <Text size="s" title={title} description={description} />
+    {children}
+  </div>
+);
+
+const gridOf = (min: number): React.CSSProperties => ({
+  display: 'grid',
+  gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))`,
+  gap: 'var(--dls-spacing-6)',
+});
+
+const PERSON_A = 'https://i.pravatar.cc/64?img=12';
+const PERSON_B = 'https://i.pravatar.cc/64?img=8';
+
+export const UseCases: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-10)' }}>
+      <UseCase title="Projects in a grid" description="Same parts in the same places, so the cards are easy to compare.">
+        <div style={gridOf(276)}>
+          <Card
+            type="outline"
+            headerIcon={<FolderOpenIcon />}
+            headerContent={<Badge variant="ghost" intent="warning" dot>In progress</Badge>}
+            title="AI learning platform"
+            description="Learn at your own pace at any time"
+            footer={<Avatar size="32" circle src={PERSON_A} alt="Marcus Webb" />}
+          />
+          <Card
+            type="muted"
+            headerIcon={<FolderOpenIcon />}
+            headerContent={<Badge variant="ghost" intent="success" dot>Completed</Badge>}
+            title="App design"
+            description="Learn at your own pace at any time"
+            footer={<Avatar size="32" circle src={PERSON_A} alt="Marcus Webb" />}
+          />
+          <Card
+            type="outline"
+            headerIcon={<FolderOpenIcon />}
+            headerContent={<Badge variant="ghost" intent="success" dot>Published</Badge>}
+            title="Photo gallery"
+            description="Share the album"
+            footer={
+              <>
+                <Avatar size="32" circle src={PERSON_A} alt="Marcus Webb" />
+                <Text size="s" description="120 photos" />
+                <Avatar size="32" circle src={PERSON_B} alt="Daniel Reyes" />
+              </>
+            }
+          />
+        </div>
+      </UseCase>
+
+      <div style={gridOf(400)}>
+        <UseCase title="One number" description="The number is the title. No header and no footer.">
+          <Card type="outline" title="$48,000" description="Monthly revenue, 75% of the $64,000 goal">
+            <ProgressBar value={75} />
+          </Card>
+        </UseCase>
+
+        <UseCase title="One object and its actions" description="What it is, its status, and what you can do with it.">
+          <Card
+            type="outline"
+            headerIcon={<CreditCardIcon />}
+            headerContent={<Badge variant="soft" intent="success">Active</Badge>}
+            title="Team plan"
+            description="$24 per person each month, 12 people"
+            footer={
+              <Actions
+                align="right"
+                secondaryAction={<Button>View invoices</Button>}
+                primaryAction={<Button>Change plan</Button>}
+              />
+            }
+          />
+        </UseCase>
+
+        <UseCase title="Settings in the slot" description="Controls that belong together, under one title.">
+          <Card type="outline" title="Email notifications" description="Sent to nora@northwind.example">
+            <Switcher checked label="Invoice is paid" />
+            <Switcher checked label="Invoice is overdue" />
+            <Switcher checked label="Weekly summary" />
+          </Card>
+        </UseCase>
+
+        <UseCase title="Quiet, next to the main content" description="Muted for help and extra facts that should not compete.">
+          <Card
+            type="muted"
+            title="Need a hand with the import?"
+            description="We can move your contacts for you. It takes about two days."
+            footer={<Button variant="soft">Contact support</Button>}
+          />
+        </UseCase>
+
+        <UseCase title="Long title and text" description="Both wrap, and the card grows with them.">
+          <Card
+            type="outline"
+            headerIcon={<ShieldCheckIcon />}
+            headerContent={<Badge variant="soft" intent="warning">Due 31 March</Badge>}
+            title="Quarterly security review for all connected workspaces"
+            description="Check who still has access, remove people who left, and confirm that every admin signs in with a second factor."
+            footer={<Button variant="soft">Start review</Button>}
+          />
+        </UseCase>
+
+        <UseCase title="Without a border" description="Regular for a place that already has its own edge, such as a panel.">
+          <Card
+            type="regular"
+            title="Billing address"
+            description="Northwind, 12 Harbour Street, Dublin, D02 X285"
+            footer={<Button variant="soft">Edit address</Button>}
+          />
+        </UseCase>
+      </div>
+    </div>
+  ),
+};
+
+const INVOICES = [
+  { name: 'INV-2051', detail: 'Northwind, $1,200.00', status: 'Overdue', intent: 'danger' },
+  { name: 'INV-2049', detail: 'Halden Logistics, $2,350.00', status: 'Sent', intent: 'info' },
+  { name: 'INV-2048', detail: 'Northwind, $1,200.00', status: 'Paid', intent: 'success' },
+] as const;
+
+export const OnAPage: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)' }}>
+      <div style={gridOf(200)}>
+        <Card type="outline" title="$48,000" description="Monthly revenue" />
+        <Card type="outline" title="5" description="Open invoices" />
+        <Card type="outline" title="12" description="Active projects" />
+      </div>
+      <Card
+        type="outline"
+        title="Recent invoices"
+        description="Last 30 days"
+        footer={<Button variant="soft">View all</Button>}
+      >
+        {INVOICES.map((invoice) => (
+          <div key={invoice.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--dls-spacing-4)' }}>
+            <Text size="s" title={invoice.name} description={invoice.detail} />
+            <div style={{ width: 'var(--dls-spacing-20)' }}>
+              <Badge variant="soft" size="s" intent={invoice.intent}>{invoice.status}</Badge>
+            </div>
+          </div>
+        ))}
+      </Card>
+    </div>
+  ),
 };

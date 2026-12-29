@@ -1,0 +1,89 @@
+{
+  "capturedAt": "2026-12-29T13:13:14.021Z",
+  "page": "Card",
+  "sets": [
+    {
+      "name": "card",
+      "nodeId": "6953:8834",
+      "key": "c6a7f7277c579e0e5895847e00b9a591f855abb7",
+      "look": "a7b44015c8fe4579",
+      "properties": [
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "description-text",
+          "type": "TEXT",
+          "default": "Description"
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "Title"
+        },
+        {
+          "name": "footer slot",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "footer-content",
+          "type": "SLOT",
+          "preferredCount": 5,
+          "described": true
+        },
+        {
+          "name": "icon",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "slot-content",
+          "type": "SLOT",
+          "preferredCount": 5,
+          "described": true
+        },
+        {
+          "name": "header-content",
+          "type": "SLOT",
+          "preferredCount": 4,
+          "described": true
+        },
+        {
+          "name": "header slot",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "change-icon",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 1
+        },
+        {
+          "name": "slot",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "regular",
+            "outline",
+            "muted"
+          ],
+          "default": "regular"
+        }
+      ],
+      "matrix": {
+        "expected": 3,
+        "actual": 3,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

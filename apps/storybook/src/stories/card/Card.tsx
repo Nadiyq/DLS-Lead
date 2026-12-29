@@ -10,7 +10,7 @@ export type CardType = 'regular' | 'outline' | 'muted';
 export interface CardProps {
   /** Visual type */
   type?: CardType;
-  /** Header icon (16×16) */
+  /** Header icon, shown at 24×24 */
   headerIcon?: React.ReactNode;
   /** Custom header content (slot) */
   headerContent?: React.ReactNode;
