@@ -3,9 +3,10 @@
   "kebabName": "calendar",
   "category": "input / date picker",
   "subComponents": [
-    "CalendarDay"
+    "CalendarDay",
+    "CalendarFooter"
   ],
-  "description": "Date picker panel with single date, range highlighting, min/max constraints, and date/month/year views.",
+  "description": "Date picker panel with single date, range highlighting, closed days, date/month/year views, and an optional footer with time and buttons.",
   "variants": [],
   "intents": [],
   "sizes": [],
@@ -41,18 +42,6 @@
       "description": "Called when month changes via navigation"
     },
     {
-      "name": "min",
-      "type": "Date",
-      "required": false,
-      "description": "Minimum selectable date"
-    },
-    {
-      "name": "max",
-      "type": "Date",
-      "required": false,
-      "description": "Maximum selectable date"
-    },
-    {
       "name": "view",
       "type": "\"date\" | \"month\" | \"year\"",
       "required": false,
@@ -68,6 +57,82 @@
       "type": "(view: CalendarView) => void",
       "required": false,
       "description": "Called when view changes (e.g. clicking month title)"
+    },
+    {
+      "name": "monthYearSelector",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Month and year lists in place of the title, to reach a far date fast"
+    },
+    {
+      "name": "min",
+      "type": "Date",
+      "required": false,
+      "description": "Minimum selectable date"
+    },
+    {
+      "name": "max",
+      "type": "Date",
+      "required": false,
+      "description": "Maximum selectable date"
+    },
+    {
+      "name": "isDateDisabled",
+      "type": "(date: Date) => boolean",
+      "required": false,
+      "description": "Closes single days, for example weekends. Return true for a day that cannot be picked"
+    },
+    {
+      "name": "showTimePicker",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Show hour and minute in the footer"
+    },
+    {
+      "name": "amPm",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "12-hour clock with AM and PM. Turn it off for a 24-hour clock"
+    },
+    {
+      "name": "hour",
+      "type": "string",
+      "required": false,
+      "default": "09",
+      "description": "Selected hour: 01 to 12, or 00 to 23 without AM and PM"
+    },
+    {
+      "name": "minute",
+      "type": "string",
+      "required": false,
+      "default": "15",
+      "description": "Selected minute: 00 to 59"
+    },
+    {
+      "name": "period",
+      "type": "\"AM\" | \"PM\"",
+      "required": false,
+      "default": "AM",
+      "enum": [
+        "AM",
+        "PM"
+      ],
+      "description": "AM or PM"
+    },
+    {
+      "name": "onTimeChange",
+      "type": "(hour: string, minute: string, period: TimePeriod) => void",
+      "required": false,
+      "description": "Called when time changes"
+    },
+    {
+      "name": "footer",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Buttons in the footer, usually Cancel and Confirm"
     },
     {
       "name": "className",
@@ -151,7 +216,7 @@
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=143-11772",
         "propertyMapping": [
           {
-            "figmaProperty": "type",
+            "figmaProperty": "view",
             "reactProp": "view"
           },
           {
@@ -162,17 +227,16 @@
           {
             "figmaProperty": "month-name",
             "reactProp": null,
-            "note": "The title is always shown in code."
+            "note": "The title. In code it is shown unless monthYearSelector is on."
           },
           {
             "figmaProperty": "month-year-selector",
-            "reactProp": null,
-            "note": "Month and year lists in the header. Not in code: the title opens the month and year views."
+            "reactProp": "monthYearSelector"
           },
           {
             "figmaProperty": "footer",
-            "reactProp": null,
-            "note": "Time and buttons. Calendar has no footer in code."
+            "reactProp": "footer",
+            "note": "Boolean in Figma. In code pass the buttons, and showTimePicker for the time."
           }
         ]
       },
@@ -184,7 +248,7 @@
           {
             "figmaProperty": "state",
             "reactProp": null,
-            "note": "normal, today, hover, highlight, selected, disabled. CalendarDay props today, selected, highlight and disabled, and :hover in CSS."
+            "note": "normal, today, hover, focus, highlight, selected, disabled, outside. CalendarDay props today, selected, highlight, disabled and outside, and :hover and :focus-visible in CSS."
           },
           {
             "figmaProperty": "date",
@@ -199,19 +263,22 @@
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6597-19628",
         "propertyMapping": [
           {
-            "figmaProperty": "type",
+            "figmaProperty": "orientation",
             "reactProp": null,
-            "note": "basic stacks the time and the buttons, range puts them in one row. Not a separate React component."
+            "note": "vertical stacks the time and the buttons, horizontal puts them in one row. Set by the calendar: CalendarRange follows its own orientation, the others are vertical."
           },
           {
             "figmaProperty": "time-picker",
-            "reactProp": null,
-            "note": "CalendarRange prop showTimePicker."
+            "reactProp": "showTimePicker"
+          },
+          {
+            "figmaProperty": "am-pm",
+            "reactProp": "amPm"
           },
           {
             "figmaProperty": "actions",
-            "reactProp": null,
-            "note": "Buttons, passed in the footer prop of CalendarRange and CalendarPeriods."
+            "reactProp": "footer",
+            "note": "Boolean in Figma, the buttons themselves in code."
           }
         ]
       }
@@ -233,23 +300,21 @@
     "CalendarRange",
     "CalendarPeriods",
     "DateField",
-    "DateRangeField"
+    "DateRangeField",
+    "Divider",
+    "Dropdown",
+    "Tabs"
   ],
   "knownDeviations": [
     {
       "area": "token-layer",
       "description": "No L4 color tokens for calendar in tokens.json. Uses semantic and intent tokens directly. Only radius tokens exist as L4.",
       "severity": "low"
-    },
-    {
-      "area": "figma-coverage",
-      "description": "Footer (time picker + actions) exists as Figma component (6597:19628) but is not a separate React component. Actions handled by consuming DateField/CalendarRange.",
-      "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-29T10:34:27.329Z",
+    "generatedAt": "2026-12-29T12:54:09.870Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "f0280ce6d1403c1e"
+    "sourceHash": "a57488fc8ffd75fb"
   }
 }

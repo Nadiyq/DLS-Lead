@@ -1,6 +1,11 @@
 import React from 'react';
 import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from 'lucide-react';
 import { CalendarDay, formatDayLabel } from './CalendarDay';
+import { CalendarFooter } from './CalendarFooter';
+import type { CalendarFooterOptions } from './CalendarFooter';
+import { getCalendarDays, getWeekdays, isDateClosed, isInRange, isSameDay, MONTH_NAMES } from './calendar-dates';
+import type { DateLimits } from './calendar-dates';
+import { Dropdown } from '../dropdown/Dropdown';
 import './calendar.css';
 
 /* ---------------------------------------------------------------------------
@@ -9,7 +14,7 @@ import './calendar.css';
 
 export type CalendarView = 'date' | 'month' | 'year';
 
-export interface CalendarProps {
+export interface CalendarProps extends DateLimits, CalendarFooterOptions {
   /** Currently selected date */
   value?: Date;
   /** For range mode: end date */
@@ -20,14 +25,12 @@ export interface CalendarProps {
   month?: Date;
   /** Called when month changes via navigation */
   onMonthChange?: (date: Date) => void;
-  /** Minimum selectable date */
-  min?: Date;
-  /** Maximum selectable date */
-  max?: Date;
   /** View type: date grid, month picker, or year picker */
   view?: CalendarView;
   /** Called when view changes (e.g. clicking month title) */
   onViewChange?: (view: CalendarView) => void;
+  /** Month and year lists in place of the title, to reach a far date fast */
+  monthYearSelector?: boolean;
   className?: string;
 }
 
@@ -35,63 +38,22 @@ export interface CalendarProps {
    Helpers
    --------------------------------------------------------------------------- */
 
-const MONTH_NAMES = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
-
-const MONTH_LABELS_SHORT = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
-
-const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTH_OPTIONS = MONTH_NAMES.map((name, i) => ({ value: String(i), label: name.slice(0, 3) }));
 
 /** Returns the start year for a 16-year range block containing the given year */
 function getYearRangeStart(year: number): number {
   return Math.floor(year / 16) * 16;
 }
 
-function isSameDay(a: Date, b: Date): boolean {
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
-}
-
-function stripTime(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
-}
-
-function getDaysInMonth(year: number, month: number): number {
-  return new Date(year, month + 1, 0).getDate();
-}
-
-function getCalendarDays(year: number, month: number): { date: Date; outside: boolean }[] {
-  const firstDay = new Date(year, month, 1).getDay();
-  const daysInMonth = getDaysInMonth(year, month);
-  const daysInPrevMonth = getDaysInMonth(year, month - 1);
-
-  const days: { date: Date; outside: boolean }[] = [];
-
-  // Previous month trailing days
-  for (let i = firstDay - 1; i >= 0; i--) {
-    days.push({ date: new Date(year, month - 1, daysInPrevMonth - i), outside: true });
-  }
-
-  // Current month
-  for (let d = 1; d <= daysInMonth; d++) {
-    days.push({ date: new Date(year, month, d), outside: false });
-  }
-
-  // Next month leading days (fill to 42 = 6 rows)
-  const remaining = 42 - days.length;
-  for (let d = 1; d <= remaining; d++) {
-    days.push({ date: new Date(year, month + 1, d), outside: true });
-  }
-
-  return days;
+/** Years in the list: up to the limits, or 100 years back and 10 ahead. The year on screen is always there. */
+function getYearOptions(shown: number, min?: Date, max?: Date) {
+  const thisYear = new Date().getFullYear();
+  const from = Math.min(min?.getFullYear() ?? thisYear - 100, shown);
+  const to = Math.max(max?.getFullYear() ?? thisYear + 10, shown);
+  return Array.from({ length: to - from + 1 }, (_, i) => {
+    const year = String(to - i);
+    return { value: year, label: year };
+  });
 }
 
 /* ---------------------------------------------------------------------------
@@ -108,9 +70,12 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
       onMonthChange,
       min,
       max,
+      isDateDisabled,
       view: viewProp,
       onViewChange,
+      monthYearSelector = false,
       className,
+      ...footerOptions
     },
     ref,
   ) => {
@@ -161,25 +126,16 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
       onMonthChange?.(next);
     };
 
-    const isDisabled = (date: Date): boolean => {
-      const d = stripTime(date);
-      if (min && d < stripTime(min)) return true;
-      if (max && d > stripTime(max)) return true;
-      return false;
+    const showMonth = (year: number, month: number) => {
+      const next = new Date(year, month, 1);
+      if (!monthProp) setInternalMonth(next);
+      onMonthChange?.(next);
     };
 
-    const isInRange = (date: Date): boolean => {
-      if (!value || !valueEnd) return false;
-      const d = stripTime(date);
-      const start = stripTime(value);
-      const end = stripTime(valueEnd);
-      const rangeStart = start <= end ? start : end;
-      const rangeEnd = start <= end ? end : start;
-      return d > rangeStart && d < rangeEnd;
-    };
+    // The two dates may come in any order
+    const [rangeStart, rangeEnd] = value && valueEnd && value > valueEnd ? [valueEnd, value] : [value, valueEnd];
 
     const handleDayClick = (date: Date) => {
-      if (isDisabled(date)) return;
       onSelect?.(date);
     };
 
@@ -216,14 +172,29 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
             >
               <ChevronLeftIcon aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              className="dls-calendar__title"
-              onClick={() => changeView('month')}
-              aria-label="Select month"
-            >
-              {titleText}
-            </button>
+            {monthYearSelector ? (
+              <div className="dls-calendar__month-year-selector">
+                <Dropdown
+                  options={MONTH_OPTIONS}
+                  value={String(displayMonth)}
+                  onChange={(month) => showMonth(displayYear, Number(month))}
+                />
+                <Dropdown
+                  options={getYearOptions(displayYear, min, max)}
+                  value={String(displayYear)}
+                  onChange={(year) => showMonth(Number(year), displayMonth)}
+                />
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="dls-calendar__title"
+                onClick={() => changeView('month')}
+                aria-label="Select month"
+              >
+                {titleText}
+              </button>
+            )}
             <button
               type="button"
               className="dls-calendar__nav"
@@ -235,7 +206,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
           </div>
 
           <div className="dls-calendar__weekdays">
-            {WEEKDAY_LABELS.map((wd) => (
+            {getWeekdays().map((wd) => (
               <span key={wd} className="dls-calendar__weekday">
                 {wd}
               </span>
@@ -248,8 +219,8 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
               const isSelected =
                 (value ? isSameDay(date, value) : false) ||
                 (valueEnd ? isSameDay(date, valueEnd) : false);
-              const inRange = isInRange(date);
-              const disabled = isDisabled(date);
+              const inRange = isInRange(date, rangeStart, rangeEnd);
+              const disabled = isDateClosed(date, { min, max, isDateDisabled });
 
               return (
                 <CalendarDay
@@ -266,6 +237,8 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
               );
             })}
           </div>
+
+          <CalendarFooter orientation="vertical" {...footerOptions} />
         </div>
       );
     }
@@ -305,7 +278,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
           </div>
 
           <div className="dls-calendar__month-grid">
-            {MONTH_LABELS_SHORT.map((label, i) => {
+            {MONTH_NAMES.map((label, i) => {
               const isSelected = value
                 ? value.getFullYear() === displayYear && value.getMonth() === i
                 : false;
@@ -324,9 +297,9 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
     }
 
     /* ---- Year view ---- */
-    const rangeStart = getYearRangeStart(displayYear);
-    const rangeEnd = rangeStart + 15;
-    const years = Array.from({ length: 16 }, (_, i) => rangeStart + i);
+    const firstYear = getYearRangeStart(displayYear);
+    const lastYear = firstYear + 15;
+    const years = Array.from({ length: 16 }, (_, i) => firstYear + i);
 
     return (
       <div
@@ -342,7 +315,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
           >
             <ChevronLeftIcon aria-hidden="true" />
           </button>
-          <span className="dls-calendar__title">{rangeStart}–{rangeEnd}</span>
+          <span className="dls-calendar__title">{firstYear}–{lastYear}</span>
           <button
             type="button"
             className="dls-calendar__nav"

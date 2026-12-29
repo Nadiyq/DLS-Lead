@@ -143,6 +143,8 @@ function resolveEnum(type, tsxContent) {
 
 async function withImportedTypes(tsx, tsxPath) {
   const paths = [...tsx.matchAll(/from\s+'(\.[^']*\/[A-Z]\w*)'/g)].map(m => `${join(dirname(tsxPath), m[1])}.tsx`);
+  // Shared types may also live in a plain .ts file, such as calendar-dates.ts
+  for (const m of tsx.matchAll(/import type [^;]*from\s+'(\.\/[a-z][\w-]*)'/g)) paths.push(`${join(dirname(tsxPath), m[1])}.ts`);
   const imported = await Promise.all(paths.map(path => readFile(path, 'utf8')));
   return [tsx, ...imported].join('\n');
 }
@@ -158,7 +160,10 @@ function extractProps(tsxContent, componentName, typeContext = tsxContent) {
   const match = tsxContent.match(interfaceRe);
   if (!match) return props;
 
-  const body = match[1];
+  // Props the interface takes over from other local interfaces, such as CalendarFooterOptions
+  const parents = (match[0].match(/\bextends\s+([^{]+)\{/)?.[1] ?? '').split(',').map(name => name.trim()).filter(name => /^\w+$/.test(name));
+  const inherited = parents.map(name => typeContext.match(new RegExp(`interface\\s+${name}\\s*\\{([\\s\\S]*?)^\\}`, 'm'))?.[1] ?? '');
+  const body = [match[1], ...inherited].join('\n');
   const propRe = /(?:\/\*\*\s*([\s\S]*?)\s*\*\/\s*)?(\w+|'[\w-]+')(\?)?:\s*([^;]+);/g;
   let m;
 

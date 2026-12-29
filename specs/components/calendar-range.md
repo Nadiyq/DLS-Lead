@@ -17,13 +17,13 @@ source_of_truth:
 
 ## Overview
 
-Use `CalendarRange` for a two-month date range picker. Supports horizontal/vertical orientation, min/max constraints, optional time picker, and a footer actions slot.
+Use `CalendarRange` for a two-month date range picker. Supports horizontal/vertical orientation, closed days, optional time picker, and a footer actions slot.
 
 ## Anatomy
 
 - Root
 - Two month panels with nav arrows and day grids
-- Footer (optional): time picker + action buttons
+- Footer (optional): time picker + action buttons. In one row when horizontal, stacked when vertical
   - Time picker: hour dropdown, minute dropdown, AM/PM tabs
 
 ## Tokens Used
@@ -35,13 +35,12 @@ Use `CalendarRange` for a two-month date range picker. Supports horizontal/verti
 
 - `startDate`, `endDate`, `onRangeChange`
 - `today`
-- `minDate`, `maxDate`
+- `min`, `max`, `isDateDisabled`: limits, and single closed days such as weekends
 - `orientation` — `horizontal | vertical`, vertical for narrow screens
 - `weekStartsOn` — `0` or `1`
-- `showTimePicker`
-- `hour`, `minute`, `period` — time values
-- `onTimeChange`
-- `footer`
+- `showTimePicker`, `hour`, `minute`, `period`, `onTimeChange`: time in the footer
+- `amPm`: on by default. Turn it off for a 24-hour clock
+- `footer`: the buttons, usually Cancel and Confirm
 
 ## States
 

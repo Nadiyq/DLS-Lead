@@ -1,0 +1,48 @@
+/* ==========================================================================
+   DLS Calendar Footer — time picker and buttons under a calendar
+   Orientation: vertical (buttons under the time) | horizontal (one row)
+   ========================================================================== */
+
+.dls-calendar-footer {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dls-spacing-3);
+  font-family: var(--dls-font-family);
+}
+
+.dls-calendar-footer__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--dls-spacing-3);
+}
+
+.dls-calendar-footer__time-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--dls-spacing-2);
+}
+
+.dls-calendar-footer__time-field {
+  width: 70px;
+}
+
+.dls-calendar-footer__separator {
+  font-size: var(--dls-text-m-font-size);
+  line-height: var(--dls-text-m-line-height);
+  color: var(--dls-color-text-primary);
+}
+
+.dls-calendar-footer__actions {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--dls-spacing-2);
+}
+
+/* Under the time the buttons share the full width */
+.dls-calendar-footer[data-orientation="vertical"] .dls-calendar-footer__actions > * {
+  flex: 1;
+}

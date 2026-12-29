@@ -22,6 +22,10 @@
   box-shadow: var(--dls-shadow-surface-lg);
 }
 
+.dls-calendar > .dls-calendar-footer {
+  margin-top: var(--dls-spacing-3);
+}
+
 /* Month & year views use smaller gap */
 .dls-calendar.dls-calendar--month,
 .dls-calendar.dls-calendar--year {
@@ -94,7 +98,7 @@
   font-size: var(--dls-text-m-font-size);
   line-height: var(--dls-text-m-line-height);
   font-weight: var(--dls-font-weight-medium);
-  color: var(--dls-color-text-secondary);
+  color: var(--dls-color-text-primary);
   cursor: pointer;
   border-radius: var(--dls-radius-component-button);
   padding: var(--dls-spacing-1) var(--dls-spacing-2);
@@ -108,6 +112,21 @@
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
   z-index: 1;
   position: relative;
+}
+
+/* ---------------------------------------------------------------------------
+   Month and year lists in place of the title
+   --------------------------------------------------------------------------- */
+
+.dls-calendar__month-year-selector {
+  display: flex;
+  flex: 1;
+  gap: var(--dls-spacing-2);
+}
+
+.dls-calendar__month-year-selector > * {
+  flex: 1;
+  min-width: 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -131,7 +150,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Day grid — 7 columns × 6 rows
+   Day grid — 7 columns × the weeks of the month
    --------------------------------------------------------------------------- */
 
 .dls-calendar__grid {

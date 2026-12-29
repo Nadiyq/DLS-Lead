@@ -1,0 +1,117 @@
+{
+  "agreedAt": "2026-12-29T12:54:25.167Z",
+  "figma": {
+    "143:12036 name": "calendar-periods",
+    "143:12036 look": "e51b1513042286e6",
+    "143:12036 matrix": "1 of 1 variants",
+    "143:12036 property \"footer\"": {
+      "type": "BOOLEAN",
+      "default": true
+    }
+  },
+  "code": {
+    "prop \"periods\"": {
+      "type": "PeriodOption[]",
+      "default": null,
+      "enum": null
+    },
+    "prop \"selectedPeriod\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onPeriodChange\"": {
+      "type": "(value: string, start?: Date, end?: Date) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"startDate\"": {
+      "type": "Date | null",
+      "default": null,
+      "enum": null
+    },
+    "prop \"endDate\"": {
+      "type": "Date | null",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onRangeChange\"": {
+      "type": "(start: Date | null, end: Date | null) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"today\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"weekStartsOn\"": {
+      "type": "0 | 1",
+      "default": 0,
+      "enum": [
+        "0",
+        "1"
+      ]
+    },
+    "prop \"min\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"max\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"isDateDisabled\"": {
+      "type": "(date: Date) => boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"showTimePicker\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"amPm\"": {
+      "type": "boolean",
+      "default": true,
+      "enum": null
+    },
+    "prop \"hour\"": {
+      "type": "string",
+      "default": "09",
+      "enum": null
+    },
+    "prop \"minute\"": {
+      "type": "string",
+      "default": "15",
+      "enum": null
+    },
+    "prop \"period\"": {
+      "type": "\"AM\" | \"PM\"",
+      "default": "AM",
+      "enum": [
+        "AM",
+        "PM"
+      ]
+    },
+    "prop \"onTimeChange\"": {
+      "type": "(hour: string, minute: string, period: TimePeriod) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"footer\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "5b2202644c0199a7",
+    "styles": "ae4fd559dd0b1e24"
+  }
+}

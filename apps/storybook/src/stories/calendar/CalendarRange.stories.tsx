@@ -118,8 +118,8 @@ export const WithFooter: Story = {
 export const WithMinMax: Story = {
   args: {
     today: fixedToday,
-    minDate: new Date(2026, 5, 1),
-    maxDate: new Date(2026, 6, 31),
+    min: new Date(2026, 5, 1),
+    max: new Date(2026, 6, 31),
   },
 };
 
@@ -224,8 +224,16 @@ export const UseCases: Story = {
           </div>
         </Card>
 
-        <Card type="outline" title="Range on a narrow screen" description="The months go one under the other. No footer: the range is applied right away.">
-          <CalendarRange {...range} orientation="vertical" />
+        <Card type="outline" title="Range on a narrow screen" description="The months go one under the other. With and without a footer.">
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--dls-spacing-4)' }}>
+            <CalendarRange {...range} orientation="vertical" />
+            <CalendarRange
+              {...range}
+              {...timePicker}
+              orientation="vertical"
+              footer={<><Button variant="outline">Cancel</Button><Button variant="filled">Apply</Button></>}
+            />
+          </div>
         </Card>
       </div>
     );

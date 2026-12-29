@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { Calendar } from './Calendar';
+import type { TimePeriod } from './CalendarRange';
+import { Button } from '../Button';
 import type { CalendarView } from './Calendar';
 import { Card } from '../card/Card';
 import { DateField } from '../date-field/DateField';
@@ -186,12 +188,30 @@ export const InteractiveViews: Story = {
 // ---------------------------------------------------------------------------
 
 const JUNE = new Date(2026, 5, 1);
+const isWeekend = (date: Date) => date.getDay() === 0 || date.getDay() === 6;
+
+/** A calendar that keeps its own date and time, so every example can be tried */
+const LiveCalendar = ({ day, time = ['09', '15'], ...props }: React.ComponentProps<typeof Calendar> & { day: number; time?: [string, string] }) => {
+  const [value, setValue] = React.useState(new Date(2026, 5, day));
+  const [month, setMonth] = React.useState(JUNE);
+  const [clock, setClock] = React.useState<{ hour: string; minute: string; period: TimePeriod }>({ hour: time[0], minute: time[1], period: 'AM' });
+  return (
+    <Calendar
+      {...props}
+      {...clock}
+      value={value}
+      onSelect={setValue}
+      month={month}
+      onMonthChange={setMonth}
+      onTimeChange={(hour, minute, period) => setClock({ hour, minute, period })}
+    />
+  );
+};
 
 export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => {
     const [dueDate, setDueDate] = React.useState<Date | undefined>(new Date(2026, 5, 25));
-    const [delivery, setDelivery] = React.useState(new Date(2026, 5, 18));
     return (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
         <Card type="outline" title="Pick one date" description="Opens from a date field and closes on click. No footer needed.">
@@ -200,8 +220,35 @@ export const UseCases: Story = {
           </Fit>
         </Card>
 
-        <Card type="outline" title="Only some dates are open" description="Dates before and after the delivery window cannot be picked.">
-          <Calendar month={JUNE} value={delivery} onSelect={setDelivery} min={new Date(2026, 5, 15)} max={new Date(2026, 5, 26)} />
+        <Card type="outline" title="Reach a far date fast" description="Month and year lists replace the title, for a birthday or an old invoice.">
+          <LiveCalendar day={25} monthYearSelector />
+        </Card>
+
+        <Card type="outline" title="Some days are closed" description="Weekends cannot be picked, for a delivery or an office visit.">
+          <LiveCalendar day={25} isDateDisabled={isWeekend} />
+        </Card>
+
+        <Card type="outline" title="Date and time" description="Both are set in one place, then confirmed: schedule a meeting.">
+          <LiveCalendar
+            day={18}
+            showTimePicker
+            footer={<><Button variant="outline">Cancel</Button><Button variant="filled">Schedule</Button></>}
+          />
+        </Card>
+
+        <Card type="outline" title="Confirm before it changes" description="Buttons only, when a new date affects other people.">
+          <LiveCalendar
+            day={30}
+            footer={<><Button variant="outline">Cancel</Button><Button variant="filled">Move launch</Button></>}
+          />
+        </Card>
+
+        <Card type="outline" title="Time without buttons" description="Every change is saved right away: a reminder.">
+          <LiveCalendar day={16} showTimePicker />
+        </Card>
+
+        <Card type="outline" title="24-hour clock" description="Without AM and PM, for countries that count hours to 24.">
+          <LiveCalendar day={25} showTimePicker amPm={false} time={['14', '30']} />
         </Card>
 
         <Card type="outline" title="Month only" description="For a billing month. Also opens from the calendar title.">
@@ -214,10 +261,49 @@ export const UseCases: Story = {
       </div>
     );
   },
+};
+
+// ---------------------------------------------------------------------------
+// Closed days: weekends and everything outside the limits
+// ---------------------------------------------------------------------------
+
+export const ClosedDays: Story = {
+  render: () => <LiveCalendar day={18} min={new Date(2026, 5, 15)} max={new Date(2026, 5, 26)} isDateDisabled={isWeekend} />,
   play: async ({ canvas }) => {
-    const closed = canvas.getByRole('button', { name: 'Friday, June 12, 2026' });
-    await expect(closed).toBeDisabled();
-    await userEvent.click(canvas.getByRole('button', { name: 'Monday, June 22, 2026' }));
-    await expect(canvas.getByRole('button', { name: 'Monday, June 22, 2026' })).toHaveAttribute('aria-pressed', 'true');
+    const day = (name: string) => canvas.getByRole('button', { name });
+    await expect(day('Friday, June 12, 2026')).toBeDisabled();
+    await expect(day('Saturday, June 20, 2026')).toBeDisabled();
+    await userEvent.click(day('Monday, June 22, 2026'));
+    await expect(day('Monday, June 22, 2026')).toHaveAttribute('aria-pressed', 'true');
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Month and year lists: only the weeks of the chosen month are drawn
+// ---------------------------------------------------------------------------
+
+export const MonthAndYearLists: Story = {
+  render: () => <LiveCalendar day={25} monthYearSelector />,
+  play: async ({ canvas, canvasElement }) => {
+    const cells = () => canvasElement.querySelectorAll('.dls-calendar-day').length;
+    await expect(cells()).toBe(35);
+    await userEvent.click(canvas.getByRole('button', { name: 'Jun' }));
+    await userEvent.click(canvas.getByRole('option', { name: 'Aug' }));
+    await expect(canvas.getByRole('button', { name: 'Monday, August 31, 2026' })).toBeVisible();
+    await expect(cells()).toBe(42);
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Time: the hours follow the clock
+// ---------------------------------------------------------------------------
+
+export const TwentyFourHourClock: Story = {
+  render: () => <LiveCalendar day={25} showTimePicker amPm={false} time={['14', '30']} />,
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByText('AM')).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: '14' }));
+    await userEvent.click(canvas.getAllByRole('option', { name: '23' })[0]);
+    await expect(canvas.getByRole('button', { name: '23' })).toHaveAttribute('aria-haspopup', 'listbox');
   },
 };

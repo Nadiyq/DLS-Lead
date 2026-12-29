@@ -52,7 +52,7 @@ month calendars for custom range selection.
 
 | Figma property | React prop | Values |
 |----------------|------------|--------|
-| footer         | footer     | Figma: boolean on/off -> React: ReactNode (truthy = visible) |
+| footer         | footer     | Boolean in Figma, the buttons in code. The time is showTimePicker |
 
 ## Anatomy
 
@@ -67,12 +67,13 @@ Root (.dls-calendar-periods)
     |   +-- Month 1 (.dls-calendar-periods__month)
     |   |   +-- Month header + title
     |   |   +-- Grid (.dls-calendar-periods__grid)
-    |   |       +-- CalendarDay x 42
+    |   |       +-- CalendarDay, only the weeks needed
     |   +-- Month 2 (.dls-calendar-periods__month)
     |       +-- Month header + title
     |       +-- Grid (.dls-calendar-periods__grid)
-    |           +-- CalendarDay x 42
-    +-- Footer (.dls-calendar-periods__footer) [optional]
+    |           +-- CalendarDay, only the weeks needed
+    +-- Footer (.dls-calendar-footer) [optional]
+        +-- Time picker (showTimePicker)
         +-- Divider
         +-- Actions area (consumer-provided via footer prop)
 ```
@@ -89,7 +90,14 @@ Root (.dls-calendar-periods)
 | onRangeChange | (start, end) => void | no | -- | Called when date range changes via calendar click |
 | today | Date | no | new Date() | Today override |
 | weekStartsOn | 0 \| 1 | no | 0 | First day of week: 0 = Sunday, 1 = Monday |
-| footer | React.ReactNode | no | -- | Footer content (e.g. Cancel/Confirm buttons) |
+| min, max | Date | no | -- | First and last day that can be picked |
+| isDateDisabled | (date) => boolean | no | -- | Closes single days, for example weekends |
+| showTimePicker | boolean | no | false | Hour and minute in the footer |
+| amPm | boolean | no | true | AM and PM. Off for a 24-hour clock |
+| hour, minute | string | no | "09", "15" | Selected time |
+| period | "AM" \| "PM" | no | "AM" | AM or PM |
+| onTimeChange | (hour, minute, period) => void | no | -- | Called when time changes |
+| footer | React.ReactNode | no | -- | Footer buttons (e.g. Cancel and Confirm) |
 | className | string | no | -- | Additional CSS class |
 
 ### PeriodOption interface
@@ -124,7 +132,8 @@ interface PeriodOption {
 | `--dls-color-border-subtle` | Container border |
 | `--dls-color-border-base` | Sidebar right border, footer separator |
 | `--dls-shadow-surface-lg` | Container shadow |
-| `--dls-color-text-secondary` | Weekday labels, month titles |
+| `--dls-color-text-secondary` | Weekday labels |
+| `--dls-color-text-primary` | Month titles |
 
 ### Typography
 
@@ -195,7 +204,6 @@ No interactive states. All interactivity is delegated to children.
 ## Known deviations
 
 - **token-layer**: No L4 color tokens for calendar-periods in `tokens.json`. Uses semantic and intent tokens directly. Only radius tokens (`--dls-radius-component-calendar`, `--dls-radius-component-calendar-day`) exist as L4.
-- **figma-coverage**: Figma footer includes time picker (hour/minute dropdowns + AM/PM tabs) which is not implemented in CalendarPeriods. The code footer is a simple ReactNode slot. Time picker is a future feature.
 
 ## Code example
 

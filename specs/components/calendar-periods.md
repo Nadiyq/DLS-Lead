@@ -23,7 +23,7 @@ Use `CalendarPeriods` for preset date-range selection — a sidebar of quick-pic
 - Root
 - Sidebar: ListItem rows for preset periods
 - Right panel: two month grids with weekday headers
-- Footer (optional)
+- Footer (optional): time picker and buttons under it
 
 ## Tokens Used
 
@@ -38,7 +38,10 @@ Use `CalendarPeriods` for preset date-range selection — a sidebar of quick-pic
 - `startDate`, `endDate`, `onRangeChange`
 - `today` — override for today
 - `weekStartsOn` — `0` (Sunday) or `1` (Monday)
-- `footer`
+- `min`, `max`, `isDateDisabled`: limits, and single closed days such as weekends
+- `showTimePicker`, `hour`, `minute`, `period`, `onTimeChange`: time in the footer
+- `amPm`: on by default. Turn it off for a 24-hour clock
+- `footer`: the buttons, usually Cancel and Confirm
 
 ## States
 

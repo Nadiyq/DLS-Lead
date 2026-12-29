@@ -51,11 +51,13 @@ action buttons.
 | endDate          | Date | null, optional. Range end. |
 | onRangeChange    | (start, end) => void, optional. |
 | today            | Date, optional. Today override. |
-| minDate          | Date, optional. |
-| maxDate          | Date, optional. |
+| min              | Date, optional. |
+| max              | Date, optional. |
+| isDateDisabled   | (date) => boolean, optional. Closes single days. |
 | orientation      | "horizontal" | "vertical", default "horizontal". |
 | weekStartsOn     | 0 | 1, default 0 (Sunday). |
 | showTimePicker   | boolean, default false. |
+| amPm             | boolean, default true. Off for a 24-hour clock. |
 | hour             | string, default "09". |
 | minute           | string, default "15". |
 | period           | "AM" | "PM", default "AM". |
@@ -76,10 +78,11 @@ Notes:
 2. Panels wrapper — <div class="dls-calendar-range__panels">,
    side-by-side or stacked months.
 3. Left month — header (nav prev + title + hidden next) +
-   weekday row + 7×6 CalendarDay grid.
+   weekday row + CalendarDay grid.
 4. Right month — header (hidden prev + title + nav next) +
-   weekday row + 7×6 CalendarDay grid.
-5. Footer — separator + controls row.
+   weekday row + CalendarDay grid.
+5. Footer — separator + controls row. Vertical: the time,
+   the separator, then full-width buttons.
 6. Time picker — hour Dropdown : minute Dropdown + AM/PM Tabs.
 7. Actions — consumer-provided footer ReactNode (buttons).
 

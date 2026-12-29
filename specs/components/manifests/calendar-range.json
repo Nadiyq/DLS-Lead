@@ -32,18 +32,6 @@
       "description": "Today override"
     },
     {
-      "name": "minDate",
-      "type": "Date",
-      "required": false,
-      "description": "Min selectable date"
-    },
-    {
-      "name": "maxDate",
-      "type": "Date",
-      "required": false,
-      "description": "Max selectable date"
-    },
-    {
       "name": "orientation",
       "type": "\"horizontal\" | \"vertical\"",
       "required": false,
@@ -62,25 +50,50 @@
       "description": "First day of the week: 0 = Sunday, 1 = Monday"
     },
     {
+      "name": "min",
+      "type": "Date",
+      "required": false,
+      "description": "Minimum selectable date"
+    },
+    {
+      "name": "max",
+      "type": "Date",
+      "required": false,
+      "description": "Maximum selectable date"
+    },
+    {
+      "name": "isDateDisabled",
+      "type": "(date: Date) => boolean",
+      "required": false,
+      "description": "Closes single days, for example weekends. Return true for a day that cannot be picked"
+    },
+    {
       "name": "showTimePicker",
       "type": "boolean",
       "required": false,
       "default": false,
-      "description": "Show time picker in footer"
+      "description": "Show hour and minute in the footer"
+    },
+    {
+      "name": "amPm",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "12-hour clock with AM and PM. Turn it off for a 24-hour clock"
     },
     {
       "name": "hour",
       "type": "string",
       "required": false,
       "default": "09",
-      "description": "Selected hour (1-12)"
+      "description": "Selected hour: 01 to 12, or 00 to 23 without AM and PM"
     },
     {
       "name": "minute",
       "type": "string",
       "required": false,
       "default": "15",
-      "description": "Selected minute (00-59)"
+      "description": "Selected minute: 00 to 59"
     },
     {
       "name": "period",
@@ -103,7 +116,7 @@
       "name": "footer",
       "type": "React.ReactNode",
       "required": false,
-      "description": "Footer content (e.g. action buttons)"
+      "description": "Buttons in the footer, usually Cancel and Confirm"
     },
     {
       "name": "className",
@@ -151,7 +164,8 @@
   },
   "composition": {
     "allowedChildren": [
-      "CalendarDay"
+      "CalendarDay",
+      "CalendarFooter"
     ],
     "forbiddenChildren": [],
     "minItems": 1
@@ -210,8 +224,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-29T10:34:27.410Z",
+    "generatedAt": "2026-12-29T12:54:09.953Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "6958334dababaf5b"
+    "sourceHash": "f174cbc572251d28"
   }
 }

@@ -93,32 +93,10 @@
   font-size: var(--dls-text-m-font-size);
   line-height: var(--dls-text-m-line-height);
   font-weight: var(--dls-font-weight-medium);
-  color: var(--dls-color-text-secondary);
+  color: var(--dls-color-text-primary);
 }
 
 .dls-calendar-periods__grid {
   display: grid;
   grid-template-columns: repeat(7, 36px);
-}
-
-/* ---------------------------------------------------------------------------
-   Footer
-   --------------------------------------------------------------------------- */
-
-.dls-calendar-periods__footer {
-  display: flex;
-  flex-direction: column;
-  gap: var(--dls-spacing-3);
-}
-
-.dls-calendar-periods__separator {
-  height: 1px;
-  background: var(--dls-color-border-base);
-}
-
-.dls-calendar-periods__actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--dls-spacing-2);
 }

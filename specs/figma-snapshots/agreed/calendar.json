@@ -1,0 +1,183 @@
+{
+  "agreedAt": "2026-12-29T12:54:24.880Z",
+  "figma": {
+    "143:11772 name": "calendar",
+    "143:11772 look": "c90889eeca2d9d96",
+    "143:11772 matrix": "3 of 3 variants",
+    "143:11772 property \"footer\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "143:11772 property \"month-name\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "143:11772 property \"month\"": {
+      "type": "TEXT",
+      "default": "June 2026"
+    },
+    "143:11772 property \"month-year-selector\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "143:11772 property \"view\"": {
+      "type": "VARIANT",
+      "options": [
+        "date",
+        "year",
+        "month"
+      ],
+      "default": "date"
+    },
+    "143:11729 name": ".calendar-day",
+    "143:11729 look": "c5e59048b324b377",
+    "143:11729 matrix": "8 of 8 variants",
+    "143:11729 property \"date\"": {
+      "type": "TEXT",
+      "default": "1"
+    },
+    "143:11729 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "today",
+        "hover",
+        "focus",
+        "highlight",
+        "selected",
+        "disabled",
+        "outside"
+      ],
+      "default": "normal"
+    },
+    "6597:19628 name": ".calendar-footer",
+    "6597:19628 look": "2f92317e82ebc673",
+    "6597:19628 matrix": "2 of 2 variants",
+    "6597:19628 property \"time-picker\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6597:19628 property \"actions\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6597:19628 property \"am-pm\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6597:19628 property \"orientation\"": {
+      "type": "VARIANT",
+      "options": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical"
+    }
+  },
+  "code": {
+    "prop \"value\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"valueEnd\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onSelect\"": {
+      "type": "(date: Date) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"month\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onMonthChange\"": {
+      "type": "(date: Date) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"view\"": {
+      "type": "\"date\" | \"month\" | \"year\"",
+      "default": null,
+      "enum": [
+        "date",
+        "month",
+        "year"
+      ]
+    },
+    "prop \"onViewChange\"": {
+      "type": "(view: CalendarView) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"monthYearSelector\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"min\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"max\"": {
+      "type": "Date",
+      "default": null,
+      "enum": null
+    },
+    "prop \"isDateDisabled\"": {
+      "type": "(date: Date) => boolean",
+      "default": null,
+      "enum": null
+    },
+    "prop \"showTimePicker\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"amPm\"": {
+      "type": "boolean",
+      "default": true,
+      "enum": null
+    },
+    "prop \"hour\"": {
+      "type": "string",
+      "default": "09",
+      "enum": null
+    },
+    "prop \"minute\"": {
+      "type": "string",
+      "default": "15",
+      "enum": null
+    },
+    "prop \"period\"": {
+      "type": "\"AM\" | \"PM\"",
+      "default": "AM",
+      "enum": [
+        "AM",
+        "PM"
+      ]
+    },
+    "prop \"onTimeChange\"": {
+      "type": "(hour: string, minute: string, period: TimePeriod) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"footer\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "97adf887c83dc221",
+    "styles": "20da9d80869d0b0b"
+  }
+}

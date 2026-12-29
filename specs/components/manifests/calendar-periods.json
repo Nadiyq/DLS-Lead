@@ -54,14 +54,80 @@
       "type": "0 | 1",
       "required": false,
       "default": 0,
-      "enum": ["0", "1"],
+      "enum": [
+        "0",
+        "1"
+      ],
       "description": "First day of week: 0 = Sunday, 1 = Monday"
+    },
+    {
+      "name": "min",
+      "type": "Date",
+      "required": false,
+      "description": "Minimum selectable date"
+    },
+    {
+      "name": "max",
+      "type": "Date",
+      "required": false,
+      "description": "Maximum selectable date"
+    },
+    {
+      "name": "isDateDisabled",
+      "type": "(date: Date) => boolean",
+      "required": false,
+      "description": "Closes single days, for example weekends. Return true for a day that cannot be picked"
+    },
+    {
+      "name": "showTimePicker",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Show hour and minute in the footer"
+    },
+    {
+      "name": "amPm",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "12-hour clock with AM and PM. Turn it off for a 24-hour clock"
+    },
+    {
+      "name": "hour",
+      "type": "string",
+      "required": false,
+      "default": "09",
+      "description": "Selected hour: 01 to 12, or 00 to 23 without AM and PM"
+    },
+    {
+      "name": "minute",
+      "type": "string",
+      "required": false,
+      "default": "15",
+      "description": "Selected minute: 00 to 59"
+    },
+    {
+      "name": "period",
+      "type": "\"AM\" | \"PM\"",
+      "required": false,
+      "default": "AM",
+      "enum": [
+        "AM",
+        "PM"
+      ],
+      "description": "AM or PM"
+    },
+    {
+      "name": "onTimeChange",
+      "type": "(hour: string, minute: string, period: TimePeriod) => void",
+      "required": false,
+      "description": "Called when time changes"
     },
     {
       "name": "footer",
       "type": "React.ReactNode",
       "required": false,
-      "description": "Footer content"
+      "description": "Buttons in the footer, usually Cancel and Confirm"
     },
     {
       "name": "className",
@@ -86,7 +152,8 @@
     "--dls-text-s-font-size",
     "--dls-text-s-line-height",
     "--dls-text-m-font-size",
-    "--dls-text-m-line-height"
+    "--dls-text-m-line-height",
+    "--dls-color-text-primary"
   ],
   "states": {
     "implementation": "none",
@@ -95,7 +162,11 @@
     "tokens": []
   },
   "composition": {
-    "allowedChildren": ["CalendarDay", "ListItem"],
+    "allowedChildren": [
+      "CalendarDay",
+      "ListItem",
+      "CalendarFooter"
+    ],
     "forbiddenChildren": [],
     "maxDepth": 1
   },
@@ -116,11 +187,7 @@
       {
         "figmaProperty": "footer",
         "reactProp": "footer",
-        "valueMapping": {
-          "true": "ReactNode (visible)",
-          "false": "undefined (hidden)"
-        },
-        "note": "Figma boolean toggle. React uses ReactNode: truthy renders footer, falsy hides it."
+        "note": "Boolean in Figma. In code pass the buttons, and showTimePicker for the time."
       }
     ]
   },
@@ -139,23 +206,21 @@
     "CalendarDay",
     "CalendarRange",
     "ListItem",
-    "DateRangeField"
+    "DateRangeField",
+    "Divider",
+    "Dropdown",
+    "Tabs"
   ],
   "knownDeviations": [
     {
       "area": "token-layer",
       "description": "No L4 color tokens for calendar-periods in tokens.json. Uses semantic and intent tokens directly. Only radius tokens exist as L4.",
       "severity": "low"
-    },
-    {
-      "area": "figma-coverage",
-      "description": "Figma footer includes time picker (hour/minute dropdowns + AM/PM tabs) not implemented in CalendarPeriods. The code footer is a simple ReactNode slot.",
-      "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-29T10:35:10.976Z",
+    "generatedAt": "2026-12-29T12:54:10.034Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "d13ab368cce46600"
+    "sourceHash": "b7c31d4c811ce43e"
   }
 }

@@ -1,5 +1,9 @@
 import React from 'react';
 import { CalendarDay, formatDayLabel } from './CalendarDay';
+import { CalendarFooter } from './CalendarFooter';
+import type { CalendarFooterOptions } from './CalendarFooter';
+import { getCalendarDays, getWeekdays, isDateClosed, isInRange, isSameDay, MONTH_NAMES } from './calendar-dates';
+import type { DateLimits } from './calendar-dates';
 import { ListItem } from '../list-item/ListItem';
 import './calendar-periods.css';
 
@@ -18,7 +22,7 @@ export interface PeriodOption {
   endDate?: Date;
 }
 
-export interface CalendarPeriodsProps {
+export interface CalendarPeriodsProps extends DateLimits, CalendarFooterOptions {
   /** Preset period options */
   periods: PeriodOption[];
   /** Currently selected period value */
@@ -35,57 +39,7 @@ export interface CalendarPeriodsProps {
   today?: Date;
   /** First day of week: 0 = Sunday, 1 = Monday */
   weekStartsOn?: 0 | 1;
-  /** Footer content */
-  footer?: React.ReactNode;
   className?: string;
-}
-
-/* ---------------------------------------------------------------------------
-   Helpers
-   --------------------------------------------------------------------------- */
-
-const MONTH_NAMES = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
-
-const WEEKDAY_LABELS_SUN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const WEEKDAY_LABELS_MON = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
-function isSameDay(a: Date, b: Date) {
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-}
-
-function getDaysInMonth(year: number, month: number) {
-  return new Date(year, month + 1, 0).getDate();
-}
-
-function isInRange(date: Date, start: Date | null, end: Date | null) {
-  if (!start || !end) return false;
-  const d = date.getTime();
-  const s = new Date(start.getFullYear(), start.getMonth(), start.getDate()).getTime();
-  const e = new Date(end.getFullYear(), end.getMonth(), end.getDate()).getTime();
-  return d > s && d < e;
-}
-
-function getCalendarDays(year: number, month: number, weekStartsOn: 0 | 1) {
-  const firstDay = new Date(year, month, 1).getDay();
-  const daysInMonth = getDaysInMonth(year, month);
-  const daysInPrevMonth = getDaysInMonth(year, month - 1);
-  const offset = (firstDay - weekStartsOn + 7) % 7;
-  const days: { date: Date; outside: boolean }[] = [];
-
-  for (let i = offset - 1; i >= 0; i--) {
-    days.push({ date: new Date(year, month - 1, daysInPrevMonth - i), outside: true });
-  }
-  for (let d = 1; d <= daysInMonth; d++) {
-    days.push({ date: new Date(year, month, d), outside: false });
-  }
-  const remaining = 42 - days.length;
-  for (let d = 1; d <= remaining; d++) {
-    days.push({ date: new Date(year, month + 1, d), outside: true });
-  }
-  return days;
 }
 
 /* ---------------------------------------------------------------------------
@@ -102,9 +56,12 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
       endDate,
       onRangeChange,
       today: todayProp,
+      min,
+      max,
+      isDateDisabled,
       weekStartsOn = 0,
-      footer,
       className,
+      ...footerOptions
     },
     ref,
   ) => {
@@ -119,7 +76,7 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
     const month2Month = baseMonth === 11 ? 0 : baseMonth + 1;
     const month2 = { year: month2Year, month: month2Month };
 
-    const weekdays = weekStartsOn === 1 ? WEEKDAY_LABELS_MON : WEEKDAY_LABELS_SUN;
+    const weekdays = getWeekdays(weekStartsOn);
 
     const handleDayClick = (date: Date) => {
       if (picking === 'start') {
@@ -154,12 +111,13 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
             {days.map(({ date, outside }, i) => {
               const isStart = startDate ? isSameDay(date, startDate) : false;
               const isEnd = endDate ? isSameDay(date, endDate) : false;
-              const inRange = isInRange(date, startDate ?? null, endDate ?? null);
+              const inRange = isInRange(date, startDate, endDate);
 
               return (
                 <CalendarDay
                   key={i}
                   label={date.getDate()}
+                  disabled={isDateClosed(date, { min, max, isDateDisabled })}
                   outside={outside}
                   today={isSameDay(date, today)}
                   selected={isStart || isEnd}
@@ -206,14 +164,7 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
             {renderMonthGrid(month2.year, month2.month)}
           </div>
 
-          {footer && (
-            <div className="dls-calendar-periods__footer">
-              <div className="dls-calendar-periods__separator" />
-              <div className="dls-calendar-periods__actions">
-                {footer}
-              </div>
-            </div>
-          )}
+          <CalendarFooter orientation="vertical" {...footerOptions} />
         </div>
       </div>
     );

@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-29T10:33:58.048Z",
+  "capturedAt": "2026-12-29T12:52:55.865Z",
   "page": "Calendar",
   "sets": [
     {
-      "name": "calendar-basic",
+      "name": "calendar",
       "nodeId": "143:11772",
       "key": "f2c8eb87607c1bce3efd5cfdca4d59c81f0e1af0",
-      "look": "5877c42e146a1083",
+      "look": "c90889eeca2d9d96",
       "properties": [
         {
           "name": "footer",
@@ -29,12 +29,12 @@
           "default": false
         },
         {
-          "name": "type",
+          "name": "view",
           "type": "VARIANT",
           "options": [
             "date",
-            "month",
-            "year"
+            "year",
+            "month"
           ],
           "default": "date"
         }
@@ -51,7 +51,7 @@
       "name": ".calendar-day",
       "nodeId": "143:11729",
       "key": "1c0b706f30dc0b8f39c12f0d638cbab1d849933f",
-      "look": "0086a728b6c1a213",
+      "look": "c5e59048b324b377",
       "properties": [
         {
           "name": "date",
@@ -65,16 +65,18 @@
             "normal",
             "today",
             "hover",
+            "focus",
             "highlight",
             "selected",
-            "disabled"
+            "disabled",
+            "outside"
           ],
           "default": "normal"
         }
       ],
       "matrix": {
-        "expected": 6,
-        "actual": 6,
+        "expected": 8,
+        "actual": 8,
         "missingCount": 0,
         "missing": [],
         "duplicates": []
@@ -97,13 +99,18 @@
           "default": true
         },
         {
-          "name": "type",
+          "name": "am-pm",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "orientation",
           "type": "VARIANT",
           "options": [
-            "basic",
-            "range"
+            "vertical",
+            "horizontal"
           ],
-          "default": "basic"
+          "default": "vertical"
         }
       ],
       "matrix": {

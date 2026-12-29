@@ -28,8 +28,8 @@ transparent surfaces; hover uses overlay token.
 
 ## Purpose
 Date picker panel supporting single date, date range
-highlighting, and min/max constraints. Three views:
-date grid (7×6), month picker (3×4), year picker (4×4).
+highlighting, closed days, and an optional footer with
+time and buttons. Three views: date grid (7 columns, 4 to 6 weeks), month picker (3×4), year picker (4×4).
 Header navigates months/years/year-ranges. Used internally
 by DateField and CalendarRange.
 
@@ -49,24 +49,25 @@ by DateField and CalendarRange.
 ### Figma component set: .calendar-day (143:11729)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
-| state          | —                | normal/today/hover/highlight/selected/disabled. CSS data attrs + :hover/:disabled in code. |
+| state          | —                | normal/today/hover/focus/highlight/selected/disabled/outside. CSS data attrs + :hover/:focus-visible/:disabled in code. |
 | date           | label (internal) | Day number text. In code, auto-generated from date grid. |
 
-### Figma component set: calendar-basic (143:11772)
+### Figma component set: calendar (143:11772)
 | Figma property      | React prop | Values / Notes |
 |---------------------|------------|----------------|
-| type                | view       | date / month / year. |
+| view                | view       | date / month / year. |
 | month               | month      | Title text in Figma, a Date in code. |
-| month-name          | —          | The title is always shown in code. |
-| month-year-selector | —          | Month and year lists in the header. Not in code. |
-| footer              | —          | Time and buttons. Not in code. |
+| month-name          | —          | The title. In code it is shown unless monthYearSelector is on. |
+| month-year-selector | monthYearSelector | Month and year lists in the header. |
+| footer              | footer     | Boolean in Figma, the buttons in code. The time is showTimePicker. |
 
 ### Figma component set: .calendar-footer (6597:19628)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
-| type           | —                | "basic" / "range". In code, footer is not a separate component — actions are part of consuming DateField/CalendarRange. |
-| time-picker    | —                | boolean. Time picker is a future feature. |
-| actions        | —                | boolean. Cancel/Confirm buttons. |
+| orientation    | —                | "vertical" / "horizontal". Set by the calendar: CalendarRange follows its own orientation, the others are vertical. |
+| time-picker    | showTimePicker   | boolean. Hour and minute. |
+| am-pm          | amPm             | boolean. Off for a 24-hour clock. |
+| actions        | footer           | Boolean in Figma, the buttons in code. |
 
 ### Code-only props — Calendar
 | React prop       | Notes |
@@ -78,15 +79,19 @@ by DateField and CalendarRange.
 | onMonthChange    | (date: Date) => void, optional. |
 | min              | Date, optional. Minimum selectable date. |
 | max              | Date, optional. Maximum selectable date. |
+| isDateDisabled   | (date) => boolean, optional. Closes single days. |
 | view             | "date" | "month" | "year", optional. |
 | onViewChange     | (view: CalendarView) => void, optional. |
+| hour             | string, default "09". |
+| minute           | string, default "15". |
+| period           | "AM" | "PM", default "AM". |
+| onTimeChange     | (hour, minute, period) => void, optional. |
 | className        | string, optional. |
 
 Notes:
 - Figma has three separate component sets (day, calendar,
-  footer). In code, Calendar is a single component that
-  renders CalendarDay cells. Footer/actions are handled
-  by consuming components (DateField, CalendarRange).
+  footer). In code, CalendarFooter is internal: products
+  set it through the props of the three calendars.
 - Every cell is a CalendarDay, also in the month and year
   views.
 - Navigation icons: lucide-react ChevronLeft/ChevronRight.
@@ -95,12 +100,15 @@ Notes:
 1. Root — <div class="dls-calendar">, panel container
    with border, radius, shadow.
 2. Header — nav arrows (ChevronLeft/Right) + title button
-   (month/year label, clickable to change view).
+   (month/year label, clickable to change view), or the
+   month and year lists.
 3. Weekday row — 7 column headers (Sun–Sat).
-4. Day grid — 7×6 grid of day buttons. data-today,
+4. Day grid — 7 columns, only the weeks the month needs. data-today,
    data-selected, data-highlight, data-outside attributes.
 5. Month grid — 3×4 grid of month cells (month view).
 6. Year grid — 4×4 grid of year cells (year view).
+7. Footer — <div class="dls-calendar-footer">, date view:
+   time picker, Divider, buttons.
 
 ## Props / API
 See code-only props table above.
@@ -116,9 +124,10 @@ L2 semantic tokens:
 - --dls-color-surface-base (panel bg)
 - --dls-color-border-subtle (panel border)
 - --dls-color-overlay-scrim (panel shadow)
-- --dls-color-text-primary (day text)
-- --dls-color-text-secondary (weekday headers, title)
-- --dls-color-text-disabled (disabled/outside days)
+- --dls-color-text-primary (day text, title)
+- --dls-color-text-secondary (weekday headers)
+- --dls-color-text-disabled (disabled days)
+- --dls-color-text-placeholder (outside days)
 - --dls-color-intent-primary-subtle (today bg)
 - --dls-color-intent-primary-border (today border)
 - --dls-color-intent-primary-text (today text)
@@ -134,7 +143,8 @@ L3 state tokens:
 ## States
 
 ### Figma representation
-- day: normal / today / hover / highlight / selected / disabled
+- day: normal / today / hover / focus / highlight / selected /
+  disabled / outside
 - calendar: composed view of header + grid
 
 ### Code implementation
@@ -160,18 +170,14 @@ L3 state tokens:
 ## Composition rules
 - Calendar is self-contained. Renders all views internally.
 - Used inside DateField dropdown and CalendarRange.
-- Footer (time picker + action buttons) is handled by
-  consuming components, not by Calendar itself.
+- Footer buttons are passed in the footer prop, the time is
+  turned on with showTimePicker.
 - CalendarDay is the cell in all three calendars.
 
 ## Known deviations
 - No L4 color tokens for calendar in tokens.json. Uses
   semantic and intent tokens directly. Only radius tokens
   exist as L4.
-  Severity: low.
-- Footer (time picker, actions) exists as a Figma component
-  (6597:19628) but is not a separate React component.
-  Actions are handled by DateField/CalendarRange consumers.
   Severity: low.
 
 ## Code example
