@@ -89,13 +89,7 @@
       },
       {
         "figmaProperty": "size",
-        "reactProp": "size",
-        "valueMapping": {
-          "M": "m",
-          "S": "s",
-          "XS": "xs"
-        },
-        "note": "Figma uses uppercase (M/S/XS), code uses lowercase (m/s/xs)."
+        "reactProp": "size"
       }
     ]
   },
@@ -118,8 +112,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:05.306Z",
+    "generatedAt": "2026-12-29T09:57:58.514Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "28eabca0fcd88257"
+    "sourceHash": "3510a24cbc9edaea"
   }
 }

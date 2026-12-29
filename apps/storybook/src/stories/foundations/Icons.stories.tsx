@@ -95,7 +95,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Something needs attention" description="Medium, on a coloured shape.">
+      <Card type="outline" title="Something needs attention" description="Medium, on a colored shape.">
         <div style={inline('4')}>
           <IconShape intent="warning"><TriangleAlertIcon aria-hidden="true" /></IconShape>
           <Text title="Card expires in 5 days" description="Update it to keep the Pro plan" />

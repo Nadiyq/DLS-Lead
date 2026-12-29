@@ -40,7 +40,7 @@ attention to associated information.
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
 | intent         | intent           | "primary" / "success" / "warning" / "danger" / "info" / "neutral". Default "neutral" in code, "primary" in Figma. |
-| size           | size             | "M" → "m", "S" → "s", "XS" → "xs". Default "m". |
+| size           | size             | "m" / "s" / "xs". Default "m". |
 
 ### Code-only props
 | React prop       | Notes |
@@ -51,8 +51,6 @@ attention to associated information.
 | className        | string, optional. |
 
 Notes:
-- Figma uses uppercase size values (M/S/XS), code uses
-  lowercase (m/s/xs).
 - Figma default intent is "primary"; code default is
   "neutral". Pick intent explicitly in usage.
 - Icon in Figma is a nested instance (Icon / Bell etc.).
@@ -92,7 +90,7 @@ Spacing:
 
 ### Figma representation (icon-shape 6594:8253)
 - intent: primary / success / warning / danger / info / neutral
-- size: M / S / XS
+- size: m / s / xs
 - No state variations.
 
 ### Code implementation

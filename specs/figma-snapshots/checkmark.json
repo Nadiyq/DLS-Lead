@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-29T09:55:14.134Z",
+  "page": "Icons ",
+  "sets": [
+    {
+      "name": "checkmark",
+      "nodeId": "6950:14099",
+      "key": "b12be2badb07fb39b15adb30faf7872fe9a942ec",
+      "look": "e0fd2caa77ce610f",
+      "properties": [
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "m",
+            "s",
+            "xs"
+          ],
+          "default": "xs"
+        }
+      ],
+      "matrix": {
+        "expected": 3,
+        "actual": 3,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

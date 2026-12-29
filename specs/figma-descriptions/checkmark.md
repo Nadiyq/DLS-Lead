@@ -37,7 +37,7 @@ success confirmations, list item completion markers.
 ### Figma component set: checkmark (6950:14099)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
-| size           | size             | "M" → "m" (32px), "S" → "s" (24px), "XS" → "xs" (16px). Default "m". |
+| size           | size             | "m" (32px), "s" (24px), "xs" (16px). Default "m" in code, "xs" in Figma. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -46,8 +46,6 @@ success confirmations, list item completion markers.
 | className        | string, optional. |
 
 Notes:
-- Figma uses uppercase size values (M/S/XS), code uses
-  lowercase (m/s/xs).
 - Figma uses Icon / Check (lucide). Code uses lucide-react
   Check with its default strokeWidth, which scales with
   the icon.
@@ -76,7 +74,7 @@ Intent tokens:
 ## States
 
 ### Figma representation (checkmark 6950:14099)
-- size: M / S / XS
+- size: m / s / xs
 - No state variations.
 
 ### Code implementation

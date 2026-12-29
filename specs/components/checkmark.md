@@ -26,7 +26,9 @@ Use `Checkmark` for a standalone success/completion indicator — a circled chec
 
 ## Tokens Used
 
-- `--dls-color-component-checkmark-*`
+- `--dls-radius-component-checkmark`
+- `--dls-color-intent-neutral-base` (circle)
+- `--dls-color-intent-neutral-on-base` (check)
 
 ## Props / API
 
@@ -35,6 +37,16 @@ Use `Checkmark` for a standalone success/completion indicator — a circled chec
 ## States
 
 - static (display only)
+
+## Choosing a size
+
+- `xs` in lists. When the text wraps, align the checkmark with the first line.
+- `s` when each item has a title and a line of detail.
+- `m` for one result that stands alone.
+
+The checkmark is decorative, so always put text next to it that says what is done.
+
+Examples: story `UseCases`, the same as the Figma playground.
 
 ## Code Example
 

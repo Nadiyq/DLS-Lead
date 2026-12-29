@@ -30,7 +30,8 @@ Do not use it for user/entity representations; use `Avatar` for that.
 ## Tokens Used
 
 - `--dls-color-intent-*`
-- `--dls-radius-component-icon-shape`
+- `--dls-radius-component-icon-shape` (`m`, `s`)
+- `--dls-radius-component-icon-shape-xs` (`xs`)
 
 ## Props / API
 
@@ -41,6 +42,14 @@ Do not use it for user/entity representations; use `Avatar` for that.
 ## States
 
 - static (display only, varies by intent)
+
+## Choosing intent and size
+
+- One color per meaning: `success` for done, `warning` for soon, `danger` for failed, `info` for good to know, `neutral` for no status.
+- Items that are equally important share one intent, for example a list of product highlights in `primary`.
+- `m` for messages and empty states, `s` for lists with a title and detail, `xs` for dense one-line rows.
+
+Examples: story `UseCases`, the same as the Figma playground.
 
 ## Code Example
 

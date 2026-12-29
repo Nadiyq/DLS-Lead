@@ -48,13 +48,7 @@
     "propertyMapping": [
       {
         "figmaProperty": "size",
-        "reactProp": "size",
-        "valueMapping": {
-          "M": "m",
-          "S": "s",
-          "XS": "xs"
-        },
-        "note": "Figma uses uppercase (M/S/XS), code uses lowercase (m/s/xs)."
+        "reactProp": "size"
       }
     ]
   },
@@ -81,8 +75,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-29T09:28:25.932Z",
+    "generatedAt": "2026-12-29T09:57:58.428Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "5e9ead4c89adbc73"
+    "sourceHash": "f5bd21640bb06472"
   }
 }

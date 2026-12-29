@@ -1,0 +1,44 @@
+{
+  "capturedAt": "2026-12-29T09:55:14.134Z",
+  "page": "Icons ",
+  "sets": [
+    {
+      "name": "icon-shape",
+      "nodeId": "6594:8253",
+      "key": "1ab3031ea61688dacc9d1dbb0f240757de85e06a",
+      "look": "e5bf1868171c5cb6",
+      "properties": [
+        {
+          "name": "intent",
+          "type": "VARIANT",
+          "options": [
+            "primary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "neutral"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "m",
+            "s",
+            "xs"
+          ],
+          "default": "m"
+        }
+      ],
+      "matrix": {
+        "expected": 18,
+        "actual": 18,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}
