@@ -13,13 +13,16 @@ source_of_truth:
 
 - Category: status / metadata
 - Variants: `filled | soft | ghost`
-- Intents: `neutral | info | success | warning | danger`
+- Intents: `neutral | primary | info | success | warning | danger`
 - One size: 20px high, grows with the number
 
 ## Overview
 
 Use `BadgeCounter` for compact numeric counters in navigation, tabs,
 sidebar menu items, and data-total summaries.
+
+Use the `primary` intent for counts that belong to the person, such as work
+assigned to them.
 
 Do not use it for passive text labels, editable filters, or status text.
 Use `Badge` for labels, `BadgeNotification` for unread marks on icons and avatars, and

@@ -1,9 +1,9 @@
 {
-  "agreedAt": "2026-12-23T15:31:12.929Z",
+  "agreedAt": "2026-12-29T09:17:39.633Z",
   "figma": {
     "45:1503 name": "badge",
-    "45:1503 look": "ca43645c300da1ac",
-    "45:1503 matrix": "60 of 60 variants",
+    "45:1503 look": "b92caa8394b3bc06",
+    "45:1503 matrix": "72 of 72 variants",
     "45:1503 property \"dot\"": {
       "type": "BOOLEAN",
       "default": true
@@ -28,6 +28,18 @@
       "type": "INSTANCE_SWAP",
       "preferredCount": 1468
     },
+    "45:1503 property \"intent\"": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
+    },
     "45:1503 property \"variant\"": {
       "type": "VARIANT",
       "options": [
@@ -46,17 +58,6 @@
         "xs"
       ],
       "default": "m"
-    },
-    "45:1503 property \"intent\"": {
-      "type": "VARIANT",
-      "options": [
-        "neutral",
-        "info",
-        "success",
-        "warning",
-        "danger"
-      ],
-      "default": "neutral"
     }
   },
   "code": {
@@ -75,6 +76,7 @@
       "default": "neutral",
       "enum": [
         "neutral",
+        "primary",
         "info",
         "success",
         "warning",
@@ -115,7 +117,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "c8a27d3c606c5ab3",
-    "styles": "f998423075bd0184"
+    "component code": "d7a142dd2cec8814",
+    "styles": "d301a850e02620c2"
   }
 }

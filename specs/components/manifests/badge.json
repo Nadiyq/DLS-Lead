@@ -11,6 +11,7 @@
   ],
   "intents": [
     "neutral",
+    "primary",
     "info",
     "success",
     "warning",
@@ -42,6 +43,7 @@
       "default": "neutral",
       "enum": [
         "neutral",
+        "primary",
         "info",
         "success",
         "warning",
@@ -104,6 +106,9 @@
     "--dls-color-component-badge-neutral-bg",
     "--dls-color-component-badge-neutral-border",
     "--dls-color-component-badge-neutral-fg",
+    "--dls-color-component-badge-primary-bg",
+    "--dls-color-component-badge-primary-border",
+    "--dls-color-component-badge-primary-fg",
     "--dls-color-component-badge-success-bg",
     "--dls-color-component-badge-success-border",
     "--dls-color-component-badge-success-fg",
@@ -116,6 +121,8 @@
     "--dls-color-intent-info-on-base",
     "--dls-color-intent-neutral-base",
     "--dls-color-intent-neutral-on-base",
+    "--dls-color-intent-primary-base",
+    "--dls-color-intent-primary-on-base",
     "--dls-color-intent-success-base",
     "--dls-color-intent-success-on-base",
     "--dls-color-intent-warning-base",
@@ -309,8 +316,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-24T10:07:09.470Z",
+    "generatedAt": "2026-12-29T09:17:03.282Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "67acdfcd6555fb3e"
+    "sourceHash": "3ae9bd5365d78526"
   }
 }

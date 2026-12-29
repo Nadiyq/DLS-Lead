@@ -46,7 +46,7 @@ total counts related to a page, menu item, or tab.
 
 | Figma property | React prop | Values |
 |---|---|---|
-| intent | intent | neutral, info, success, warning, danger |
+| intent | intent | neutral, primary, info, success, warning, danger |
 | variant | variant | filled, soft, ghost |
 | text | value | numeric value |
 | component set | React component | fixed: BadgeCounter |
@@ -69,7 +69,7 @@ Notes:
 - variant BadgeCounterVariant, optional. Default: filled.
   Values: filled, soft, ghost.
 - intent BadgeCounterIntent, optional. Default: neutral.
-  Values: neutral, info, success, warning, danger.
+  Values: neutral, primary, info, success, warning, danger.
 - className string, optional. Additional root class.
 - Standard span attributes are allowed for accessibility and metadata,
   such as `aria-label`, `title`, and `aria-live`.
@@ -79,6 +79,9 @@ Notes:
 - --dls-color-component-badge-danger-bg
 - --dls-color-component-badge-danger-border
 - --dls-color-component-badge-danger-fg
+- --dls-color-component-badge-primary-bg
+- --dls-color-component-badge-primary-border
+- --dls-color-component-badge-primary-fg
 - --dls-color-component-badge-info-bg
 - --dls-color-component-badge-info-border
 - --dls-color-component-badge-info-fg
@@ -93,6 +96,8 @@ Notes:
 - --dls-color-component-badge-warning-fg
 - --dls-color-intent-danger-base
 - --dls-color-intent-danger-on-base
+- --dls-color-intent-primary-base
+- --dls-color-intent-primary-on-base
 - --dls-color-intent-info-base
 - --dls-color-intent-info-on-base
 - --dls-color-intent-neutral-base
@@ -124,7 +129,7 @@ Figma shows a matrix of `variant` and `intent` for the
 
 BadgeCounter exposes:
 - `data-variant="filled | soft | ghost"`
-- `data-intent="neutral | info | success | warning | danger"`
+- `data-intent="neutral | primary | info | success | warning | danger"`
 
 No hover, active, disabled, selected, or focus states are defined because
 BadgeCounter is not interactive.

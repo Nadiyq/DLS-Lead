@@ -29,6 +29,8 @@ and short passive labels.
 ## Use when
 - Showing compact status such as Active, Pending, or Failed.
 - Labelling a category, plan, object type, or small metadata value.
+- Highlighting a label that is not a status, such as New, Beta, or
+  Current, with the primary intent.
 - Pairing a short label with an optional decorative icon.
 - Showing a ghost dot plus text for lightweight status.
 - Showing color-coded ghost status without a dot in dense tables where
@@ -46,7 +48,7 @@ and short passive labels.
 |---|---|---|
 | variant | variant | outline, soft, filled, ghost |
 | size | size | m, s, xs |
-| intent | intent | neutral, info, success, warning, danger |
+| intent | intent | neutral, primary, info, success, warning, danger |
 | text | children | string / ReactNode label |
 | icon-left | iconStart | false -> undefined, true -> ReactNode |
 | change-icon-left | iconStart | the matching lucide-react icon |
@@ -73,7 +75,7 @@ Notes:
 - variant  BadgeVariant, optional. Default: outline.
   Values: outline, soft, filled, ghost.
 - intent   BadgeIntent, optional. Default: neutral.
-  Values: neutral, info, success, warning, danger.
+  Values: neutral, primary, info, success, warning, danger.
 - size     BadgeSize, optional. Default: m.
   Values: m, s, xs.
 - dot      boolean, optional. Default: true.
@@ -88,6 +90,9 @@ Notes:
 - --dls-color-component-badge-neutral-bg
 - --dls-color-component-badge-neutral-fg
 - --dls-color-component-badge-neutral-border
+- --dls-color-component-badge-primary-bg
+- --dls-color-component-badge-primary-fg
+- --dls-color-component-badge-primary-border
 - --dls-color-component-badge-info-bg
 - --dls-color-component-badge-info-fg
 - --dls-color-component-badge-info-border
@@ -102,6 +107,8 @@ Notes:
 - --dls-color-component-badge-danger-border
 - --dls-color-intent-neutral-base
 - --dls-color-intent-neutral-on-base
+- --dls-color-intent-primary-base
+- --dls-color-intent-primary-on-base
 - --dls-color-intent-info-base
 - --dls-color-intent-info-on-base
 - --dls-color-intent-success-base
@@ -138,7 +145,7 @@ canonical set is node 45:1503.
 ### Code implementation
 Badge exposes:
 - data-variant="outline | soft | filled | ghost"
-- data-intent="neutral | info | success | warning | danger"
+- data-intent="neutral | primary | info | success | warning | danger"
 - data-size="m | s | xs"
 Ghost badges also expose the `dot` prop in React. When `dot={false}`,
 the ghost dot is not rendered.

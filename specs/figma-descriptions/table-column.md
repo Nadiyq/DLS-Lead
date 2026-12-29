@@ -118,7 +118,7 @@ export interface TableColumnRow {
   text?: string;
   secondaryText?: string;
   badgeLabel?: string;
-  badgeIntent?: 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+  badgeIntent?: 'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger';
   initials?: string;
   avatarSrc?: string;
   stackedCount?: number;        // legacy — use users[] for the full list

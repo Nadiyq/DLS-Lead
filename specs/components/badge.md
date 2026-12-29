@@ -13,13 +13,15 @@ source_of_truth:
 
 - Category: status / metadata
 - Variants: `outline | soft | filled | ghost`
-- Intents: `neutral | info | success | warning | danger`
+- Intents: `neutral | primary | info | success | warning | danger`
 - Sizes: `m | s | xs`
 
 ## Overview
 
 Use `Badge` for compact status and categorical labels. Use `BadgeCounter`
 for counts and `BadgeNotification` for unread marks.
+Use the `primary` intent for a label you want people to notice that is not a
+status, such as New, Beta, or Current.
 Use `dot={false}` on ghost badges when color-coded status text is
 enough on its own, especially in dense table cells.
 
