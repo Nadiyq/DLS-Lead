@@ -113,7 +113,7 @@ const PLANS = [
 const UKRAINE = { code: 'UA', dialCode: '+380', flag: '🇺🇦', name: 'Ukraine' };
 
 const Example = ({ title, description, children }: { title: string; description: string; children: React.ReactNode }) => (
-  <Card type="outline" title={title} description={description}>
+  <Card variant="outline" title={title} description={description}>
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', width: '100%', maxWidth: 364 }}>{children}</div>
   </Card>
 );
@@ -290,7 +290,7 @@ export const UseCases: Story = {
         />
       </Example>
       <div style={{ gridColumn: '1 / -1' }}>
-        <Card type="outline" title="Add a payment" description="Different fields in one row share the same height and gap.">
+        <Card variant="outline" title="Add a payment" description="Different fields in one row share the same height and gap.">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dls-spacing-2)' }}>
             <Fit steps={5}>
               <Choice aria-label="Receiver" options={PEOPLE} value="priya" />

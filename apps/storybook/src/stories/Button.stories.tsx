@@ -237,14 +237,14 @@ export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Save a form" description="One filled button for the main action, outline next to it.">
+      <Card variant="outline" title="Save a form" description="One filled button for the main action, outline next to it.">
         <div style={actions}>
           <Button variant="outline">Cancel</Button>
           <Button>Save changes</Button>
         </div>
       </Card>
 
-      <Card type="outline" title="Confirm a deletion" description="Danger intent, and labels that name the action.">
+      <Card variant="outline" title="Confirm a deletion" description="Danger intent, and labels that name the action.">
         <Text description="Delete the project Website redesign? This cannot be undone." />
         <div style={actions}>
           <Button variant="outline">Keep project</Button>
@@ -252,7 +252,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Page header" description="Icons help when several actions sit together.">
+      <Card variant="outline" title="Page header" description="Icons help when several actions sit together.">
         <div style={spread}>
           <Text title="Invoices" description="24 in December" />
           <div style={actions}>
@@ -262,7 +262,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Move through steps" description="Ghost for going back, filled for going forward.">
+      <Card variant="outline" title="Move through steps" description="Ghost for going back, filled for going forward.">
         <Text description="Step 2 of 4: Billing details" />
         <div style={spread}>
           <Button variant="ghost" icon={<ArrowLeftIcon />}>Back</Button>
@@ -270,7 +270,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Table row" description="Small ghost icon buttons keep dense rows quiet.">
+      <Card variant="outline" title="Table row" description="Small ghost icon buttons keep dense rows quiet.">
         <div style={spread}>
           <Text title="INV-1042" description="Northwind Traders, $1,250.00" />
           <ButtonGroup variant="ghost" size="s" aria-label="Actions for INV-1042">
@@ -281,7 +281,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Editor toolbar" description="Ghost icon buttons, soft marks the one that is on.">
+      <Card variant="outline" title="Editor toolbar" description="Ghost icon buttons, soft marks the one that is on.">
         <ButtonGroup variant="ghost" aria-label="Text formatting">
           <Button variant="soft" icon={<BoldIcon />} iconOnly aria-label="Bold" aria-pressed="true" />
           <Button icon={<ItalicIcon />} iconOnly aria-label="Italic" aria-pressed="false" />
@@ -291,7 +291,7 @@ export const UseCases: Story = {
         </ButtonGroup>
       </Card>
 
-      <Card type="outline" title="Add to a list" description="Dotted invites people to add one more item.">
+      <Card variant="outline" title="Add to a list" description="Dotted invites people to add one more item.">
         <Text title="Olivia Hart" description="Admin" />
         <Text title="Daniel Cho" description="Editor" />
         <div style={actions}>
@@ -299,14 +299,14 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Follow-up link" description="Link for a light action next to text.">
+      <Card variant="outline" title="Follow-up link" description="Link for a light action next to text.">
         <div style={spread}>
           <Text description="3 of 24 invoices shown" />
           <Button variant="link" intent="info" iconEnd={<ArrowRightIcon />}>View all invoices</Button>
         </div>
       </Card>
 
-      <Card type="outline" title="Not ready yet" description="Disabled, with text that says what is missing.">
+      <Card variant="outline" title="Not ready yet" description="Disabled, with text that says what is missing.">
         <div style={spread}>
           <Text description="Choose a plan to continue." />
           <Button disabled>Continue</Button>

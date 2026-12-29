@@ -138,7 +138,7 @@ export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Questions and answers" description="One answer open, so people see how it works.">
+      <Card variant="outline" title="Questions and answers" description="One answer open, so people see how it works.">
         <Accordion>
           <AccordionItem title="When will I be charged?" defaultOpen>
             On the first day of each billing month. The invoice goes to the billing contact.
@@ -152,7 +152,7 @@ export const UseCases: Story = {
         </Accordion>
       </Card>
 
-      <Card type="outline" title="Settings by topic" description="Controls go in the slot, under one line of help.">
+      <Card variant="outline" title="Settings by topic" description="Controls go in the slot, under one line of help.">
         <Accordion>
           <AccordionItem title="Email notifications" defaultOpen>
             <Options
@@ -170,7 +170,7 @@ export const UseCases: Story = {
         </Accordion>
       </Card>
 
-      <Card type="outline" title="Filters in a side panel" description="Several groups can stay open at the same time.">
+      <Card variant="outline" title="Filters in a side panel" description="Several groups can stay open at the same time.">
         <Accordion>
           <AccordionItem title="Status" defaultOpen>
             <Options
@@ -188,7 +188,7 @@ export const UseCases: Story = {
         </Accordion>
       </Card>
 
-      <Card type="outline" title="Details on demand" description="Short facts first, the rest when it is needed.">
+      <Card variant="outline" title="Details on demand" description="Short facts first, the rest when it is needed.">
         <Accordion>
           <AccordionItem title="Delivery" defaultOpen>
             Leaves the Rotterdam warehouse on March 14 and arrives in 2 to 3 days.
@@ -198,7 +198,7 @@ export const UseCases: Story = {
         </Accordion>
       </Card>
 
-      <Card type="outline" title="Long title and text" description="The title wraps and the chevron keeps its place.">
+      <Card variant="outline" title="Long title and text" description="The title wraps and the chevron keeps its place.">
         <Accordion>
           <AccordionItem
             title="What happens to shared projects, comments and files when a team member leaves the workspace?"
@@ -211,7 +211,7 @@ export const UseCases: Story = {
         </Accordion>
       </Card>
 
-      <Card type="outline" title="One section on its own" description="Use AccordionItem without the group.">
+      <Card variant="outline" title="One section on its own" description="Use AccordionItem without the group.">
         <AccordionItem title="Advanced options" defaultOpen>
           Most teams keep the defaults. Change these only if your IT team asks for it.
         </AccordionItem>

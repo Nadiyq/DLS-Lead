@@ -189,7 +189,7 @@ export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Status in a table" description="Soft, one word, the same size in every row.">
+      <Card variant="outline" title="Status in a table" description="Soft, one word, the same size in every row.">
         <BadgeRows
           rows={[
             { title: 'INV-1042', description: 'Northwind Traders, $1,250.00', badge: <Badge variant="soft" intent="success">Paid</Badge> },
@@ -199,7 +199,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Quiet status" description="Ghost with a dot when many statuses sit together.">
+      <Card variant="outline" title="Quiet status" description="Ghost with a dot when many statuses sit together.">
         <BadgeRows
           rows={[
             { title: 'Public API', description: 'Updated 2 minutes ago', badge: <Badge variant="ghost" intent="success">Operational</Badge> },
@@ -209,7 +209,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Menu counts" description="Soft for totals, filled for what needs attention.">
+      <Card variant="outline" title="Menu counts" description="Soft for totals, filled for what needs attention.">
         <BadgeRows
           rows={[
             { description: 'Inbox', badge: <BadgeCounter variant="soft" intent="info" value={12} /> },
@@ -219,23 +219,23 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Plan or category" description="Neutral outline for a label that is not a status.">
+      <Card variant="outline" title="Plan or category" description="Neutral outline for a label that is not a status.">
         <Entry title="Northwind Traders" description="12 members"><Badge>Pro plan</Badge></Entry>
       </Card>
 
-      <Card type="outline" title="The one status that matters" description="Filled with an icon, once per screen.">
+      <Card variant="outline" title="The one status that matters" description="Filled with an icon, once per screen.">
         <Entry title="Deployment 318" description="Main branch, 2 minutes ago">
           <Badge variant="filled" intent="success" iconStart={<CircleCheckIcon />}>Passed</Badge>
         </Entry>
       </Card>
 
-      <Card type="outline" title="Long label" description="Stays on one line, so keep it to a few words.">
+      <Card variant="outline" title="Long label" description="Stays on one line, so keep it to a few words.">
         <Entry title="Contract renewal" description="Harbor Foods">
           <Badge intent="warning" iconStart={<ClockIcon />}>Waiting for legal approval</Badge>
         </Entry>
       </Card>
 
-      <Card type="outline" title="Tab counts" description="A quiet number after the tab label.">
+      <Card variant="outline" title="Tab counts" description="A quiet number after the tab label.">
         <div style={{ display: 'flex' }}>
           <Tabs
             value="all"
@@ -248,7 +248,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Something new" description="The dot alone when the number does not matter.">
+      <Card variant="outline" title="Something new" description="The dot alone when the number does not matter.">
         <Entry title="Notifications" description="New activity since yesterday">
           <span style={overlay}>
             <Button variant="ghost" icon={<BellIcon />} iconOnly aria-label="Notifications, new activity" />
@@ -257,7 +257,7 @@ export const UseCases: Story = {
         </Entry>
       </Card>
 
-      <Card type="outline" title="Unread count" description="A number on an avatar or icon.">
+      <Card variant="outline" title="Unread count" description="A number on an avatar or icon.">
         <Entry title="Olivia Hart" description="Sent you 3 messages">
           <span style={overlay}>
             <Avatar size="40" circle initials="OH" />
@@ -266,7 +266,7 @@ export const UseCases: Story = {
         </Entry>
       </Card>
 
-      <Card type="outline" title="Product news" description="Primary for what you want people to notice.">
+      <Card variant="outline" title="Product news" description="Primary for what you want people to notice.">
         <BadgeRows
           rows={[
             { title: 'Shared reports', description: 'Added this week', badge: <Badge variant="soft" intent="primary">New</Badge> },
@@ -275,11 +275,11 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Your plan" description="Primary outline marks the one that is yours.">
+      <Card variant="outline" title="Your plan" description="Primary outline marks the one that is yours.">
         <Entry title="Team plan" description="Up to 25 members"><Badge intent="primary">Current</Badge></Entry>
       </Card>
 
-      <Card type="outline" title="Your work" description="Soft primary for counts that belong to the person.">
+      <Card variant="outline" title="Your work" description="Soft primary for counts that belong to the person.">
         <BadgeRows
           rows={[
             { description: 'Assigned to me', badge: <BadgeCounter variant="soft" intent="primary" value={4} /> },

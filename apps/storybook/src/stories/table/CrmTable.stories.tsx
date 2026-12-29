@@ -401,7 +401,7 @@ export const WithSummaryCards: Story = {
               }}
             >
               <Card
-                type={activeCard === summary.value ? 'regular' : 'outline'}
+                variant={activeCard === summary.value ? 'ghost' : 'outline'}
                 title={String(summary.count)}
                 description={summary.label}
                 headerContent={<Badge variant="ghost" intent={summary.intent} size="xs">{summary.label}</Badge>}

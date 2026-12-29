@@ -1,6 +1,6 @@
 /* ==========================================================================
    DLS Card — container with header, content, and footer sections
-   Types: regular | outline | muted
+   Variants: outline | ghost | soft
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -19,28 +19,27 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Type: regular (no background, no border)
+   Variant: ghost (no background, no border)
    --------------------------------------------------------------------------- */
 
-.dls-card,
-.dls-card[data-type="regular"] {
+.dls-card[data-variant="ghost"] {
   background: transparent;
   border: none;
 }
 
 /* ---------------------------------------------------------------------------
-   Type: outline (border only)
+   Variant: outline (border only)
    --------------------------------------------------------------------------- */
 
-.dls-card[data-type="outline"] {
+.dls-card[data-variant="outline"] {
   border: 1px solid var(--dls-color-border-base);
 }
 
 /* ---------------------------------------------------------------------------
-   Type: muted (filled background + subtle border)
+   Variant: soft (filled background + subtle border)
    --------------------------------------------------------------------------- */
 
-.dls-card[data-type="muted"] {
+.dls-card[data-variant="soft"] {
   background: var(--dls-color-surface-muted);
   border: 1px solid var(--dls-color-border-subtle);
 }

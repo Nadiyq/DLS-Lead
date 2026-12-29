@@ -175,7 +175,7 @@ export const UseCases: Story = {
     const [start, setStart] = React.useState<Date | null>(new Date(2026, 5, 6));
     const [end, setEnd] = React.useState<Date | null>(useCaseToday);
     return (
-      <Card type="outline" title="Ready-made periods" description="One click for the usual ranges, the calendar for a custom one: analytics.">
+      <Card variant="outline" title="Ready-made periods" description="One click for the usual ranges, the calendar for a custom one: analytics.">
         <CalendarPeriods
           periods={analyticsPeriods}
           selectedPeriod={period}

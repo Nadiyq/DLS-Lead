@@ -22,7 +22,7 @@ Interactive behavior comes from child components (Button, Badge, etc.).
 ## Purpose
 
 Flexible container that groups related content, metadata, and actions
-into a single visual unit. Three visual types (regular, outline, muted)
+into a single visual unit. Three variants (outline, ghost, soft)
 control how the card separates from its surrounding context.
 
 ## Use when
@@ -45,20 +45,25 @@ control how the card separates from its surrounding context.
 
 | Figma property    | React prop     | Values / notes |
 |-------------------|----------------|----------------|
-| type              | type           | "regular" \| "outline" \| "muted" |
+| variant           | variant        | "outline" (default) \| "ghost" \| "soft" |
+| header            | (computed)     | Toggle for the whole header. In React it shows when `headerIcon` or `headerContent` is set. |
 | icon, change-icon | headerIcon     | Toggle and icon swap. In React the icon shows when `headerIcon` is set. |
-| badge (nested)    | headerContent  | Built-in badge on the right of the header |
-| header slot, header-content | headerContent | Toggle and slot |
+| badge             | headerContent  | Toggle for the built-in badge, the usual header content |
+| header slot, header-content | headerContent | Toggle and slot, for extra cases |
 | title             | title          | string |
 | description, description-text | description | Toggle and text |
 | slot, slot-content | children      | Toggle and slot |
-| button (nested)   | footer         | Built-in button on the right of the footer |
-| footer slot, footer-content | footer | Toggle and slot |
+| footer            | (computed)     | Toggle for the whole footer. In React it shows when `footer` is set. |
+| button            | footer         | Toggle for the built-in button, the usual footer content |
+| footer slot, footer-content | footer | Toggle and slot, for extra cases |
+
+The badge and the button are fixed parts on purpose: their settings show in
+the Card panel, and a slot can't offer that. Do not move them into the slots.
 
 ## Anatomy
 
 ```
-Root (.dls-card) [data-type="regular|outline|muted"]
+Root (.dls-card) [data-variant="outline|ghost|soft"]
 +-- Header (.dls-card__header) [optional]
 |   +-- Header icon (.dls-card__header-icon) [optional]
 |   +-- Header content (.dls-card__header-content) [optional]
@@ -75,7 +80,7 @@ Root (.dls-card) [data-type="regular|outline|muted"]
 
 | Prop           | Type             | Required | Default   | Description                               |
 |----------------|------------------|----------|-----------|-------------------------------------------|
-| type           | CardType         | no       | "regular" | Visual type                               |
+| variant        | CardVariant      | no       | "outline" | How the surface looks                     |
 | headerIcon     | React.ReactNode  | no       | --        | Header icon, shown at 24x24                       |
 | headerContent  | React.ReactNode  | no       | --        | Custom header content (slot)              |
 | title          | string           | no       | --        | Card title                                |
@@ -84,10 +89,10 @@ Root (.dls-card) [data-type="regular|outline|muted"]
 | footer         | React.ReactNode  | no       | --        | Footer content (slot)                     |
 | className      | string           | no       | --        | Additional CSS class                      |
 
-### CardType
+### CardVariant
 
 ```ts
-type CardType = 'regular' | 'outline' | 'muted';
+type CardVariant = 'outline' | 'ghost' | 'soft';
 ```
 
 ## Tokens used
@@ -108,9 +113,9 @@ type CardType = 'regular' | 'outline' | 'muted';
 
 | Token | Use |
 |-------|-----|
-| `--dls-color-border-base` | Outline type border |
-| `--dls-color-surface-muted` | Muted type background |
-| `--dls-color-border-subtle` | Muted type border |
+| `--dls-color-border-base` | Outline border |
+| `--dls-color-surface-muted` | Soft background |
+| `--dls-color-border-subtle` | Soft border |
 | `--dls-color-text-primary` | Title color |
 | `--dls-color-text-secondary` | Description color, icon color |
 
@@ -155,7 +160,7 @@ All interactivity is delegated to child components (Button, Badge, etc.).
 
 ```tsx
 <Card
-  type="outline"
+  variant="outline"
   headerIcon={<FolderIcon />}
   headerContent={<Badge variant="soft" intent="neutral" size="m">Badge</Badge>}
   title="Project overview"

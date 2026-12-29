@@ -310,11 +310,11 @@ export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Confirm something permanent" description="Name what is deleted and repeat it on the button.">
+      <Card variant="outline" title="Confirm something permanent" description="Name what is deleted and repeat it on the button.">
         <DeleteProject />
       </Card>
 
-      <Card type="outline" title="Stop before work is lost" description="Both buttons say what happens next.">
+      <Card variant="outline" title="Stop before work is lost" description="Both buttons say what happens next.">
         <InlinePanel
           intent="warning"
           icon={<AlertTriangleIcon />}
@@ -325,7 +325,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="One way forward" description="Leave the secondary button out when there is no choice.">
+      <Card variant="outline" title="One way forward" description="Leave the secondary button out when there is no choice.">
         <InlinePanel
           intent="info"
           icon={<InfoIcon />}
@@ -335,7 +335,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Ask for one detail" description="Put a single field in the slot. For more, use Dialog.">
+      <Card variant="outline" title="Ask for one detail" description="Put a single field in the slot. For more, use Dialog.">
         <InlinePanel
           intent="danger"
           icon={<XCircleIcon />}
@@ -348,7 +348,7 @@ export const UseCases: Story = {
         </InlinePanel>
       </Card>
 
-      <Card type="outline" title="Long title and text" description="Both wrap, and the icon stays on the first line.">
+      <Card variant="outline" title="Long title and text" description="Both wrap, and the icon stays on the first line.">
         <InlinePanel
           intent="neutral"
           icon={<InfoIcon />}
@@ -359,7 +359,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="On a phone" description="Buttons are stacked, with the main one last.">
+      <Card variant="outline" title="On a phone" description="Buttons are stacked, with the main one last.">
         <InlinePanel
           intent="danger"
           breakpoint="mobile"
@@ -377,7 +377,7 @@ export const UseCases: Story = {
 export const OverAPage: Story = {
   parameters: { layout: 'padded' },
   render: () => (
-    <Card type="outline" title="Projects">
+    <Card variant="outline" title="Projects">
       <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', fontFamily: 'var(--dls-font-family)' }}>
         {PROJECTS.map((project) => (
           <div key={project.name} aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--dls-spacing-4)' }}>

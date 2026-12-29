@@ -114,7 +114,7 @@ export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Three checkmark sizes" description="Extra small in lists, medium for a single result.">
+      <Card variant="outline" title="Three checkmark sizes" description="Extra small in lists, medium for a single result.">
         <div style={row('6')}>
           {([['m', 'm, 32px'], ['s', 's, 24px'], ['xs', 'xs, 16px']] as const).map(([size, label]) => (
             <div key={size} style={row('2')}>
@@ -125,7 +125,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="What the plan includes" description="Extra small. It stays on the first line when text wraps.">
+      <Card variant="outline" title="What the plan includes" description="Extra small. It stays on the first line when text wraps.">
         <div style={stack}>
           {[
             'Unlimited invoices',
@@ -141,14 +141,14 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Payment received" description="Medium, for one result that stands alone.">
+      <Card variant="outline" title="Payment received" description="Medium, for one result that stands alone.">
         <div style={row('4')}>
           <Checkmark size="m" />
           <Text title="$1,240.00 received" description="From Harbor Foods on 28 December 2026" />
         </div>
       </Card>
 
-      <Card type="outline" title="Setup progress" description="Small, when each step has a line of detail.">
+      <Card variant="outline" title="Setup progress" description="Small, when each step has a line of detail.">
         <div style={stack}>
           {[
             ['Domain verified', 'billing.northwind.example'],
@@ -163,7 +163,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Import finished" description="Names align left, numbers align right.">
+      <Card variant="outline" title="Import finished" description="Names align left, numbers align right.">
         <div style={stack}>
           {[['Customers', '1,248'], ['Invoices', '9,310'], ['Products', '86']].map(([name, count]) => (
             <div key={name} style={{ ...row('2'), justifyContent: 'space-between' }}>
@@ -177,7 +177,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Current plan" description="Only the plan in use has a checkmark.">
+      <Card variant="outline" title="Current plan" description="Only the plan in use has a checkmark.">
         <div style={stack}>
           {PLANS.map(({ name, price, current }) => (
             <div key={name} style={row('3')}>

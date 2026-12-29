@@ -214,21 +214,21 @@ export const UseCases: Story = {
     const [dueDate, setDueDate] = React.useState<Date | undefined>(new Date(2026, 5, 25));
     return (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-        <Card type="outline" title="Pick one date" description="Opens from a date field and closes on click. No footer needed.">
+        <Card variant="outline" title="Pick one date" description="Opens from a date field and closes on click. No footer needed.">
           <Fit steps={6}>
             <DateField label="Due date" selectedDate={dueDate} onDateSelect={setDueDate} onClear={() => setDueDate(undefined)} />
           </Fit>
         </Card>
 
-        <Card type="outline" title="Reach a far date fast" description="Month and year lists replace the title, for a birthday or an old invoice.">
+        <Card variant="outline" title="Reach a far date fast" description="Month and year lists replace the title, for a birthday or an old invoice.">
           <LiveCalendar day={25} monthYearSelector />
         </Card>
 
-        <Card type="outline" title="Some days are closed" description="Weekends cannot be picked, for a delivery or an office visit.">
+        <Card variant="outline" title="Some days are closed" description="Weekends cannot be picked, for a delivery or an office visit.">
           <LiveCalendar day={25} isDateDisabled={isWeekend} />
         </Card>
 
-        <Card type="outline" title="Date and time" description="Both are set in one place, then confirmed: schedule a meeting.">
+        <Card variant="outline" title="Date and time" description="Both are set in one place, then confirmed: schedule a meeting.">
           <LiveCalendar
             day={18}
             showTimePicker
@@ -236,26 +236,26 @@ export const UseCases: Story = {
           />
         </Card>
 
-        <Card type="outline" title="Confirm before it changes" description="Buttons only, when a new date affects other people.">
+        <Card variant="outline" title="Confirm before it changes" description="Buttons only, when a new date affects other people.">
           <LiveCalendar
             day={30}
             footer={<><Button variant="outline">Cancel</Button><Button variant="filled">Move launch</Button></>}
           />
         </Card>
 
-        <Card type="outline" title="Time without buttons" description="Every change is saved right away: a reminder.">
+        <Card variant="outline" title="Time without buttons" description="Every change is saved right away: a reminder.">
           <LiveCalendar day={16} showTimePicker />
         </Card>
 
-        <Card type="outline" title="24-hour clock" description="Without AM and PM, for countries that count hours to 24.">
+        <Card variant="outline" title="24-hour clock" description="Without AM and PM, for countries that count hours to 24.">
           <LiveCalendar day={25} showTimePicker amPm={false} time={['14', '30']} />
         </Card>
 
-        <Card type="outline" title="Month only" description="For a billing month. Also opens from the calendar title.">
+        <Card variant="outline" title="Month only" description="For a billing month. Also opens from the calendar title.">
           <Calendar view="month" month={JUNE} value={new Date(2026, 5, 25)} />
         </Card>
 
-        <Card type="outline" title="Year only" description="For a report year. Also opens from the year above the months.">
+        <Card variant="outline" title="Year only" description="For a report year. Also opens from the year above the months.">
           <Calendar view="year" month={JUNE} value={new Date(2026, 5, 25)} />
         </Card>
       </div>

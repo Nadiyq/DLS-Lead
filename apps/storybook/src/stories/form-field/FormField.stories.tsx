@@ -556,49 +556,49 @@ export const UseCases: Story = {
   ],
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Create an account" description="Errors say how to fix the value. Hints say what is expected before typing.">
+      <Card variant="outline" title="Create an account" description="Errors say how to fix the value. Hints say what is expected before typing.">
         <CreateAccount />
       </Card>
-      <Card type="outline" title="Enter a code" description="Say where the code was sent.">
+      <Card variant="outline" title="Enter a code" description="Say where the code was sent.">
         <EnterCode />
       </Card>
-      <Card type="outline" title="Contact details" description="Phone has its own country picker.">
+      <Card variant="outline" title="Contact details" description="Phone has its own country picker.">
         <ContactDetails />
       </Card>
-      <Card type="outline" title="Assign work" description="Show people with an avatar and tags as chips.">
+      <Card variant="outline" title="Assign work" description="Show people with an avatar and tags as chips.">
         <AssignWork />
       </Card>
-      <Card type="outline" title="Choose a period" description="One label covers both dates.">
+      <Card variant="outline" title="Choose a period" description="One label covers both dates.">
         <ChoosePeriod />
       </Card>
-      <Card type="outline" title="Write a message" description="Use a text area when the answer is longer than one line.">
+      <Card variant="outline" title="Write a message" description="Use a text area when the answer is longer than one line.">
         <WriteMessage />
       </Card>
-      <Card type="outline" title="Pay an invoice" description="The info icon explains what a short label can't.">
+      <Card variant="outline" title="Pay an invoice" description="The info icon explains what a short label can't.">
         <PayAnInvoice />
       </Card>
-      <Card type="outline" title="Fix a wrong code" description="Keep the typed code, so people can compare it with the message.">
+      <Card variant="outline" title="Fix a wrong code" description="Keep the typed code, so people can compare it with the message.">
         <FixAWrongCode />
       </Card>
-      <Card type="outline" title="Change the password" description="The hint gives the rule, the error says what is missing.">
+      <Card variant="outline" title="Change the password" description="The hint gives the rule, the error says what is missing.">
         <ChangeThePassword />
       </Card>
-      <Card type="outline" title="Report a problem" description="The counter shows how much space is left.">
+      <Card variant="outline" title="Report a problem" description="The counter shows how much space is left.">
         <ReportAProblem />
       </Card>
-      <Card type="outline" title="Invite people" description="Search first, then collect the names as chips.">
+      <Card variant="outline" title="Invite people" description="Search first, then collect the names as chips.">
         <InvitePeople />
       </Card>
-      <Card type="outline" title="Book a visit" description="A field that depends on another one stays disabled until then.">
+      <Card variant="outline" title="Book a visit" description="A field that depends on another one stays disabled until then.">
         <BookAVisit />
       </Card>
       <div style={{ gridColumn: '1 / -1' }}>
-        <Card type="outline" title="Settings in rows" description="Horizontal layout for wide pages. Labels share one left edge.">
+        <Card variant="outline" title="Settings in rows" description="Horizontal layout for wide pages. Labels share one left edge.">
           <SettingsInRows />
         </Card>
       </div>
       <div style={{ gridColumn: '1 / -1' }}>
-        <Card type="outline" title="Profile in rows" description="A hint stays under its label, an error under its field.">
+        <Card variant="outline" title="Profile in rows" description="A hint stays under its label, an error under its field.">
           <ProfileInRows />
         </Card>
       </div>

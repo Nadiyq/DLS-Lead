@@ -40,7 +40,7 @@ const cardDecorator = (Story: React.FC) => (
 export const Playground: Story = {
   decorators: [cardDecorator],
   args: {
-    type: 'outline',
+    variant: 'outline',
     title: 'Title',
     description: 'Description',
     headerIcon: <FolderIcon />,
@@ -50,10 +50,10 @@ export const Playground: Story = {
 };
 
 // ---------------------------------------------------------------------------
-// All types
+// All variants
 // ---------------------------------------------------------------------------
 
-export const AllTypes: Story = {
+export const AllVariants: Story = {
   decorators: [cardDecorator],
   args: {
     title: 'Title',
@@ -61,9 +61,9 @@ export const AllTypes: Story = {
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
-      <Section title="Regular (no background, no border)">
+      <Section title="Ghost (no background, no border)">
         <Card
-          type="regular"
+          variant="ghost"
           headerIcon={<FolderIcon />}
           headerContent={<Badge variant="soft" intent="neutral" size="m">Badge</Badge>}
           title="Title"
@@ -73,7 +73,7 @@ export const AllTypes: Story = {
       </Section>
       <Section title="Outline (border only)">
         <Card
-          type="outline"
+          variant="outline"
           headerIcon={<FolderIcon />}
           headerContent={<Badge variant="soft" intent="neutral" size="m">Badge</Badge>}
           title="Title"
@@ -81,9 +81,9 @@ export const AllTypes: Story = {
           footer={<Button variant="outline" size="m">Button</Button>}
         />
       </Section>
-      <Section title="Muted (filled background + subtle border)">
+      <Section title="Soft (filled background + subtle border)">
         <Card
-          type="muted"
+          variant="soft"
           headerIcon={<FolderIcon />}
           headerContent={<Badge variant="soft" intent="neutral" size="m">Badge</Badge>}
           title="Title"
@@ -102,14 +102,14 @@ export const AllTypes: Story = {
 export const WithHeaderContent: Story = {
   decorators: [cardDecorator],
   args: {
-    type: 'outline',
+    variant: 'outline',
     title: 'Title',
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
       <Section title="Icon + Badge">
         <Card
-          type="outline"
+          variant="outline"
           headerIcon={<FolderIcon />}
           headerContent={<Badge variant="soft" intent="neutral" size="m">Badge</Badge>}
           title="Title"
@@ -119,7 +119,7 @@ export const WithHeaderContent: Story = {
       </Section>
       <Section title="Header content only (no icon)">
         <Card
-          type="outline"
+          variant="outline"
           headerContent={<Badge variant="soft" intent="neutral" size="m">Badge</Badge>}
           title="Title"
           description="Description"
@@ -135,7 +135,7 @@ export const WithHeaderContent: Story = {
 
 export const ContentVariations: Story = {
   args: {
-    type: 'outline',
+    variant: 'outline',
     title: 'Title',
   },
   parameters: { layout: 'centered' },
@@ -144,7 +144,7 @@ export const ContentVariations: Story = {
       {/* Card 1: outline — name + role footer */}
       <div style={{ width: 276, flexShrink: 0 }}>
         <Card
-          type="outline"
+          variant="outline"
           headerIcon={<FolderIcon />}
           headerContent={<Badge variant="soft" intent="warning" size="m">In Progress</Badge>}
           title="AI learning platform"
@@ -164,7 +164,7 @@ export const ContentVariations: Story = {
       {/* Card 2: muted — subtask count footer */}
       <div style={{ width: 276, flexShrink: 0 }}>
         <Card
-          type="muted"
+          variant="soft"
           headerIcon={<FolderIcon />}
           headerContent={<Badge variant="outline" intent="success" size="m">Completed</Badge>}
           title="App design"
@@ -181,7 +181,7 @@ export const ContentVariations: Story = {
       {/* Card 3: outline — image content + photo count */}
       <div style={{ width: 276, flexShrink: 0 }}>
         <Card
-          type="outline"
+          variant="outline"
           headerIcon={<ImageIcon />}
           headerContent={<Badge variant="ghost" intent="success" size="m">Published</Badge>}
           title="Photo gallery"
@@ -211,7 +211,7 @@ export const ContentVariations: Story = {
 export const WithFooter: Story = {
   decorators: [cardDecorator],
   args: {
-    type: 'outline',
+    variant: 'outline',
     title: 'Title',
     description: 'Description',
   },
@@ -219,7 +219,7 @@ export const WithFooter: Story = {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
       <Section title="Single action">
         <Card
-          type="outline"
+          variant="outline"
           title="Title"
           description="Description"
           footer={<Button variant="outline" size="m">Button</Button>}
@@ -227,7 +227,7 @@ export const WithFooter: Story = {
       </Section>
       <Section title="Multiple actions">
         <Card
-          type="outline"
+          variant="outline"
           title="Title"
           description="Description"
           footer={
@@ -249,7 +249,7 @@ export const WithFooter: Story = {
 export const Minimal: Story = {
   decorators: [cardDecorator],
   args: {
-    type: 'outline',
+    variant: 'outline',
     title: 'Just a title',
   },
 };
@@ -281,7 +281,7 @@ export const UseCases: Story = {
       <UseCase title="Projects in a grid" description="Same parts in the same places, so the cards are easy to compare.">
         <div style={gridOf(276)}>
           <Card
-            type="outline"
+            variant="outline"
             headerIcon={<FolderOpenIcon />}
             headerContent={<Badge variant="ghost" intent="warning" dot>In progress</Badge>}
             title="AI learning platform"
@@ -289,7 +289,7 @@ export const UseCases: Story = {
             footer={<Avatar size="32" circle src={PERSON_A} alt="Marcus Webb" />}
           />
           <Card
-            type="muted"
+            variant="soft"
             headerIcon={<FolderOpenIcon />}
             headerContent={<Badge variant="ghost" intent="success" dot>Completed</Badge>}
             title="App design"
@@ -297,7 +297,7 @@ export const UseCases: Story = {
             footer={<Avatar size="32" circle src={PERSON_A} alt="Marcus Webb" />}
           />
           <Card
-            type="outline"
+            variant="outline"
             headerIcon={<FolderOpenIcon />}
             headerContent={<Badge variant="ghost" intent="success" dot>Published</Badge>}
             title="Photo gallery"
@@ -315,14 +315,14 @@ export const UseCases: Story = {
 
       <div style={gridOf(400)}>
         <UseCase title="One number" description="The number is the title. No header and no footer.">
-          <Card type="outline" title="$48,000" description="Monthly revenue, 75% of the $64,000 goal">
+          <Card variant="outline" title="$48,000" description="Monthly revenue, 75% of the $64,000 goal">
             <ProgressBar value={75} />
           </Card>
         </UseCase>
 
         <UseCase title="One object and its actions" description="What it is, its status, and what you can do with it.">
           <Card
-            type="outline"
+            variant="outline"
             headerIcon={<CreditCardIcon />}
             headerContent={<Badge variant="soft" intent="success">Active</Badge>}
             title="Team plan"
@@ -338,16 +338,16 @@ export const UseCases: Story = {
         </UseCase>
 
         <UseCase title="Settings in the slot" description="Controls that belong together, under one title.">
-          <Card type="outline" title="Email notifications" description="Sent to nora@northwind.example">
+          <Card variant="outline" title="Email notifications" description="Sent to nora@northwind.example">
             <Switcher checked label="Invoice is paid" />
             <Switcher checked label="Invoice is overdue" />
             <Switcher checked label="Weekly summary" />
           </Card>
         </UseCase>
 
-        <UseCase title="Quiet, next to the main content" description="Muted for help and extra facts that should not compete.">
+        <UseCase title="Quiet, next to the main content" description="Soft for help and extra facts that should not compete.">
           <Card
-            type="muted"
+            variant="soft"
             title="Need a hand with the import?"
             description="We can move your contacts for you. It takes about two days."
             footer={<Button variant="soft">Contact support</Button>}
@@ -356,7 +356,7 @@ export const UseCases: Story = {
 
         <UseCase title="Long title and text" description="Both wrap, and the card grows with them.">
           <Card
-            type="outline"
+            variant="outline"
             headerIcon={<ShieldCheckIcon />}
             headerContent={<Badge variant="soft" intent="warning">Due 31 March</Badge>}
             title="Quarterly security review for all connected workspaces"
@@ -365,9 +365,9 @@ export const UseCases: Story = {
           />
         </UseCase>
 
-        <UseCase title="Without a border" description="Regular for a place that already has its own edge, such as a panel.">
+        <UseCase title="Without a border" description="Ghost for a place that already has its own edge, such as a panel.">
           <Card
-            type="regular"
+            variant="ghost"
             title="Billing address"
             description="Northwind, 12 Harbour Street, Dublin, D02 X285"
             footer={<Button variant="soft">Edit address</Button>}
@@ -389,12 +389,12 @@ export const OnAPage: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)' }}>
       <div style={gridOf(200)}>
-        <Card type="outline" title="$48,000" description="Monthly revenue" />
-        <Card type="outline" title="5" description="Open invoices" />
-        <Card type="outline" title="12" description="Active projects" />
+        <Card variant="outline" title="$48,000" description="Monthly revenue" />
+        <Card variant="outline" title="5" description="Open invoices" />
+        <Card variant="outline" title="12" description="Active projects" />
       </div>
       <Card
-        type="outline"
+        variant="outline"
         title="Recent invoices"
         description="Last 30 days"
         footer={<Button variant="soft">View all</Button>}

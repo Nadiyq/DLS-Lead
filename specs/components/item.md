@@ -13,7 +13,7 @@ source_of_truth:
 ## Metadata
 
 - Category: content / list item
-- Types: `regular | outline | muted`
+- Variants: `outline | ghost | soft`
 
 ## Overview
 
@@ -34,7 +34,7 @@ Use `Item` for standalone content rows with media, text, and controls. Unlike `L
 
 ## Props / API
 
-- `type` — `regular | outline | muted`
+- `variant` — `outline | ghost | soft`, default `ghost`
 - `media`
 - `title`
 - `description`
@@ -54,7 +54,7 @@ Use `Item` for standalone content rows with media, text, and controls. Unlike `L
 ## Code Example
 
 ```tsx
-<Item type="outline" media={<Avatar initials="NA" size="40" />}
+<Item variant="outline" media={<Avatar initials="NA" size="40" />}
   title="Nadiia" description="Designer" controls={<Button variant="ghost" size="s">Edit</Button>} />
 ```
 

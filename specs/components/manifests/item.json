@@ -4,17 +4,17 @@
   "category": "content / list item",
   "description": "Standalone content row with leading media, stacked title + description, and trailing controls. Use outside of List / Dropdown contexts — for settings rows, file entries, integration listings, and similar 'media + text + actions' rows.",
   "subComponents": [],
-  "variants": ["regular", "outline", "muted"],
+  "variants": ["outline", "ghost", "soft"],
   "intents": [],
   "sizes": [],
   "props": [
     {
-      "name": "type",
-      "type": "\"regular\" | \"outline\" | \"muted\"",
+      "name": "variant",
+      "type": "\"outline\" | \"ghost\" | \"soft\"",
       "required": false,
-      "default": "regular",
-      "enum": ["regular", "outline", "muted"],
-      "description": "Visual type"
+      "default": "ghost",
+      "enum": ["outline", "ghost", "soft"],
+      "description": "How the surface looks"
     },
     {
       "name": "media",
@@ -95,11 +95,11 @@
   ],
   "states": {
     "implementation": "hybrid",
-    "rationale": "States apply only when interactive=true. Regular and outline types are transparent surfaces → use overlay tokens for hover/pressed. Muted type has a tinted fill (--dls-color-surface-muted) → OKLCH L-shift on hover. Focus uses the shared focus-ring shadow.",
+    "rationale": "States apply only when interactive=true. Ghost and outline variants are transparent surfaces → use overlay tokens for hover/pressed. Soft has a tinted fill (--dls-color-surface-muted) → OKLCH L-shift on hover. Focus uses the shared focus-ring shadow.",
     "available": [
-      "[data-type=regular]",
-      "[data-type=outline]",
-      "[data-type=muted]",
+      "[data-variant=ghost]",
+      "[data-variant=outline]",
+      "[data-variant=soft]",
       "[data-interactive]",
       ":hover:not(:disabled):not([data-interactive=\"false\"])",
       ":active:not(:disabled):not([data-interactive=\"false\"])",
@@ -136,12 +136,12 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6613-2913",
     "propertyMapping": [
       {
-        "figmaProperty": "type",
-        "reactProp": "type",
+        "figmaProperty": "variant",
+        "reactProp": "variant",
         "valueMapping": {
-          "regular": "regular",
           "outline": "outline",
-          "muted": "muted"
+          "ghost": "ghost",
+          "soft": "soft"
         }
       },
       {
@@ -218,8 +218,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:05.470Z",
+    "generatedAt": "2026-12-29T14:41:52.574Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "d1ad4edcf0076d79"
+    "sourceHash": "05ab50b9625ba2cf"
   }
 }

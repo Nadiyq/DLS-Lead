@@ -2,18 +2,18 @@
   "name": "Card",
   "kebabName": "card",
   "category": "surface",
-  "description": "Flexible container that groups related content, metadata, and actions into a single visual unit with regular, outline, and muted types.",
-  "variants": [],
+  "description": "Flexible container that groups related content, metadata, and actions into a single visual unit with outline, ghost and soft variants.",
+  "variants": ["outline", "ghost", "soft"],
   "intents": [],
   "sizes": [],
   "props": [
     {
-      "name": "type",
-      "type": "\"regular\" | \"outline\" | \"muted\"",
+      "name": "variant",
+      "type": "\"outline\" | \"ghost\" | \"soft\"",
       "required": false,
-      "default": "regular",
-      "enum": ["regular", "outline", "muted"],
-      "description": "Visual type"
+      "default": "outline",
+      "enum": ["outline", "ghost", "soft"],
+      "description": "How the surface looks"
     },
     {
       "name": "headerIcon",
@@ -100,13 +100,18 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6953-8834",
     "propertyMapping": [
       {
-        "figmaProperty": "type",
-        "reactProp": "type",
+        "figmaProperty": "variant",
+        "reactProp": "variant",
         "valueMapping": {
-          "regular": "regular",
           "outline": "outline",
-          "muted": "muted"
+          "ghost": "ghost",
+          "soft": "soft"
         }
+      },
+      {
+        "figmaProperty": "header",
+        "reactProp": null,
+        "note": "Figma boolean for the whole header. In React it shows when headerIcon or headerContent is set."
       },
       {
         "figmaProperty": "icon",
@@ -119,6 +124,11 @@
         "note": "Icon swap. Use lucide-react icons."
       },
       {
+        "figmaProperty": "badge",
+        "reactProp": "headerContent",
+        "note": "Figma boolean for the built-in badge, the usual header content. Its settings show in the Card panel."
+      },
+      {
         "figmaProperty": "header slot",
         "reactProp": null,
         "note": "Figma boolean. In React the header content shows when headerContent is set."
@@ -126,7 +136,7 @@
       {
         "figmaProperty": "header-content",
         "reactProp": "headerContent",
-        "note": "Slot. The nested badge is part of headerContent too."
+        "note": "Slot for extra cases."
       },
       {
         "figmaProperty": "title",
@@ -152,6 +162,16 @@
         "note": "Slot."
       },
       {
+        "figmaProperty": "footer",
+        "reactProp": null,
+        "note": "Figma boolean for the whole footer. In React it shows when footer is set."
+      },
+      {
+        "figmaProperty": "button",
+        "reactProp": "footer",
+        "note": "Figma boolean for the built-in button, the usual footer content. Its settings show in the Card panel."
+      },
+      {
         "figmaProperty": "footer slot",
         "reactProp": null,
         "note": "Figma boolean. In React the footer shows when footer is set."
@@ -159,7 +179,7 @@
       {
         "figmaProperty": "footer-content",
         "reactProp": "footer",
-        "note": "Slot. The nested button is part of footer too."
+        "note": "Slot for extra cases."
       }
     ]
   },
@@ -190,8 +210,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-29T13:14:18.437Z",
+    "generatedAt": "2026-12-29T14:41:52.458Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "be51180ee22c32bf"
+    "sourceHash": "8e48e529acc294fd"
   }
 }

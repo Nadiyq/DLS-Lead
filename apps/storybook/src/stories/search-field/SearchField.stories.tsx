@@ -134,7 +134,7 @@ const FilterAListTemplate = () => {
   const [end, setEnd] = useState<Date | undefined>(new Date(2027, 2, 31));
   return (
     <Card
-      type="outline"
+      variant="outline"
       title="Filter a list"
       description="In a toolbar the fields need no label, because the placeholder and the value say what they are."
     >

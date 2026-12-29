@@ -137,7 +137,7 @@ export const Page: React.FC = () => {
           {systemPillars.map((pillar) => (
             <Card
               key={pillar.title}
-              type="outline"
+              variant="outline"
               headerIcon={pillar.icon}
               headerContent={
                 <Badge variant="soft" intent={pillar.intent} size="s">
@@ -163,7 +163,7 @@ export const Page: React.FC = () => {
         </div>
 
         <Card
-          type="muted"
+          variant="soft"
           headerIcon={<Layers3 aria-hidden />}
           headerContent={<Badge variant="soft" intent="neutral" size="s">Composition</Badge>}
           title="How to add DLS content here"

@@ -5,11 +5,11 @@ import './card.css';
    Types
    --------------------------------------------------------------------------- */
 
-export type CardType = 'regular' | 'outline' | 'muted';
+export type CardVariant = 'outline' | 'ghost' | 'soft';
 
 export interface CardProps {
-  /** Visual type */
-  type?: CardType;
+  /** How the surface looks */
+  variant?: CardVariant;
   /** Header icon, shown at 24×24 */
   headerIcon?: React.ReactNode;
   /** Custom header content (slot) */
@@ -32,7 +32,7 @@ export interface CardProps {
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   (
     {
-      type = 'regular',
+      variant = 'outline',
       headerIcon,
       headerContent,
       title,
@@ -50,7 +50,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={['dls-card', className].filter(Boolean).join(' ')}
-        data-type={type}
+        data-variant={variant}
       >
         {showHeader && (
           <div className="dls-card__header">

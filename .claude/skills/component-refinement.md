@@ -47,6 +47,7 @@ Ask of every nested property: does a designer change this on a normal screen?
 - Never expose the `state` of a nested part, for example the hover state of a dialog's close button.
 - Fixed parts such as a close button, a chevron or a divider are not exposed.
 - Aim for no more than about eight properties in the parent's panel **(proposed)**. Above that, look for parts that belong in a slot.
+- A part that nearly every design uses and changes, such as the badge and the button in `card`, stays a fixed, exposed part with its own toggle. Do not turn it into slot content: a slot can't show the settings of what is inside, and too much freedom makes the component harder to use. The slot next to it is for extra cases.
 - Hiding something must not remove an ability that the React component offers.
 
 ## 4. Properties in the right panel
@@ -66,6 +67,7 @@ Names:
 
 - kebab-case, with no `?`, capitals or spaces: `with-padding`, not `padding?`.
 - Same word as the React prop where there is one: `variant`, not `type`, when the prop is `variant`.
+- The look of a surface is `variant`, with the words that `button` and `badge` use: `filled`, `outline`, `soft`, `ghost`. Not `regular`, `muted` or `default`.
 - A toggle is named after the part: `icon-left`. The property that swaps an icon is `change-icon-left`, or `change-icon` when there is only one. No `-content` for icons, because nothing but an icon goes there.
 - An icon swap points straight at the icons, not at a nested component such as `icon-slot`. A nested component makes designers click two levels deep to change an icon.
 - Slots add `-content` to the name of their toggle: `slot` and `slot-content`, `slot-left` and `slot-left-content`.

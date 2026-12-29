@@ -5,11 +5,11 @@ import './item.css';
    Types
    --------------------------------------------------------------------------- */
 
-export type ItemType = 'regular' | 'outline' | 'muted';
+export type ItemVariant = 'outline' | 'ghost' | 'soft';
 
 export interface ItemProps {
-  /** Visual type */
-  type?: ItemType;
+  /** How the surface looks */
+  variant?: ItemVariant;
   /** Leading media slot — icon-shape, avatar, or image */
   media?: React.ReactNode;
   /** Title text */
@@ -36,7 +36,7 @@ export interface ItemProps {
 export const Item = React.forwardRef<HTMLDivElement, ItemProps>(
   (
     {
-      type = 'regular',
+      variant = 'ghost',
       media,
       title,
       description,
@@ -57,7 +57,7 @@ export const Item = React.forwardRef<HTMLDivElement, ItemProps>(
       <Tag
         ref={ref as React.Ref<HTMLButtonElement & HTMLDivElement>}
         className={['dls-item', className].filter(Boolean).join(' ')}
-        data-type={type}
+        data-variant={variant}
         data-interactive={interactive ? undefined : 'false'}
         disabled={interactive ? disabled : undefined}
         onClick={interactive ? onClick : undefined}

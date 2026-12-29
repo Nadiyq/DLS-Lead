@@ -229,7 +229,7 @@ export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Path to a page" description="The most common use: up to three levels, all visible.">
+      <Card variant="outline" title="Path to a page" description="The most common use: up to three levels, all visible.">
         <Breadcrumbs aria-label="Breadcrumb: path to a page" items={[
           { label: 'Home', href: '#' },
           { label: 'Settings', href: '#' },
@@ -237,7 +237,7 @@ export const UseCases: Story = {
         ]} />
       </Card>
 
-      <Card type="outline" title="Deep path" description="The middle levels go behind the more button.">
+      <Card variant="outline" title="Deep path" description="The middle levels go behind the more button.">
         <Breadcrumbs aria-label="Breadcrumb: deep path" items={[
           { label: 'Home', href: '#' },
           { type: 'more' },
@@ -246,7 +246,7 @@ export const UseCases: Story = {
         ]} />
       </Card>
 
-      <Card type="outline" title="Switch without going back" description="The dropdown lists the other projects on the same level.">
+      <Card variant="outline" title="Switch without going back" description="The dropdown lists the other projects on the same level.">
         <Breadcrumbs aria-label="Breadcrumb: switch project" items={[
           { label: 'Projects', href: '#' },
           { type: 'dropdown', label: 'Mobile app' },
@@ -254,7 +254,7 @@ export const UseCases: Story = {
         ]} />
       </Card>
 
-      <Card type="outline" title="Above a page title" description="Breadcrumbs go first, then the title and its actions.">
+      <Card variant="outline" title="Above a page title" description="Breadcrumbs go first, then the title and its actions.">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)' }}>
           <Breadcrumbs aria-label="Breadcrumb: page header" items={[
             { label: 'Home', href: '#' },
@@ -270,7 +270,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Long page name" description="Hide the middle levels first, keep the page name whole.">
+      <Card variant="outline" title="Long page name" description="Hide the middle levels first, keep the page name whole.">
         <Breadcrumbs aria-label="Breadcrumb: long page name" items={[
           { label: 'Research', href: '#' },
           { type: 'more' },
@@ -278,7 +278,7 @@ export const UseCases: Story = {
         ]} />
       </Card>
 
-      <Card type="outline" title="Slash as separator" description="For file paths, repositories and documentation.">
+      <Card variant="outline" title="Slash as separator" description="For file paths, repositories and documentation.">
         <Breadcrumbs aria-label="Breadcrumb: slash as separator" separator={<SlashIcon />} items={[
           { label: 'docs', href: '#' },
           { label: 'api-reference', href: '#' },

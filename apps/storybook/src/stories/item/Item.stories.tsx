@@ -42,7 +42,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 
 export const Playground: Story = {
   args: {
-    type: 'regular',
+    variant: 'ghost',
     title: 'Title',
     description: 'Description',
     media: (
@@ -60,15 +60,15 @@ export const Playground: Story = {
 };
 
 /* ---------------------------------------------------------------------------
-   All types
+   All variants
    --------------------------------------------------------------------------- */
 
-export const AllTypes: Story = {
+export const AllVariants: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <Section title="Regular (no background, no border)">
+      <Section title="Ghost (no background, no border)">
         <Item
-          type="regular"
+          variant="ghost"
           media={<IconShape intent="neutral"><LayersIcon /></IconShape>}
           title="Title"
           description="Description"
@@ -82,7 +82,7 @@ export const AllTypes: Story = {
       </Section>
       <Section title="Outline (border only)">
         <Item
-          type="outline"
+          variant="outline"
           media={<IconShape intent="neutral"><LayersIcon /></IconShape>}
           title="Title"
           description="Description"
@@ -94,9 +94,9 @@ export const AllTypes: Story = {
           }
         />
       </Section>
-      <Section title="Muted (filled background + subtle border)">
+      <Section title="Soft (filled background + subtle border)">
         <Item
-          type="muted"
+          variant="soft"
           media={<IconShape intent="neutral"><LayersIcon /></IconShape>}
           title="Title"
           description="Description"
@@ -120,11 +120,11 @@ export const ContentVariations: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Section title="Title only">
-        <Item type="outline" media={<IconShape intent="neutral"><LayersIcon /></IconShape>} title="Title" />
+        <Item variant="outline" media={<IconShape intent="neutral"><LayersIcon /></IconShape>} title="Title" />
       </Section>
       <Section title="Title + description">
         <Item
-          type="outline"
+          variant="outline"
           media={<IconShape intent="neutral"><LayersIcon /></IconShape>}
           title="Project settings"
           description="Manage your project configuration and permissions."
@@ -132,7 +132,7 @@ export const ContentVariations: Story = {
       </Section>
       <Section title="No media">
         <Item
-          type="outline"
+          variant="outline"
           title="Notification preferences"
           description="Choose how you want to be notified."
           controls={<Button variant="soft" intent="neutral" size="m">Edit</Button>}
@@ -140,7 +140,7 @@ export const ContentVariations: Story = {
       </Section>
       <Section title="With inner content">
         <Item
-          type="outline"
+          variant="outline"
           media={<IconShape intent="primary"><LayersIcon /></IconShape>}
           title="Storage usage"
           description="2.4 GB of 10 GB used"
@@ -180,21 +180,21 @@ export const Interactive: Story = {
       <Section title="Clickable items">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <Item
-            type="regular"
+            variant="ghost"
             interactive
             media={<IconShape intent="primary"><LayersIcon /></IconShape>}
             title="Account settings"
             description="Update your profile and preferences"
           />
           <Item
-            type="regular"
+            variant="ghost"
             interactive
             media={<IconShape intent="info"><LayersIcon /></IconShape>}
             title="Billing"
             description="Manage subscription and payment methods"
           />
           <Item
-            type="regular"
+            variant="ghost"
             interactive
             media={<IconShape intent="success"><LayersIcon /></IconShape>}
             title="Integrations"
@@ -216,7 +216,7 @@ export const WithIntents: Story = {
       {(['neutral', 'primary', 'info', 'success', 'warning', 'danger'] as const).map((intent) => (
         <Item
           key={intent}
-          type="outline"
+          variant="outline"
           media={<IconShape intent={intent}><LayersIcon /></IconShape>}
           title={`${intent.charAt(0).toUpperCase() + intent.slice(1)} intent`}
           description={`Item with ${intent} icon shape`}

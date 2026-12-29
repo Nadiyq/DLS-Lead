@@ -12,7 +12,7 @@ source_of_truth:
 ## Metadata
 
 - Category: surface
-- Types: `regular | outline | muted`
+- Variants: `outline | ghost | soft`
 
 ## Overview
 
@@ -38,7 +38,7 @@ Do not use a raw bordered container when a card pattern is intended.
 
 ## Props / API
 
-- `type`
+- `variant`, default `outline`
 - `headerIcon`
 - `headerContent`
 - `title`
@@ -48,13 +48,13 @@ Do not use a raw bordered container when a card pattern is intended.
 
 ## States
 
-- default visual type only
+- none, Card is static
 
 ## Code Example
 
 ```tsx
 <Card
-  type="regular"
+  variant="ghost"
   title="Project overview"
   description="High-level metrics and recent activity."
   footer={<Button size="s">View details</Button>}

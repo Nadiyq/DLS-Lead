@@ -72,7 +72,7 @@ export const Alignment: Story = {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
       {(['horizontal', 'vertical'] as const).flatMap((orientation) =>
         (['left', 'center', 'right', 'stretch'] as const).map((align) => (
-          <Card key={`${orientation}-${align}`} type="outline" title={`${orientation}, ${align}`}>
+          <Card key={`${orientation}-${align}`} variant="outline" title={`${orientation}, ${align}`}>
             <Actions
               orientation={orientation}
               align={align}
@@ -90,11 +90,11 @@ export const Alignment: Story = {
 export const UseCases: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Save a form" description="One filled button for the main action, outline next to it.">
+      <Card variant="outline" title="Save a form" description="One filled button for the main action, outline next to it.">
         <Actions primaryAction={<Button>Save changes</Button>} secondaryAction={<Button>Cancel</Button>} />
       </Card>
 
-      <Card type="outline" title="Confirm a deletion" description="Danger intent, and labels that name the action.">
+      <Card variant="outline" title="Confirm a deletion" description="Danger intent, and labels that name the action.">
         <Text description="Delete the project Website redesign? This cannot be undone." />
         <Actions
           primaryAction={<Button intent="danger" icon={<TrashIcon />}>Delete project</Button>}
@@ -102,7 +102,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Stack on a phone" description="Vertical and full width, with the main action last.">
+      <Card variant="outline" title="Stack on a phone" description="Vertical and full width, with the main action last.">
         <Text description="Turn on two-step sign-in to protect your account." />
         <div style={{ maxWidth: 320 }}>
           <Actions
@@ -114,7 +114,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Answer a notice" description="Size s fits alerts and other compact places.">
+      <Card variant="outline" title="Answer a notice" description="Size s fits alerts and other compact places.">
         <Text title="Your trial ends in 3 days" description="Add a payment method to keep your 12 projects." />
         <Actions
           size="s"
@@ -123,7 +123,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="One action only" description="Leave out the secondary action when there is no real choice.">
+      <Card variant="outline" title="One action only" description="Leave out the secondary action when there is no real choice.">
         <Text title="No invoices yet" description="Create your first invoice to start getting paid." />
         <Actions primaryAction={<Button>Create invoice</Button>} />
       </Card>

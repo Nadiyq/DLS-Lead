@@ -220,7 +220,7 @@ export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Apply a code" description="The most common use: type a value, then press the button.">
+      <Card variant="outline" title="Apply a code" description="The most common use: type a value, then press the button.">
         <div style={spread}>
           <Text title="Order summary" description="2 items, $148.00" />
           <Fit steps={5}>
@@ -229,7 +229,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Copy a long value" description="The text is cut off, and the button stays in view.">
+      <Card variant="outline" title="Copy a long value" description="The text is cut off, and the button stays in view.">
         <div style={spread}>
           <Text title="Share invoice" description="INV-1042" />
           <Fit steps={6}>
@@ -238,7 +238,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Search with an icon button" description="The icon alone, for an action people know by sight.">
+      <Card variant="outline" title="Search with an icon button" description="The icon alone, for an action people know by sight.">
         <div style={spread}>
           <Text title="Customers" description="1,284 active" />
           <Fit steps={5}>
@@ -247,7 +247,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Send an invite" description="Icons in the field and in the button.">
+      <Card variant="outline" title="Send an invite" description="Icons in the field and in the button.">
         <div style={spread}>
           <Text title="Team members" description="6 of 10 seats used" />
           <Fit steps={7}>
@@ -256,7 +256,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Choose the unit first" description="A button in front changes what the value means.">
+      <Card variant="outline" title="Choose the unit first" description="A button in front changes what the value means.">
         <div style={spread}>
           <Text title="Monthly budget" description="Marketing, January" />
           <Fit steps={4}>
@@ -265,7 +265,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Change a number" description="One button on each side, for small steps.">
+      <Card variant="outline" title="Change a number" description="One button on each side, for small steps.">
         <div style={spread}>
           <Text title="Seats" description="$12.00 per seat" />
           <Fit steps={3}>
@@ -274,7 +274,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Show an error" description="The value was not accepted. The button stays active.">
+      <Card variant="outline" title="Show an error" description="The value was not accepted. The button stays active.">
         <div style={spread}>
           <Text title="Gift card" description="Balance $0.00" />
           <Fit steps={5}>
@@ -283,7 +283,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Disabled" description="Nothing can be typed or pressed until the plan changes.">
+      <Card variant="outline" title="Disabled" description="Nothing can be typed or pressed until the plan changes.">
         <div style={spread}>
           <Text title="Custom domain" description="Available on the Business plan" />
           <Fit steps={7}>
@@ -292,7 +292,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Small, in a toolbar" description="Next to a table, where space is tight.">
+      <Card variant="outline" title="Small, in a toolbar" description="Next to a table, where space is tight.">
         <div style={spread}>
           <Text title="Invoices" description="Page 3 of 24" />
           <Fit steps={2}>
@@ -301,7 +301,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Small, on both sides" description="Steps for a value that can also be typed.">
+      <Card variant="outline" title="Small, on both sides" description="Steps for a value that can also be typed.">
         <div style={spread}>
           <Text title="Floor plan" description="Warehouse, Rotterdam" />
           <Fit steps={3}>
@@ -310,7 +310,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Set a size with its unit" description="Letter and unit in the field, steps on both sides.">
+      <Card variant="outline" title="Set a size with its unit" description="Letter and unit in the field, steps on both sides.">
         <div style={spread}>
           <Text title="Banner image" description="Home page" />
           <Fit steps={4}>
@@ -319,7 +319,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Small, with the button first" description="A unit in front, in a dense form.">
+      <Card variant="outline" title="Small, with the button first" description="A unit in front, in a dense form.">
         <div style={spread}>
           <Text title="Package weight" description="Order 1042" />
           <Fit steps={2}>

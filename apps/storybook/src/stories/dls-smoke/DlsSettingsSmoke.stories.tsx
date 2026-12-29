@@ -60,7 +60,7 @@ const SettingsPanel = ({ activeTab }: { activeTab: TabKey }) => {
   if (activeTab === 'security') {
     return (
       <Card
-        type="outline"
+        variant="outline"
         headerIcon={<ShieldCheckIcon aria-hidden="true" />}
         title="Access controls"
         description="Smoke-check switcher, text, and action composition for account security settings."
@@ -108,7 +108,7 @@ const SettingsPanel = ({ activeTab }: { activeTab: TabKey }) => {
   if (activeTab === 'notifications') {
     return (
       <Card
-        type="muted"
+        variant="soft"
         headerIcon={<BellIcon aria-hidden="true" />}
         title="Notification defaults"
         description="Smoke-check dropdown selection and enabled states for workspace messaging."
@@ -152,7 +152,7 @@ const SettingsPanel = ({ activeTab }: { activeTab: TabKey }) => {
 
   return (
     <Card
-      type="outline"
+      variant="outline"
       headerIcon={<BuildingIcon aria-hidden="true" />}
       title="Workspace profile"
       description="Smoke-check labeled fields, select controls, card footer actions, and tokenized layout."
@@ -291,7 +291,7 @@ const DlsSettingsSmoke = () => {
         <section className="dls-settings-smoke__content" aria-label="Settings panel">
           <SettingsPanel activeTab={activeTab} />
           <Card
-            type="regular"
+            variant="ghost"
             title="Smoke checklist"
             description="The interface keeps production code untouched while exercising layout, inputs, navigation, and actions."
           >

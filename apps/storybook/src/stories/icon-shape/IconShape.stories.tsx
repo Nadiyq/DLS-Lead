@@ -192,7 +192,7 @@ export const UseCases: Story = {
   },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="One color per meaning" description="Pick the intent by what the message means.">
+      <Card variant="outline" title="One color per meaning" description="Pick the intent by what the message means.">
         <div style={{ ...stack, gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
           {MEANINGS.map(({ intent, Icon, label }) => (
             <div key={intent} style={row('2')}>
@@ -203,7 +203,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Three shape sizes" description="Medium for messages, small for lists, extra small for dense rows.">
+      <Card variant="outline" title="Three shape sizes" description="Medium for messages, small for lists, extra small for dense rows.">
         <div style={row('6')}>
           {([['m', 'm, 40px'], ['s', 's, 32px'], ['xs', 'xs, 24px']] as const).map(([size, label]) => (
             <div key={size} style={row('2')}>
@@ -214,7 +214,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Product highlights" description="One color for all, because no item is more urgent.">
+      <Card variant="outline" title="Product highlights" description="One color for all, because no item is more urgent.">
         <div style={stack}>
           {HIGHLIGHTS.map(({ Icon, title, description }) => (
             <div key={title} style={row('4')}>
@@ -225,7 +225,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Account activity" description="Extra small, one line per event.">
+      <Card variant="outline" title="Account activity" description="Extra small, one line per event.">
         <div style={stack}>
           {EVENTS.map(({ intent, Icon, event, time }) => (
             <div key={event} style={{ ...row('3'), display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr) 128px' }}>
@@ -237,7 +237,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="What needs you" description="Small, with a title and a line or two of detail.">
+      <Card variant="outline" title="What needs you" description="Small, with a title and a line or two of detail.">
         <div style={stack}>
           {TASKS.map(({ intent, Icon, title, description }) => (
             <div key={title} style={row('4', 'flex-start')}>
@@ -248,7 +248,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Nothing here yet" description="Above the text of an empty state.">
+      <Card variant="outline" title="Nothing here yet" description="Above the text of an empty state.">
         <EmptyState
           media={<IconShape intent="info"><InboxIcon aria-hidden="true" /></IconShape>}
           title="No invoices yet"

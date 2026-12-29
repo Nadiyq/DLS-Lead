@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-29T13:16:01.583Z",
+  "agreedAt": "2026-12-29T14:43:50.649Z",
   "figma": {
     "6953:8834 name": "card",
     "6953:8834 look": "a7b44015c8fe4579",
@@ -51,24 +51,40 @@
       "type": "BOOLEAN",
       "default": false
     },
-    "6953:8834 property \"type\"": {
+    "6953:8834 property \"badge\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6953:8834 property \"header\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6953:8834 property \"footer\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6953:8834 property \"button\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6953:8834 property \"variant\"": {
       "type": "VARIANT",
       "options": [
-        "regular",
         "outline",
-        "muted"
+        "ghost",
+        "soft"
       ],
-      "default": "regular"
+      "default": "outline"
     }
   },
   "code": {
-    "prop \"type\"": {
-      "type": "\"regular\" | \"outline\" | \"muted\"",
-      "default": "regular",
+    "prop \"variant\"": {
+      "type": "\"outline\" | \"ghost\" | \"soft\"",
+      "default": "outline",
       "enum": [
-        "regular",
         "outline",
-        "muted"
+        "ghost",
+        "soft"
       ]
     },
     "prop \"headerIcon\"": {
@@ -106,7 +122,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "b3b150ebbb1b9a07",
-    "styles": "bd13aa7fed25cfea"
+    "component code": "f79e52c283c58052",
+    "styles": "8315573a9132a8f6"
   }
 }

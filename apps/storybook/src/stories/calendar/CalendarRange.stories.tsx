@@ -206,7 +206,7 @@ export const UseCases: Story = {
     };
     return (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 600px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-        <Card type="outline" title="Range with time" description="Start, end and hour together: book a room or a maintenance window.">
+        <Card variant="outline" title="Range with time" description="Start, end and hour together: book a room or a maintenance window.">
           <CalendarRange
             {...range}
             {...timePicker}
@@ -214,7 +214,7 @@ export const UseCases: Story = {
           />
         </Card>
 
-        <Card type="outline" title="Filter a report" description="The range opens under the field in the toolbar, and the field shows both dates.">
+        <Card variant="outline" title="Filter a report" description="The range opens under the field in the toolbar, and the field shows both dates.">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-0-5)' }}>
             <DateRangeField startDate={start ?? undefined} endDate={end ?? undefined} />
             <CalendarRange
@@ -224,7 +224,7 @@ export const UseCases: Story = {
           </div>
         </Card>
 
-        <Card type="outline" title="Range on a narrow screen" description="The months go one under the other. With and without a footer.">
+        <Card variant="outline" title="Range on a narrow screen" description="The months go one under the other. With and without a footer.">
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--dls-spacing-4)' }}>
             <CalendarRange {...range} orientation="vertical" />
             <CalendarRange

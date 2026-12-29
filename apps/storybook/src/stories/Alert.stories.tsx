@@ -228,7 +228,7 @@ export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Result of an action" description="Say what happened. No button when there is nothing to do.">
+      <Card variant="outline" title="Result of an action" description="Say what happened. No button when there is nothing to do.">
         <Alert
           intent="success"
           icon={<CheckCircleIcon />}
@@ -237,7 +237,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Something to fix soon" description="One button that leads straight to the fix.">
+      <Card variant="outline" title="Something to fix soon" description="One button that leads straight to the fix.">
         <Alert
           intent="warning"
           icon={<AlertTriangleIcon />}
@@ -247,7 +247,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Something failed" description="Say what went wrong and offer a way to try again.">
+      <Card variant="outline" title="Something failed" description="Say what went wrong and offer a way to try again.">
         <Alert
           intent="danger"
           icon={<XCircleIcon />}
@@ -257,7 +257,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Extra detail in the slot" description="Progress or a short list, under the text.">
+      <Card variant="outline" title="Extra detail in the slot" description="Progress or a short list, under the text.">
         <Alert
           intent="info"
           icon={<InfoIcon />}
@@ -268,7 +268,7 @@ export const UseCases: Story = {
         </Alert>
       </Card>
 
-      <Card type="outline" title="Long title and text" description="Both wrap. The icon and the button stay at the top.">
+      <Card variant="outline" title="Long title and text" description="Both wrap. The icon and the button stay at the top.">
         <Alert
           intent="neutral"
           icon={<InfoIcon />}
@@ -278,7 +278,7 @@ export const UseCases: Story = {
         />
       </Card>
 
-      <Card type="outline" title="Small, description only" description="Size s for tight places, such as above a field.">
+      <Card variant="outline" title="Small, description only" description="Size s for tight places, such as above a field.">
         <Alert
           intent="warning"
           size="s"
@@ -301,7 +301,7 @@ const INVOICES = [
 export const OnAPage: Story = {
   parameters: { layout: 'padded' },
   render: () => (
-    <Card type="outline" title="Invoices">
+    <Card variant="outline" title="Invoices">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', fontFamily: 'var(--dls-font-family)' }}>
         <Alert
           intent="danger"

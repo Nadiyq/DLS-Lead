@@ -190,7 +190,7 @@ export const UseCases: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Split action" description="The main action first, related options behind the arrow.">
+      <Card variant="outline" title="Split action" description="The main action first, related options behind the arrow.">
         <div style={spread}>
           <Text title="Invoices" description="24 in December" />
           <ButtonGroup variant="outline" aria-label="Export invoices">
@@ -200,7 +200,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Switch the view" description="One choice from a few. Filled marks the view that is on.">
+      <Card variant="outline" title="Switch the view" description="One choice from a few. Filled marks the view that is on.">
         <div style={spread}>
           <Text title="Website redesign" description="18 open tasks" />
           <ButtonGroup variant="outline" aria-label="View">
@@ -211,7 +211,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Pick a time range" description="Small size next to a chart title.">
+      <Card variant="outline" title="Pick a time range" description="Small size next to a chart title.">
         <div style={spread}>
           <Text title="$48,250.00" description="Revenue, last 30 days" />
           <ButtonGroup variant="outline" size="s" aria-label="Time range">
@@ -223,7 +223,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Step through records" description="Two icon buttons for previous and next.">
+      <Card variant="outline" title="Step through records" description="Two icon buttons for previous and next.">
         <div style={spread}>
           <Text title="INV-1042" description="3 of 24 invoices" />
           <ButtonGroup variant="soft" aria-label="Invoice navigation">
@@ -233,7 +233,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Format text" description="Icons alone, for actions people know by sight.">
+      <Card variant="outline" title="Format text" description="Icons alone, for actions people know by sight.">
         <ButtonGroup variant="outline" aria-label="Text formatting">
           <Button variant="filled" icon={<BoldIcon />} iconOnly aria-label="Bold" aria-pressed="true" />
           <Button icon={<ItalicIcon />} iconOnly aria-label="Italic" aria-pressed="false" />
@@ -243,7 +243,7 @@ export const UseCases: Story = {
         </ButtonGroup>
       </Card>
 
-      <Card type="outline" title="Quiet row actions" description="Ghost and small, so dense rows stay calm.">
+      <Card variant="outline" title="Quiet row actions" description="Ghost and small, so dense rows stay calm.">
         <div style={spread}>
           <Text title="Northwind Traders" description="INV-1042, $1,250.00" />
           <ButtonGroup variant="ghost" size="s" aria-label="Actions for INV-1042">
@@ -254,7 +254,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Zoom a map" description="Vertical, for narrow space at the edge of a canvas.">
+      <Card variant="outline" title="Zoom a map" description="Vertical, for narrow space at the edge of a canvas.">
         <div style={spread}>
           <Text title="Warehouse, Rotterdam" description="Zoom 100%" />
           <ButtonGroup variant="soft" orientation="vertical" aria-label="Map zoom">
@@ -264,7 +264,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Long labels" description="Go vertical when the labels do not fit in one row.">
+      <Card variant="outline" title="Long labels" description="Go vertical when the labels do not fit in one row.">
         <div style={spread}>
           <Text title="Time off request" description="Olivia Hart, 12 to 16 January" />
           <ButtonGroup variant="outline" orientation="vertical" aria-label="Answer the request">
@@ -275,7 +275,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Act now, or see more" description="A main action with a menu of related ones.">
+      <Card variant="outline" title="Act now, or see more" description="A main action with a menu of related ones.">
         <div style={spread}>
           <Text title="Deploy failed" description="web-app, 4 minutes ago" />
           <ButtonGroup variant="soft" aria-label="Alert actions">
@@ -285,7 +285,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Create something new" description="The arrow offers other things to create.">
+      <Card variant="outline" title="Create something new" description="The arrow offers other things to create.">
         <div style={spread}>
           <Text title="Projects" description="12 active" />
           <ButtonGroup variant="soft" aria-label="Add a project">
@@ -295,7 +295,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Follow, with options" description="The arrow holds choices such as muted or all updates.">
+      <Card variant="outline" title="Follow, with options" description="The arrow holds choices such as muted or all updates.">
         <div style={spread}>
           <Text title="Design systems weekly" description="4,210 readers" />
           <ButtonGroup variant="soft" aria-label="Follow the newsletter">
@@ -305,7 +305,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Filter a small list" description="Filled and small, with a way to add a filter.">
+      <Card variant="outline" title="Filter a small list" description="Filled and small, with a way to add a filter.">
         <div style={spread}>
           <Text title="Tasks" description="18 open" />
           <ButtonGroup size="s" aria-label="Task filters">
@@ -317,7 +317,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Move between views" description="Outline, with a way to add a view.">
+      <Card variant="outline" title="Move between views" description="Outline, with a way to add a view.">
         <div style={spread}>
           <Text title="Website redesign" description="Kickoff 12 January" />
           <ButtonGroup variant="outline" aria-label="Project views">
@@ -329,7 +329,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Pages and arrows" description="Two groups side by side: pages, then previous and next.">
+      <Card variant="outline" title="Pages and arrows" description="Two groups side by side: pages, then previous and next.">
         <div style={spread}>
           <Text title="Customers" description="1 to 25 of 100" />
           <div style={{ display: 'flex', gap: 'var(--dls-spacing-2)' }}>
@@ -348,7 +348,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="One step up or down" description="Filled icon buttons for a main control.">
+      <Card variant="outline" title="One step up or down" description="Filled icon buttons for a main control.">
         <div style={spread}>
           <Text title="Presentation" description="Text size 24" />
           <ButtonGroup aria-label="Text size">
@@ -358,7 +358,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Two equal choices" description="Filled, when both answers matter the same.">
+      <Card variant="outline" title="Two equal choices" description="Filled, when both answers matter the same.">
         <div style={spread}>
           <Text title="Expense report" description="Olivia Hart, $312.40" />
           <ButtonGroup aria-label="Answer the report">
@@ -368,7 +368,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Steps in a narrow space" description="Vertical, next to a value that is easy to read.">
+      <Card variant="outline" title="Steps in a narrow space" description="Vertical, next to a value that is easy to read.">
         <div style={spread}>
           <Text title="2 guests" description="Check-in 16 January" />
           <ButtonGroup variant="soft" orientation="vertical" aria-label="Guests">
@@ -378,7 +378,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Steps in a row" description="Horizontal, in a list or a cart.">
+      <Card variant="outline" title="Steps in a row" description="Horizontal, in a list or a cart.">
         <div style={spread}>
           <Text title="Desk lamp" description="3 in cart" />
           <ButtonGroup variant="soft" aria-label="Quantity">
@@ -388,7 +388,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Tools at the edge" description="Vertical icons beside an image or a canvas.">
+      <Card variant="outline" title="Tools at the edge" description="Vertical icons beside an image or a canvas.">
         <div style={spread}>
           <Text title="Floor plan" description="Rotterdam.png" />
           <ButtonGroup variant="soft" orientation="vertical" aria-label="Image tools">
@@ -400,7 +400,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Steps with words" description="Icon and label, when the icon alone is not clear.">
+      <Card variant="outline" title="Steps with words" description="Icon and label, when the icon alone is not clear.">
         <div style={spread}>
           <Text title="Print contrast" description="40%" />
           <ButtonGroup variant="soft" orientation="vertical" aria-label="Contrast">
@@ -410,7 +410,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Action with a count" description="The count sits next to the action it belongs to.">
+      <Card variant="outline" title="Action with a count" description="The count sits next to the action it belongs to.">
         <div style={spread}>
           <Text title="Release notes 4.2" description="Published 12 January" />
           <ButtonGroup variant="soft" aria-label="Likes">
@@ -420,7 +420,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Icon with a count" description="The same pattern with an icon alone.">
+      <Card variant="outline" title="Icon with a count" description="The same pattern with an icon alone.">
         <div style={spread}>
           <Text title="dls-lead" description="Updated 2 hours ago" />
           <ButtonGroup variant="soft" aria-label="Stars">

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-29T13:13:14.021Z",
+  "capturedAt": "2026-12-29T14:40:52.219Z",
   "page": "Card",
   "sets": [
     {
@@ -67,14 +67,34 @@
           "default": false
         },
         {
-          "name": "type",
+          "name": "badge",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "header",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "footer",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "button",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "variant",
           "type": "VARIANT",
           "options": [
-            "regular",
             "outline",
-            "muted"
+            "ghost",
+            "soft"
           ],
-          "default": "regular"
+          "default": "outline"
         }
       ],
       "matrix": {

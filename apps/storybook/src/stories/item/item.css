@@ -1,6 +1,6 @@
 /* ==========================================================================
    DLS Item — content row with media, text, and controls
-   Types: regular | outline | muted
+   Variants: outline | ghost | soft
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -19,28 +19,28 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Type: regular (default — no background, no border)
+   Variant: ghost (default — no background, no border)
    --------------------------------------------------------------------------- */
 
 .dls-item,
-.dls-item[data-type="regular"] {
+.dls-item[data-variant="ghost"] {
   background: transparent;
   border: none;
 }
 
 /* ---------------------------------------------------------------------------
-   Type: outline (border only)
+   Variant: outline (border only)
    --------------------------------------------------------------------------- */
 
-.dls-item[data-type="outline"] {
+.dls-item[data-variant="outline"] {
   border: 1px solid var(--dls-color-border-base);
 }
 
 /* ---------------------------------------------------------------------------
-   Type: muted (filled background + subtle border)
+   Variant: soft (filled background + subtle border)
    --------------------------------------------------------------------------- */
 
-.dls-item[data-type="muted"] {
+.dls-item[data-variant="soft"] {
   background: var(--dls-color-surface-muted);
   border: 1px solid var(--dls-color-border-subtle);
 }
@@ -53,7 +53,7 @@
   background: var(--dls-state-hover-overlay);
 }
 
-.dls-item[data-type="muted"]:hover:not(:disabled):not([data-interactive="false"]) {
+.dls-item[data-variant="soft"]:hover:not(:disabled):not([data-interactive="false"]) {
   background: oklch(from var(--dls-color-surface-muted) calc(l + var(--dls-state-l-delta-hover)) c h);
 }
 

@@ -21,9 +21,9 @@ In code, pick the mechanism by surface type:
   → overlay tokens.
 
 This component uses: HYBRID.
-- `regular` and `outline` types are transparent → overlay tokens for
+- `ghost` and `outline` variants are transparent → overlay tokens for
   hover/pressed when interactive.
-- `muted` type has a tinted fill (`--dls-color-surface-muted`) → OKLCH
+- `soft` variant has a tinted fill (`--dls-color-surface-muted`) → OKLCH
   L-shift on hover when interactive.
 States only apply when `interactive=true` (Tag becomes `<button>`).
 See: specs/foundations/motion.md, specs/tokens/motion-tokens.md.
@@ -59,7 +59,7 @@ listbox.
 
 | Figma property      | React prop      | Values / Notes                                  |
 |---------------------|-----------------|--------------------------------------------------|
-| type                | type            | `regular` / `outline` / `muted`                  |
+| variant             | variant         | `outline` / `ghost` / `soft`                     |
 | media               | media presence  | Figma boolean toggles the media slot; in code, pass a ReactNode (e.g. `<IconShape>`, `<Avatar>`) to render it. |
 | media-content       | media           | Figma slot for the leading media; in code, the consumer passes the ReactNode. |
 | title               | title           | string                                            |
@@ -75,7 +75,7 @@ listbox.
 
 ## Anatomy
 
-- Root — `.dls-item` with `data-type="regular | outline | muted"`
+- Root — `.dls-item` with `data-variant="outline | ghost | soft"`
   and optional `data-interactive` flag.
 - Media slot — `.dls-item__media` (left, flex-shrink: 0)
 - Content area — `.dls-item__content` (flex: 1, min-width: 0)
@@ -88,10 +88,10 @@ listbox.
 ## Props / API
 
 ```ts
-export type ItemType = 'regular' | 'outline' | 'muted';
+export type ItemVariant = 'outline' | 'ghost' | 'soft';
 
 export interface ItemProps {
-  type?: ItemType;            // default 'regular'
+  variant?: ItemVariant;      // default 'ghost'
   media?: React.ReactNode;
   title?: string;
   description?: string;
@@ -107,15 +107,15 @@ export interface ItemProps {
 ## Tokens used
 
 - `--dls-radius-component-item`
-- `--dls-color-surface-muted` (muted background)
+- `--dls-color-surface-muted` (soft background)
 - `--dls-color-border-base` (outline border)
-- `--dls-color-border-subtle` (muted border)
+- `--dls-color-border-subtle` (soft border)
 - `--dls-color-text-primary` (title)
 - `--dls-color-text-secondary` (description)
 - `--dls-color-text-disabled`
-- `--dls-state-hover-overlay` (regular/outline hover when interactive)
+- `--dls-state-hover-overlay` (ghost/outline hover when interactive)
 - `--dls-state-pressed-overlay` (pressed when interactive)
-- `--dls-state-l-delta-hover` (muted OKLCH hover shift)
+- `--dls-state-l-delta-hover` (soft OKLCH hover shift)
 - `--dls-state-focus-ring-color` (focus ring)
 - `--dls-spacing-1`, `--dls-spacing-2`, `--dls-spacing-3`, `--dls-spacing-4`
 - `--dls-text-m-font-size`, `--dls-text-m-line-height`
@@ -126,8 +126,8 @@ export interface ItemProps {
 
 | State    | Figma representation | Code implementation                                  |
 |----------|----------------------|------------------------------------------------------|
-| default  | All three types      | Passive render                                       |
-| hover    | (not in Figma variants) | `interactive=true`: regular/outline → overlay; muted → OKLCH L-shift on `--dls-color-surface-muted` |
+| default  | All three variants   | Passive render                                       |
+| hover    | (not in Figma variants) | `interactive=true`: ghost/outline → overlay; soft → OKLCH L-shift on `--dls-color-surface-muted` |
 | pressed  | (not in Figma variants) | `interactive=true`: `--dls-state-pressed-overlay`   |
 | focus-visible | (not in Figma variants) | `interactive=true`: 3px focus-ring box-shadow  |
 | disabled | (not in Figma variants) | `interactive=true` + `disabled`: native `disabled` + text disabled token + cursor not-allowed + pointer-events none |
@@ -186,7 +186,7 @@ import { Layers as LayersIcon, MoreVertical as MoreIcon } from 'lucide-react';
 
 // Passive settings row
 <Item
-  type="outline"
+  variant="outline"
   media={<IconShape intent="neutral"><LayersIcon /></IconShape>}
   title="Project settings"
   description="Manage your project configuration and permissions."
@@ -200,7 +200,7 @@ import { Layers as LayersIcon, MoreVertical as MoreIcon } from 'lucide-react';
 
 // Interactive (focusable, hover/pressed/focus-visible)
 <Item
-  type="regular"
+  variant="ghost"
   interactive
   onClick={() => navigate('/account')}
   media={<IconShape intent="primary"><LayersIcon /></IconShape>}

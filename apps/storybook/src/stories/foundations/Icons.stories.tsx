@@ -51,7 +51,7 @@ const SIZES = [
 export const UseCases: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
-      <Card type="outline" title="Three sizes" description="The line gets thinner as the icon gets smaller.">
+      <Card variant="outline" title="Three sizes" description="The line gets thinner as the icon gets smaller.">
         <div style={{ ...inline('6'), color: 'var(--dls-color-text-secondary)' }}>
           {SIZES.map(({ label, size }) => (
             <div key={size} style={inline('2')}>
@@ -62,7 +62,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Column sorting" description="Extra small, so the column name stays first.">
+      <Card variant="outline" title="Column sorting" description="Extra small, so the column name stays first.">
         <div role="table" aria-label="Invoices">
           <div role="row" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
             {['Customer', 'Due date', 'Status'].map((text) => <TableHeaderCell key={text} text={text} sortable />)}
@@ -70,7 +70,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Tabs with icons" description="Small, before the label, on every tab or none.">
+      <Card variant="outline" title="Tabs with icons" description="Small, before the label, on every tab or none.">
         <div style={{ display: 'flex' }}>
           <Tabs
             value="billing"
@@ -83,7 +83,7 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="File names in a table" description="Small, the same size in every row.">
+      <Card variant="outline" title="File names in a table" description="Small, the same size in every row.">
         <div role="table" aria-label="Files">
           {[
             { text: 'Invoices Q4 2026.xlsx', icon: <FileSpreadsheetIcon aria-hidden="true" /> },
@@ -95,14 +95,14 @@ export const UseCases: Story = {
         </div>
       </Card>
 
-      <Card type="outline" title="Something needs attention" description="Medium, on a colored shape.">
+      <Card variant="outline" title="Something needs attention" description="Medium, on a colored shape.">
         <div style={inline('4')}>
           <IconShape intent="warning"><TriangleAlertIcon aria-hidden="true" /></IconShape>
           <Text title="Card expires in 5 days" description="Update it to keep the Pro plan" />
         </div>
       </Card>
 
-      <Card type="outline" title="Finished steps" description="A checkmark means the step is done.">
+      <Card variant="outline" title="Finished steps" description="A checkmark means the step is done.">
         <div style={{ display: 'grid', gap: 'var(--dls-spacing-3)' }}>
           {['Workspace created', 'Team invited', 'Payment method added'].map((step) => (
             <div key={step} style={inline('2')}>
