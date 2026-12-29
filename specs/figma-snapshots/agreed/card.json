@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-29T14:43:50.649Z",
+  "agreedAt": "2026-12-29T14:44:39.670Z",
   "figma": {
     "6953:8834 name": "card",
     "6953:8834 look": "a7b44015c8fe4579",
@@ -16,7 +16,7 @@
       "type": "TEXT",
       "default": "Title"
     },
-    "6953:8834 property \"footer slot\"": {
+    "6953:8834 property \"footer-slot\"": {
       "type": "BOOLEAN",
       "default": false
     },
@@ -39,7 +39,7 @@
       "preferredCount": 4,
       "described": true
     },
-    "6953:8834 property \"header slot\"": {
+    "6953:8834 property \"header-slot\"": {
       "type": "BOOLEAN",
       "default": false
     },

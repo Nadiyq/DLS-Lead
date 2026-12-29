@@ -129,7 +129,7 @@
         "note": "Figma boolean for the built-in badge, the usual header content. Its settings show in the Card panel."
       },
       {
-        "figmaProperty": "header slot",
+        "figmaProperty": "header-slot",
         "reactProp": null,
         "note": "Figma boolean. In React the header content shows when headerContent is set."
       },
@@ -172,7 +172,7 @@
         "note": "Figma boolean for the built-in button, the usual footer content. Its settings show in the Card panel."
       },
       {
-        "figmaProperty": "footer slot",
+        "figmaProperty": "footer-slot",
         "reactProp": null,
         "note": "Figma boolean. In React the footer shows when footer is set."
       },

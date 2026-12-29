@@ -49,13 +49,13 @@ control how the card separates from its surrounding context.
 | header            | (computed)     | Toggle for the whole header. In React it shows when `headerIcon` or `headerContent` is set. |
 | icon, change-icon | headerIcon     | Toggle and icon swap. In React the icon shows when `headerIcon` is set. |
 | badge             | headerContent  | Toggle for the built-in badge, the usual header content |
-| header slot, header-content | headerContent | Toggle and slot, for extra cases |
+| header-slot, header-content | headerContent | Toggle and slot, for extra cases |
 | title             | title          | string |
 | description, description-text | description | Toggle and text |
 | slot, slot-content | children      | Toggle and slot |
 | footer            | (computed)     | Toggle for the whole footer. In React it shows when `footer` is set. |
 | button            | footer         | Toggle for the built-in button, the usual footer content |
-| footer slot, footer-content | footer | Toggle and slot, for extra cases |
+| footer-slot, footer-content | footer | Toggle and slot, for extra cases |
 
 The badge and the button are fixed parts on purpose: their settings show in
 the Card panel, and a slot can't offer that. Do not move them into the slots.
