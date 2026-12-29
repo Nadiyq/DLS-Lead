@@ -130,16 +130,16 @@ export const UseCases: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
       <Example title="Text" description="One short answer. The error says how to fix the value.">
-        <Fit steps={6}>
+        <Fit steps={7}>
           <OneLine aria-label="Company name" placeholder="Company name" />
         </Fit>
-        <Fit steps={6}>
+        <Fit steps={7}>
           <OneLine aria-label="Company name, filled" value="Northwind Traders" />
         </Fit>
-        <Fit steps={6}>
+        <Fit steps={7}>
           <OneLine aria-label="Company name, error" clearable value="northwind@" error="Use letters and numbers only" />
         </Fit>
-        <Fit steps={6}>
+        <Fit steps={7}>
           <OneLine aria-label="Workspace ID" disabled value="nw-48213" />
         </Fit>
       </Example>
@@ -214,13 +214,13 @@ export const UseCases: Story = {
         </Fit>
       </Example>
       <Example title="Search" description="Say in the placeholder what can be found.">
-        <Fit steps={6}>
+        <Fit steps={8}>
           <Search aria-label="Search invoices" placeholder="Search invoices" />
         </Fit>
-        <Fit steps={6}>
+        <Fit steps={8}>
           <Search aria-label="Search invoices, filled" value="Invoice 2041" />
         </Fit>
-        <Fit steps={6}>
+        <Fit steps={8}>
           <Search aria-label="Search archive" placeholder="Search archive" disabled />
         </Fit>
       </Example>

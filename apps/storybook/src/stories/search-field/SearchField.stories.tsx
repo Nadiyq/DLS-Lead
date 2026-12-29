@@ -139,7 +139,7 @@ const FilterAListTemplate = () => {
       description="In a toolbar the fields need no label, because the placeholder and the value say what they are."
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dls-spacing-2)' }}>
-        <Fit steps={6}>
+        <Fit steps={8}>
           <SearchField
             aria-label="Search invoices"
             placeholder="Search invoices"
