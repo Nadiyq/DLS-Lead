@@ -49,8 +49,9 @@ Notes:
 - Figma uses uppercase size values (M/S/XS), code uses
   lowercase (m/s/xs).
 - Figma uses Icon / Check (lucide). Code uses lucide-react
-  Check with per-size strokeWidth.
-- Stroke widths: m→2, s→1.33, xs→1.
+  Check with its default strokeWidth, which scales with
+  the icon.
+- Rendered line: m→2px, s→1.33px, xs→1px.
 
 ## Anatomy
 1. Root — <div class="dls-checkmark">, filled circle

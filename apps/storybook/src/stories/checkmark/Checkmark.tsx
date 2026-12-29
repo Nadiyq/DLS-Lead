@@ -15,16 +15,6 @@ export interface CheckmarkProps {
 }
 
 /* ---------------------------------------------------------------------------
-   Stroke width per size (matches Figma)
-   --------------------------------------------------------------------------- */
-
-const STROKE_BY_SIZE: Record<CheckmarkSize, number> = {
-  m: 2,
-  s: 1.33,
-  xs: 1,
-};
-
-/* ---------------------------------------------------------------------------
    Component
    --------------------------------------------------------------------------- */
 
@@ -36,7 +26,7 @@ export const Checkmark = React.forwardRef<HTMLDivElement, CheckmarkProps>(
         className={['dls-checkmark', className].filter(Boolean).join(' ')}
         data-size={size}
       >
-        <CheckIcon strokeWidth={STROKE_BY_SIZE[size]} aria-hidden="true" />
+        <CheckIcon aria-hidden="true" />
       </div>
     );
   },

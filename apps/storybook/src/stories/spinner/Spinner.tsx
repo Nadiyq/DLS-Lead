@@ -17,18 +17,6 @@ export interface SpinnerProps {
 }
 
 /* ---------------------------------------------------------------------------
-   Stroke width per size (matches Figma)
-   --------------------------------------------------------------------------- */
-
-const strokeWidths: Record<SpinnerSize, number> = {
-  '12': 1,
-  '16': 1.33,
-  '20': 1.67,
-  '24': 2,
-  '32': 2,
-};
-
-/* ---------------------------------------------------------------------------
    Component
    --------------------------------------------------------------------------- */
 
@@ -41,8 +29,6 @@ export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
     },
     ref,
   ) => {
-    const sw = strokeWidths[size];
-
     return (
       <div
         ref={ref}
@@ -51,7 +37,8 @@ export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
         role="status"
         aria-label={ariaLabel}
       >
-        <LoaderCircleIcon strokeWidth={sw} aria-hidden="true" />
+        {/* Lucide scales its 2px line with the icon. Size 32 stays at 2px, as in Figma: 1.5 * 32 / 24. */}
+        <LoaderCircleIcon strokeWidth={size === '32' ? 1.5 : 2} aria-hidden="true" />
       </div>
     );
   },

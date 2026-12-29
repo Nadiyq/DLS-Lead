@@ -26,15 +26,21 @@ DLS-Lead product UI uses `lucide-react` icons. Icons inherit size and color from
 - Do not introduce a second icon library.
 - Do not hand-roll SVG icons for ordinary product UI.
 
-## Stroke Tokens
+## Line Weight
 
-| Token | Value | Use |
-|---|---:|---|
-| `--dls-icon-stroke-12` | `1` | 12px icons |
-| `--dls-icon-stroke-16` | `1.33` | 16px icons |
-| `--dls-icon-stroke-24` | `2` | 24px icons |
+Every icon has the line weight that belongs to its size, in Figma and in code. No exceptions for a component, state or variant.
+
+| Icon | Line | Figma variable | Token |
+|---:|---:|---|---|
+| 12px | 1px | `stroke-12` | `--dls-icon-stroke-12` |
+| 16px | 1.33px | `stroke-16` | `--dls-icon-stroke-16` |
+| 24px | 2px | `stroke-24` | `--dls-icon-stroke-24` |
+
+In Figma, bind the stroke of every icon to the variable for its size. In code, do nothing.
 
 Lucide draws on a 24px grid and scales the line with the icon, so its default `strokeWidth` of `2` already renders these values. The tokens are rendered pixels: do not pass them to `strokeWidth` or `stroke-width` on a scaled icon, because the line is then scaled twice.
+
+Sizes outside the rule exist only in Avatar (20, 32, 40, 48, 80) and Spinner (20, 32). Do not add others.
 
 ## Figma: `icon-slot`
 

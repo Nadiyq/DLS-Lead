@@ -80,7 +80,6 @@ label. Three trend types: positive (green up-arrow), negative
 - `--dls-text-paragraph-m-*` — label typography
 - `--dls-text-paragraph-s-*` — trend text typography
 - `--dls-spacing-4` — trend icon size (16px)
-- `--dls-icon-stroke-16` — trend icon stroke width
 
 ## States
 

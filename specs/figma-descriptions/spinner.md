@@ -52,10 +52,10 @@ with stroke width scaling to match.
 
 Notes:
 - Figma uses Icon / LoaderCircle instances at each size.
-  Code uses lucide-react LoaderCircle with matching
-  strokeWidth per size.
-- Stroke widths per size: 12→1, 16→1.33, 20→1.67,
-  24→2, 32→2.
+  Code uses lucide-react LoaderCircle, which scales
+  its line with the icon. Size 32 keeps a 2px line.
+- Rendered line: 12→1px, 16→1.33px, 20→1.67px,
+  24→2px, 32→2px.
 
 ## Anatomy
 1. Root — <div class="dls-spinner" role="status"

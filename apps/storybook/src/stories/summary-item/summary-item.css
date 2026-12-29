@@ -70,7 +70,6 @@
   width: var(--dls-spacing-4);
   height: var(--dls-spacing-4);
   flex: 0 0 auto;
-  stroke-width: var(--dls-icon-stroke-16);
 }
 
 .dls-summary-item__trend-text {
