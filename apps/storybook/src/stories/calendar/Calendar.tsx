@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from 'lucide-react';
+import { CalendarDay, formatDayLabel } from './CalendarDay';
 import './calendar.css';
 
 /* ---------------------------------------------------------------------------
@@ -251,26 +252,17 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
               const disabled = isDisabled(date);
 
               return (
-                <button
+                <CalendarDay
                   key={i}
-                  type="button"
-                  className="dls-calendar__day"
+                  label={date.getDate()}
                   disabled={disabled}
-                  data-today={isToday || undefined}
-                  data-selected={isSelected || undefined}
-                  data-in-range={inRange || undefined}
-                  data-outside={outside || undefined}
-                  aria-label={date.toLocaleDateString('en-US', {
-                    weekday: 'long',
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                  aria-pressed={isSelected || undefined}
+                  today={isToday}
+                  selected={isSelected}
+                  highlight={inRange}
+                  outside={outside}
+                  aria-label={formatDayLabel(date)}
                   onClick={() => handleDayClick(date)}
-                >
-                  {date.getDate()}
-                </button>
+                />
               );
             })}
           </div>
@@ -318,15 +310,12 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                 ? value.getFullYear() === displayYear && value.getMonth() === i
                 : false;
               return (
-                <button
+                <CalendarDay
                   key={i}
-                  type="button"
-                  className="dls-calendar__month-cell"
-                  data-selected={isSelected || undefined}
+                  label={label}
+                  selected={isSelected}
                   onClick={() => handleMonthClick(i)}
-                >
-                  {label}
-                </button>
+                />
               );
             })}
           </div>
@@ -368,15 +357,12 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
           {years.map((year) => {
             const isSelected = value ? value.getFullYear() === year : false;
             return (
-              <button
+              <CalendarDay
                 key={year}
-                type="button"
-                className="dls-calendar__year-cell"
-                data-selected={isSelected || undefined}
+                label={year}
+                selected={isSelected}
                 onClick={() => handleYearClick(year)}
-              >
-                {year}
-              </button>
+              />
             );
           })}
         </div>

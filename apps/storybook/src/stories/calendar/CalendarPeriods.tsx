@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarDay } from './CalendarDay';
+import { CalendarDay, formatDayLabel } from './CalendarDay';
 import { ListItem } from '../list-item/ListItem';
 import './calendar-periods.css';
 
@@ -164,6 +164,7 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
                   today={isSameDay(date, today)}
                   selected={isStart || isEnd}
                   highlight={inRange}
+                  aria-label={formatDayLabel(date)}
                   onClick={() => handleDayClick(date)}
                 />
               );

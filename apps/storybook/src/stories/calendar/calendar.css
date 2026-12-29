@@ -116,7 +116,7 @@
 
 .dls-calendar__weekdays {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, 36px);
 }
 
 .dls-calendar__weekday {
@@ -136,75 +136,16 @@
 
 .dls-calendar__grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, 36px);
 }
 
 /* ---------------------------------------------------------------------------
-   Day cell — 32×32 button
+   Cells are CalendarDay, stretched to the column in the month and year grids
    --------------------------------------------------------------------------- */
 
-.dls-calendar__day {
-  all: unset;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin: 0 auto;
-  border-radius: var(--dls-radius-component-button);
-  font-family: var(--dls-font-family);
-  font-size: var(--dls-text-s-font-size);
-  line-height: var(--dls-text-s-line-height);
-  font-weight: var(--dls-font-weight-medium);
-  color: var(--dls-color-text-primary);
-  cursor: pointer;
-}
-
-/* Outside current month — muted text */
-.dls-calendar__day[data-outside] {
-  color: var(--dls-color-text-disabled);
-}
-
-/* Hover */
-.dls-calendar__day:hover:not(:disabled):not([data-selected]) {
-  background: var(--dls-state-hover-overlay);
-}
-
-/* Today — primary subtle fill + border */
-.dls-calendar__day[data-today]:not([data-selected]) {
-  background: var(--dls-color-intent-primary-subtle);
-  border: 1px solid var(--dls-color-intent-primary-border);
-  color: var(--dls-color-intent-primary-text);
-}
-
-/* In-range (between value and valueEnd) */
-.dls-calendar__day[data-in-range]:not([data-selected]) {
-  background: var(--dls-state-hover-overlay);
-  border-radius: 0;
+.dls-calendar__month-grid .dls-calendar-day,
+.dls-calendar__year-grid .dls-calendar-day {
   width: 100%;
-  margin: 0;
-}
-
-/* Selected — dark bg, white text, rounded */
-.dls-calendar__day[data-selected] {
-  background: var(--dls-color-intent-neutral-base);
-  color: var(--dls-color-intent-neutral-on-base);
-}
-
-/* Disabled */
-.dls-calendar__day:disabled {
-  color: var(--dls-color-text-disabled);
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-/* Focus */
-.dls-calendar__day:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
-  z-index: 1;
-  position: relative;
 }
 
 /* ---------------------------------------------------------------------------
@@ -216,38 +157,6 @@
   grid-template-columns: repeat(3, 84px);
 }
 
-.dls-calendar__month-cell {
-  all: unset;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  padding: var(--dls-spacing-2);
-  border-radius: var(--dls-radius-component-calendar-day);
-  font-family: var(--dls-font-family);
-  font-size: var(--dls-text-s-font-size);
-  line-height: var(--dls-text-s-line-height);
-  font-weight: var(--dls-font-weight-medium);
-  color: var(--dls-color-intent-neutral-text);
-  cursor: pointer;
-}
-
-.dls-calendar__month-cell:hover:not(:disabled):not([data-selected]) {
-  background: var(--dls-state-hover-overlay);
-}
-
-.dls-calendar__month-cell[data-selected] {
-  background: var(--dls-color-intent-neutral-base);
-  color: var(--dls-color-intent-neutral-on-base);
-}
-
-.dls-calendar__month-cell:focus-visible {
-  box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
-  z-index: 1;
-  position: relative;
-}
-
 /* ---------------------------------------------------------------------------
    Year grid — 4 columns × 4 rows
    --------------------------------------------------------------------------- */
@@ -255,36 +164,4 @@
 .dls-calendar__year-grid {
   display: grid;
   grid-template-columns: repeat(4, 63px);
-}
-
-.dls-calendar__year-cell {
-  all: unset;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  padding: var(--dls-spacing-2);
-  border-radius: var(--dls-radius-component-calendar-day);
-  font-family: var(--dls-font-family);
-  font-size: var(--dls-text-s-font-size);
-  line-height: var(--dls-text-s-line-height);
-  font-weight: var(--dls-font-weight-medium);
-  color: var(--dls-color-intent-neutral-text);
-  cursor: pointer;
-}
-
-.dls-calendar__year-cell:hover:not(:disabled):not([data-selected]) {
-  background: var(--dls-state-hover-overlay);
-}
-
-.dls-calendar__year-cell[data-selected] {
-  background: var(--dls-color-intent-neutral-base);
-  color: var(--dls-color-intent-neutral-on-base);
-}
-
-.dls-calendar__year-cell:focus-visible {
-  box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
-  z-index: 1;
-  position: relative;
 }

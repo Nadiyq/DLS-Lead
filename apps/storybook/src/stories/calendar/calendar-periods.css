@@ -12,6 +12,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: row;
+  width: fit-content;
   background: var(--dls-color-surface-base);
   border: 1px solid var(--dls-color-border-subtle);
   border-radius: var(--dls-radius-component-calendar);
@@ -58,6 +59,7 @@
 
 /* Shared weekday header */
 .dls-calendar-periods__weekdays {
+  border-bottom: 1px solid var(--dls-color-border-subtle);
   display: grid;
   grid-template-columns: repeat(7, 36px);
 }

@@ -1,6 +1,6 @@
 /* ==========================================================================
    DLS Calendar Range — two-month date range picker
-   Layouts: horizontal (side-by-side) | vertical (stacked)
+   Orientation: horizontal (side-by-side) | vertical (stacked)
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -32,12 +32,12 @@
 }
 
 /* Horizontal (default): side by side */
-.dls-calendar-range[data-layout="horizontal"] .dls-calendar-range__panels {
+.dls-calendar-range[data-orientation="horizontal"] .dls-calendar-range__panels {
   flex-direction: row;
 }
 
 /* Vertical: stacked */
-.dls-calendar-range[data-layout="vertical"] .dls-calendar-range__panels {
+.dls-calendar-range[data-orientation="vertical"] .dls-calendar-range__panels {
   flex-direction: column;
   width: fit-content;
 }

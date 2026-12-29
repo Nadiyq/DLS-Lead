@@ -2,7 +2,9 @@
   "name": "Calendar",
   "kebabName": "calendar",
   "category": "input / date picker",
-  "subComponents": ["CalendarDay"],
+  "subComponents": [
+    "CalendarDay"
+  ],
   "description": "Date picker panel with single date, range highlighting, min/max constraints, and date/month/year views.",
   "variants": [],
   "intents": [],
@@ -54,7 +56,11 @@
       "name": "view",
       "type": "\"date\" | \"month\" | \"year\"",
       "required": false,
-      "enum": ["date", "month", "year"],
+      "enum": [
+        "date",
+        "month",
+        "year"
+      ],
       "description": "View type: date grid, month picker, or year picker"
     },
     {
@@ -79,6 +85,7 @@
     "--dls-color-text-primary",
     "--dls-color-text-secondary",
     "--dls-color-text-disabled",
+    "--dls-color-text-placeholder",
     "--dls-color-intent-primary-subtle",
     "--dls-color-intent-primary-border",
     "--dls-color-intent-primary-text",
@@ -100,14 +107,14 @@
   ],
   "states": {
     "implementation": "overlay",
-    "rationale": "Day cells are transparent surfaces. Hover uses overlay tokens. Selected uses neutral-base fill. Today uses primary-subtle.",
+    "rationale": "Day cells are transparent surfaces. Hover uses overlay tokens. Selected uses neutral-base fill. Today uses primary-subtle. All cells are CalendarDay.",
     "available": [
       ":hover:not(:disabled):not([data-selected])",
       ":active:not(:disabled)",
       ":focus-visible",
       "[data-today]",
       "[data-selected]",
-      "[data-in-range]",
+      "[data-highlight]",
       "[data-outside]",
       ":disabled"
     ],
@@ -139,41 +146,72 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=143-11772",
     "componentSets": [
       {
-        "name": "day",
+        "name": "calendar",
+        "nodeId": "143-11772",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=143-11772",
+        "propertyMapping": [
+          {
+            "figmaProperty": "type",
+            "reactProp": "view"
+          },
+          {
+            "figmaProperty": "month",
+            "reactProp": "month",
+            "note": "Text of the title in Figma. A Date in code, the title is written from it."
+          },
+          {
+            "figmaProperty": "month-name",
+            "reactProp": null,
+            "note": "The title is always shown in code."
+          },
+          {
+            "figmaProperty": "month-year-selector",
+            "reactProp": null,
+            "note": "Month and year lists in the header. Not in code: the title opens the month and year views."
+          },
+          {
+            "figmaProperty": "footer",
+            "reactProp": null,
+            "note": "Time and buttons. Calendar has no footer in code."
+          }
+        ]
+      },
+      {
+        "name": "calendar-day",
         "nodeId": "143-11729",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=143-11729",
         "propertyMapping": [
           {
             "figmaProperty": "state",
             "reactProp": null,
-            "note": "Visual-only (normal/today/hover/highlight/selected/disabled). CSS data attrs + pseudo-classes in code."
+            "note": "normal, today, hover, highlight, selected, disabled. CalendarDay props today, selected, highlight and disabled, and :hover in CSS."
           },
           {
             "figmaProperty": "date",
             "reactProp": null,
-            "note": "Day number text. Auto-generated from date grid in code."
+            "note": "CalendarDay prop label. Written from the date."
           }
         ]
       },
       {
-        "name": "footer",
+        "name": "calendar-footer",
         "nodeId": "6597-19628",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6597-19628",
         "propertyMapping": [
           {
             "figmaProperty": "type",
             "reactProp": null,
-            "note": "basic/range. Footer is not a separate React component — actions handled by consuming DateField/CalendarRange."
+            "note": "basic stacks the time and the buttons, range puts them in one row. Not a separate React component."
           },
           {
-            "figmaProperty": "timePicker",
+            "figmaProperty": "time-picker",
             "reactProp": null,
-            "note": "Time picker is a future feature."
+            "note": "CalendarRange prop showTimePicker."
           },
           {
             "figmaProperty": "actions",
             "reactProp": null,
-            "note": "Cancel/Confirm buttons handled by consuming components."
+            "note": "Buttons, passed in the footer prop of CalendarRange and CalendarPeriods."
           }
         ]
       }
@@ -210,8 +248,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:02.624Z",
+    "generatedAt": "2026-12-29T10:34:27.329Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "b029b09decee0240"
+    "sourceHash": "f0280ce6d1403c1e"
   }
 }

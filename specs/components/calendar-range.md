@@ -13,11 +13,11 @@ source_of_truth:
 ## Metadata
 
 - Category: date picker
-- Layouts: `horizontal | vertical`
+- Orientation: `horizontal | vertical`
 
 ## Overview
 
-Use `CalendarRange` for a two-month date range picker. Supports horizontal/vertical layout, min/max constraints, optional time picker, and a footer actions slot.
+Use `CalendarRange` for a two-month date range picker. Supports horizontal/vertical orientation, min/max constraints, optional time picker, and a footer actions slot.
 
 ## Anatomy
 
@@ -36,7 +36,7 @@ Use `CalendarRange` for a two-month date range picker. Supports horizontal/verti
 - `startDate`, `endDate`, `onRangeChange`
 - `today`
 - `minDate`, `maxDate`
-- `layout` — `horizontal | vertical`
+- `orientation` — `horizontal | vertical`, vertical for narrow screens
 - `weekStartsOn` — `0` or `1`
 - `showTimePicker`
 - `hour`, `minute`, `period` — time values
@@ -53,7 +53,7 @@ Use `CalendarRange` for a two-month date range picker. Supports horizontal/verti
 ## Code Example
 
 ```tsx
-<CalendarRange layout="horizontal" startDate={start} endDate={end} onRangeChange={setRange}
+<CalendarRange startDate={start} endDate={end} onRangeChange={setRange}
   footer={<><Button variant="outline">Cancel</Button><Button variant="filled">Apply</Button></>} />
 ```
 

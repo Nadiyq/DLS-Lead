@@ -39,8 +39,10 @@ action buttons.
 ## Figma → Code mapping
 
 ### Figma component: calendar-range (6597:19819)
-Composed Figma component. Not a component set — shows two
-month panels with day instances, optional footer.
+| Figma property | React prop  | Values / Notes |
+|----------------|-------------|----------------|
+| orientation    | orientation | horizontal / vertical. |
+| footer         | footer      | Boolean in Figma, ReactNode in code. The time is showTimePicker. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -51,7 +53,7 @@ month panels with day instances, optional footer.
 | today            | Date, optional. Today override. |
 | minDate          | Date, optional. |
 | maxDate          | Date, optional. |
-| layout           | "horizontal" | "vertical", default "horizontal". |
+| orientation      | "horizontal" | "vertical", default "horizontal". |
 | weekStartsOn     | 0 | 1, default 0 (Sunday). |
 | showTimePicker   | boolean, default false. |
 | hour             | string, default "09". |
@@ -70,7 +72,7 @@ Notes:
 
 ## Anatomy
 1. Root — <div class="dls-calendar-range">, panel container.
-   data-layout="horizontal|vertical".
+   data-orientation="horizontal|vertical".
 2. Panels wrapper — <div class="dls-calendar-range__panels">,
    side-by-side or stacked months.
 3. Left month — header (nav prev + title + hidden next) +
@@ -122,7 +124,8 @@ Spacing:
 
 ## Accessibility contract
 - Root is a <div> container.
-- Each CalendarDay is a native <button> with label/today/
+- Each CalendarDay is a native <button> named with the full
+  date, aria-pressed when selected, with label/today/
   selected/highlight/disabled/outside props.
 - Nav arrows are native <button> with aria-label.
 - Icons have aria-hidden="true".

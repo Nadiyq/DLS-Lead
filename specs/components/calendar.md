@@ -26,6 +26,7 @@ Use `Calendar` for date selection. It supports single date, date range highlight
 - Date view: weekday headers + day grid
 - Month view: month grid
 - Year view: year grid
+- Every cell is a `CalendarDay`: 36px wide for days, the full column for months and years
 
 ## Tokens Used
 

@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-12-29T10:33:58.048Z",
+  "page": "Calendar",
+  "sets": [
+    {
+      "name": "calendar-periods",
+      "nodeId": "143:12036",
+      "key": "18d468fa3123565757cd2d1ab2225272f1de673c",
+      "look": "9dc741fa42a932da",
+      "properties": [
+        {
+          "name": "footer",
+          "type": "BOOLEAN",
+          "default": true
+        }
+      ],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

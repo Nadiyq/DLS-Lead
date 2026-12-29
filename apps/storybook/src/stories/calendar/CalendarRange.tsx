@@ -1,6 +1,6 @@
 import React from 'react';
 import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from 'lucide-react';
-import { CalendarDay } from './CalendarDay';
+import { CalendarDay, formatDayLabel } from './CalendarDay';
 import { Dropdown } from '../dropdown/Dropdown';
 import { Tabs } from '../tabs/Tabs';
 import './calendar-range.css';
@@ -9,7 +9,7 @@ import './calendar-range.css';
    Types
    --------------------------------------------------------------------------- */
 
-export type CalendarRangeLayout = 'horizontal' | 'vertical';
+export type CalendarRangeOrientation = 'horizontal' | 'vertical';
 
 export type TimePeriod = 'AM' | 'PM';
 
@@ -26,8 +26,8 @@ export interface CalendarRangeProps {
   minDate?: Date;
   /** Max selectable date */
   maxDate?: Date;
-  /** Layout */
-  layout?: CalendarRangeLayout;
+  /** Months side by side, or one under the other */
+  orientation?: CalendarRangeOrientation;
   /** First day of the week: 0 = Sunday, 1 = Monday */
   weekStartsOn?: 0 | 1;
   /** Show time picker in footer */
@@ -137,7 +137,7 @@ export const CalendarRange = React.forwardRef<HTMLDivElement, CalendarRangeProps
       today: todayProp,
       minDate,
       maxDate,
-      layout = 'horizontal',
+      orientation = 'horizontal',
       weekStartsOn = 0,
       showTimePicker = false,
       hour = '09',
@@ -236,6 +236,7 @@ export const CalendarRange = React.forwardRef<HTMLDivElement, CalendarRangeProps
                   today={isSameDay(date, today)}
                   selected={isStart || isEnd}
                   highlight={inRange}
+                  aria-label={formatDayLabel(date)}
                   onClick={() => handleDayClick(date)}
                 />
               );
@@ -249,7 +250,7 @@ export const CalendarRange = React.forwardRef<HTMLDivElement, CalendarRangeProps
       <div
         ref={ref}
         className={['dls-calendar-range', className].filter(Boolean).join(' ')}
-        data-layout={layout}
+        data-orientation={orientation}
       >
         <div className="dls-calendar-range__panels">
           {renderMonth(leftYear, leftMonth, true, false)}

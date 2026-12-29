@@ -20,7 +20,7 @@ transparent surfaces; hover uses overlay token.
   border → --dls-color-intent-primary-border
 - Day selected: bg → --dls-color-intent-neutral-base,
   text → --dls-color-intent-neutral-on-base
-- Day in-range: bg → --dls-state-hover-overlay,
+- Day in range (highlight): bg → --dls-state-hover-overlay,
   no radius
 - Day disabled: text → --dls-color-text-disabled
 - Focus-visible: ring → --dls-state-focus-ring-color
@@ -46,21 +46,26 @@ by DateField and CalendarRange.
 
 ## Figma → Code mapping
 
-### Figma component set: day (143:11729)
+### Figma component set: .calendar-day (143:11729)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
 | state          | —                | normal/today/hover/highlight/selected/disabled. CSS data attrs + :hover/:disabled in code. |
 | date           | label (internal) | Day number text. In code, auto-generated from date grid. |
 
-### Figma component: calendar (143:11772)
-Composed view — not a component set. Shows header + weekdays
-+ day grid. In code, <Calendar> renders all views internally.
+### Figma component set: calendar-basic (143:11772)
+| Figma property      | React prop | Values / Notes |
+|---------------------|------------|----------------|
+| type                | view       | date / month / year. |
+| month               | month      | Title text in Figma, a Date in code. |
+| month-name          | —          | The title is always shown in code. |
+| month-year-selector | —          | Month and year lists in the header. Not in code. |
+| footer              | —          | Time and buttons. Not in code. |
 
-### Figma component set: footer (6597:19628)
+### Figma component set: .calendar-footer (6597:19628)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
 | type           | —                | "basic" / "range". In code, footer is not a separate component — actions are part of consuming DateField/CalendarRange. |
-| timePicker     | —                | boolean. Time picker is a future feature. |
+| time-picker    | —                | boolean. Time picker is a future feature. |
 | actions        | —                | boolean. Cancel/Confirm buttons. |
 
 ### Code-only props — Calendar
@@ -80,10 +85,10 @@ Composed view — not a component set. Shows header + weekdays
 Notes:
 - Figma has three separate component sets (day, calendar,
   footer). In code, Calendar is a single component that
-  renders day cells internally. Footer/actions are handled
+  renders CalendarDay cells. Footer/actions are handled
   by consuming components (DateField, CalendarRange).
-- CalendarDay exists as a separate exported sub-component
-  but Calendar renders its own internal day cells.
+- Every cell is a CalendarDay, also in the month and year
+  views.
 - Navigation icons: lucide-react ChevronLeft/ChevronRight.
 
 ## Anatomy
@@ -93,7 +98,7 @@ Notes:
    (month/year label, clickable to change view).
 3. Weekday row — 7 column headers (Sun–Sat).
 4. Day grid — 7×6 grid of day buttons. data-today,
-   data-selected, data-in-range, data-outside attributes.
+   data-selected, data-highlight, data-outside attributes.
 5. Month grid — 3×4 grid of month cells (month view).
 6. Year grid — 4×4 grid of year cells (year view).
 
@@ -136,9 +141,9 @@ L3 state tokens:
 - :hover:not(:disabled):not([data-selected]) — overlay bg.
 - [data-today]:not([data-selected]) — primary subtle + border.
 - [data-selected] — neutral-base + on-base text.
-- [data-in-range] — overlay bg, no radius, full width.
-- [data-outside] — disabled text color.
-- :disabled — disabled text, no pointer events.
+- [data-highlight] — overlay bg, no radius.
+- [data-outside] — placeholder text color.
+- :disabled — disabled bg and text.
 - :focus-visible — focus ring, z-index for layering.
 
 ## Accessibility contract
@@ -157,8 +162,7 @@ L3 state tokens:
 - Used inside DateField dropdown and CalendarRange.
 - Footer (time picker + action buttons) is handled by
   consuming components, not by Calendar itself.
-- CalendarDay is a separate exported component for
-  standalone use but Calendar uses internal day cells.
+- CalendarDay is the cell in all three calendars.
 
 ## Known deviations
 - No L4 color tokens for calendar in tokens.json. Uses

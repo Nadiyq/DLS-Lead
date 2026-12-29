@@ -3,6 +3,7 @@ import React from 'react';
 import { CalendarPeriods } from './CalendarPeriods';
 import type { PeriodOption } from './CalendarPeriods';
 import { Button } from '../Button';
+import { Card } from '../card/Card';
 
 const meta = {
   title: 'Components/CalendarPeriods',
@@ -105,7 +106,7 @@ export const Interactive: Story = {
     const [end, setEnd] = React.useState<Date | null>(new Date(2026, 5, 15));
 
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', alignItems: 'center' }}>
         <CalendarPeriods
           periods={defaultPeriods}
           selectedPeriod={period}
@@ -145,5 +146,47 @@ export const NoSelection: Story = {
   args: {
     periods: defaultPeriods,
     today: fixedToday,
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Use cases, same content as the playground on the Calendar page in Figma
+// ---------------------------------------------------------------------------
+
+const useCaseToday = new Date(2026, 5, 12);
+
+const analyticsPeriods: PeriodOption[] = [
+  { value: '7d', label: 'Last 7 days', startDate: new Date(2026, 5, 6), endDate: useCaseToday },
+  { value: '14d', label: 'Last 14 days', startDate: new Date(2026, 4, 30), endDate: useCaseToday },
+  { value: '30d', label: 'Last 30 days', startDate: new Date(2026, 4, 14), endDate: useCaseToday },
+  { value: '3m', label: 'Last 3 months', startDate: new Date(2026, 2, 13), endDate: useCaseToday },
+  { value: '12m', label: 'Last 12 months', startDate: new Date(2025, 5, 13), endDate: useCaseToday },
+  { value: 'all', label: 'All time' },
+  { value: 'custom', label: 'Custom' },
+];
+
+export const UseCases: Story = {
+  parameters: { layout: 'padded' },
+  args: {
+    periods: analyticsPeriods,
+  },
+  render: () => {
+    const [period, setPeriod] = React.useState('7d');
+    const [start, setStart] = React.useState<Date | null>(new Date(2026, 5, 6));
+    const [end, setEnd] = React.useState<Date | null>(useCaseToday);
+    return (
+      <Card type="outline" title="Ready-made periods" description="One click for the usual ranges, the calendar for a custom one: analytics.">
+        <CalendarPeriods
+          periods={analyticsPeriods}
+          selectedPeriod={period}
+          onPeriodChange={(value, s, e) => { setPeriod(value); if (s && e) { setStart(s); setEnd(e); } }}
+          startDate={start}
+          endDate={end}
+          onRangeChange={(s, e) => { setStart(s); setEnd(e); setPeriod('custom'); }}
+          today={useCaseToday}
+          footer={<><Button variant="outline">Cancel</Button><Button variant="filled">Apply</Button></>}
+        />
+      </Card>
+    );
   },
 };

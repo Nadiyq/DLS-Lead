@@ -21,6 +21,20 @@ export interface CalendarDayProps extends Omit<React.ButtonHTMLAttributes<HTMLBu
 }
 
 /* ---------------------------------------------------------------------------
+   Helpers
+   --------------------------------------------------------------------------- */
+
+/** Full date for screen readers, because a cell only shows the day number */
+export function formatDayLabel(date: Date): string {
+  return date.toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+
+/* ---------------------------------------------------------------------------
    Component
    --------------------------------------------------------------------------- */
 
@@ -48,6 +62,7 @@ export const CalendarDay = React.forwardRef<HTMLButtonElement, CalendarDayProps>
         data-selected={selected || undefined}
         data-highlight={highlight || undefined}
         data-outside={outside || undefined}
+        aria-pressed={selected || undefined}
         {...buttonProps}
       >
         {label}

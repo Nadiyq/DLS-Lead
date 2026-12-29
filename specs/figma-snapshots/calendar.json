@@ -1,0 +1,118 @@
+{
+  "capturedAt": "2026-12-29T10:33:58.048Z",
+  "page": "Calendar",
+  "sets": [
+    {
+      "name": "calendar-basic",
+      "nodeId": "143:11772",
+      "key": "f2c8eb87607c1bce3efd5cfdca4d59c81f0e1af0",
+      "look": "5877c42e146a1083",
+      "properties": [
+        {
+          "name": "footer",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "month-name",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "month",
+          "type": "TEXT",
+          "default": "June 2026"
+        },
+        {
+          "name": "month-year-selector",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "date",
+            "month",
+            "year"
+          ],
+          "default": "date"
+        }
+      ],
+      "matrix": {
+        "expected": 3,
+        "actual": 3,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".calendar-day",
+      "nodeId": "143:11729",
+      "key": "1c0b706f30dc0b8f39c12f0d638cbab1d849933f",
+      "look": "0086a728b6c1a213",
+      "properties": [
+        {
+          "name": "date",
+          "type": "TEXT",
+          "default": "1"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "today",
+            "hover",
+            "highlight",
+            "selected",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 6,
+        "actual": 6,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".calendar-footer",
+      "nodeId": "6597:19628",
+      "key": "cb77c13842b56638406a05a4f20ee9c58e0d3459",
+      "look": "2f92317e82ebc673",
+      "properties": [
+        {
+          "name": "time-picker",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "actions",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "basic",
+            "range"
+          ],
+          "default": "basic"
+        }
+      ],
+      "matrix": {
+        "expected": 2,
+        "actual": 2,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

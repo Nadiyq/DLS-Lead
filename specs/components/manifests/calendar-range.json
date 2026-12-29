@@ -44,12 +44,15 @@
       "description": "Max selectable date"
     },
     {
-      "name": "layout",
+      "name": "orientation",
       "type": "\"horizontal\" | \"vertical\"",
       "required": false,
       "default": "horizontal",
-      "enum": ["horizontal", "vertical"],
-      "description": "Layout"
+      "enum": [
+        "horizontal",
+        "vertical"
+      ],
+      "description": "Months side by side, or one under the other"
     },
     {
       "name": "weekStartsOn",
@@ -84,7 +87,10 @@
       "type": "\"AM\" | \"PM\"",
       "required": false,
       "default": "AM",
-      "enum": ["AM", "PM"],
+      "enum": [
+        "AM",
+        "PM"
+      ],
       "description": "AM or PM"
     },
     {
@@ -144,14 +150,18 @@
     ]
   },
   "composition": {
-    "allowedChildren": ["CalendarDay"],
+    "allowedChildren": [
+      "CalendarDay"
+    ],
     "forbiddenChildren": [],
     "minItems": 1
   },
   "accessibility": {
     "semanticElement": "div",
     "requiredAria": [
-      "aria-label (nav buttons)"
+      "aria-label (nav buttons)",
+      "aria-label (full date on day buttons)",
+      "aria-pressed (selected days)"
     ],
     "keyboard": {
       "Tab": "Move focus between interactive elements",
@@ -163,7 +173,17 @@
   "figma": {
     "nodeId": "6597-19819",
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6597-19819",
-    "propertyMapping": []
+    "propertyMapping": [
+      {
+        "figmaProperty": "orientation",
+        "reactProp": "orientation"
+      },
+      {
+        "figmaProperty": "footer",
+        "reactProp": "footer",
+        "note": "Boolean in Figma. In code pass the buttons, and showTimePicker for the time."
+      }
+    ]
   },
   "useWhen": [
     "Date range selection (check-in/check-out, start/end)",
@@ -190,8 +210,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:02.550Z",
+    "generatedAt": "2026-12-29T10:34:27.410Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "f6215c537eed8bd5"
+    "sourceHash": "6958334dababaf5b"
   }
 }

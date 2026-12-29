@@ -3,6 +3,8 @@ import React from 'react';
 import { CalendarRange } from './CalendarRange';
 import type { TimePeriod } from './CalendarRange';
 import { Button } from '../Button';
+import { Card } from '../card/Card';
+import { DateRangeField } from '../date-range-field/DateRangeField';
 import { Section } from '../_helpers/StoryLayout';
 
 const meta = {
@@ -28,7 +30,7 @@ const fixedToday = new Date(2026, 5, 15); // June 15, 2026
 export const Playground: Story = {
   args: {
     today: fixedToday,
-    layout: 'horizontal',
+    orientation: 'horizontal',
   },
 };
 
@@ -45,21 +47,21 @@ export const WithSelectedRange: Story = {
 };
 
 // ---------------------------------------------------------------------------
-// Both layouts
+// Both orientations
 // ---------------------------------------------------------------------------
 
-export const AllLayouts: Story = {
+export const AllOrientations: Story = {
   args: {
     today: fixedToday,
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-8)' }}>
       <Section layout="flat" size="s" title="Horizontal">
         <CalendarRange
           today={fixedToday}
           startDate={new Date(2026, 5, 10)}
           endDate={new Date(2026, 6, 5)}
-          layout="horizontal"
+          orientation="horizontal"
         />
       </Section>
       <Section layout="flat" size="s" title="Vertical">
@@ -67,7 +69,7 @@ export const AllLayouts: Story = {
           today={fixedToday}
           startDate={new Date(2026, 5, 10)}
           endDate={new Date(2026, 6, 5)}
-          layout="vertical"
+          orientation="vertical"
         />
       </Section>
     </div>
@@ -136,7 +138,7 @@ export const Interactive: Story = {
     const [min, setMin] = React.useState('15');
     const [per, setPer] = React.useState<TimePeriod>('AM');
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', alignItems: 'center' }}>
         <CalendarRange
           today={fixedToday}
           startDate={start}
@@ -176,5 +178,56 @@ export const MondayStart: Story = {
     weekStartsOn: 1,
     startDate: new Date(2026, 5, 10),
     endDate: new Date(2026, 5, 22),
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Use cases, same content as the playground on the Calendar page in Figma
+// ---------------------------------------------------------------------------
+
+const useCaseToday = new Date(2026, 5, 12);
+
+export const UseCases: Story = {
+  parameters: { layout: 'padded' },
+  render: () => {
+    const [start, setStart] = React.useState<Date | null>(new Date(2026, 5, 25));
+    const [end, setEnd] = React.useState<Date | null>(new Date(2026, 6, 15));
+    const [time, setTime] = React.useState<{ hour: string; minute: string; period: TimePeriod }>({ hour: '09', minute: '15', period: 'AM' });
+    const range = {
+      today: useCaseToday,
+      startDate: start,
+      endDate: end,
+      onRangeChange: (s: Date | null, e: Date | null) => { setStart(s); setEnd(e); },
+    };
+    const timePicker = {
+      showTimePicker: true,
+      ...time,
+      onTimeChange: (hour: string, minute: string, period: TimePeriod) => setTime({ hour, minute, period }),
+    };
+    return (
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 600px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
+        <Card type="outline" title="Range with time" description="Start, end and hour together: book a room or a maintenance window.">
+          <CalendarRange
+            {...range}
+            {...timePicker}
+            footer={<><Button variant="outline">Cancel</Button><Button variant="filled">Book</Button></>}
+          />
+        </Card>
+
+        <Card type="outline" title="Filter a report" description="The range opens under the field in the toolbar, and the field shows both dates.">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-0-5)' }}>
+            <DateRangeField startDate={start ?? undefined} endDate={end ?? undefined} />
+            <CalendarRange
+              {...range}
+              footer={<><Button variant="outline">Cancel</Button><Button variant="filled">Apply</Button></>}
+            />
+          </div>
+        </Card>
+
+        <Card type="outline" title="Range on a narrow screen" description="The months go one under the other. No footer: the range is applied right away.">
+          <CalendarRange {...range} orientation="vertical" />
+        </Card>
+      </div>
+    );
   },
 };

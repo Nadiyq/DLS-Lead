@@ -2,7 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { Calendar } from './Calendar';
 import type { CalendarView } from './Calendar';
-import { Section } from '../_helpers/StoryLayout';
+import { Card } from '../card/Card';
+import { DateField } from '../date-field/DateField';
+import { Fit, Section } from '../_helpers/StoryLayout';
+import { expect, userEvent } from 'storybook/test';
 
 const meta = {
   title: 'Components/Calendar',
@@ -72,7 +75,7 @@ export const Today: Story = {
   render: () => {
     const [selected, setSelected] = React.useState<Date | undefined>(undefined);
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', alignItems: 'center' }}>
         <Calendar value={selected} onSelect={setSelected} />
         <span
           style={{
@@ -118,7 +121,7 @@ export const YearPicker: Story = {
 
 export const AllViews: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }}>
+    <div style={{ display: 'flex', gap: 'var(--dls-spacing-8)', alignItems: 'flex-start' }}>
       <Section layout="flat" size="s" title="Date">
         <Calendar
           value={new Date(2026, 5, 25)}
@@ -155,7 +158,7 @@ export const InteractiveViews: Story = {
     const [month, setMonth] = React.useState<Date>(new Date(2026, 5, 1));
 
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', alignItems: 'center' }}>
         <Calendar
           view={view}
           onViewChange={setView}
@@ -175,5 +178,46 @@ export const InteractiveViews: Story = {
         </span>
       </div>
     );
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Use cases, same content as the playground on the Calendar page in Figma
+// ---------------------------------------------------------------------------
+
+const JUNE = new Date(2026, 5, 1);
+
+export const UseCases: Story = {
+  parameters: { layout: 'padded' },
+  render: () => {
+    const [dueDate, setDueDate] = React.useState<Date | undefined>(new Date(2026, 5, 25));
+    const [delivery, setDelivery] = React.useState(new Date(2026, 5, 18));
+    return (
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 'var(--dls-spacing-6)' }}>
+        <Card type="outline" title="Pick one date" description="Opens from a date field and closes on click. No footer needed.">
+          <Fit steps={6}>
+            <DateField label="Due date" selectedDate={dueDate} onDateSelect={setDueDate} onClear={() => setDueDate(undefined)} />
+          </Fit>
+        </Card>
+
+        <Card type="outline" title="Only some dates are open" description="Dates before and after the delivery window cannot be picked.">
+          <Calendar month={JUNE} value={delivery} onSelect={setDelivery} min={new Date(2026, 5, 15)} max={new Date(2026, 5, 26)} />
+        </Card>
+
+        <Card type="outline" title="Month only" description="For a billing month. Also opens from the calendar title.">
+          <Calendar view="month" month={JUNE} value={new Date(2026, 5, 25)} />
+        </Card>
+
+        <Card type="outline" title="Year only" description="For a report year. Also opens from the year above the months.">
+          <Calendar view="year" month={JUNE} value={new Date(2026, 5, 25)} />
+        </Card>
+      </div>
+    );
+  },
+  play: async ({ canvas }) => {
+    const closed = canvas.getByRole('button', { name: 'Friday, June 12, 2026' });
+    await expect(closed).toBeDisabled();
+    await userEvent.click(canvas.getByRole('button', { name: 'Monday, June 22, 2026' }));
+    await expect(canvas.getByRole('button', { name: 'Monday, June 22, 2026' })).toHaveAttribute('aria-pressed', 'true');
   },
 };
