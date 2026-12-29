@@ -1,7 +1,7 @@
 /* ==========================================================================
    DLS Badge — token-driven status/label component
    Variants: outline | soft | filled | ghost
-   Intents:  neutral | info | success | warning | danger
+   Intents:  neutral | primary | info | success | warning | danger
    Sizes:    m | s | xs
    ========================================================================== */
 
@@ -27,6 +27,12 @@
    Intent overrides
    --------------------------------------------------------------------------- */
 
+.dls-badge[data-intent="primary"] {
+  --_bg: var(--dls-color-component-badge-primary-bg);
+  --_fg: var(--dls-color-component-badge-primary-fg);
+  --_border: var(--dls-color-component-badge-primary-border);
+  --_base: var(--dls-color-intent-primary-base);
+}
 .dls-badge[data-intent="info"] {
   --_bg: var(--dls-color-component-badge-info-bg);
   --_fg: var(--dls-color-component-badge-info-fg);
@@ -131,6 +137,10 @@
   background: var(--_base);
   color: var(--dls-color-intent-neutral-on-base);
   border: 1px solid transparent;
+}
+.dls-badge[data-variant="filled"][data-intent="primary"] {
+  background: var(--dls-color-intent-primary-base);
+  color: var(--dls-color-intent-primary-on-base);
 }
 .dls-badge[data-variant="filled"][data-intent="info"] {
   background: var(--dls-color-intent-info-base);

@@ -1,17 +1,30 @@
 {
-  "capturedAt": "2026-12-23T15:30:39.214Z",
+  "capturedAt": "2026-12-29T09:17:02.131Z",
   "page": "Badge",
   "sets": [
     {
       "name": "badge-counter",
       "nodeId": "45:2398",
       "key": "8f011566ccd50db7f556bfc7656fd8f1f53e013b",
-      "look": "823cd4ce281c08ae",
+      "look": "dc90e5e0e2318d7e",
       "properties": [
         {
           "name": "text",
           "type": "TEXT",
           "default": "1"
+        },
+        {
+          "name": "intent",
+          "type": "VARIANT",
+          "options": [
+            "neutral",
+            "primary",
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral"
         },
         {
           "name": "variant",
@@ -22,23 +35,11 @@
             "ghost"
           ],
           "default": "filled"
-        },
-        {
-          "name": "intent",
-          "type": "VARIANT",
-          "options": [
-            "neutral",
-            "info",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": "neutral"
         }
       ],
       "matrix": {
-        "expected": 15,
-        "actual": 15,
+        "expected": 18,
+        "actual": 18,
         "missingCount": 0,
         "missing": [],
         "duplicates": []

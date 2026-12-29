@@ -2,7 +2,7 @@ import React from 'react';
 import './badge-counter.css';
 
 export type BadgeCounterVariant = 'filled' | 'soft' | 'ghost';
-export type BadgeCounterIntent = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+export type BadgeCounterIntent = 'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger';
 
 export interface BadgeCounterProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** The numeric value to display */

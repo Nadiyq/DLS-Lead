@@ -6,6 +6,7 @@ import { TableCell } from '../table-cell/TableCell';
 import { Avatar } from '../Avatar';
 import { AvatarStack } from '../AvatarStack';
 import { Badge } from '../Badge';
+import type { BadgeIntent } from '../Badge';
 import { Button } from '../Button';
 import { Checkbox } from '../checkbox/Checkbox';
 import { IconShape } from '../icon-shape/IconShape';
@@ -50,7 +51,7 @@ export interface TableColumnRow {
   /** Badge label */
   badgeLabel?: string;
   /** Badge intent */
-  badgeIntent?: 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+  badgeIntent?: BadgeIntent;
   /** Avatar initials */
   initials?: string;
   /** Avatar image src */

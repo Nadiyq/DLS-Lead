@@ -1,7 +1,7 @@
 /* ==========================================================================
    DLS Badge Counter — compact number for menus, tabs, and totals
    Variants: filled | soft | ghost
-   Intents:  neutral | info | success | warning | danger
+   Intents:  neutral | primary | info | success | warning | danger
    One size: 20px high, grows with the number
    ========================================================================== */
 
@@ -35,6 +35,13 @@
    Intent overrides
    --------------------------------------------------------------------------- */
 
+.dls-badge-counter[data-intent="primary"] {
+  --_bg: var(--dls-color-component-badge-primary-bg);
+  --_fg: var(--dls-color-component-badge-primary-fg);
+  --_border: var(--dls-color-component-badge-primary-border);
+  --_base: var(--dls-color-intent-primary-base);
+  --_on-base: var(--dls-color-intent-primary-on-base);
+}
 .dls-badge-counter[data-intent="info"] {
   --_bg: var(--dls-color-component-badge-info-bg);
   --_fg: var(--dls-color-component-badge-info-fg);

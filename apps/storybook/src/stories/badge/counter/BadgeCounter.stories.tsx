@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BadgeCounter } from './BadgeCounter';
 import { Section, Row } from '../../_helpers/StoryLayout';
 
-const INTENTS = ['neutral', 'info', 'success', 'warning', 'danger'] as const;
+const INTENTS = ['neutral', 'primary', 'info', 'success', 'warning', 'danger'] as const;
 const VARIANTS = ['filled', 'soft', 'ghost'] as const;
 
 const meta = {

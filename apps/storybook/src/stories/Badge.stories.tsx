@@ -24,7 +24,7 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     variant: { control: 'select', options: ['outline', 'soft', 'filled', 'ghost'] },
-    intent:  { control: 'select', options: ['neutral', 'info', 'success', 'warning', 'danger'] },
+    intent:  { control: 'select', options: ['neutral', 'primary', 'info', 'success', 'warning', 'danger'] },
     size:    { control: 'select', options: ['m', 's', 'xs'] },
     dot:     { control: 'boolean' },
   },
@@ -50,7 +50,7 @@ const Row = ({ children }: { children: React.ReactNode }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--dls-spacing-3)', flexWrap: 'wrap' }}>{children}</div>
 );
 
-const intents = ['neutral', 'info', 'success', 'warning', 'danger'] as const;
+const intents = ['neutral', 'primary', 'info', 'success', 'warning', 'danger'] as const;
 const variants = ['outline', 'soft', 'filled', 'ghost'] as const;
 const sizes = ['m', 's', 'xs'] as const;
 
@@ -264,6 +264,28 @@ export const UseCases: Story = {
             <BadgeNotification size="s" value={3} style={{ position: 'absolute', top: -4, right: -4 }} />
           </span>
         </Entry>
+      </Card>
+
+      <Card type="outline" title="Product news" description="Primary for what you want people to notice.">
+        <BadgeRows
+          rows={[
+            { title: 'Shared reports', description: 'Added this week', badge: <Badge variant="soft" intent="primary">New</Badge> },
+            { title: 'Invoice reminders', description: 'Tell us what you think', badge: <Badge variant="soft" intent="primary">Beta</Badge> },
+          ]}
+        />
+      </Card>
+
+      <Card type="outline" title="Your plan" description="Primary outline marks the one that is yours.">
+        <Entry title="Team plan" description="Up to 25 members"><Badge intent="primary">Current</Badge></Entry>
+      </Card>
+
+      <Card type="outline" title="Your work" description="Soft primary for counts that belong to the person.">
+        <BadgeRows
+          rows={[
+            { description: 'Assigned to me', badge: <BadgeCounter variant="soft" intent="primary" value={4} /> },
+            { description: 'Mentions', badge: <BadgeCounter variant="soft" intent="primary" value={12} /> },
+          ]}
+        />
       </Card>
     </div>
   ),

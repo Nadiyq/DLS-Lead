@@ -2,7 +2,7 @@ import React from 'react';
 import './badge.css';
 
 export type BadgeVariant = 'outline' | 'soft' | 'filled' | 'ghost';
-export type BadgeIntent = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+export type BadgeIntent = 'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger';
 export type BadgeSize = 'm' | 's' | 'xs';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
