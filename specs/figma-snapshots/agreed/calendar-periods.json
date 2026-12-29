@@ -1,8 +1,8 @@
 {
-  "agreedAt": "2026-12-29T12:54:25.167Z",
+  "agreedAt": "2026-12-29T14:56:15.921Z",
   "figma": {
     "143:12036 name": "calendar-periods",
-    "143:12036 look": "e51b1513042286e6",
+    "143:12036 look": "e09f03192cb7efcb",
     "143:12036 matrix": "1 of 1 variants",
     "143:12036 property \"footer\"": {
       "type": "BOOLEAN",
@@ -111,7 +111,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "5b2202644c0199a7",
+    "component code": "b8dcf3f98b4f7f55",
     "styles": "ae4fd559dd0b1e24"
   }
 }

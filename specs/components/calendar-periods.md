@@ -23,6 +23,7 @@ Use `CalendarPeriods` for preset date-range selection — a sidebar of quick-pic
 - Root
 - Sidebar: ListItem rows for preset periods
 - Right panel: two month grids with weekday headers
+- Each month shows only its own days, the other cells stay empty, so no date appears twice
 - Footer (optional): time picker and buttons under it
 
 ## Tokens Used

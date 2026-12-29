@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-29T12:52:55.865Z",
+  "capturedAt": "2026-12-29T14:55:56.744Z",
   "page": "Calendar",
   "sets": [
     {
       "name": "calendar-periods",
       "nodeId": "143:12036",
       "key": "18d468fa3123565757cd2d1ab2225272f1de673c",
-      "look": "e51b1513042286e6",
+      "look": "e09f03192cb7efcb",
       "properties": [
         {
           "name": "footer",

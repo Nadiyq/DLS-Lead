@@ -109,6 +109,9 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
           </div>
           <div className="dls-calendar-periods__grid">
             {days.map(({ date, outside }, i) => {
+              // Two months are on screen, so a day of the other month would show twice
+              if (outside) return <span key={i} />;
+
               const isStart = startDate ? isSameDay(date, startDate) : false;
               const isEnd = endDate ? isSameDay(date, endDate) : false;
               const inRange = isInRange(date, startDate, endDate);
@@ -118,7 +121,6 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
                   key={i}
                   label={date.getDate()}
                   disabled={isDateClosed(date, { min, max, isDateDisabled })}
-                  outside={outside}
                   today={isSameDay(date, today)}
                   selected={isStart || isEnd}
                   highlight={inRange}

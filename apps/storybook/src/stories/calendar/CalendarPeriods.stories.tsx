@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { CalendarPeriods } from './CalendarPeriods';
 import type { PeriodOption } from './CalendarPeriods';
+import type { TimePeriod } from './CalendarRange';
+import { expect } from 'storybook/test';
 import { Button } from '../Button';
 import { Card } from '../card/Card';
 
@@ -78,17 +80,27 @@ export const WithFooter: Story = {
     endDate: new Date(2026, 5, 15),
     today: fixedToday,
   },
-  render: (args) => (
-    <CalendarPeriods
-      {...args}
-      footer={
-        <>
-          <Button variant="outline" size="m">Cancel</Button>
-          <Button variant="filled" size="m">Confirm</Button>
-        </>
-      }
-    />
-  ),
+  render: (args) => {
+    const [time, setTime] = React.useState<{ hour: string; minute: string; period: TimePeriod }>({ hour: '09', minute: '15', period: 'AM' });
+    return (
+      <CalendarPeriods
+        {...args}
+        showTimePicker
+        {...time}
+        onTimeChange={(hour, minute, period) => setTime({ hour, minute, period })}
+        footer={
+          <>
+            <Button variant="outline" size="m">Cancel</Button>
+            <Button variant="filled" size="m">Confirm</Button>
+          </>
+        }
+      />
+    );
+  },
+  // Every date is on screen once: 30 days of June and 31 of July
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll('.dls-calendar-day').length).toBe(61);
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -104,6 +116,7 @@ export const Interactive: Story = {
     const [period, setPeriod] = React.useState('7d');
     const [start, setStart] = React.useState<Date | null>(new Date(2026, 5, 8));
     const [end, setEnd] = React.useState<Date | null>(new Date(2026, 5, 15));
+    const [time, setTime] = React.useState<{ hour: string; minute: string; period: TimePeriod }>({ hour: '09', minute: '15', period: 'AM' });
 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', alignItems: 'center' }}>
@@ -122,6 +135,9 @@ export const Interactive: Story = {
             setPeriod('custom');
           }}
           today={fixedToday}
+          showTimePicker
+          {...time}
+          onTimeChange={(hour, minute, p) => setTime({ hour, minute, period: p })}
           footer={
             <>
               <Button variant="outline" size="m">Cancel</Button>
@@ -131,7 +147,7 @@ export const Interactive: Story = {
         />
         <span style={{ fontFamily: 'var(--dls-font-family)', fontSize: 13, color: 'var(--dls-color-text-secondary)' }}>
           Period: {period}
-          {start && end ? ` | ${start.toLocaleDateString()} – ${end.toLocaleDateString()}` : ''}
+          {start && end ? ` | ${start.toLocaleDateString()} – ${end.toLocaleDateString()} ${time.hour}:${time.minute} ${time.period}` : ''}
         </span>
       </div>
     );

@@ -156,7 +156,6 @@ interface PeriodOption {
 | `--dls-color-intent-primary-subtle` | Today bg |
 | `--dls-color-intent-primary-border` | Today border |
 | `--dls-color-intent-primary-text` | Today text |
-| `--dls-color-text-placeholder` | Outside-month day text |
 | `--dls-state-hover-overlay` | Day hover bg, range highlight bg |
 | `--dls-state-focus-ring-color` | Day focus ring |
 
@@ -180,7 +179,6 @@ No interactive states. All interactivity is delegated to children.
 | Hover | Overlay hover bg |
 | Selected (start/end) | Neutral base fill, on-base text |
 | Highlight (in range) | Overlay hover bg, no border-radius |
-| Outside month | Placeholder text color |
 | Disabled | Surface disabled bg, text disabled |
 | Focus-visible | Focus ring shadow |
 
@@ -195,6 +193,7 @@ No interactive states. All interactivity is delegated to children.
 
 ## Composition rules
 
+- Each month shows only its own days. The other cells stay empty, so no date appears twice.
 - Sidebar rows MUST be `ListItem` (type="text").
 - Day cells MUST be `CalendarDay`.
 - Footer content is consumer-provided via `footer` prop. Typical: Cancel + Confirm `Button` components.

@@ -117,7 +117,7 @@ Spacing:
 
 ### Code implementation
 - Day cells: all states via CalendarDay (today, selected,
-  highlight, outside, disabled, hover, focus).
+  highlight, disabled, hover, focus).
 - Nav buttons: hover → overlay, pressed → pressed-overlay,
   focus-visible → ring, disabled → text-disabled.
 - Hidden nav buttons (inner arrows): visibility: hidden
@@ -129,13 +129,15 @@ Spacing:
 - Root is a <div> container.
 - Each CalendarDay is a native <button> named with the full
   date, aria-pressed when selected, with label/today/
-  selected/highlight/disabled/outside props.
+  selected/highlight/disabled props.
 - Nav arrows are native <button> with aria-label.
 - Icons have aria-hidden="true".
 - Keyboard: Tab between elements, Enter/Space to select.
 - Time picker uses Dropdown (combobox) and Tabs (tablist).
 
 ## Composition rules
+- Each month shows only its own days. The other cells stay
+  empty, so no date appears twice.
 - CalendarRange uses CalendarDay for day cells.
 - Time picker uses Dropdown and Tabs components.
 - Footer content passed as ReactNode (typically Button pair).

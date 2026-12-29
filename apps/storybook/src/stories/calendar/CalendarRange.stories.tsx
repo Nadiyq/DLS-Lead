@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { CalendarRange } from './CalendarRange';
 import type { TimePeriod } from './CalendarRange';
+import { expect, userEvent } from 'storybook/test';
 import { Button } from '../Button';
 import { Card } from '../card/Card';
 import { DateRangeField } from '../date-range-field/DateRangeField';
@@ -165,6 +166,24 @@ export const Interactive: Story = {
         </span>
       </div>
     );
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Every date is on screen once, also when the range runs into the next month
+// ---------------------------------------------------------------------------
+
+export const RangeOverTwoMonths: Story = {
+  render: () => {
+    const [start, setStart] = React.useState<Date | null>(null);
+    const [end, setEnd] = React.useState<Date | null>(null);
+    return <CalendarRange today={fixedToday} startDate={start} endDate={end} onRangeChange={(s, e) => { setStart(s); setEnd(e); }} />;
+  },
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvasElement.querySelectorAll('.dls-calendar-day').length).toBe(61);
+    await userEvent.click(canvas.getByRole('button', { name: 'Wednesday, June 3, 2026' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Friday, July 3, 2026' }));
+    await expect(canvas.getAllByRole('button', { pressed: true }).length).toBe(2);
   },
 };
 

@@ -23,6 +23,7 @@ Use `CalendarRange` for a two-month date range picker. Supports horizontal/verti
 
 - Root
 - Two month panels with nav arrows and day grids
+- Each month shows only its own days, the other cells stay empty, so no date appears twice
 - Footer (optional): time picker + action buttons. In one row when horizontal, stacked when vertical
   - Time picker: hour dropdown, minute dropdown, AM/PM tabs
 

@@ -1,8 +1,8 @@
 {
-  "agreedAt": "2026-12-29T12:54:25.031Z",
+  "agreedAt": "2026-12-29T14:56:15.767Z",
   "figma": {
     "6597:19819 name": "calendar-range",
-    "6597:19819 look": "f605773fa4030875",
+    "6597:19819 look": "7a7898a6089d5375",
     "6597:19819 matrix": "2 of 2 variants",
     "6597:19819 property \"footer\"": {
       "type": "BOOLEAN",
@@ -109,7 +109,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "ca72ca539b11a79d",
+    "component code": "cec35bd2c7895a96",
     "styles": "8eaaf10238050272"
   }
 }
