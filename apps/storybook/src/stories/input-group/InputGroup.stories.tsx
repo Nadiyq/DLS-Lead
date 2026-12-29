@@ -3,11 +3,11 @@ import React from 'react';
 import { expect, fn } from 'storybook/test';
 import {
   ChevronDown as ChevronDownIcon,
+  Mail as MailIcon,
   Minus as MinusIcon,
   Plus as PlusIcon,
   Search as SearchIcon,
   Send as SendIcon,
-  User as UserIcon,
 } from 'lucide-react';
 import { InputGroup } from './InputGroup';
 import { Fit } from '../_helpers/StoryLayout';
@@ -251,7 +251,7 @@ export const UseCases: Story = {
         <div style={spread}>
           <Text title="Team members" description="6 of 10 seats used" />
           <Fit steps={7}>
-            <InputGroup location="end" buttonLabel="Send" buttonIcon={<SendIcon />} iconStart={<UserIcon />} type="email" aria-label="Email address" placeholder="Email address" />
+            <InputGroup location="end" buttonLabel="Send" buttonIcon={<SendIcon />} iconStart={<MailIcon />} type="email" aria-label="Email address" placeholder="Email address" />
           </Fit>
         </div>
       </Card>

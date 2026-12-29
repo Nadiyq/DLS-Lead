@@ -53,7 +53,7 @@
         {
           "name": "icon-left",
           "type": "BOOLEAN",
-          "default": true
+          "default": false
         },
         {
           "name": "icon-right",

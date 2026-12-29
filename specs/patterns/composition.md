@@ -95,6 +95,7 @@ The width of a field tells people how much to type. Take the longest value the f
 | Phone, password, card number, time zone, search | 240px |
 | Name, email, address, URL, tags, message | the full width of the form, at most 364px next to other fields |
 
+- The same kind of field has one width inside a card, a form section or a column of states. Take the widest one it needs, for example 240px for every dropdown in the card. Do not size each field to its own example value. Fields of a different kind, such as an address and a year, can differ.
 - One-time codes and date ranges already have the width of their content.
 - In a column of fields the left edges line up and the right edges may differ. Names, emails and passwords in the same sign-in or sign-up form keep one full width, because all of them can be long.
 - The label, hint and error have the width of the field too. Keep them short under a short field, for example `Card expired`.

@@ -25,7 +25,7 @@ Use `SlotField` for text inputs with flexible leading/trailing slots — icons, 
 - Field: iconStart + slotLeft + input + clear button + iconEnd + slotRight
 - Hint / error row (optional)
 
-`iconEnd` is off by default. Use it only when it has a meaning, for example a check for a value that was just saved. The field is as wide as its content: see [composition.md, Field Width](../patterns/composition.md#recipe-field-width).
+`iconStart` and `iconEnd` are off by default. Use them only when they have a meaning: at the start an icon for the kind of value (mail, card, address), at the end for example a check for a value that was just saved. The field is as wide as its content: see [composition.md, Field Width](../patterns/composition.md#recipe-field-width).
 
 ## Tokens Used
 

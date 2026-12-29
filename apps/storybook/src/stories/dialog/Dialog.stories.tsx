@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { User as UserIcon, Lock as LockIcon, Eye as EyeIcon } from 'lucide-react';
+import { Lock as LockIcon, Eye as EyeIcon } from 'lucide-react';
 import { Dialog } from './Dialog';
 import { Button } from '../Button';
 import { FormField } from '../form-field/FormField';
@@ -105,7 +105,7 @@ export const DesktopWithForm: Story = {
       }
     >
       <FormField label="Name">
-        <TextField placeholder="Type..." iconStart={<UserIcon aria-hidden="true" />} />
+        <TextField placeholder="Type..." />
       </FormField>
       <FormField label="Password">
         <TextField placeholder="Type..." iconStart={<LockIcon aria-hidden="true" />} iconEnd={<EyeIcon aria-hidden="true" />} />

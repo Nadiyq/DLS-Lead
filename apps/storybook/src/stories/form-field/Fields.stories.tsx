@@ -139,7 +139,7 @@ export const UseCases: Story = {
         <Fit steps={6}>
           <OneLine aria-label="Company name, error" clearable value="northwind@" error="Use letters and numbers only" />
         </Fit>
-        <Fit steps={3}>
+        <Fit steps={6}>
           <OneLine aria-label="Workspace ID" disabled value="nw-48213" />
         </Fit>
       </Example>
@@ -156,13 +156,13 @@ export const UseCases: Story = {
         <Slot aria-label="Website" slotLeft={<Text description="https://" />} value="northwind.com/careers" />
       </Example>
       <Example title="Saving and checking" description="Show that the value is being checked, saved or refused.">
-        <Fit steps={5}>
+        <Fit steps={6}>
           <Slot aria-label="Processing" slotRight={<Spinner size="20" />} value="Processing..." />
         </Fit>
-        <Fit steps={5}>
+        <Fit steps={6}>
           <Slot aria-label="Saving" iconStart={<LoaderIcon />} value="Saving..." />
         </Fit>
-        <Fit steps={5}>
+        <Fit steps={6}>
           <Slot aria-label="Saved" iconEnd={<CheckIcon />} value="Saved" />
         </Fit>
         <Fit steps={6}>
@@ -171,11 +171,11 @@ export const UseCases: Story = {
       </Example>
       <Example title="Icons in fields" description="An icon at the start says what kind of value is expected.">
         <Slot aria-label="Work email" iconStart={<MailIcon />} placeholder="Work email" />
-        <Fit steps={6}>
+        <Fit>
           <Slot aria-label="Card number" iconStart={<CreditCardIcon />} value="4242 42" />
         </Fit>
         <Slot aria-label="Address" iconStart={<MapPinIcon />} value="12 Harbour Street, Lisbon" />
-        <Fit steps={6}>
+        <Fit>
           <Slot aria-label="Domain" iconStart={<LockIcon />} disabled value="Managed by your admin" />
         </Fit>
       </Example>
@@ -231,13 +231,13 @@ export const UseCases: Story = {
         <Fit steps={6}>
           <Choice aria-label="Time zone, filled" options={TIME_ZONES} value="kyiv" />
         </Fit>
-        <Fit steps={5}>
+        <Fit steps={6}>
           <Choice aria-label="Assignee" options={PEOPLE} value="priya" />
         </Fit>
-        <Fit steps={4}>
+        <Fit steps={6}>
           <Choice aria-label="Channel" options={CHANNELS} value="email" />
         </Fit>
-        <Fit steps={4}>
+        <Fit steps={6}>
           <Choice aria-label="Plan" options={PLANS} value="free" error="Up to 3 people" />
         </Fit>
         <Fit steps={6}>
@@ -251,16 +251,16 @@ export const UseCases: Story = {
         <Tags aria-label="Tags, disabled" initial={['Archived', 'Q1']} disabled />
       </Example>
       <Example title="Dates" description="The error names the first date that works.">
-        <Fit steps={5}>
+        <Fit steps={6}>
           <Day />
         </Fit>
-        <Fit steps={5}>
+        <Fit steps={6}>
           <Day initial={new Date(1990, 0, 1)} />
         </Fit>
-        <Fit steps={5}>
+        <Fit steps={6}>
           <Day initial={new Date(2027, 2, 1)} min={new Date(2027, 2, 15)} error="Use 15 Mar or later" />
         </Fit>
-        <Fit steps={5}>
+        <Fit steps={6}>
           <Day initial={new Date(2027, 2, 31)} disabled />
         </Fit>
       </Example>
