@@ -34,6 +34,26 @@ DLS-Lead product UI uses `lucide-react` icons. Icons inherit size and color from
 | `--dls-icon-stroke-16` | `1.33` | 16px icons |
 | `--dls-icon-stroke-24` | `2` | 24px icons |
 
+Lucide draws on a 24px grid and scales the line with the icon, so its default `strokeWidth` of `2` already renders these values. The tokens are rendered pixels: do not pass them to `strokeWidth` or `stroke-width` on a scaled icon, because the line is then scaled twice.
+
+## Figma: `icon-slot`
+
+`icon-slot` (page Icons, `6961:4055`) is a Figma-only component: one Lucide icon at a fixed size with the matching line weight. React has no counterpart. Pass a `lucide-react` icon to the parent component, which sets its size and color.
+
+| Figma `size` | Icon | Line |
+|---|---:|---:|
+| `xs` | 12px | 1px |
+| `s` (default) | 16px | 1.33px |
+| `m` | 24px | 2px |
+
+- `change-icon` picks the icon. Use the Lucide icon with the same name in code.
+- The color starts as `text/secondary`. In code the icon inherits `currentColor`.
+- Use it only for an icon placed on its own in a slot. A component with its own icon property swaps the icon directly, without `icon-slot` in between.
+- For an icon on a colored shape use [IconShape](../components/icon-shape.md), for a done mark [Checkmark](../components/checkmark.md), and for something to click [Button](../components/button.md) with `iconOnly`.
+- It has no manifest or snapshot, because `figma:sync-status` compares Figma with a React component.
+
+Examples: `apps/storybook/src/stories/foundations/Icons.stories.tsx`, the same as the Figma playground.
+
 ## Size Rules
 
 - Dense controls usually use 16px icons.
