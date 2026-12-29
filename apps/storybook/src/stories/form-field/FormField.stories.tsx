@@ -441,7 +441,7 @@ const InvitePeople = () => {
   const [role, setRole] = React.useState<string>();
   return (
     <Form>
-      <Fit steps={6}>
+      <Fit steps={8}>
         <SearchField label="Find a person" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
       </Fit>
       <ChipField

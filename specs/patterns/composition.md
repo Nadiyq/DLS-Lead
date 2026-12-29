@@ -92,7 +92,9 @@ The width of a field tells people how much to type. Take the longest value the f
 | Expiry date, security code, workspace ID, number with - and + | 120px |
 | Amount with a currency, short choice such as a status or a role | 160px |
 | Date, person, promo code with a button | 200px |
-| Phone, password, card number, time zone, search | 240px |
+| Phone, password, card number, time zone | 240px |
+| Short free text, such as a company name | 280px |
+| Search | 320px |
 | Name, email, address, URL, tags, message | the full width of the form, at most 364px next to other fields |
 
 - The same kind of field has one width inside a card, a form section or a column of states. Take the widest one it needs, for example 240px for every dropdown in the card. Do not size each field to its own example value. Fields of a different kind, such as an address and a year, can differ.
