@@ -3,7 +3,7 @@ import React from 'react';
 import { CalendarPeriods } from './CalendarPeriods';
 import type { PeriodOption } from './CalendarPeriods';
 import type { TimePeriod } from './CalendarRange';
-import { expect } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import { Button } from '../Button';
 import { Card } from '../card/Card';
 
@@ -98,8 +98,12 @@ export const WithFooter: Story = {
     );
   },
   // Every date is on screen once: 30 days of June and 31 of July
-  play: async ({ canvasElement }) => {
+  play: async ({ canvas, canvasElement }) => {
     await expect(canvasElement.querySelectorAll('.dls-calendar-day').length).toBe(61);
+    await userEvent.click(canvas.getByRole('button', { name: 'Next month' }));
+    await expect(canvas.getByText('August 2026')).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Previous month' }));
+    await expect(canvas.getByText('June 2026')).toBeVisible();
   },
 };
 

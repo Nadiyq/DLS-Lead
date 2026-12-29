@@ -65,7 +65,7 @@ Root (.dls-calendar-periods)
     |   +-- Weekday header (.dls-calendar-periods__weekdays)
     |   |   +-- Weekday label x 7
     |   +-- Month 1 (.dls-calendar-periods__month)
-    |   |   +-- Month header + title
+    |   |   +-- Month header + title + Previous and Next month buttons
     |   |   +-- Grid (.dls-calendar-periods__grid)
     |   |       +-- CalendarDay, only the weeks needed
     |   +-- Month 2 (.dls-calendar-periods__month)
@@ -156,13 +156,15 @@ interface PeriodOption {
 | `--dls-color-intent-primary-subtle` | Today bg |
 | `--dls-color-intent-primary-border` | Today border |
 | `--dls-color-intent-primary-text` | Today text |
-| `--dls-state-hover-overlay` | Day hover bg, range highlight bg |
+| `--dls-state-hover-overlay` | Day hover bg |
+| `--dls-state-pressed-overlay` | Range highlight bg |
+| `--dls-color-border-strong` | Preview line |
 | `--dls-state-focus-ring-color` | Day focus ring |
 
 ## States
 
 ### Container
-No interactive states. All interactivity is delegated to children.
+No interactive states. Only the two month arrows have hover, pressed and focus, the rest is delegated to children.
 
 ### Period sidebar (via ListItem)
 | State | Visual |
@@ -178,7 +180,8 @@ No interactive states. All interactivity is delegated to children.
 | Today | Primary subtle bg + primary border |
 | Hover | Overlay hover bg |
 | Selected (start/end) | Neutral base fill, on-base text |
-| Highlight (in range) | Overlay hover bg, no border-radius |
+| Highlight (in range) | Pressed overlay bg, one strip per week with round corners at its edges |
+| Preview | Dashed line around the days a click would add |
 | Disabled | Surface disabled bg, text disabled |
 | Focus-visible | Focus ring shadow |
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    DLS Calendar Day — reusable cell for date/month/year grids
-   States: normal | today | hover | highlight | selected | disabled
+   States: normal | today | hover | highlight | preview | selected | disabled
    ========================================================================== */
 
 .dls-calendar-day {
@@ -19,6 +19,9 @@
   font-weight: var(--dls-font-weight-medium);
   color: var(--dls-color-intent-neutral-text);
   cursor: pointer;
+  /* Keeps the layer behind the number inside the cell */
+  position: relative;
+  isolation: isolate;
 }
 
 /* Outside current month — muted text */
@@ -32,9 +35,12 @@
 }
 
 /* Today — primary subtle fill + border */
-.dls-calendar-day[data-today]:not([data-selected]) {
+.dls-calendar-day[data-today]:not([data-selected], [data-highlight], [data-preview]) {
   background: var(--dls-color-intent-primary-subtle);
   border: 1px solid var(--dls-color-intent-primary-border);
+}
+
+.dls-calendar-day[data-today]:not([data-selected]) {
   color: var(--dls-color-intent-primary-text);
 }
 
@@ -44,23 +50,74 @@
   color: var(--dls-color-intent-neutral-on-base);
 }
 
-/* Highlight (range) — no radius, subtle overlay */
-.dls-calendar-day[data-highlight]:not([data-selected]) {
+/* Range — one strip per week, closed with round corners at its edges */
+.dls-calendar-day[data-highlight] {
   border-radius: 0;
-  background: var(--dls-state-hover-overlay);
+  background: var(--dls-state-pressed-overlay);
+}
+
+.dls-calendar-day[data-highlight]:hover:not(:disabled):not([data-selected]) {
+  background: linear-gradient(var(--dls-state-hover-overlay), var(--dls-state-hover-overlay)), var(--dls-state-pressed-overlay);
+}
+
+/* Preview — the days a click would add to the range */
+.dls-calendar-day[data-preview] {
+  border-block: 1px dashed var(--dls-color-border-strong);
+  border-inline: none;
+  border-radius: 0;
+}
+
+.dls-calendar-day[data-preview]:is([data-edge="start"], [data-edge="both"]) {
+  border-inline-start: 1px dashed var(--dls-color-border-strong);
+}
+
+.dls-calendar-day[data-preview]:is([data-edge="end"], [data-edge="both"]) {
+  border-inline-end: 1px dashed var(--dls-color-border-strong);
+}
+
+.dls-calendar-day:is([data-edge="start"], [data-edge="both"]) {
+  border-start-start-radius: var(--dls-radius-component-calendar-day);
+  border-end-start-radius: var(--dls-radius-component-calendar-day);
+}
+
+.dls-calendar-day:is([data-edge="end"], [data-edge="both"]) {
+  border-start-end-radius: var(--dls-radius-component-calendar-day);
+  border-end-end-radius: var(--dls-radius-component-calendar-day);
+}
+
+/* Start, end and today keep their own shape on top of the strip */
+.dls-calendar-day[data-highlight]:is([data-selected], [data-today])::before,
+.dls-calendar-day[data-preview][data-today]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  border-radius: var(--dls-radius-component-calendar-day);
+}
+
+.dls-calendar-day[data-highlight][data-selected]::before {
+  background: var(--dls-color-intent-neutral-base);
+}
+
+.dls-calendar-day:is([data-highlight], [data-preview])[data-today]:not([data-selected])::before {
+  background: var(--dls-color-intent-primary-subtle);
+  border: 1px solid var(--dls-color-intent-primary-border);
 }
 
 /* Disabled */
 .dls-calendar-day:disabled {
-  background: var(--dls-color-surface-disabled);
   color: var(--dls-color-text-disabled);
-  border-radius: 0;
   cursor: not-allowed;
+}
+
+.dls-calendar-day:disabled:not([data-highlight]) {
+  background: var(--dls-color-surface-disabled);
+  border-radius: 0;
 }
 
 /* Focus */
 .dls-calendar-day:focus-visible {
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
   z-index: 1;
-  position: relative;
 }

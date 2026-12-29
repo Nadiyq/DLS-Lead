@@ -24,6 +24,7 @@ Use `CalendarPeriods` for preset date-range selection — a sidebar of quick-pic
 - Sidebar: ListItem rows for preset periods
 - Right panel: two month grids with weekday headers
 - Each month shows only its own days, the other cells stay empty, so no date appears twice
+- Arrows next to the first month title change both months
 - Footer (optional): time picker and buttons under it
 
 ## Tokens Used
@@ -48,7 +49,9 @@ Use `CalendarPeriods` for preset date-range selection — a sidebar of quick-pic
 
 - preset period selected
 - custom range picking (start, end)
-- range highlighted
+- a range is one strip per week, closed with round corners at the end of every week and month
+- while the end is picked, a dashed line shows the days up to the pointer
+- in a finished range the next click moves the start and keeps the end, the one after it moves the end
 - today marker
 
 ## Code Example

@@ -125,6 +125,13 @@ Spacing:
 - Range picking: two-click flow — first click sets start,
   second sets end. Click before start restarts.
 
+- Before the second click a dashed line shows the days up to
+  the pointer or the focused day.
+- In a finished range the next click moves the start and keeps
+  the end, if it is still later.
+- The range is one strip per week, closed at the end of every
+  week and month.
+
 ## Accessibility contract
 - Root is a <div> container.
 - Each CalendarDay is a native <button> named with the full

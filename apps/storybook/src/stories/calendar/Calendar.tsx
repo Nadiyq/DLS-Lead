@@ -3,8 +3,9 @@ import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from
 import { CalendarDay, formatDayLabel } from './CalendarDay';
 import { CalendarFooter } from './CalendarFooter';
 import type { CalendarFooterOptions } from './CalendarFooter';
-import { getCalendarDays, getWeekdays, isDateClosed, isInRange, isSameDay, MONTH_NAMES } from './calendar-dates';
+import { getCalendarDays, getWeekdays, isDateClosed, isSameDay, MONTH_NAMES } from './calendar-dates';
 import type { DateLimits } from './calendar-dates';
+import { getRangeDayProps } from './use-date-range';
 import { Dropdown } from '../dropdown/Dropdown';
 import './calendar.css';
 
@@ -216,10 +217,6 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
           <div className="dls-calendar__grid">
             {days.map(({ date, outside }, i) => {
               const isToday = isSameDay(date, today);
-              const isSelected =
-                (value ? isSameDay(date, value) : false) ||
-                (valueEnd ? isSameDay(date, valueEnd) : false);
-              const inRange = isInRange(date, rangeStart, rangeEnd);
               const disabled = isDateClosed(date, { min, max, isDateDisabled });
 
               return (
@@ -228,9 +225,8 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                   label={date.getDate()}
                   disabled={disabled}
                   today={isToday}
-                  selected={isSelected}
-                  highlight={inRange}
                   outside={outside}
+                  {...getRangeDayProps({ date, column: i % 7 }, rangeStart, rangeEnd)}
                   aria-label={formatDayLabel(date)}
                   onClick={() => handleDayClick(date)}
                 />

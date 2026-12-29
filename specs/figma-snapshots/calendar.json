@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-29T13:08:26.454Z",
+  "capturedAt": "2026-12-29T15:13:33.981Z",
   "page": "Calendar",
   "sets": [
     {
       "name": "calendar",
       "nodeId": "143:11772",
       "key": "f2c8eb87607c1bce3efd5cfdca4d59c81f0e1af0",
-      "look": "c90889eeca2d9d96",
+      "look": "c05d05f9f169dcab",
       "properties": [
         {
           "name": "footer",
@@ -51,7 +51,7 @@
       "name": ".calendar-day",
       "nodeId": "143:11729",
       "key": "1c0b706f30dc0b8f39c12f0d638cbab1d849933f",
-      "look": "e74822d1a8f7cf35",
+      "look": "7bd6068501c325e1",
       "properties": [
         {
           "name": "date",
@@ -69,14 +69,21 @@
             "highlight",
             "selected",
             "disabled",
-            "outside"
+            "outside",
+            "highlight-start",
+            "highlight-end",
+            "selected-start",
+            "selected-end",
+            "preview",
+            "preview-start",
+            "preview-end"
           ],
           "default": "normal"
         }
       ],
       "matrix": {
-        "expected": 8,
-        "actual": 8,
+        "expected": 15,
+        "actual": 15,
         "missingCount": 0,
         "missing": [],
         "duplicates": []

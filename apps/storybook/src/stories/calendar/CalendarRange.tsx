@@ -3,8 +3,10 @@ import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from
 import { CalendarDay, formatDayLabel } from './CalendarDay';
 import { CalendarFooter } from './CalendarFooter';
 import type { CalendarFooterOptions } from './CalendarFooter';
-import { getCalendarDays, getWeekdays, isDateClosed, isInRange, isSameDay, MONTH_NAMES } from './calendar-dates';
+import { addMonths, getCalendarDays, getWeekdays, isDateClosed, isSameDay, MONTH_NAMES } from './calendar-dates';
 import type { DateLimits } from './calendar-dates';
+import { useDateRange } from './use-date-range';
+import { Divider } from '../divider/Divider';
 import './calendar-range.css';
 
 /* ---------------------------------------------------------------------------
@@ -29,18 +31,6 @@ export interface CalendarRangeProps extends DateLimits, CalendarFooterOptions {
   /** First day of the week: 0 = Sunday, 1 = Monday */
   weekStartsOn?: 0 | 1;
   className?: string;
-}
-
-/* ---------------------------------------------------------------------------
-   Helpers
-   --------------------------------------------------------------------------- */
-
-function addMonths(year: number, month: number, delta: number) {
-  let m = month + delta;
-  let y = year;
-  while (m < 0) { m += 12; y--; }
-  while (m > 11) { m -= 12; y++; }
-  return { year: y, month: m };
 }
 
 /* ---------------------------------------------------------------------------
@@ -71,28 +61,12 @@ export const CalendarRange = React.forwardRef<HTMLDivElement, CalendarRangeProps
     // Right panel is always the next month
     const right = addMonths(leftYear, leftMonth, 1);
 
-    const [picking, setPicking] = React.useState<'start' | 'end'>('start');
+    const range = useDateRange({ startDate, endDate, onRangeChange });
 
     const navigateLeft = (delta: number) => {
       const next = addMonths(leftYear, leftMonth, delta);
       setLeftYear(next.year);
       setLeftMonth(next.month);
-    };
-
-    const handleDayClick = (date: Date) => {
-      if (picking === 'start') {
-        onRangeChange?.(date, null);
-        setPicking('end');
-      } else {
-        if (startDate && date < startDate) {
-          // Clicked before start — restart
-          onRangeChange?.(date, null);
-          setPicking('end');
-        } else {
-          onRangeChange?.(startDate ?? null, date);
-          setPicking('start');
-        }
-      }
     };
 
     const weekdays = getWeekdays(weekStartsOn);
@@ -134,14 +108,10 @@ export const CalendarRange = React.forwardRef<HTMLDivElement, CalendarRangeProps
             ))}
           </div>
 
-          <div className="dls-calendar-range__grid">
+          <div className="dls-calendar-range__grid" onMouseLeave={range.clearPreview} onBlur={range.clearPreview}>
             {days.map(({ date, outside }, i) => {
               // Two months are on screen, so a day of the other month would show twice
               if (outside) return <span key={i} />;
-
-              const isStart = startDate ? isSameDay(date, startDate) : false;
-              const isEnd = endDate ? isSameDay(date, endDate) : false;
-              const inRange = isInRange(date, startDate, endDate);
 
               return (
                 <CalendarDay
@@ -149,10 +119,8 @@ export const CalendarRange = React.forwardRef<HTMLDivElement, CalendarRangeProps
                   label={date.getDate()}
                   disabled={isDateClosed(date, { min, max, isDateDisabled })}
                   today={isSameDay(date, today)}
-                  selected={isStart || isEnd}
-                  highlight={inRange}
                   aria-label={formatDayLabel(date)}
-                  onClick={() => handleDayClick(date)}
+                  {...range.dayProps({ date, column: i % 7, closeMonth: true })}
                 />
               );
             })}
@@ -169,6 +137,7 @@ export const CalendarRange = React.forwardRef<HTMLDivElement, CalendarRangeProps
       >
         <div className="dls-calendar-range__panels">
           {renderMonth(leftYear, leftMonth, true, false)}
+          {orientation === 'horizontal' && <Divider orientation="vertical" />}
           {renderMonth(right.year, right.month, false, true)}
         </div>
 

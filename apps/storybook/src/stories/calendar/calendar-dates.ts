@@ -31,18 +31,16 @@ export function isSameDay(a: Date, b: Date): boolean {
   return stripTime(a).getTime() === stripTime(b).getTime();
 }
 
-/** Between start and end, without the two ends */
-export function isInRange(date: Date, start?: Date | null, end?: Date | null): boolean {
-  if (!start || !end) return false;
-  const day = stripTime(date);
-  return day > stripTime(start) && day < stripTime(end);
-}
-
 export function isDateClosed(date: Date, { min, max, isDateDisabled }: DateLimits): boolean {
   const day = stripTime(date);
   if (min && day < stripTime(min)) return true;
   if (max && day > stripTime(max)) return true;
   return isDateDisabled?.(day) ?? false;
+}
+
+export function addMonths(year: number, month: number, delta: number) {
+  const date = new Date(year, month + delta, 1);
+  return { year: date.getFullYear(), month: date.getMonth() };
 }
 
 /** The days of a month, completed to full weeks with days of the months around it */

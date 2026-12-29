@@ -1,9 +1,11 @@
 import React from 'react';
+import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from 'lucide-react';
 import { CalendarDay, formatDayLabel } from './CalendarDay';
 import { CalendarFooter } from './CalendarFooter';
 import type { CalendarFooterOptions } from './CalendarFooter';
-import { getCalendarDays, getWeekdays, isDateClosed, isInRange, isSameDay, MONTH_NAMES } from './calendar-dates';
+import { addMonths, getCalendarDays, getWeekdays, isDateClosed, isSameDay, MONTH_NAMES } from './calendar-dates';
 import type { DateLimits } from './calendar-dates';
+import { useDateRange } from './use-date-range';
 import { ListItem } from '../list-item/ListItem';
 import './calendar-periods.css';
 
@@ -66,39 +68,27 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
     ref,
   ) => {
     const today = todayProp || new Date();
-    const [picking, setPicking] = React.useState<'start' | 'end'>('start');
+    const range = useDateRange({ startDate, endDate, onRangeChange });
 
-    // Display two months: current and next based on startDate or today
-    const baseYear = startDate?.getFullYear() ?? today.getFullYear();
-    const baseMonth = startDate?.getMonth() ?? today.getMonth();
-    const month1 = { year: baseYear, month: baseMonth };
-    const month2Year = baseMonth === 11 ? baseYear + 1 : baseYear;
-    const month2Month = baseMonth === 11 ? 0 : baseMonth + 1;
-    const month2 = { year: month2Year, month: month2Month };
+    // Two months in a row. They stay in place while a range is picked and follow a start date that is not on screen.
+    const monthOf = (date: Date) => ({ year: date.getFullYear(), month: date.getMonth() });
+    const [month1, setMonth1] = React.useState(() => monthOf(startDate ?? today));
+    const month2 = addMonths(month1.year, month1.month, 1);
+    const [followed, setFollowed] = React.useState(startDate?.getTime());
+    if (startDate?.getTime() !== followed) {
+      setFollowed(startDate?.getTime());
+      const start = startDate && monthOf(startDate);
+      if (start && ![month1, month2].some(({ year, month }) => year === start.year && month === start.month)) setMonth1(start);
+    }
 
     const weekdays = getWeekdays(weekStartsOn);
 
-    const handleDayClick = (date: Date) => {
-      if (picking === 'start') {
-        onRangeChange?.(date, null);
-        setPicking('end');
-      } else {
-        if (startDate && date < startDate) {
-          onRangeChange?.(date, null);
-          setPicking('end');
-        } else {
-          onRangeChange?.(startDate ?? null, date);
-          setPicking('start');
-        }
-      }
-    };
-
     const handlePeriodClick = (period: PeriodOption) => {
       onPeriodChange?.(period.value, period.startDate, period.endDate);
-      setPicking('start');
+      range.restart();
     };
 
-    const renderMonthGrid = (year: number, month: number) => {
+    const renderMonthGrid = ({ year, month }: { year: number; month: number }, showNav = false) => {
       const days = getCalendarDays(year, month, weekStartsOn);
       return (
         <div className="dls-calendar-periods__month">
@@ -106,15 +96,21 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
             <span className="dls-calendar-periods__month-title">
               {MONTH_NAMES[month]} {year}
             </span>
+            {showNav && (
+              <>
+                <button type="button" className="dls-calendar-periods__nav" onClick={() => setMonth1(addMonths(year, month, -1))} aria-label="Previous month">
+                  <ChevronLeftIcon aria-hidden="true" />
+                </button>
+                <button type="button" className="dls-calendar-periods__nav" onClick={() => setMonth1(addMonths(year, month, 1))} aria-label="Next month">
+                  <ChevronRightIcon aria-hidden="true" />
+                </button>
+              </>
+            )}
           </div>
-          <div className="dls-calendar-periods__grid">
+          <div className="dls-calendar-periods__grid" onMouseLeave={range.clearPreview} onBlur={range.clearPreview}>
             {days.map(({ date, outside }, i) => {
               // Two months are on screen, so a day of the other month would show twice
               if (outside) return <span key={i} />;
-
-              const isStart = startDate ? isSameDay(date, startDate) : false;
-              const isEnd = endDate ? isSameDay(date, endDate) : false;
-              const inRange = isInRange(date, startDate, endDate);
 
               return (
                 <CalendarDay
@@ -122,10 +118,8 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
                   label={date.getDate()}
                   disabled={isDateClosed(date, { min, max, isDateDisabled })}
                   today={isSameDay(date, today)}
-                  selected={isStart || isEnd}
-                  highlight={inRange}
                   aria-label={formatDayLabel(date)}
-                  onClick={() => handleDayClick(date)}
+                  {...range.dayProps({ date, column: i % 7, closeMonth: true })}
                 />
               );
             })}
@@ -162,8 +156,8 @@ export const CalendarPeriods = React.forwardRef<HTMLDivElement, CalendarPeriodsP
               ))}
             </div>
 
-            {renderMonthGrid(month1.year, month1.month)}
-            {renderMonthGrid(month2.year, month2.month)}
+            {renderMonthGrid(month1, true)}
+            {renderMonthGrid(month2)}
           </div>
 
           <CalendarFooter orientation="vertical" {...footerOptions} />

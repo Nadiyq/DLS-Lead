@@ -181,9 +181,26 @@ export const RangeOverTwoMonths: Story = {
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvasElement.querySelectorAll('.dls-calendar-day').length).toBe(61);
-    await userEvent.click(canvas.getByRole('button', { name: 'Wednesday, June 3, 2026' }));
-    await userEvent.click(canvas.getByRole('button', { name: 'Friday, July 3, 2026' }));
+    const day = (name: string) => canvas.getByRole('button', { name });
+    const count = (selector: string) => canvasElement.querySelectorAll(selector).length;
+
+    // The days up to the pointer are outlined before the end is picked
+    await userEvent.click(day('Wednesday, June 3, 2026'));
+    await userEvent.hover(day('Friday, July 3, 2026'));
+    await expect(count('[data-preview]')).toBe(30);
+    await userEvent.click(day('Friday, July 3, 2026'));
+    await expect(count('[data-preview]')).toBe(0);
+    await expect(count('[data-highlight]')).toBe(31);
     await expect(canvas.getAllByRole('button', { pressed: true }).length).toBe(2);
+
+    // The strip is closed where a month ends and starts
+    await expect(day('Tuesday, June 30, 2026')).toHaveAttribute('data-edge', 'end');
+    await expect(day('Wednesday, July 1, 2026')).toHaveAttribute('data-edge', 'start');
+
+    // The next click moves the start and keeps the end
+    await userEvent.click(day('Wednesday, June 17, 2026'));
+    await expect(count('[data-highlight]')).toBe(17);
+    await userEvent.click(day('Friday, July 3, 2026'));
   },
 };
 
@@ -212,6 +229,7 @@ export const UseCases: Story = {
     const [start, setStart] = React.useState<Date | null>(new Date(2026, 5, 25));
     const [end, setEnd] = React.useState<Date | null>(new Date(2026, 6, 15));
     const [time, setTime] = React.useState<{ hour: string; minute: string; period: TimePeriod }>({ hour: '09', minute: '15', period: 'AM' });
+    const [open, setOpen] = React.useState<[Date | null, Date | null]>([new Date(2026, 5, 25), null]);
     const range = {
       today: useCaseToday,
       startDate: start,
@@ -253,6 +271,17 @@ export const UseCases: Story = {
               footer={<><Button variant="outline">Cancel</Button><Button variant="filled">Apply</Button></>}
             />
           </div>
+        </Card>
+
+        <Card variant="outline" title="Pick the end" description="The days up to the pointer are outlined before the second click.">
+          <CalendarRange
+            {...timePicker}
+            today={useCaseToday}
+            startDate={open[0]}
+            endDate={open[1]}
+            onRangeChange={(s, e) => setOpen([s, e])}
+            footer={<><Button variant="outline">Cancel</Button><Button variant="filled">Book</Button></>}
+          />
         </Card>
       </div>
     );

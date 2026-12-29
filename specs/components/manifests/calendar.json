@@ -168,7 +168,9 @@
     "--dls-text-s-font-size",
     "--dls-text-s-line-height",
     "--dls-text-m-font-size",
-    "--dls-text-m-line-height"
+    "--dls-text-m-line-height",
+    "--dls-spacing-0-5",
+    "--dls-color-border-strong"
   ],
   "states": {
     "implementation": "overlay",
@@ -180,6 +182,8 @@
       "[data-today]",
       "[data-selected]",
       "[data-highlight]",
+      "[data-preview]",
+      "[data-edge]",
       "[data-outside]",
       ":disabled"
     ],
@@ -248,7 +252,7 @@
           {
             "figmaProperty": "state",
             "reactProp": null,
-            "note": "normal, today, hover, focus, highlight, selected, disabled, outside. CalendarDay props today, selected, highlight, disabled and outside, and :hover and :focus-visible in CSS."
+            "note": "normal, today, hover, focus, highlight, selected, preview, disabled, outside. highlight, selected and preview also have -start and -end. CalendarDay props today, selected, highlight, preview, disabled, outside and edge, and :hover and :focus-visible in CSS."
           },
           {
             "figmaProperty": "date",
@@ -313,8 +317,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-29T14:43:49.406Z",
+    "generatedAt": "2026-12-29T15:13:38.367Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "4a6395c0101fea49"
+    "sourceHash": "fd15d860a9d0662f"
   }
 }

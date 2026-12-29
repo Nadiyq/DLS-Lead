@@ -84,8 +84,41 @@
 .dls-calendar-periods__month-header {
   display: flex;
   align-items: center;
-  height: 28px;
+  height: 32px;
   margin-bottom: var(--dls-spacing-1);
+}
+
+.dls-calendar-periods__nav {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--dls-radius-component-button);
+  color: var(--dls-color-text-primary);
+  cursor: pointer;
+}
+
+.dls-calendar-periods__nav:hover:not(:disabled) {
+  background: var(--dls-state-hover-overlay);
+}
+
+.dls-calendar-periods__nav:active:not(:disabled) {
+  background: var(--dls-state-pressed-overlay);
+}
+
+.dls-calendar-periods__nav:focus-visible {
+  box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
+  z-index: 1;
+  position: relative;
+}
+
+.dls-calendar-periods__nav svg {
+  width: 16px;
+  height: 16px;
 }
 
 .dls-calendar-periods__month-title {
@@ -99,4 +132,5 @@
 .dls-calendar-periods__grid {
   display: grid;
   grid-template-columns: repeat(7, 36px);
+  row-gap: var(--dls-spacing-0-5);
 }

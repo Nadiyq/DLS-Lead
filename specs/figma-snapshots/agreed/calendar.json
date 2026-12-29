@@ -1,8 +1,8 @@
 {
-  "agreedAt": "2026-12-29T13:08:39.993Z",
+  "agreedAt": "2026-12-29T15:15:30.736Z",
   "figma": {
     "143:11772 name": "calendar",
-    "143:11772 look": "c90889eeca2d9d96",
+    "143:11772 look": "c05d05f9f169dcab",
     "143:11772 matrix": "3 of 3 variants",
     "143:11772 property \"footer\"": {
       "type": "BOOLEAN",
@@ -30,8 +30,8 @@
       "default": "date"
     },
     "143:11729 name": ".calendar-day",
-    "143:11729 look": "e74822d1a8f7cf35",
-    "143:11729 matrix": "8 of 8 variants",
+    "143:11729 look": "7bd6068501c325e1",
+    "143:11729 matrix": "15 of 15 variants",
     "143:11729 property \"date\"": {
       "type": "TEXT",
       "default": "1"
@@ -46,7 +46,14 @@
         "highlight",
         "selected",
         "disabled",
-        "outside"
+        "outside",
+        "highlight-start",
+        "highlight-end",
+        "selected-start",
+        "selected-end",
+        "preview",
+        "preview-start",
+        "preview-end"
       ],
       "default": "normal"
     },
@@ -177,7 +184,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "97adf887c83dc221",
-    "styles": "20da9d80869d0b0b"
+    "component code": "d09c3e8f53ba4a5d",
+    "styles": "644fc1aac86485ae"
   }
 }

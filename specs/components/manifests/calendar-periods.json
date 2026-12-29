@@ -153,13 +153,26 @@
     "--dls-text-s-line-height",
     "--dls-text-m-font-size",
     "--dls-text-m-line-height",
-    "--dls-color-text-primary"
+    "--dls-color-text-primary",
+    "--dls-state-pressed-overlay",
+    "--dls-spacing-0-5",
+    "--dls-state-hover-overlay",
+    "--dls-state-focus-ring-color",
+    "--dls-radius-component-button"
   ],
   "states": {
-    "implementation": "none",
-    "rationale": "Container has no interactive states. All interactivity delegated to CalendarDay (overlay) and ListItem (overlay) children.",
-    "available": [],
-    "tokens": []
+    "implementation": "overlay",
+    "rationale": "Days and periods are CalendarDay and ListItem. The two month arrows use overlay hover and pressed.",
+    "available": [
+      ":hover:not(:disabled) (nav)",
+      ":active:not(:disabled) (nav)",
+      ":focus-visible (nav)"
+    ],
+    "tokens": [
+      "--dls-state-hover-overlay",
+      "--dls-state-pressed-overlay",
+      "--dls-state-focus-ring-color"
+    ]
   },
   "composition": {
     "allowedChildren": [
@@ -172,7 +185,11 @@
   },
   "accessibility": {
     "semanticElement": "div",
-    "requiredAria": [],
+    "requiredAria": [
+      "aria-label (nav buttons)",
+      "aria-label (full date on day buttons)",
+      "aria-pressed (selected days)"
+    ],
     "keyboard": {
       "Tab": "Move focus between ListItem rows and CalendarDay buttons",
       "Enter/Space": "Select period or day"
@@ -219,8 +236,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-29T14:54:41.035Z",
+    "generatedAt": "2026-12-29T15:13:38.545Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "2f9c1a720e1a2fae"
+    "sourceHash": "0d50eb4ee59a2f3b"
   }
 }

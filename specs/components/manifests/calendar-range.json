@@ -146,7 +146,8 @@
     "--dls-text-s-font-size",
     "--dls-text-s-line-height",
     "--dls-text-m-font-size",
-    "--dls-text-m-line-height"
+    "--dls-text-m-line-height",
+    "--dls-spacing-0-5"
   ],
   "states": {
     "implementation": "overlay",
@@ -165,7 +166,8 @@
   "composition": {
     "allowedChildren": [
       "CalendarDay",
-      "CalendarFooter"
+      "CalendarFooter",
+      "Divider"
     ],
     "forbiddenChildren": [],
     "minItems": 1
@@ -214,7 +216,8 @@
     "CalendarPeriods",
     "DateRangeField",
     "Dropdown",
-    "Tabs"
+    "Tabs",
+    "Divider"
   ],
   "knownDeviations": [
     {
@@ -224,8 +227,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-29T14:54:40.952Z",
+    "generatedAt": "2026-12-29T15:13:38.459Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "17e2b5e9adf03579"
+    "sourceHash": "e376a1b486464509"
   }
 }

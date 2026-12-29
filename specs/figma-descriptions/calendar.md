@@ -20,8 +20,10 @@ transparent surfaces; hover uses overlay token.
   border → --dls-color-intent-primary-border
 - Day selected: bg → --dls-color-intent-neutral-base,
   text → --dls-color-intent-neutral-on-base
-- Day in range (highlight): bg → --dls-state-hover-overlay,
-  no radius
+- Day in range (highlight): bg → --dls-state-pressed-overlay,
+  one strip per week with round corners at its edges
+- Day a click would add (preview): dashed line →
+  --dls-color-border-strong
 - Day disabled: text → --dls-color-text-disabled
 - Focus-visible: ring → --dls-state-focus-ring-color
 --------------------------------------------
@@ -49,7 +51,7 @@ by DateField and CalendarRange.
 ### Figma component set: .calendar-day (143:11729)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
-| state          | —                | normal/today/hover/focus/highlight/selected/disabled/outside. CSS data attrs + :hover/:focus-visible/:disabled in code. |
+| state          | —                | normal/today/hover/focus/highlight/selected/preview/disabled/outside, with -start and -end for the edges of a strip. CSS data attrs: data-edge for the edges, + :hover/:focus-visible/:disabled in code. |
 | date           | label (internal) | Day number text. In code, auto-generated from date grid. |
 
 ### Figma component set: calendar (143:11772)
@@ -136,22 +138,26 @@ L2 semantic tokens:
 - --dls-color-intent-neutral-text (default day text)
 
 L3 state tokens:
-- --dls-state-hover-overlay (day hover, in-range)
-- --dls-state-pressed-overlay (nav pressed)
+- --dls-state-hover-overlay (day hover)
+- --dls-state-pressed-overlay (nav pressed, in-range)
 - --dls-state-focus-ring-color (focus ring)
 
 ## States
 
 ### Figma representation
 - day: normal / today / hover / focus / highlight / selected /
-  disabled / outside
+  preview / disabled / outside, highlight, selected and
+  preview also as -start and -end
 - calendar: composed view of header + grid
 
 ### Code implementation
 - :hover:not(:disabled):not([data-selected]) — overlay bg.
 - [data-today]:not([data-selected]) — primary subtle + border.
 - [data-selected] — neutral-base + on-base text.
-- [data-highlight] — overlay bg, no radius.
+- [data-highlight] — pressed overlay bg.
+- [data-preview] — dashed line, no bg.
+- [data-edge=start|end|both] — round corners where the strip
+  is closed.
 - [data-outside] — placeholder text color.
 - :disabled — disabled bg and text.
 - :focus-visible — focus ring, z-index for layering.

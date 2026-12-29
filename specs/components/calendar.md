@@ -54,7 +54,7 @@ Use `Calendar` for date selection. It supports single date, date range highlight
 
 - default
 - selected date
-- in-range (between start and end)
+- in-range (one strip per week, from start to end)
 - today indicator
 - outside-month days
 - disabled dates (min, max, isDateDisabled)

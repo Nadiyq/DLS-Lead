@@ -14,8 +14,12 @@ export interface CalendarDayProps extends Omit<React.ButtonHTMLAttributes<HTMLBu
   today?: boolean;
   /** Whether this cell is selected */
   selected?: boolean;
-  /** Whether this cell is highlighted (range) */
+  /** Whether this cell is part of a range. Together with selected it is one of the two ends. */
   highlight?: boolean;
+  /** Whether a click on the day under the pointer would add this cell to the range */
+  preview?: boolean;
+  /** Where the range strip or its preview is closed with round corners */
+  edge?: 'start' | 'end' | 'both';
   /** Whether this cell is outside the current month */
   outside?: boolean;
 }
@@ -45,6 +49,8 @@ export const CalendarDay = React.forwardRef<HTMLButtonElement, CalendarDayProps>
       today,
       selected,
       highlight,
+      preview,
+      edge,
       outside,
       disabled,
       className,
@@ -61,6 +67,8 @@ export const CalendarDay = React.forwardRef<HTMLButtonElement, CalendarDayProps>
         data-today={today || undefined}
         data-selected={selected || undefined}
         data-highlight={highlight || undefined}
+        data-preview={preview || undefined}
+        data-edge={edge}
         data-outside={outside || undefined}
         aria-pressed={selected || undefined}
         {...buttonProps}

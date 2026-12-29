@@ -142,4 +142,5 @@
 .dls-calendar-range__grid {
   display: grid;
   grid-template-columns: repeat(7, 36px);
+  row-gap: var(--dls-spacing-0-5);
 }
