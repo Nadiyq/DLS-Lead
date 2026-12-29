@@ -39,8 +39,9 @@ attention to associated information.
 ### Figma component set: icon-shape (6594:8253)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
-| intent         | intent           | "primary" / "success" / "warning" / "danger" / "info" / "neutral". Default "neutral" in code, "primary" in Figma. |
+| intent         | intent           | "primary" / "success" / "warning" / "danger" / "info" / "neutral". Default "neutral". |
 | size           | size             | "m" / "s" / "xs". Default "m". |
+| change-icon    | children         | Icon swap. Pass the matching lucide-react icon. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -51,10 +52,8 @@ attention to associated information.
 | className        | string, optional. |
 
 Notes:
-- Figma default intent is "primary"; code default is
-  "neutral". Pick intent explicitly in usage.
-- Icon in Figma is a nested instance (Icon / Bell etc.).
-  In code, pass any lucide-react icon as children.
+- change-icon starts on Bell. Its stroke follows the
+  intent text color and the line weight for its size.
 
 ## Anatomy
 1. Root — <div class="dls-icon-shape">, colored container.
@@ -74,8 +73,8 @@ Notes:
 
 ## Tokens used
 L4 component tokens:
-- --dls-radius-component-icon-shape (M/S radius, radius.l)
-- --dls-radius-component-icon-shape-xs (XS radius, radius.m)
+- --dls-radius-component-icon-shape (m/s radius, radius.m, 6px)
+- --dls-radius-component-icon-shape-xs (xs radius, radius.s, 4px)
 
 Intent tokens (per data-intent):
 - --dls-color-intent-{intent}-subtle (background)

@@ -1,25 +1,30 @@
 {
-  "capturedAt": "2026-12-29T09:55:14.134Z",
+  "capturedAt": "2026-12-29T10:10:46.228Z",
   "page": "Icons ",
   "sets": [
     {
       "name": "icon-shape",
       "nodeId": "6594:8253",
       "key": "1ab3031ea61688dacc9d1dbb0f240757de85e06a",
-      "look": "e5bf1868171c5cb6",
+      "look": "3d8d6457b0bf653c",
       "properties": [
+        {
+          "name": "change-icon",
+          "type": "INSTANCE_SWAP",
+          "preferredCount": 8
+        },
         {
           "name": "intent",
           "type": "VARIANT",
           "options": [
+            "neutral",
             "primary",
+            "info",
             "success",
             "warning",
-            "danger",
-            "info",
-            "neutral"
+            "danger"
           ],
-          "default": "primary"
+          "default": "neutral"
         },
         {
           "name": "size",

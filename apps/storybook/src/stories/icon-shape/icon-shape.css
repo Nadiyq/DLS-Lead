@@ -63,7 +63,7 @@
    Sizes
    --------------------------------------------------------------------------- */
 
-/* M — 40×40, radius 8 (primitives/l), icon 24, padding 8 */
+/* M — 40×40, radius 6, icon 24, padding 8 */
 .dls-icon-shape,
 .dls-icon-shape[data-size="m"] {
   width: 40px;
@@ -78,7 +78,7 @@
   height: 24px;
 }
 
-/* S — 32×32, radius 8, icon 16, padding 8 */
+/* S — 32×32, radius 6, icon 16, padding 8 */
 .dls-icon-shape[data-size="s"] {
   width: 32px;
   height: 32px;
@@ -91,7 +91,7 @@
   height: 16px;
 }
 
-/* XS — 24×24, radius 6, icon 12, padding 6 */
+/* XS — 24×24, radius 4, icon 12, padding 6 */
 .dls-icon-shape[data-size="xs"] {
   width: 24px;
   height: 24px;

@@ -1,0 +1,40 @@
+{
+  "agreedAt": "2026-12-29T10:11:49.687Z",
+  "figma": {
+    "6950:14099 name": "checkmark",
+    "6950:14099 look": "4ec8926e52be8dd7",
+    "6950:14099 matrix": "3 of 3 variants",
+    "6950:14099 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "m",
+        "s",
+        "xs"
+      ],
+      "default": "m"
+    }
+  },
+  "code": {
+    "prop \"size\"": {
+      "type": "\"m\" | \"s\" | \"xs\"",
+      "default": "m",
+      "enum": [
+        "m",
+        "s",
+        "xs"
+      ]
+    },
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "e2bbb6fc881b5610",
+    "styles": "30f85816f3535810"
+  }
+}

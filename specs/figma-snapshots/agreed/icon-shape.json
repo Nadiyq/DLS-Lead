@@ -1,0 +1,68 @@
+{
+  "agreedAt": "2026-12-29T10:11:49.798Z",
+  "figma": {
+    "6594:8253 name": "icon-shape",
+    "6594:8253 look": "3d8d6457b0bf653c",
+    "6594:8253 matrix": "18 of 18 variants",
+    "6594:8253 property \"change-icon\"": {
+      "type": "INSTANCE_SWAP",
+      "preferredCount": 8
+    },
+    "6594:8253 property \"intent\"": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
+    },
+    "6594:8253 property \"size\"": {
+      "type": "VARIANT",
+      "options": [
+        "m",
+        "s",
+        "xs"
+      ],
+      "default": "m"
+    }
+  },
+  "code": {
+    "prop \"intent\"": {
+      "type": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+      "default": "neutral",
+      "enum": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ]
+    },
+    "prop \"size\"": {
+      "type": "\"m\" | \"s\" | \"xs\"",
+      "default": "m",
+      "enum": [
+        "m",
+        "s",
+        "xs"
+      ]
+    },
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "ad7e73a68b78d89d",
+    "styles": "5c559fdf620afbd9"
+  }
+}

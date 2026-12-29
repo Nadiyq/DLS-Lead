@@ -35,9 +35,9 @@ Do not use it for user/entity representations; use `Avatar` for that.
 
 ## Props / API
 
-- `intent`
-- `size`
-- `children` — icon element
+- `intent` — default `neutral`
+- `size` — default `m`
+- `children` — icon element. In Figma this is `change-icon`.
 
 ## States
 

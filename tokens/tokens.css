@@ -686,8 +686,8 @@
   --dls-radius-component-context-menu: var(--dls-radius-xl);
   --dls-radius-component-dropdown: var(--dls-radius-m);
   --dls-radius-component-empty-state: var(--dls-radius-xl);
-  --dls-radius-component-icon-shape: var(--dls-radius-l);
-  --dls-radius-component-icon-shape-xs: var(--dls-radius-m);
+  --dls-radius-component-icon-shape: var(--dls-radius-m);
+  --dls-radius-component-icon-shape-xs: var(--dls-radius-s);
   --dls-radius-component-input: var(--dls-radius-m);
   --dls-radius-component-input-toolbar: var(--dls-radius-m);
   --dls-radius-component-item: var(--dls-radius-l);

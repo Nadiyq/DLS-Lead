@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
+import { expect } from 'storybook/test';
 import { Card } from '../card/Card';
 import { Text } from '../text/Text';
 import { Checkmark } from './Checkmark';
@@ -34,6 +35,20 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 export const Playground: Story = {
   args: {
     size: 'm',
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Without text next to it: the label tells screen readers what is done
+// ---------------------------------------------------------------------------
+
+export const WithLabel: Story = {
+  args: {
+    size: 's',
+    label: 'Payment received',
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('img', { name: 'Payment received' })).toBeVisible();
   },
 };
 

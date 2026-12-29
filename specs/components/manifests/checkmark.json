@@ -16,6 +16,12 @@
       "description": "Size"
     },
     {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Says what is done, for a checkmark without text next to it. Sets role=img and aria-label."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -75,8 +81,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-29T09:57:58.428Z",
+    "generatedAt": "2026-12-29T10:10:54.820Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "f5bd21640bb06472"
+    "sourceHash": "daa3f92d35c320c8"
   }
 }

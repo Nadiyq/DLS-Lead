@@ -37,12 +37,13 @@ success confirmations, list item completion markers.
 ### Figma component set: checkmark (6950:14099)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
-| size           | size             | "m" (32px), "s" (24px), "xs" (16px). Default "m" in code, "xs" in Figma. |
+| size           | size             | "m" (32px), "s" (24px), "xs" (16px). Default "m". |
 
 ### Code-only props
 | React prop       | Notes |
 |------------------|-------|
 | size             | CheckmarkSize, default "m". |
+| label            | string, optional. Accessible name when there is no text next to it. |
 | className        | string, optional. |
 
 Notes:
@@ -60,6 +61,8 @@ Notes:
 ## Props / API
 - size             CheckmarkSize, default "m".
                    "m" (32px) | "s" (24px) | "xs" (16px).
+- label            string, optional. Sets role="img" and
+                   aria-label on the root.
 - className        string, optional.
 - Ref forwarded to root <div>.
 
@@ -82,11 +85,12 @@ Intent tokens:
 - No hover, focus, pressed, or disabled states.
 
 ## Accessibility contract
-- Root is a plain <div> — decorative indicator.
+- Root is a plain <div> — decorative indicator, unless
+  label is set: then it has role="img" and that name.
 - Not keyboard focusable.
 - Check icon has aria-hidden="true".
-- Consuming context should provide meaning via text
-  (e.g., "Step completed").
+- Text next to it gives the meaning (e.g., "Step
+  completed"). Without text, set label.
 
 ## Composition rules
 - Checkmark is self-contained. No children (icon built-in).

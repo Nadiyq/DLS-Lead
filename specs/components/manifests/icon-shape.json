@@ -90,6 +90,11 @@
       {
         "figmaProperty": "size",
         "reactProp": "size"
+      },
+      {
+        "figmaProperty": "change-icon",
+        "reactProp": "children",
+        "note": "Icon selector. In React, pass the matching lucide-react icon as children."
       }
     ]
   },
@@ -112,8 +117,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-29T09:57:58.514Z",
+    "generatedAt": "2026-12-29T10:10:55.300Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "3510a24cbc9edaea"
+    "sourceHash": "519bf682e697c2ec"
   }
 }
