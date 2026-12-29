@@ -40,7 +40,7 @@ In Figma, bind the stroke of every icon to the variable for its size. In code, d
 
 Lucide draws on a 24px grid and scales the line with the icon, so its default `strokeWidth` of `2` already renders these values. The tokens are rendered pixels: do not pass them to `strokeWidth` or `stroke-width` on a scaled icon, because the line is then scaled twice.
 
-Sizes outside the rule exist only in Avatar (20, 32, 40, 48, 80) and Spinner (20, 32). Do not add others.
+Larger icons exist only in Avatar (20, 32, 40, 48, 80) and Spinner (20, 32). They keep the same proportion, the icon size divided by 12: 1.67, 2.67, 3.33, 4 and 6.67px. In Figma these are plain numbers, because there are no variables for them. Do not add other sizes.
 
 ## Figma: `icon-slot`
 

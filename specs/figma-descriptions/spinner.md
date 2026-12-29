@@ -53,9 +53,9 @@ with stroke width scaling to match.
 Notes:
 - Figma uses Icon / LoaderCircle instances at each size.
   Code uses lucide-react LoaderCircle, which scales
-  its line with the icon. Size 32 keeps a 2px line.
+  its line with the icon.
 - Rendered line: 12→1px, 16→1.33px, 20→1.67px,
-  24→2px, 32→2px.
+  24→2px, 32→2.67px.
 
 ## Anatomy
 1. Root — <div class="dls-spinner" role="status"
