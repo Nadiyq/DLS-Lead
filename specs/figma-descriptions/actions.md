@@ -33,7 +33,7 @@ action and an optional secondary one.
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
 | secondary-action | secondaryAction  | Figma boolean. In code, leave the prop out to hide it. |
-| orientation      | orientation      | horizontal, vertical. Direct mapping. |
+| vertical         | orientation      | Toggle. false → "horizontal" (default), true → "vertical". |
 | size             | size             | m, s. Direct mapping. |
 | align            | align            | left, center, right, stretch. Direct mapping. |
 

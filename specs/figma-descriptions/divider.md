@@ -36,7 +36,7 @@ border color. Supports horizontal and vertical orientations.
 ### Figma component set: divider (6597:19415)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
-| orientation    | orientation      | horizontal (default), vertical. Direct mapping. |
+| vertical       | orientation      | Toggle. false → "horizontal" (default), true → "vertical". |
 | variant        | variant          | default, light. Direct mapping. |
 
 ### Code-only props
@@ -71,7 +71,7 @@ No L4 component tokens exist for divider in tokens.json.
 ## States
 
 ### Figma representation (divider 6597:19415)
-- orientation: horizontal / vertical
+- vertical: false / true
 - variant: default / light
 - No state variations.
 

@@ -66,7 +66,7 @@ by DateField and CalendarRange.
 ### Figma component set: .calendar-footer (6597:19628)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
-| orientation    | —                | "vertical" / "horizontal". Set by the calendar: CalendarRange follows its own orientation, the others are vertical. |
+| vertical       | —                | Toggle. true (default) puts the buttons under the time, false puts everything in one row. Set by the calendar: CalendarRange follows its own orientation, the others are vertical. |
 | time-picker    | showTimePicker   | boolean. Hour and minute. |
 | am-pm          | amPm             | boolean. Off for a 24-hour clock. |
 | actions        | footer           | Boolean in Figma, the buttons in code. |

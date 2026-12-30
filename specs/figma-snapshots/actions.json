@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-28T10:28:01.040Z",
-  "page": "Button ✅",
+  "capturedAt": "2026-12-30T15:03:19.493Z",
+  "page": "Button",
   "sets": [
     {
       "name": "actions",
@@ -14,13 +14,13 @@
           "default": true
         },
         {
-          "name": "orientation",
+          "name": "vertical",
           "type": "VARIANT",
           "options": [
-            "horizontal",
-            "vertical"
+            "false",
+            "true"
           ],
-          "default": "horizontal"
+          "default": "false"
         },
         {
           "name": "size",

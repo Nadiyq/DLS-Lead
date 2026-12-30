@@ -55,7 +55,7 @@ Ask of every nested property: does a designer change this on a normal screen?
 Figma always lists variant properties above the others, so the order is:
 
 1. `variant`, `size`, `intent`
-2. Layout: `orientation`, `breakpoint`, `align`
+2. Layout: `vertical`, `breakpoint`, `align`
 3. Value: `open`, `active`, `checked`, `selected`
 4. `state`, always the last variant property
 5. Text, in reading order: `label` or `title`, then `description`, `hint`
@@ -66,7 +66,7 @@ Figma always lists variant properties above the others, so the order is:
 Names:
 
 - kebab-case, with no `?`, capitals or spaces: `padding`, not `padding?` or `paddings`.
-- Something that is there or not is an on/off toggle named after it, with the options `true` and `false`: `bordered`, not `variant` with `bordered` and `borderless`. A dropdown with two options is only for two things that each need a name, such as `horizontal` and `vertical`.
+- Something that is there or not is an on/off toggle named after it, with the options `true` and `false`: `bordered`, not `variant` with `bordered` and `borderless`. A dropdown with two options is only for two things that each need a name, such as `right` and `left` in `text-position`.
 - Same word as the React prop where there is one: `variant`, not `type`, when the prop is `variant`.
 - The look of a surface is `variant`, with the words that `button` and `badge` use: `filled`, `outline`, `soft`, `ghost`. Not `regular`, `muted` or `default`.
 - A toggle is named after the part: `icon-left`. The property that swaps an icon is `change-icon-left`, or `change-icon` when there is only one. No `-content` for icons, because nothing but an icon goes there.
@@ -76,7 +76,7 @@ Names:
 - A slot is off by default, because an empty slot leaves blank space.
 - Something that opens and closes has `open` with `off` and `on`, not `active`.
 - Options are lowercase: `m`, `s`, `on`, `off`.
-- Direction is `orientation` with `horizontal` and `vertical` in the components where that was agreed, such as `button-group` and `actions`. In `carousel` it is the toggle `vertical` with `true` and `false`, which maps to `orientation` in React. Don't turn an existing toggle into a dropdown.
+- Direction is the toggle `vertical` with `true` and `false` in every component, never a dropdown with `horizontal` and `vertical`. In React the prop stays `orientation`, and the manifest maps `false` to `horizontal` and `true` to `vertical`. The default follows the component: `form-field` starts on `true`. A property with more directions, such as `orientation` in `tooltip`, stays a dropdown.
 - The side the text is on is `text-position` with `right` and `left`, not `text-orientation`.
 - A control that is on or off has `checked`, off by default, not `selected`. The same control in a bordered box ends in `-card`: `checkbox-card`, `radiobutton-card`, `switcher-card`. The whole card shows hover, press and focus, with one focus ring, and the control inside is not exposed.
 - The button family (`button`, `icon-button`, `button-group`) starts on `filled`.

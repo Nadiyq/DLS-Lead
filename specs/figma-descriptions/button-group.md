@@ -41,7 +41,7 @@ dividers between them.
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
 | variant          | variant          | filled, outline, soft, ghost. Direct mapping. |
-| orientation      | orientation      | horizontal, vertical. Direct mapping. |
+| vertical         | orientation      | Toggle. false → "horizontal" (default), true → "vertical". |
 | size             | size             | m, s. Direct mapping. |
 | item-3           | (none)           | Figma boolean. In code, controlled by children count. |
 | item-4           | (none)           | Figma boolean. In code, controlled by children count. |

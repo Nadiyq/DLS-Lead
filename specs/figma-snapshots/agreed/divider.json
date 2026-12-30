@@ -1,16 +1,16 @@
 {
-  "agreedAt": "2026-12-23T14:28:56.105Z",
+  "agreedAt": "2026-12-30T15:03:57.221Z",
   "figma": {
     "6597:19415 name": "divider",
     "6597:19415 look": "64651535735878ea",
     "6597:19415 matrix": "4 of 4 variants",
-    "6597:19415 property \"orientation\"": {
+    "6597:19415 property \"vertical\"": {
       "type": "VARIANT",
       "options": [
-        "horizontal",
-        "vertical"
+        "false",
+        "true"
       ],
-      "default": "horizontal"
+      "default": "false"
     },
     "6597:19415 property \"variant\"": {
       "type": "VARIANT",

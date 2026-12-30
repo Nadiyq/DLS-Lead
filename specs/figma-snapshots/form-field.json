@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-28T13:54:58.875Z",
+  "capturedAt": "2026-12-30T15:03:19.107Z",
   "page": "Form-field",
   "sets": [
     {
@@ -39,13 +39,13 @@
           "default": "Hint"
         },
         {
-          "name": "orientation",
+          "name": "vertical",
           "type": "VARIANT",
           "options": [
-            "vertical",
-            "horizontal"
+            "true",
+            "false"
           ],
-          "default": "vertical"
+          "default": "true"
         }
       ],
       "matrix": {

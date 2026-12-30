@@ -41,7 +41,7 @@ action buttons.
 ### Figma component: calendar-range (6597:19819)
 | Figma property | React prop  | Values / Notes |
 |----------------|-------------|----------------|
-| orientation    | orientation | horizontal / vertical. |
+| vertical       | orientation | Toggle. false → "horizontal" (default), true → "vertical". |
 | footer         | footer      | Boolean in Figma, ReactNode in code. The time is showTimePicker. |
 
 ### Code-only props

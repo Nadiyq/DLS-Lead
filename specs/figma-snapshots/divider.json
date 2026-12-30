@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-23T14:28:43.994Z",
+  "capturedAt": "2026-12-30T15:03:19.068Z",
   "page": "Divider",
   "sets": [
     {
@@ -9,13 +9,13 @@
       "look": "64651535735878ea",
       "properties": [
         {
-          "name": "orientation",
+          "name": "vertical",
           "type": "VARIANT",
           "options": [
-            "horizontal",
-            "vertical"
+            "false",
+            "true"
           ],
-          "default": "horizontal"
+          "default": "false"
         },
         {
           "name": "variant",

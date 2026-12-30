@@ -191,8 +191,12 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6597-19819",
     "propertyMapping": [
       {
-        "figmaProperty": "orientation",
-        "reactProp": "orientation"
+        "figmaProperty": "vertical",
+        "reactProp": "orientation",
+        "valueMapping": {
+          "false": "horizontal",
+          "true": "vertical"
+        }
       },
       {
         "figmaProperty": "footer",

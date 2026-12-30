@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-28T14:42:17.540Z",
+  "agreedAt": "2026-12-30T15:03:57.542Z",
   "figma": {
     "6464:794 name": "button-group",
     "6464:794 look": "aba7cf7e5234bf37",
@@ -34,13 +34,13 @@
       ],
       "default": "m"
     },
-    "6464:794 property \"orientation\"": {
+    "6464:794 property \"vertical\"": {
       "type": "VARIANT",
       "options": [
-        "horizontal",
-        "vertical"
+        "false",
+        "true"
       ],
-      "default": "horizontal"
+      "default": "false"
     }
   },
   "code": {

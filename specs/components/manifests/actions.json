@@ -113,9 +113,12 @@
         "note": "Figma boolean. In code, leave the prop out to hide the button."
       },
       {
-        "figmaProperty": "orientation",
+        "figmaProperty": "vertical",
         "reactProp": "orientation",
-        "note": "Direct mapping."
+        "valueMapping": {
+          "false": "horizontal",
+          "true": "vertical"
+        }
       },
       {
         "figmaProperty": "size",

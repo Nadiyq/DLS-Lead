@@ -36,7 +36,7 @@ orientations.
 ### Figma component set: form-field (6435:1554)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| orientation      | orientation      | Direct mapping: "vertical" or "horizontal". |
+| vertical         | orientation      | Toggle. true → "vertical" (default), false → "horizontal". |
 | label            | (none)           | Figma boolean toggle. In code, derived from !!label string. |
 | label-text       | label            | Figma text string. Maps to label prop. |
 | hint             | (none)           | Figma boolean toggle. In code, derived from !!hint string. |

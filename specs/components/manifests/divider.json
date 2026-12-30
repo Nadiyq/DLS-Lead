@@ -56,7 +56,7 @@
     "nodeId": "6597:19415",
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6597-19415",
     "propertyMapping": [
-      { "figmaProperty": "orientation", "reactProp": "orientation", "note": "Direct mapping." },
+      { "figmaProperty": "vertical", "reactProp": "orientation", "valueMapping": { "false": "horizontal", "true": "vertical" } },
       { "figmaProperty": "variant", "reactProp": "variant", "note": "Direct mapping." }
     ]
   },

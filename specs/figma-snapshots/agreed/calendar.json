@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-29T15:15:30.736Z",
+  "agreedAt": "2026-12-30T15:03:58.062Z",
   "figma": {
     "143:11772 name": "calendar",
     "143:11772 look": "c05d05f9f169dcab",
@@ -72,13 +72,13 @@
       "type": "BOOLEAN",
       "default": true
     },
-    "6597:19628 property \"orientation\"": {
+    "6597:19628 property \"vertical\"": {
       "type": "VARIANT",
       "options": [
-        "vertical",
-        "horizontal"
+        "true",
+        "false"
       ],
-      "default": "vertical"
+      "default": "true"
     }
   },
   "code": {

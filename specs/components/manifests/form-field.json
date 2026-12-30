@@ -131,9 +131,12 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6435-1554",
     "propertyMapping": [
       {
-        "figmaProperty": "orientation",
+        "figmaProperty": "vertical",
         "reactProp": "orientation",
-        "note": "Direct mapping: vertical or horizontal."
+        "valueMapping": {
+          "false": "horizontal",
+          "true": "vertical"
+        }
       },
       {
         "figmaProperty": "label",
@@ -173,9 +176,12 @@
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6435-1554",
         "propertyMapping": [
           {
-            "figmaProperty": "orientation",
+            "figmaProperty": "vertical",
             "reactProp": "orientation",
-            "note": "Direct mapping: vertical or horizontal."
+            "valueMapping": {
+              "false": "horizontal",
+              "true": "vertical"
+            }
           },
           {
             "figmaProperty": "label",

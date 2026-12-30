@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-28T14:03:23.922Z",
+  "agreedAt": "2026-12-30T15:03:57.404Z",
   "figma": {
     "6435:1554 name": "form-field",
     "6435:1554 look": "eabea9ccb0333eeb",
@@ -28,13 +28,13 @@
       "type": "TEXT",
       "default": "Hint"
     },
-    "6435:1554 property \"orientation\"": {
+    "6435:1554 property \"vertical\"": {
       "type": "VARIANT",
       "options": [
-        "vertical",
-        "horizontal"
+        "true",
+        "false"
       ],
-      "default": "vertical"
+      "default": "true"
     }
   },
   "code": {

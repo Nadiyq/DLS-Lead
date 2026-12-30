@@ -93,9 +93,12 @@
         "note": "Direct mapping."
       },
       {
-        "figmaProperty": "orientation",
+        "figmaProperty": "vertical",
         "reactProp": "orientation",
-        "note": "Direct mapping."
+        "valueMapping": {
+          "false": "horizontal",
+          "true": "vertical"
+        }
       },
       {
         "figmaProperty": "size",

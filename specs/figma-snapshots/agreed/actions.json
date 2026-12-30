@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-28T10:29:10.379Z",
+  "agreedAt": "2026-12-30T15:03:57.695Z",
   "figma": {
     "7736:37074 name": "actions",
     "7736:37074 look": "de758bb52b39590e",
@@ -8,13 +8,13 @@
       "type": "BOOLEAN",
       "default": true
     },
-    "7736:37074 property \"orientation\"": {
+    "7736:37074 property \"vertical\"": {
       "type": "VARIANT",
       "options": [
-        "horizontal",
-        "vertical"
+        "false",
+        "true"
       ],
-      "default": "horizontal"
+      "default": "false"
     },
     "7736:37074 property \"size\"": {
       "type": "VARIANT",

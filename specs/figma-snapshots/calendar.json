@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-29T15:13:33.981Z",
+  "capturedAt": "2026-12-30T15:03:20.350Z",
   "page": "Calendar",
   "sets": [
     {
@@ -111,13 +111,13 @@
           "default": true
         },
         {
-          "name": "orientation",
+          "name": "vertical",
           "type": "VARIANT",
           "options": [
-            "vertical",
-            "horizontal"
+            "true",
+            "false"
           ],
-          "default": "vertical"
+          "default": "true"
         }
       ],
       "matrix": {

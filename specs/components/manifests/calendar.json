@@ -267,9 +267,9 @@
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6597-19628",
         "propertyMapping": [
           {
-            "figmaProperty": "orientation",
+            "figmaProperty": "vertical",
             "reactProp": null,
-            "note": "vertical stacks the time and the buttons, horizontal puts them in one row. Set by the calendar: CalendarRange follows its own orientation, the others are vertical."
+            "note": "true stacks the time and the buttons, false puts them in one row. Set by the calendar: CalendarRange follows its own orientation, the others are vertical."
           },
           {
             "figmaProperty": "time-picker",
