@@ -26,6 +26,8 @@ export interface CarouselProps {
   current?: number;
   /** Called when slide changes */
   onSlideChange?: (index: number) => void;
+  /** Names the carousel for screen readers, for example "Photos of the apartment" */
+  'aria-label'?: string;
   className?: string;
 }
 
@@ -50,6 +52,7 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
       showArrows = true,
       current: currentProp,
       onSlideChange,
+      'aria-label': ariaLabel = 'Carousel',
       className,
     },
     ref,
@@ -59,7 +62,7 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     const maxIndex = Math.max(0, total - visibleItems);
 
     const [internalIndex, setInternalIndex] = React.useState(0);
-    const current = currentProp ?? internalIndex;
+    const current = Math.max(0, Math.min(maxIndex, currentProp ?? internalIndex));
 
     const isVertical = orientation === 'vertical';
 
@@ -109,13 +112,15 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
         ref={ref}
         className={['dls-carousel', className].filter(Boolean).join(' ')}
         data-orientation={orientation}
+        role="group"
         aria-roledescription="carousel"
-        aria-label="Carousel"
+        aria-label={ariaLabel}
       >
         <div className="dls-carousel__content">
           {showArrows && (
             <CarouselArrow
               direction={prevDir}
+              aria-label="Previous slide"
               disabled={current === 0}
               onClick={prev}
             />
@@ -134,6 +139,8 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
                   aria-roledescription="slide"
                   aria-label={`Slide ${i + 1} of ${total}`}
                   className="dls-carousel__slide"
+                  // Slides out of view can't be tabbed to or read out
+                  inert={i < current || i >= current + visibleItems}
                 >
                   {slide}
                 </div>
@@ -144,6 +151,7 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
           {showArrows && (
             <CarouselArrow
               direction={nextDir}
+              aria-label="Next slide"
               disabled={current >= maxIndex}
               onClick={next}
             />
@@ -157,8 +165,9 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
                 Slide {current + 1} of {total}
               </span>
             )}
+            {/* One dot per position: 5 slides with 3 visible have 3 positions */}
             {showDots && (
-              <PaginationDots total={total} current={current} onDotClick={goTo} />
+              <PaginationDots total={maxIndex + 1} current={current} onDotClick={goTo} />
             )}
           </div>
         )}

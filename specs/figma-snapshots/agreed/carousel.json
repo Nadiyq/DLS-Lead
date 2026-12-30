@@ -1,0 +1,90 @@
+{
+  "agreedAt": "2026-12-30T14:39:10.942Z",
+  "figma": {
+    "6602:3071 name": "carousel",
+    "6602:3071 look": "942beadc8ab68478",
+    "6602:3071 matrix": "2 of 2 variants",
+    "6602:3071 property \"Text\"": {
+      "type": "TEXT",
+      "default": "Slide 1 of 5"
+    },
+    "6602:3071 property \"pagination-dots\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6602:3071 property \"pagination-text\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6602:3071 property \"content-slot\"": {
+      "type": "SLOT",
+      "preferredCount": 1,
+      "described": true
+    },
+    "6602:3071 property \"orientation\"": {
+      "type": "VARIANT",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    }
+  },
+  "code": {
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"orientation\"": {
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "horizontal",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "prop \"visibleItems\"": {
+      "type": "number",
+      "default": 1,
+      "enum": null
+    },
+    "prop \"showLabel\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"showDots\"": {
+      "type": "boolean",
+      "default": true,
+      "enum": null
+    },
+    "prop \"showArrows\"": {
+      "type": "boolean",
+      "default": true,
+      "enum": null
+    },
+    "prop \"current\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onSlideChange\"": {
+      "type": "(index: number) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"aria-label\"": {
+      "type": "string",
+      "default": "Carousel",
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "84297e6da7418c56",
+    "styles": "279c921fe7f74a39"
+  }
+}

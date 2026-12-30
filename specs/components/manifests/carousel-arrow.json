@@ -21,7 +21,8 @@
     "--dls-color-intent-neutral-subtle",
     "--dls-color-intent-neutral-text",
     "--dls-color-border-base",
-    "--dls-color-overlay-scrim",
+    "--dls-color-scrim-dark-subtle",
+    "--dls-color-surface-base",
     "--dls-color-surface-disabled",
     "--dls-color-text-disabled",
     "--dls-color-border-disabled",
@@ -101,8 +102,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:02.792Z",
+    "generatedAt": "2026-12-30T14:37:29.287Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "0adcd6c0a4a9ddc7"
+    "sourceHash": "f8627b03b58b46ef"
   }
 }

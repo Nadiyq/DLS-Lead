@@ -1,0 +1,20 @@
+{
+  "capturedAt": "2026-12-30T14:37:18.315Z",
+  "page": "Carousel",
+  "sets": [
+    {
+      "name": "carousel-item",
+      "nodeId": "6602:3066",
+      "key": "d8cf4842ee75fda5e704bbbf13c46adce908944b",
+      "look": "b7ae4f85bd162789",
+      "properties": [],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

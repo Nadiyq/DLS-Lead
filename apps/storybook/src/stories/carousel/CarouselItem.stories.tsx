@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CarouselItem } from './CarouselItem';
+import { PHOTOS } from './photos';
 
 const meta = {
   title: 'Components/CarouselItem',
@@ -12,29 +13,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 // ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-const Placeholder = ({ color, label }: { color: string; label: string }) => (
-  <div
-    style={{
-      width: '100%',
-      height: '100%',
-      background: color,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontFamily: 'var(--dls-font-family)',
-      fontSize: 14,
-      fontWeight: 600,
-      color: '#fff',
-    }}
-  >
-    {label}
-  </div>
-);
-
-// ---------------------------------------------------------------------------
 // Playground
 // ---------------------------------------------------------------------------
 
@@ -42,7 +20,7 @@ export const Playground: Story = {
   args: {
     width: 132,
     height: 132,
-    children: <Placeholder color="#6941C6" label="Slide" />,
+    children: <img {...PHOTOS.tree} />,
   },
 };
 
@@ -54,18 +32,18 @@ export const VariousSizes: Story = {
   args: {
     width: 132,
     height: 132,
-    children: <Placeholder color="#6941C6" label="Slide" />,
+    children: <img {...PHOTOS.tree} />,
   },
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'end' }}>
+    <div style={{ display: 'flex', gap: 'var(--dls-spacing-4)', alignItems: 'end' }}>
       <CarouselItem width={100} height={100}>
-        <Placeholder color="#6941C6" label="100×100" />
+        <img {...PHOTOS.leopard} />
       </CarouselItem>
       <CarouselItem width={132} height={132}>
-        <Placeholder color="#175CD3" label="132×132" />
+        <img {...PHOTOS.tree} />
       </CarouselItem>
       <CarouselItem width={200} height={132}>
-        <Placeholder color="#027A48" label="200×132" />
+        <img {...PHOTOS.sea} />
       </CarouselItem>
     </div>
   ),

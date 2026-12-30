@@ -25,6 +25,7 @@
 .dls-carousel__content {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--dls-spacing-3);
   width: 100%;
   position: relative;
@@ -41,7 +42,8 @@
 
 .dls-carousel__viewport {
   overflow: hidden;
-  flex: 1 1 auto;
+  /* As wide as the visible slides, so the next one doesn't peek in */
+  flex: 0 1 auto;
   min-width: 0;
 }
 

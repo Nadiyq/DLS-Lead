@@ -1,0 +1,32 @@
+{
+  "agreedAt": "2026-12-30T14:39:11.073Z",
+  "figma": {
+    "6601:4940 name": ".carousel-arrow",
+    "6601:4940 look": "32cda95cd07e2038",
+    "6601:4940 matrix": "4 of 4 variants",
+    "6601:4940 property \"direction\"": {
+      "type": "VARIANT",
+      "options": [
+        "right",
+        "left",
+        "up",
+        "down"
+      ],
+      "default": "right"
+    }
+  },
+  "code": {
+    "prop \"direction\"": {
+      "type": "\"left\" | \"right\" | \"up\" | \"down\"",
+      "default": "right",
+      "enum": [
+        "left",
+        "right",
+        "up",
+        "down"
+      ]
+    },
+    "component code": "9575591e84761b26",
+    "styles": "e3f463b9a7eb15ae"
+  }
+}

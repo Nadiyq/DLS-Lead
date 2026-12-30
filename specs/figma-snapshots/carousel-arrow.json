@@ -1,0 +1,32 @@
+{
+  "capturedAt": "2026-12-30T14:37:18.315Z",
+  "page": "Carousel",
+  "sets": [
+    {
+      "name": ".carousel-arrow",
+      "nodeId": "6601:4940",
+      "key": "71d0d31f07bf0fac13637b403920b64a41ab8dfd",
+      "look": "32cda95cd07e2038",
+      "properties": [
+        {
+          "name": "direction",
+          "type": "VARIANT",
+          "options": [
+            "right",
+            "left",
+            "up",
+            "down"
+          ],
+          "default": "right"
+        }
+      ],
+      "matrix": {
+        "expected": 4,
+        "actual": 4,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

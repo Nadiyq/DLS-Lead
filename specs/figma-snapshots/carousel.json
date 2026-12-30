@@ -1,0 +1,51 @@
+{
+  "capturedAt": "2026-12-30T14:37:18.315Z",
+  "page": "Carousel",
+  "sets": [
+    {
+      "name": "carousel",
+      "nodeId": "6602:3071",
+      "key": "25278f789a5b1846ff1047b164913034604a6dce",
+      "look": "942beadc8ab68478",
+      "properties": [
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "default": "Slide 1 of 5"
+        },
+        {
+          "name": "pagination-dots",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "pagination-text",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "content-slot",
+          "type": "SLOT",
+          "preferredCount": 1,
+          "described": true
+        },
+        {
+          "name": "orientation",
+          "type": "VARIANT",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        }
+      ],
+      "matrix": {
+        "expected": 2,
+        "actual": 2,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

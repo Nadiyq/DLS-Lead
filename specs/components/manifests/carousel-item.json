@@ -71,8 +71,8 @@
   ],
   "knownDeviations": [],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:23.758Z",
+    "generatedAt": "2026-12-30T14:37:29.530Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "60dad5082f6985a6"
+    "sourceHash": "627ffbb8456c814b"
   }
 }

@@ -43,11 +43,11 @@ vertical orientations with configurable visible items.
 ### Figma component set: carousel (6602:3071)
 | Figma property    | React prop       | Values / Notes |
 |-------------------|------------------|----------------|
-| vertical          | orientation      | false → "horizontal" (default), true → "vertical". |
-| paginationDots    | showDots         | boolean. Default true. |
-| paginationText    | showLabel        | boolean. Default false. |
-| text              | —                | Figma-only. In code, label auto-generates from current/total. |
-| children (slot)   | children         | CarouselItem instances. |
+| orientation       | orientation      | "horizontal" (default), "vertical". |
+| pagination-dots   | showDots         | boolean. Default true. |
+| pagination-text   | showLabel        | boolean. Default false. |
+| Text              | —                | Figma-only. In code, label auto-generates from current/total. |
+| content-slot      | children         | The visible slides: CarouselItem or Card instances. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -60,10 +60,10 @@ vertical orientations with configurable visible items.
 | showArrows       | boolean, default true. Prev/next arrows. |
 | current          | number, optional. Controlled current index. |
 | onSlideChange    | (index: number) => void, optional. |
+| aria-label       | string, default "Carousel". |
 | className        | string, optional. |
 
 Notes:
-- Figma uses `vertical` boolean; code uses `orientation` string.
 - Arrows are always shown in Figma; code controls via showArrows.
 - Dots come from the PaginationDots component (not recreated).
 - Arrows come from the CarouselArrow component.
@@ -71,7 +71,7 @@ Notes:
 
 ## Anatomy
 1. Root — <div class="dls-carousel"
-   aria-roledescription="carousel" aria-label="Carousel">.
+   role="group" aria-roledescription="carousel" aria-label>.
    data-orientation attribute.
 2. Content row — <div class="dls-carousel__content">,
    flex row (or column for vertical) with arrows + viewport.
@@ -83,14 +83,15 @@ Notes:
    of slides. Translated via transform for slide changes.
 6. Slides — <div class="dls-carousel__slide"
    role="group" aria-roledescription="slide">, wraps each
-   CarouselItem child.
+   slide. Slides out of view are inert.
 7. Next arrow — <CarouselArrow direction="right|down">,
    disabled at last index.
 8. Pagination — <div class="dls-carousel__pagination">,
    contains label and/or dots.
 9. Label — <span class="dls-carousel__slide-label">,
    "Slide X of Y". Optional.
-10. Dots — <PaginationDots total={N} current={i} onDotClick={goTo}>.
+10. Dots — <PaginationDots>, one dot per position: 5 slides with
+    3 visible have 3 dots.
 
 ## Props / API
 See code-only props table above.
@@ -113,9 +114,9 @@ own L4 radius tokens.
 ## States
 
 ### Figma representation (carousel 6602:3071)
-- vertical: false / true
-- paginationDots: true / false
-- paginationText: true / false
+- orientation: horizontal / vertical
+- pagination-dots: true / false
+- pagination-text: true / false
 - No interactive states on the composed view.
 
 ### Code implementation
@@ -126,18 +127,20 @@ own L4 radius tokens.
 - Slide index: controlled or internal state.
 
 ## Accessibility contract
-- Root has aria-roledescription="carousel" and aria-label.
+- Root has role="group", aria-roledescription="carousel" and
+  aria-label. Set aria-label to what the slides show.
 - Each slide wrapper has role="group",
   aria-roledescription="slide", and
   aria-label="Slide N of total".
-- Arrows are native buttons with aria-label="Go left/right/up/down".
+- Arrows are native buttons named "Previous slide" and "Next slide".
+- Slides out of view are inert: not in the tab order, not read out.
 - Dots use role="tablist" with role="tab" per dot.
 - Keyboard: arrows navigate slides via button Tab/Enter,
   dots via Tab/Enter.
 - Respects prefers-reduced-motion (track transition).
 
 ## Composition rules
-- Children must be CarouselItem elements.
+- Children are CarouselItem elements, or cards of the same size.
 - Dots come from PaginationDots (not recreated).
 - Arrows come from CarouselArrow.
 - visibleItems controls how many slides show at once.

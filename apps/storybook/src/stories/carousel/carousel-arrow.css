@@ -24,7 +24,7 @@
   background: var(--dls-color-intent-neutral-subtle);
   color: var(--dls-color-intent-neutral-text);
   border: 1px solid var(--dls-color-border-base);
-  box-shadow: 0 1px 2px var(--dls-color-overlay-scrim);
+  box-shadow: 0 1px 2px var(--dls-color-scrim-dark-subtle);
 }
 
 /* Icon sizing */
@@ -47,6 +47,7 @@
 }
 
 .dls-carousel-arrow:focus-visible {
+  background: var(--dls-color-surface-base);
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
 }
 

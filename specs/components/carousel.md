@@ -41,6 +41,7 @@ Use `Carousel` for paginated content — image galleries, card decks, or feature
 - `showLabel`, `showDots`, `showArrows`
 - `current` — controlled slide index
 - `onSlideChange`
+- `aria-label` — names the carousel for screen readers, default "Carousel"
 - `children` — CarouselItem elements
 
 ## States
@@ -50,12 +51,20 @@ Use `Carousel` for paginated content — image galleries, card decks, or feature
 - active dot
 - slide transitions
 
+## Behaviour
+
+- One dot per position, not per slide: 5 slides with 3 visible have 3 dots.
+- Slides out of view are `inert`, so Tab and screen readers skip them.
+- The viewport is as wide as the visible slides and sits in the middle. Give all slides the same size.
+- Slides can be `CarouselItem` with a photo, or a `Card`.
+
 ## Code Example
 
 ```tsx
-<Carousel orientation="horizontal" showDots showArrows>
-  <CarouselItem>Slide 1</CarouselItem>
-  <CarouselItem>Slide 2</CarouselItem>
+<Carousel aria-label="Photos of the apartment" visibleItems={2}>
+  <CarouselItem width={132} height={132}><img src="/kitchen.jpg" alt="Kitchen" /></CarouselItem>
+  <CarouselItem width={132} height={132}><img src="/bedroom.jpg" alt="Bedroom" /></CarouselItem>
+  <CarouselItem width={132} height={132}><img src="/balcony.jpg" alt="Balcony" /></CarouselItem>
 </Carousel>
 ```
 

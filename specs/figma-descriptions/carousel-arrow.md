@@ -40,7 +40,7 @@ within a carousel or as standalone directional buttons.
 
 ## Figma → Code mapping
 
-### Figma component set: arrow (6601:4940)
+### Figma component set: .carousel-arrow (6601:4940)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
 | direction      | direction        | "right" / "left" / "up" / "down". Default "right". |
@@ -88,7 +88,8 @@ Intent/semantic tokens:
 - --dls-color-intent-neutral-subtle (default bg)
 - --dls-color-intent-neutral-text (icon color)
 - --dls-color-border-base (border)
-- --dls-color-overlay-scrim (drop shadow)
+- --dls-color-scrim-dark-subtle (drop shadow)
+- --dls-color-surface-base (focus bg)
 - --dls-color-surface-disabled (disabled bg)
 - --dls-color-text-disabled (disabled icon)
 - --dls-color-border-disabled (disabled border)
@@ -103,7 +104,7 @@ Spacing:
 
 ## States
 
-### Figma representation (arrow 6601:4940)
+### Figma representation (.carousel-arrow 6601:4940)
 - direction: right / left / up / down
 - No state variants in Figma — shows normal only.
 
@@ -118,7 +119,8 @@ Spacing:
 
 ## Accessibility contract
 - Root is a native <button type="button">.
-- aria-label auto-set to "Go {direction}".
+- aria-label auto-set to "Go {direction}". Inside Carousel it is
+  "Previous slide" or "Next slide".
 - Arrow icon has aria-hidden (button text provides name).
 - Keyboard: standard button (Tab/Enter/Space).
 - Disabled uses native disabled attribute.

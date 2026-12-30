@@ -1,7 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
+import { expect } from 'storybook/test';
 import { Carousel } from './Carousel';
 import { CarouselItem } from './CarouselItem';
+import { PHOTOS, type PhotoName } from './photos';
+import { Bug as BugIcon, CalendarDays as CalendarDaysIcon, Rocket as RocketIcon, Users as UsersIcon } from 'lucide-react';
+import { Actions } from '../actions/Actions';
+import { Badge } from '../Badge';
+import { Button } from '../Button';
+import { Card } from '../card/Card';
+import { Text } from '../text/Text';
 
 const meta = {
   title: 'Components/Carousel',
@@ -17,31 +25,16 @@ type Story = StoryObj<typeof meta>;
 // Helpers
 // ---------------------------------------------------------------------------
 
-const colors = ['#6941C6', '#175CD3', '#027A48', '#B54708', '#B42318'];
+const NAMES: PhotoName[] = ['tree', 'car', 'leopard', 'astronaut', 'sea'];
 
-const Slide = ({ index, w = 132, h = 132 }: { index: number; w?: number; h?: number }) => (
+const Slide = ({ photo, w = 132, h = 132 }: { photo: PhotoName; w?: number; h?: number }) => (
   <CarouselItem width={w} height={h}>
-    <div
-      style={{
-        width: '100%',
-        height: '100%',
-        background: colors[index % colors.length],
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontFamily: 'var(--dls-font-family)',
-        fontSize: 18,
-        fontWeight: 700,
-        color: '#fff',
-      }}
-    >
-      Slide {index + 1}
-    </div>
+    <img {...PHOTOS[photo]} />
   </CarouselItem>
 );
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-3)' }}>
     <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600, fontFamily: 'var(--dls-font-family)', color: 'var(--dls-color-text-primary)' }}>
       {title}
     </h3>
@@ -60,7 +53,7 @@ export const Playground: Story = {
     showLabel: false,
     showDots: true,
     showArrows: true,
-    children: Array.from({ length: 5 }, (_, i) => <Slide key={i} index={i} />),
+    children: NAMES.map(name => <Slide key={name} photo={name} />),
   },
 };
 
@@ -71,25 +64,25 @@ export const Playground: Story = {
 export const HorizontalVariants: Story = {
   args: { children: [] },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 32, alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-8)', alignItems: 'center' }}>
       <Section title="1 item visible">
-        <Carousel visibleItems={1}>
-          {Array.from({ length: 5 }, (_, i) => (
-            <Slide key={i} index={i} />
+        <Carousel aria-label="Horizontal, one photo" visibleItems={1}>
+          {NAMES.map(name => (
+            <Slide key={name} photo={name} />
           ))}
         </Carousel>
       </Section>
       <Section title="2 items visible">
-        <Carousel visibleItems={2}>
-          {Array.from({ length: 5 }, (_, i) => (
-            <Slide key={i} index={i} />
+        <Carousel aria-label="Horizontal, two photos" visibleItems={2}>
+          {NAMES.map(name => (
+            <Slide key={name} photo={name} />
           ))}
         </Carousel>
       </Section>
       <Section title="3 items visible">
-        <Carousel visibleItems={3}>
-          {Array.from({ length: 5 }, (_, i) => (
-            <Slide key={i} index={i} />
+        <Carousel aria-label="Horizontal, three photos" visibleItems={3}>
+          {NAMES.map(name => (
+            <Slide key={name} photo={name} />
           ))}
         </Carousel>
       </Section>
@@ -104,25 +97,25 @@ export const HorizontalVariants: Story = {
 export const VerticalVariants: Story = {
   args: { children: [] },
   render: () => (
-    <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }}>
+    <div style={{ display: 'flex', gap: 'var(--dls-spacing-8)', alignItems: 'flex-start' }}>
       <Section title="1 item">
-        <Carousel orientation="vertical" visibleItems={1}>
-          {Array.from({ length: 5 }, (_, i) => (
-            <Slide key={i} index={i} w={200} />
+        <Carousel aria-label="Vertical, one photo" orientation="vertical" visibleItems={1}>
+          {NAMES.map(name => (
+            <Slide key={name} photo={name} w={284} />
           ))}
         </Carousel>
       </Section>
       <Section title="2 items">
-        <Carousel orientation="vertical" visibleItems={2}>
-          {Array.from({ length: 5 }, (_, i) => (
-            <Slide key={i} index={i} w={200} />
+        <Carousel aria-label="Vertical, two photos" orientation="vertical" visibleItems={2}>
+          {NAMES.map(name => (
+            <Slide key={name} photo={name} w={284} />
           ))}
         </Carousel>
       </Section>
       <Section title="3 items">
-        <Carousel orientation="vertical" visibleItems={3}>
-          {Array.from({ length: 5 }, (_, i) => (
-            <Slide key={i} index={i} w={200} />
+        <Carousel aria-label="Vertical, three photos" orientation="vertical" visibleItems={3}>
+          {NAMES.map(name => (
+            <Slide key={name} photo={name} w={284} />
           ))}
         </Carousel>
       </Section>
@@ -138,13 +131,12 @@ export const Interactive: Story = {
   args: { children: [] },
   render: () => {
     const [current, setCurrent] = React.useState(0);
-    const total = 5;
 
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', alignItems: 'center' }}>
         <Carousel current={current} onSlideChange={setCurrent} visibleItems={2}>
-          {Array.from({ length: total }, (_, i) => (
-            <Slide key={i} index={i} />
+          {NAMES.map(name => (
+            <Slide key={name} photo={name} />
           ))}
         </Carousel>
         <span style={{ fontFamily: 'var(--dls-font-family)', fontSize: 13, color: 'var(--dls-color-text-secondary)' }}>
@@ -152,5 +144,138 @@ export const Interactive: Story = {
         </span>
       </div>
     );
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Use cases (same content as the Figma playground)
+// ---------------------------------------------------------------------------
+
+const gridOf = (min: number): React.CSSProperties => ({
+  display: 'grid',
+  gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))`,
+  gap: 'var(--dls-spacing-10)',
+});
+
+const stack = (gap: 6 | 10): React.CSSProperties => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: `var(--dls-spacing-${gap})`,
+});
+
+const UseCase = ({ title, description, children }: { title: string; description: string; children: React.ReactNode }) => (
+  <div style={stack(6)}>
+    <Text size="s" title={title} description={description} />
+    {children}
+  </div>
+);
+
+const TEMPLATES = [
+  { title: 'Sprint planning', description: 'Goals, tasks and owners for two weeks', badge: 'Popular', icon: <CalendarDaysIcon /> },
+  { title: 'Bug triage', description: 'Reports sorted by impact and owner', badge: 'New', icon: <BugIcon /> },
+  { title: 'Product launch', description: 'Every step from the first draft to release', badge: 'Popular', icon: <RocketIcon /> },
+  { title: 'Team onboarding', description: 'A checklist for the first two weeks', badge: 'New', icon: <UsersIcon /> },
+];
+
+export const UseCases: Story = {
+  args: { children: [] },
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={stack(10)}>
+      <div style={gridOf(510)}>
+        <UseCase title="One photo" description="With many slides, a count is easier to read than dots.">
+          <Carousel aria-label="Campaign photos" showLabel showDots={false}>
+            {Array.from({ length: 48 }, (_, i) => <Slide key={i} photo={NAMES[i % NAMES.length]} />)}
+          </Carousel>
+        </UseCase>
+
+        <UseCase title="Two photos" description="Dots are enough for a handful of slides.">
+          <Carousel aria-label="Moodboard" visibleItems={2}>
+            {(['leopard', 'tree', 'car', 'sea', 'city', 'astronaut'] as const).map(name => <Slide key={name} photo={name} />)}
+          </Carousel>
+        </UseCase>
+
+        <UseCase title="Three photos" description="A gallery across the whole card.">
+          <Carousel aria-label="Gallery" visibleItems={3}>
+            {(['car', 'leopard', 'tree', 'sea', 'city', 'astronaut'] as const).map(name => <Slide key={name} photo={name} />)}
+          </Carousel>
+        </UseCase>
+
+        <UseCase title="Vertical" description="Slides move up and down in a narrow column.">
+          <Carousel aria-label="Mission photos" orientation="vertical">
+            {(['astronaut', 'tree', 'sea', 'city', 'car'] as const).map(name => <Slide key={name} photo={name} w={284} />)}
+          </Carousel>
+        </UseCase>
+
+        <UseCase title="Vertical, two photos" description="Two at a time, to compare them.">
+          <Carousel aria-label="Cover options" orientation="vertical" visibleItems={2}>
+            {(['astronaut', 'tree', 'sea', 'city', 'car'] as const).map(name => <Slide key={name} photo={name} w={284} />)}
+          </Carousel>
+        </UseCase>
+
+        <UseCase title="Vertical, three photos" description="A tall list of previews next to a long text.">
+          <Carousel aria-label="Article previews" orientation="vertical" visibleItems={3}>
+            {(['sea', 'city', 'car', 'tree', 'astronaut'] as const).map(name => <Slide key={name} photo={name} w={284} />)}
+          </Carousel>
+        </UseCase>
+      </div>
+
+      <div style={gridOf(720)}>
+        <UseCase title="Cards" description="Slides can hold cards too. Give all of them the same size.">
+          <Carousel aria-label="Templates" visibleItems={2}>
+            {TEMPLATES.map(({ title, description, badge, icon }) => (
+              <div key={title} style={{ width: 300 }}>
+                <Card
+                  headerIcon={icon}
+                  headerContent={<Badge variant="soft" intent="neutral">{badge}</Badge>}
+                  title={title}
+                  description={description}
+                  footer={<Button variant="soft">Use template</Button>}
+                />
+              </div>
+            ))}
+          </Carousel>
+        </UseCase>
+
+        <UseCase title="In a listing" description="Photos on top, the details and the actions below.">
+          <Carousel aria-label="Photos of Harbor View, apartment 14">
+            {(['city', 'sea', 'tree'] as const).map(name => <Slide key={name} photo={name} w={284} />)}
+          </Carousel>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--dls-spacing-4)' }}>
+            <div style={{ flex: 1 }}>
+              <Text size="s" title="Harbor View, apartment 14" description="2 bedrooms, 74 m², $1,850 a month" />
+            </div>
+            <Badge variant="soft" size="s" intent="success">Available</Badge>
+            <div style={{ flex: 'none' }}>
+              <Actions primaryAction={<Button>Book a visit</Button>} secondaryAction={<Button>Message</Button>} />
+            </div>
+          </div>
+        </UseCase>
+      </div>
+    </div>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Behaviour checks
+// ---------------------------------------------------------------------------
+
+export const LastPosition: Story = {
+  name: 'Last position',
+  args: { children: [], 'aria-label': 'Gallery' },
+  render: args => (
+    <Carousel {...args} visibleItems={3}>
+      {NAMES.map(name => <Slide key={name} photo={name} />)}
+    </Carousel>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    // Five slides with three visible have three positions, so three dots
+    const dots = canvas.getAllByRole('tab');
+    await expect(dots).toHaveLength(3);
+    await userEvent.click(dots[2]);
+    await expect(dots[2]).toHaveAttribute('aria-selected', 'true');
+    await expect(canvas.getByRole('button', { name: 'Next slide' })).toBeDisabled();
+    // Slides out of view are not reachable
+    await expect(canvas.getAllByRole('group', { name: /^Slide/ }).filter(slide => !slide.inert)).toHaveLength(3);
   },
 };

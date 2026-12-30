@@ -63,6 +63,13 @@
       "description": "Called when slide changes"
     },
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": "Carousel",
+      "description": "Names the carousel for screen readers"
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -88,12 +95,13 @@
     "minItems": 1
   },
   "accessibility": {
-    "semanticElement": "div[aria-roledescription=carousel]",
+    "semanticElement": "div[role=group][aria-roledescription=carousel]",
     "requiredAria": [
       "aria-roledescription=\"carousel\"",
       "aria-label",
       "role=\"group\" (per slide)",
-      "aria-roledescription=\"slide\" (per slide)"
+      "aria-roledescription=\"slide\" (per slide)",
+      "inert (slides out of view)"
     ],
     "keyboard": {
       "Tab": "Move focus between arrows and dots",
@@ -107,26 +115,30 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6602-3071",
     "propertyMapping": [
       {
-        "figmaProperty": "vertical",
+        "figmaProperty": "orientation",
         "reactProp": "orientation",
         "valueMapping": {
-          "false": "horizontal",
-          "true": "vertical"
-        },
-        "note": "Figma uses boolean; code uses string."
+          "horizontal": "horizontal",
+          "vertical": "vertical"
+        }
       },
       {
-        "figmaProperty": "paginationDots",
+        "figmaProperty": "pagination-dots",
         "reactProp": "showDots"
       },
       {
-        "figmaProperty": "paginationText",
+        "figmaProperty": "pagination-text",
         "reactProp": "showLabel"
       },
       {
-        "figmaProperty": "text",
+        "figmaProperty": "Text",
         "reactProp": null,
         "note": "Figma-only. In code, label auto-generates from current/total."
+      },
+      {
+        "figmaProperty": "content-slot",
+        "reactProp": "children",
+        "note": "In Figma only the visible slides go in. In React all slides are children and visibleItems sets how many show."
       }
     ]
   },
@@ -154,8 +166,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-30T13:48:07.773Z",
+    "generatedAt": "2026-12-30T14:37:28.999Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "82f37064fa2bf42f"
+    "sourceHash": "9b9ee550429f023e"
   }
 }

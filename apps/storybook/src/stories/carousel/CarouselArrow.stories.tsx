@@ -30,7 +30,7 @@ export const AllDirections: Story = {
     direction: 'right',
   },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: '32px 32px', gap: 12, justifyItems: 'center' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: '32px 32px', gap: 'var(--dls-spacing-3)', justifyItems: 'center' }}>
       <div />
       <div />
       <CarouselArrow direction="left" />
@@ -50,7 +50,7 @@ export const Disabled: Story = {
     direction: 'right',
   },
   render: () => (
-    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+    <div style={{ display: 'flex', gap: 'var(--dls-spacing-3)', alignItems: 'center' }}>
       <CarouselArrow direction="left" disabled />
       <CarouselArrow direction="right" disabled />
       <CarouselArrow direction="up" disabled />
@@ -68,12 +68,12 @@ export const NormalVsDisabled: Story = {
     direction: 'right',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
-      <div style={{ display: 'flex', gap: 12 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-4)', alignItems: 'center' }}>
+      <div style={{ display: 'flex', gap: 'var(--dls-spacing-3)' }}>
         <CarouselArrow direction="left" />
         <CarouselArrow direction="right" />
       </div>
-      <div style={{ display: 'flex', gap: 12 }}>
+      <div style={{ display: 'flex', gap: 'var(--dls-spacing-3)' }}>
         <CarouselArrow direction="left" disabled />
         <CarouselArrow direction="right" disabled />
       </div>

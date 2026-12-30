@@ -1,0 +1,32 @@
+{
+  "agreedAt": "2026-12-30T14:39:11.228Z",
+  "figma": {
+    "6602:3066 name": "carousel-item",
+    "6602:3066 look": "b7ae4f85bd162789",
+    "6602:3066 matrix": "1 of 1 variants"
+  },
+  "code": {
+    "prop \"children\"": {
+      "type": "React.ReactNode",
+      "default": null,
+      "enum": null
+    },
+    "prop \"width\"": {
+      "type": "number | string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"height\"": {
+      "type": "number | string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "b189f0af944c15dd",
+    "styles": "b67007bd6d5c63dd"
+  }
+}
