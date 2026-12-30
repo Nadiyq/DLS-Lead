@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { Carousel } from './Carousel';
 import { CarouselItem } from './CarouselItem';
 import { PHOTOS, type PhotoName } from './photos';
@@ -177,6 +177,15 @@ const TEMPLATES = [
   { title: 'Team onboarding', description: 'A checklist for the first two weeks', badge: 'New', icon: <UsersIcon /> },
 ];
 
+const CampaignPhotos = () => {
+  const [current, setCurrent] = React.useState(11);
+  return (
+    <Carousel aria-label="Campaign photos" showLabel showDots={false} current={current} onSlideChange={setCurrent}>
+      {Array.from({ length: 48 }, (_, i) => <Slide key={i} photo={NAMES[(i + 4) % NAMES.length]} />)}
+    </Carousel>
+  );
+};
+
 export const UseCases: Story = {
   args: { children: [] },
   parameters: { layout: 'padded' },
@@ -184,9 +193,7 @@ export const UseCases: Story = {
     <div style={stack(10)}>
       <div style={gridOf(510)}>
         <UseCase title="One photo" description="With many slides, a count is easier to read than dots.">
-          <Carousel aria-label="Campaign photos" showLabel showDots={false}>
-            {Array.from({ length: 48 }, (_, i) => <Slide key={i} photo={NAMES[i % NAMES.length]} />)}
-          </Carousel>
+          <CampaignPhotos />
         </UseCase>
 
         <UseCase title="Two photos" description="Dots are enough for a handful of slides.">
@@ -277,5 +284,54 @@ export const LastPosition: Story = {
     await expect(canvas.getByRole('button', { name: 'Next slide' })).toBeDisabled();
     // Slides out of view are not reachable
     await expect(canvas.getAllByRole('group', { name: /^Slide/ }).filter(slide => !slide.inert)).toHaveLength(3);
+  },
+};
+
+/** Moves one finger over the carousel. Returns whether the carousel took the touch from the page. */
+const swipe = (viewport: Element, dx: number, dy: number) => {
+  const touchAt = (x: number, y: number) => [new Touch({ identifier: 1, target: viewport, clientX: 100 + x, clientY: 100 + y })];
+  const send = (type: string, touches: Touch[]) =>
+    viewport.dispatchEvent(new TouchEvent(type, { touches, bubbles: true, cancelable: true }));
+  send('touchstart', touchAt(0, 0));
+  const taken = !send('touchmove', touchAt(dx, dy));
+  send('touchend', []);
+  return taken;
+};
+
+export const Swipe: Story = {
+  args: { children: [] },
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--dls-spacing-8)' }}>
+      <Carousel aria-label="Horizontal">
+        {NAMES.map(name => <Slide key={name} photo={name} />)}
+      </Carousel>
+      <Carousel aria-label="Vertical" orientation="vertical">
+        {NAMES.map(name => <Slide key={name} photo={name} />)}
+      </Carousel>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const name of ['Horizontal', 'Vertical']) {
+      const carousel = canvas.getByRole('group', { name });
+      const viewport = carousel.querySelector('.dls-carousel__viewport')!;
+      const dots = [...carousel.querySelectorAll('[role="tab"]')];
+      const move = (along: number, across = 0) =>
+        name === 'Vertical' ? swipe(viewport, across, along) : swipe(viewport, along, across);
+
+      // Before the first slide and across the carousel, the page gets the touch
+      await expect(move(60)).toBe(false);
+      await expect(move(10, 60)).toBe(false);
+      await expect(dots[0]).toHaveAttribute('aria-selected', 'true');
+
+      // Forward, then back
+      await expect(move(-60)).toBe(true);
+      await waitFor(() => expect(dots[1]).toHaveAttribute('aria-selected', 'true'));
+      await expect(move(60)).toBe(true);
+      await waitFor(() => expect(dots[0]).toHaveAttribute('aria-selected', 'true'));
+
+      // Too short to change the slide
+      await expect(move(-20)).toBe(true);
+      await expect(dots[0]).toHaveAttribute('aria-selected', 'true');
+    }
   },
 };

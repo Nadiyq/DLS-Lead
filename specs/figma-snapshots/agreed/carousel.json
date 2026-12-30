@@ -1,10 +1,10 @@
 {
-  "agreedAt": "2026-12-30T14:40:59.942Z",
+  "agreedAt": "2026-12-30T15:05:06.897Z",
   "figma": {
     "6602:3071 name": "carousel",
-    "6602:3071 look": "942beadc8ab68478",
-    "6602:3071 matrix": "2 of 2 variants",
-    "6602:3071 property \"Text\"": {
+    "6602:3071 look": "2d19ede00624685f",
+    "6602:3071 matrix": "6 of 6 variants",
+    "6602:3071 property \"label-text\"": {
       "type": "TEXT",
       "default": "Slide 1 of 5"
     },
@@ -12,7 +12,7 @@
       "type": "BOOLEAN",
       "default": true
     },
-    "6602:3071 property \"pagination-text\"": {
+    "6602:3071 property \"label\"": {
       "type": "BOOLEAN",
       "default": false
     },
@@ -21,6 +21,14 @@
       "preferredCount": 1,
       "described": true
     },
+    "6602:3071 property \"arrow-next\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "6602:3071 property \"arrow-back\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
     "6602:3071 property \"vertical\"": {
       "type": "VARIANT",
       "options": [
@@ -28,6 +36,15 @@
         "true"
       ],
       "default": "false"
+    },
+    "6602:3071 property \"position\"": {
+      "type": "VARIANT",
+      "options": [
+        "middle",
+        "last",
+        "first"
+      ],
+      "default": "first"
     }
   },
   "code": {
@@ -84,7 +101,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "84297e6da7418c56",
-    "styles": "279c921fe7f74a39"
+    "component code": "e354ccab0ae1f3ae",
+    "styles": "10ac5c72022f9e56"
   }
 }

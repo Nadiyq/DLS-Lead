@@ -36,6 +36,8 @@ export interface CarouselProps {
    --------------------------------------------------------------------------- */
 
 const GAP = 12; // matches --dls-spacing-3
+const SWIPE_START = 4; // px before a touch counts as a swipe or a scroll
+const SWIPE_MIN = 40; // px a finger has to travel to change the slide
 
 /* ---------------------------------------------------------------------------
    Component
@@ -89,11 +91,86 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     const prevDir = isVertical ? 'up' : 'left';
     const nextDir = isVertical ? 'down' : 'right';
 
-    // Translate by one item + gap per step
-    const offset = itemSize ? current * (itemSize + GAP) : 0;
+    // Swipe. The listeners are native, because React's touchmove can't stop the page from scrolling.
+    const [drag, setDrag] = React.useState<number | null>(null);
+    const swipe = React.useRef({ current, maxIndex, itemSize, goTo });
+    React.useEffect(() => {
+      swipe.current = { current, maxIndex, itemSize, goTo };
+    });
+
+    React.useEffect(() => {
+      const viewport = viewportRef.current;
+      if (!viewport) return;
+      let start: { x: number; y: number } | null = null;
+      let swiping = false;
+      let distance = 0;
+
+      const reset = () => {
+        start = null;
+        swiping = false;
+        distance = 0;
+        setDrag(null);
+      };
+
+      const onStart = (event: TouchEvent) => {
+        reset();
+        // Two fingers zoom the page
+        if (event.touches.length !== 1) return;
+        start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+      };
+
+      const onMove = (event: TouchEvent) => {
+        if (!start) return;
+        if (event.touches.length !== 1) return reset();
+        const dx = event.touches[0].clientX - start.x;
+        const dy = event.touches[0].clientY - start.y;
+        const along = isVertical ? dy : dx;
+        const across = isVertical ? dx : dy;
+        const { current: index, maxIndex: last, itemSize: size } = swipe.current;
+
+        if (!swiping) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE_START) return;
+          const hasSlide = along < 0 ? index < last : index > 0;
+          // Across the carousel, or past its end: leave the touch to the page
+          if (Math.abs(along) <= Math.abs(across) || !hasSlide || !event.cancelable) {
+            start = null;
+            return;
+          }
+          swiping = true;
+        }
+
+        if (event.cancelable) event.preventDefault();
+        const step = size + GAP;
+        distance = Math.max(-(last - index) * step, Math.min(index * step, along));
+        setDrag(distance);
+      };
+
+      const onEnd = () => {
+        const { current: index, itemSize: size, goTo: go } = swipe.current;
+        if (swiping && Math.abs(distance) >= SWIPE_MIN) {
+          const slidesMoved = Math.max(1, Math.round(Math.abs(distance) / (size + GAP)));
+          go(index - Math.sign(distance) * slidesMoved);
+        }
+        reset();
+      };
+
+      viewport.addEventListener('touchstart', onStart, { passive: true });
+      viewport.addEventListener('touchmove', onMove, { passive: false });
+      viewport.addEventListener('touchend', onEnd);
+      viewport.addEventListener('touchcancel', reset);
+      return () => {
+        viewport.removeEventListener('touchstart', onStart);
+        viewport.removeEventListener('touchmove', onMove);
+        viewport.removeEventListener('touchend', onEnd);
+        viewport.removeEventListener('touchcancel', reset);
+      };
+    }, [isVertical]);
+
+    // Translate by one item + gap per step, plus the finger while swiping
+    const offset = itemSize ? current * (itemSize + GAP) - (drag ?? 0) : 0;
     const translateProp = isVertical ? 'Y' : 'X';
     const trackStyle: React.CSSProperties = {
-      transform: itemSize ? `translate${translateProp}(-${offset}px)` : undefined,
+      transform: itemSize ? `translate${translateProp}(${-offset}px)` : undefined,
     };
 
     // Viewport size = visibleItems * itemSize + (visibleItems - 1) * gap
@@ -131,7 +208,11 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
             ref={viewportRef}
             style={viewportStyle}
           >
-            <div className="dls-carousel__track" style={trackStyle}>
+            <div
+              className="dls-carousel__track"
+              data-swiping={drag === null ? undefined : ''}
+              style={trackStyle}
+            >
               {slides.map((slide, i) => (
                 <div
                   key={i}

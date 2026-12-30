@@ -127,13 +127,28 @@
         "reactProp": "showDots"
       },
       {
-        "figmaProperty": "pagination-text",
+        "figmaProperty": "label",
         "reactProp": "showLabel"
       },
       {
-        "figmaProperty": "Text",
+        "figmaProperty": "label-text",
         "reactProp": null,
         "note": "Figma-only. In code, label auto-generates from current/total."
+      },
+      {
+        "figmaProperty": "position",
+        "reactProp": null,
+        "note": "Figma variant. React works it out from the current slide."
+      },
+      {
+        "figmaProperty": "arrow-back",
+        "reactProp": "showArrows",
+        "note": "Figma has a toggle per arrow, React shows or hides both."
+      },
+      {
+        "figmaProperty": "arrow-next",
+        "reactProp": "showArrows",
+        "note": "Figma has a toggle per arrow, React shows or hides both."
       },
       {
         "figmaProperty": "content-slot",
@@ -166,8 +181,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-30T14:37:28.999Z",
+    "generatedAt": "2026-12-30T15:04:15.625Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "9b9ee550429f023e"
+    "sourceHash": "1e6b84eb4cea735f"
   }
 }

@@ -56,6 +56,7 @@ Use `Carousel` for paginated content — image galleries, card decks, or feature
 - One dot per position, not per slide: 5 slides with 3 visible have 3 dots.
 - Slides out of view are `inert`, so Tab and screen readers skip them.
 - The viewport is as wide as the visible slides and sits in the middle. Give all slides the same size.
+- On touch screens the slides follow the finger. A swipe of 40px or more changes the slide, a long one moves several. Swipes across the carousel, or past the first and last slide, scroll the page as usual.
 - Slides can be `CarouselItem` with a photo, or a `Card`.
 
 ## Code Example

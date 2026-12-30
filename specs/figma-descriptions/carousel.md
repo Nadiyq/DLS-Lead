@@ -45,8 +45,11 @@ vertical orientations with configurable visible items.
 |-------------------|------------------|----------------|
 | vertical          | orientation      | Toggle. false → "horizontal" (default), true → "vertical". |
 | pagination-dots   | showDots         | boolean. Default true. |
-| pagination-text   | showLabel        | boolean. Default false. |
-| Text              | —                | Figma-only. In code, label auto-generates from current/total. |
+| label             | showLabel        | boolean. Default false. |
+| label-text        | —                | Figma-only. In code, label auto-generates from current/total. |
+| position          | —                | "first" (default), "middle", "last". Figma-only. Code works it out from the current slide. |
+| arrow-back        | showArrows       | Toggle. Code shows or hides both arrows. |
+| arrow-next        | showArrows       | Toggle. Code shows or hides both arrows. |
 | content-slot      | children         | The visible slides: CarouselItem or Card instances. |
 
 ### Code-only props
@@ -64,7 +67,6 @@ vertical orientations with configurable visible items.
 | className        | string, optional. |
 
 Notes:
-- Arrows are always shown in Figma; code controls via showArrows.
 - Dots come from the PaginationDots component (not recreated).
 - Arrows come from the CarouselArrow component.
 - Slide items come from CarouselItem.
@@ -116,7 +118,9 @@ own L4 radius tokens.
 ### Figma representation (carousel 6602:3071)
 - vertical: false / true
 - pagination-dots: true / false
-- pagination-text: true / false
+- position: first / middle / last (disables the arrow at the end)
+- label: true / false
+- arrow-back, arrow-next: true / false
 - No interactive states on the composed view.
 
 ### Code implementation
@@ -137,6 +141,9 @@ own L4 radius tokens.
 - Dots use role="tablist" with role="tab" per dot.
 - Keyboard: arrows navigate slides via button Tab/Enter,
   dots via Tab/Enter.
+- Touch: a swipe along the carousel changes the slide. Swipes
+  across it, or past the first and last slide, scroll the page.
+  Arrows and dots do the same without a swipe.
 - Respects prefers-reduced-motion (track transition).
 
 ## Composition rules

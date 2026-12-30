@@ -75,6 +75,11 @@
           "up": "up",
           "down": "down"
         }
+      },
+      {
+        "figmaProperty": "state",
+        "reactProp": null,
+        "note": "Browser states in code. The option disabled is the disabled prop."
       }
     ]
   },
@@ -102,8 +107,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-30T14:37:29.287Z",
+    "generatedAt": "2026-12-30T15:04:15.851Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "f8627b03b58b46ef"
+    "sourceHash": "6d0020ae3fab1f0c"
   }
 }

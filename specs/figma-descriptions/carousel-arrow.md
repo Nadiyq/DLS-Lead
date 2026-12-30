@@ -19,7 +19,7 @@ with border and drop shadow. Hover/pressed use overlay tokens.
   (0 0 0 3px box-shadow, replaces drop shadow)
 - Disabled: bg → --dls-color-surface-disabled,
   text → --dls-color-text-disabled,
-  border → --dls-color-border-disabled, no shadow
+  border → --dls-color-border-disabled, same shadow
 --------------------------------------------
 
 ## Purpose
@@ -44,6 +44,7 @@ within a carousel or as standalone directional buttons.
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
 | direction      | direction        | "right" / "left" / "up" / "down". Default "right". |
+| state          | —                | normal / hover / focus / pressed / disabled. Browser states in code, "disabled" is the disabled prop. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -56,9 +57,8 @@ within a carousel or as standalone directional buttons.
 | aria-label       | string, auto-set to "Go {direction}". |
 
 Notes:
-- Figma shows the arrow as a wrapper around an icon-button `soft`
-  button instance. In code, CarouselArrow is a standalone
-  native <button> with a lucide-react icon.
+- In code, CarouselArrow is a native <button> with a
+  lucide-react icon.
 - Figma uses Icon / ArrowRight, ArrowLeft, ArrowUp, ArrowDown.
   Code uses matching lucide-react imports.
 - Extends ButtonHTMLAttributes — all native button props
@@ -106,14 +106,14 @@ Spacing:
 
 ### Figma representation (.carousel-arrow 6601:4940)
 - direction: right / left / up / down
-- No state variants in Figma — shows normal only.
+- state: normal / hover / focus / pressed / disabled
 
 ### Code implementation
 - :hover:not(:disabled) — overlay hover bg.
 - :active:not(:disabled) — overlay pressed bg.
 - :focus-visible — box-shadow focus ring (replaces
   drop shadow).
-- :disabled — disabled surface/text/border, no shadow,
+- :disabled — disabled surface/text/border, same shadow,
   pointer-events none.
 - No transitions — state changes are instant.
 

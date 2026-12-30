@@ -1,15 +1,15 @@
 {
-  "capturedAt": "2026-12-30T14:37:18.315Z",
+  "capturedAt": "2026-12-30T15:03:20.679Z",
   "page": "Carousel",
   "sets": [
     {
       "name": "carousel",
       "nodeId": "6602:3071",
       "key": "25278f789a5b1846ff1047b164913034604a6dce",
-      "look": "942beadc8ab68478",
+      "look": "2d19ede00624685f",
       "properties": [
         {
-          "name": "Text",
+          "name": "label-text",
           "type": "TEXT",
           "default": "Slide 1 of 5"
         },
@@ -19,7 +19,7 @@
           "default": true
         },
         {
-          "name": "pagination-text",
+          "name": "label",
           "type": "BOOLEAN",
           "default": false
         },
@@ -30,6 +30,16 @@
           "described": true
         },
         {
+          "name": "arrow-next",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "arrow-back",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
           "name": "vertical",
           "type": "VARIANT",
           "options": [
@@ -37,11 +47,21 @@
             "true"
           ],
           "default": "false"
+        },
+        {
+          "name": "position",
+          "type": "VARIANT",
+          "options": [
+            "middle",
+            "last",
+            "first"
+          ],
+          "default": "first"
         }
       ],
       "matrix": {
-        "expected": 2,
-        "actual": 2,
+        "expected": 6,
+        "actual": 6,
         "missingCount": 0,
         "missing": [],
         "duplicates": []

@@ -1,9 +1,9 @@
 {
-  "agreedAt": "2026-12-30T14:39:11.073Z",
+  "agreedAt": "2026-12-30T15:05:07.191Z",
   "figma": {
     "6601:4940 name": ".carousel-arrow",
-    "6601:4940 look": "32cda95cd07e2038",
-    "6601:4940 matrix": "4 of 4 variants",
+    "6601:4940 look": "b9848195f6124c12",
+    "6601:4940 matrix": "20 of 20 variants",
     "6601:4940 property \"direction\"": {
       "type": "VARIANT",
       "options": [
@@ -13,6 +13,17 @@
         "down"
       ],
       "default": "right"
+    },
+    "6601:4940 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "default": "normal"
     }
   },
   "code": {
@@ -27,6 +38,6 @@
       ]
     },
     "component code": "9575591e84761b26",
-    "styles": "e3f463b9a7eb15ae"
+    "styles": "1d52efe863b00ce8"
   }
 }

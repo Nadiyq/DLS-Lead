@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-30T14:37:18.315Z",
+  "capturedAt": "2026-12-30T15:03:20.679Z",
   "page": "Carousel",
   "sets": [
     {
       "name": ".carousel-arrow",
       "nodeId": "6601:4940",
       "key": "71d0d31f07bf0fac13637b403920b64a41ab8dfd",
-      "look": "32cda95cd07e2038",
+      "look": "b9848195f6124c12",
       "properties": [
         {
           "name": "direction",
@@ -18,11 +18,23 @@
             "down"
           ],
           "default": "right"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
         }
       ],
       "matrix": {
-        "expected": 4,
-        "actual": 4,
+        "expected": 20,
+        "actual": 20,
         "missingCount": 0,
         "missing": [],
         "duplicates": []

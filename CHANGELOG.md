@@ -37,7 +37,8 @@ migrate consuming code.
 
 - Public API barrel `apps/storybook/src/stories/index.ts` that re-exports every
   component module.
-- `Carousel`: `aria-label` names the carousel for screen readers.
+- `Carousel`: `aria-label` names the carousel for screen readers, and a swipe
+  changes the slide on touch screens.
 - `Pagination`: `padding={false}` lines the bar up with the content around it, and
   `showPages={false}` leaves only Previous and Next.
 - Component index in `llms.txt` and `specs/components/README.md` listing every
@@ -58,7 +59,8 @@ migrate consuming code.
 - `Carousel` is as wide as its visible slides and sits in the middle, so the next
   slide no longer peeks in. Slides out of view are skipped by Tab and screen
   readers, and the arrows are named "Previous slide" and "Next slide".
-- `CarouselArrow` has the lighter shadow and the focus background from Figma.
+- `CarouselArrow` has the shadow, also when disabled, and the focus background
+  from Figma.
 - `Pagination`: skipped pages are plain text instead of a disabled button, as in
   Figma. The page size button is now announced as "Items per page: 10".
 - `Pagination` shows only Previous and Next when it is too narrow for the page

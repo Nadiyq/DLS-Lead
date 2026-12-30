@@ -54,6 +54,11 @@
   transition: transform 300ms ease;
 }
 
+/* The track follows the finger without a delay */
+.dls-carousel__track[data-swiping] {
+  transition: none;
+}
+
 .dls-carousel[data-orientation="vertical"] .dls-carousel__track {
   flex-direction: column;
 }
