@@ -104,7 +104,6 @@ export const Table = React.forwardRef<HTMLDivElement, TableProps>(
         {/* Pagination — uses the DLS Pagination component */}
         {showPagination && (
           <Pagination
-            variant="borderless"
             currentPage={currentPage}
             totalPages={totalPages}
             totalItems={totalItems}
@@ -112,7 +111,6 @@ export const Table = React.forwardRef<HTMLDivElement, TableProps>(
             pageSizeOptions={itemsPerPageOptions}
             onPageChange={onPageChange}
             onPageSizeChange={onItemsPerPageChange}
-            className="dls-table__pagination"
           />
         )}
       </div>

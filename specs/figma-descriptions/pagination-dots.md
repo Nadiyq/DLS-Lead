@@ -1,9 +1,9 @@
-# CarouselDots
+# PaginationDots
 
 Category: content / navigation indicator
-React: <CarouselDots>
+React: <PaginationDots>
 Spec: specs/components/carousel.md
-TSX: apps/storybook/src/stories/carousel/CarouselDots.tsx
+TSX: apps/storybook/src/stories/pagination/PaginationDots.tsx
 Storybook: https://storybook.dlslead.com/?path=/docs/components-carouseldots--docs
 Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6601-4952
 
@@ -58,9 +58,9 @@ A row of five `.pagination-dot`. No properties of its own: set
 | className        | string, optional. |
 
 ## Anatomy
-1. Root — <div class="dls-carousel-dots" role="tablist"
+1. Root — <div class="dls-pagination-dots" role="tablist"
    aria-label="Slide navigation">.
-2. Dots — <button class="dls-carousel-dot" role="tab">,
+2. Dots — <button class="dls-pagination-dot" role="tab">,
    8×8px circles. data-current on active dot.
 
 ## Props / API
@@ -72,7 +72,7 @@ A row of five `.pagination-dot`. No properties of its own: set
 
 ## Tokens used
 L4 component token:
-- --dls-radius-component-carousel-dot (radius.full)
+- --dls-radius-component-pagination-dot (radius.full)
 
 Intent tokens:
 - --dls-color-intent-neutral-base (inactive dot)
@@ -103,17 +103,17 @@ Spacing:
 - Respects prefers-reduced-motion.
 
 ## Composition rules
-- CarouselDots is used inside Carousel when showDots=true.
+- PaginationDots is used inside Carousel when showDots=true.
 - Can be used standalone for custom carousel layouts.
 - total must match the actual number of slides.
 
 ## Known deviations
 - No L4 color tokens in tokens.json. Uses intent tokens
-  directly. Only --dls-radius-component-carousel-dot as L4.
+  directly. Only --dls-radius-component-pagination-dot as L4.
   Severity: low.
 
 ## Code example
-<CarouselDots total={5} current={2} onDotClick={goToSlide} />
+<PaginationDots total={5} current={2} onDotClick={goToSlide} />
 
 ## Cross-references
 - Carousel (parent component)

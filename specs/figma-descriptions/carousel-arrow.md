@@ -150,7 +150,7 @@ Spacing:
 
 ## Cross-references
 - Carousel (parent component)
-- CarouselDots (pagination dots)
+- PaginationDots (pagination dots)
 - CarouselItem (slide content)
 - Button (general actions — not for carousel nav)
 - specs/components/carousel.md

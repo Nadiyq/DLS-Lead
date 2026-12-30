@@ -678,7 +678,7 @@
   --dls-radius-component-calendar-day: var(--dls-radius-m);
   --dls-radius-component-card: var(--dls-radius-xl);
   --dls-radius-component-carousel-arrow: var(--dls-radius-full);
-  --dls-radius-component-carousel-dot: var(--dls-radius-full);
+  --dls-radius-component-pagination-dot: var(--dls-radius-full);
   --dls-radius-component-carousel-item: var(--dls-radius-l);
   --dls-radius-component-checkbox: var(--dls-radius-s);
   --dls-radius-component-checkmark: var(--dls-radius-full);

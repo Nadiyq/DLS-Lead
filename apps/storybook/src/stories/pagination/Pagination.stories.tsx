@@ -1,89 +1,57 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React, { useState } from 'react';
-import { PageButton, ItemsPerPage, Pagination } from './Pagination';
+import { PaginationPage, PaginationArrow, PaginationItemsPerPage, Pagination } from './Pagination';
 import { Section } from '../_helpers/StoryLayout';
 import { Text } from '../text/Text';
 import { Badge } from '../Badge';
-import { CarouselDots } from '../carousel/CarouselDots';
+import { PaginationDots } from './PaginationDots';
 
-/* ===========================================================================
-   PageButton stories
-   =========================================================================== */
-
-const pageButtonMeta = {
-  title: 'Components/Pagination/PageButton',
-  component: PageButton,
-  parameters: { layout: 'centered' },
+const meta = {
+  title: 'Components/Pagination',
+  component: Pagination,
+  parameters: { layout: 'padded' },
   tags: ['autodocs'],
-} satisfies Meta<typeof PageButton>;
+  args: { currentPage: 1, totalPages: 10 },
+} satisfies Meta<typeof Pagination>;
 
-export default pageButtonMeta;
-type PBStory = StoryObj<typeof pageButtonMeta>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 /* ---------------------------------------------------------------------------
    Playground
    --------------------------------------------------------------------------- */
 
-export const Playground: PBStory = {
-  args: {
-    type: 'number',
-    children: '1',
-    selected: false,
-    disabled: false,
-  },
+export const Playground: Story = {
+  args: { variant: 'bordered', totalItems: 96, pageSize: 10 },
 };
 
 /* ---------------------------------------------------------------------------
-   All types
+   Parts
    --------------------------------------------------------------------------- */
 
-export const AllTypes: PBStory = {
-  args: { children: '1' },
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <Section layout="flat" size="s" title="Number">
-        <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-          <PageButton type="number">1</PageButton>
-          <PageButton type="number" selected>2</PageButton>
-          <PageButton type="number">3</PageButton>
-          <PageButton type="number" disabled>4</PageButton>
-        </div>
-      </Section>
-      <Section layout="flat" size="s" title="More (ellipsis)">
-        <div style={{ display: 'flex', gap: 4 }}>
-          <PageButton type="more" />
-          <PageButton type="more" disabled />
-        </div>
-      </Section>
-      <Section layout="flat" size="s" title="Previous / Next">
-        <div style={{ display: 'flex', gap: 8 }}>
-          <PageButton type="previous" />
-          <PageButton type="next" />
-        </div>
-      </Section>
-      <Section layout="flat" size="s" title="Previous / Next — disabled">
-        <div style={{ display: 'flex', gap: 8 }}>
-          <PageButton type="previous" disabled />
-          <PageButton type="next" disabled />
-        </div>
-      </Section>
-    </div>
-  ),
-};
+const partsRow: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 'var(--dls-spacing-1)' };
 
-/* ---------------------------------------------------------------------------
-   States
-   --------------------------------------------------------------------------- */
-
-export const States: PBStory = {
-  args: { children: '1' },
+export const Parts: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <Section layout="flat" size="s" title="Number states (hover/focus are interactive — try them)">
-        <div style={{ display: 'flex', gap: 4 }}>
-          <PageButton type="number">Normal</PageButton>
-          <PageButton type="number" selected>Selected</PageButton>
-          <PageButton type="number" disabled>Disabled</PageButton>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dls-spacing-6)' }}>
+      <Section layout="flat" size="s" title="Page numbers: normal, selected, disabled, selected and disabled">
+        <div style={partsRow}>
+          <PaginationPage>1</PaginationPage>
+          <PaginationPage selected>2</PaginationPage>
+          <PaginationPage disabled>3</PaginationPage>
+          <PaginationPage selected disabled>4</PaginationPage>
+        </div>
+      </Section>
+      <Section layout="flat" size="s" title="Arrows">
+        <div style={partsRow}>
+          <PaginationArrow type="previous" />
+          <PaginationArrow type="next" />
+        </div>
+      </Section>
+      <Section layout="flat" size="s" title="Arrows, disabled">
+        <div style={partsRow}>
+          <PaginationArrow type="previous" disabled />
+          <PaginationArrow type="next" disabled />
         </div>
       </Section>
     </div>
@@ -94,13 +62,12 @@ export const States: PBStory = {
    Items per page
    --------------------------------------------------------------------------- */
 
-export const ItemsPerPageStory: PBStory = {
-  args: { children: '1' },
+export const ItemsPerPage: Story = {
   render: () => {
     const Wrapper = () => {
       const [size, setSize] = useState(10);
       return (
-        <ItemsPerPage
+        <PaginationItemsPerPage
           value={size}
           total={500}
           options={[5, 10, 20, 50, 100]}
@@ -116,8 +83,7 @@ export const ItemsPerPageStory: PBStory = {
    Full pagination
    --------------------------------------------------------------------------- */
 
-export const FullPagination: PBStory = {
-  args: { children: '1' },
+export const FullPagination: Story = {
   render: () => {
     const Wrapper = () => {
       const [page, setPage] = useState(1);
@@ -182,8 +148,7 @@ export const FullPagination: PBStory = {
    Edge cases
    --------------------------------------------------------------------------- */
 
-export const EdgeCases: PBStory = {
-  args: { children: '1' },
+export const EdgeCases: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Section layout="flat" size="s" title="First page (Previous disabled)">
@@ -300,15 +265,13 @@ const Pages = ({ name, start = 1, totalItems, perPage = 10, totalPages = 1 }: Pa
 
 const Slides = () => {
   const [step, setStep] = useState(1);
-  return <CarouselDots total={4} current={step} onDotClick={setStep} />;
+  return <PaginationDots total={4} current={step} onDotClick={setStep} />;
 };
 
-export const UseCases: PBStory = {
-  args: { children: '1' },
-  parameters: { layout: 'padded' },
+export const UseCases: Story = {
   render: () => (
     <div style={stack(10)}>
-      <div style={gridOf(660)}>
+      <div style={gridOf(780)}>
         <UseCase title="Under a table" description="Page size on the left, pages on the right, as wide as the table.">
           <Invoices invoices={FIRST_INVOICES} />
           <Pages name="Invoices" totalItems={96} />
@@ -319,8 +282,8 @@ export const UseCases: PBStory = {
           <Pages name="Oldest invoices" totalItems={96} start={10} />
         </UseCase>
 
-        <UseCase title="Thousands of pages" description="A long number makes its button wider, the others keep their size.">
-          <Pages name="Activity log" totalItems={12075} />
+        <UseCase title="Thousands of pages" description="From the middle, the first and the last page stay one click away.">
+          <Pages name="Activity log" totalItems={12075} start={604} />
         </UseCase>
 
         <UseCase title="More items per page" description="A bigger page size leaves fewer pages to go through.">

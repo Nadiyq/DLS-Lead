@@ -3,8 +3,9 @@
   "kebabName": "pagination",
   "category": "navigation",
   "subComponents": [
-    "PageButton",
-    "ItemsPerPage"
+    "PaginationPage",
+    "PaginationArrow",
+    "PaginationItemsPerPage"
   ],
   "description": "Paged data navigation with page number buttons, smart ellipsis, prev/next arrows, and optional items-per-page selector.",
   "variants": [
@@ -23,7 +24,7 @@
         "bordered",
         "borderless"
       ],
-      "description": "Visual variant"
+      "description": "bordered has a line on top, borderless has none"
     },
     {
       "name": "currentPage",
@@ -41,7 +42,7 @@
       "name": "totalItems",
       "type": "number",
       "required": false,
-      "description": "Total item count (for ItemsPerPage)"
+      "description": "Total item count (for PaginationItemsPerPage)"
     },
     {
       "name": "pageSize",
@@ -87,7 +88,6 @@
     "--dls-color-intent-neutral-text",
     "--dls-color-text-disabled",
     "--dls-color-text-primary",
-    "--dls-color-text-secondary",
     "--dls-color-border-base",
     "--dls-color-border-subtle",
     "--dls-state-hover-overlay",
@@ -108,7 +108,7 @@
   ],
   "states": {
     "implementation": "overlay",
-    "rationale": "PageButton is a transparent surface. Hover/pressed use overlay tokens. Selected state adds a border.",
+    "rationale": "PaginationPage and PaginationArrow are transparent surfaces. Hover and pressed use overlay tokens. The selected page adds a border.",
     "available": [
       ":hover:not(:disabled)",
       ":active:not(:disabled)",
@@ -124,8 +124,9 @@
   },
   "composition": {
     "allowedChildren": [
-      "PageButton",
-      "ItemsPerPage"
+      "PaginationPage",
+      "PaginationArrow",
+      "PaginationItemsPerPage"
     ],
     "forbiddenChildren": [],
     "minItems": 1
@@ -134,20 +135,24 @@
     "semanticElement": "nav",
     "requiredAria": [
       "aria-label (defaults to Pagination)",
-      "aria-current=\"page\" (on selected PageButton)"
+      "aria-current=\"page\" (on selected PaginationPage)"
     ],
     "keyboard": {
-      "Tab": "Move focus between page buttons",
+      "Tab": "Move focus between the page size, arrows and page numbers",
       "Enter/Space": "Activate page button",
-      "Escape": "Close ItemsPerPage dropdown"
+      "Escape": "Close PaginationItemsPerPage dropdown"
     },
     "respectsReducedMotion": true,
     "focusManagement": "natural tab order"
   },
   "figma": {
-    "nodeId": "6115:12866",
-    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12866",
+    "nodeId": "7890:1412",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7890-1412",
     "propertyMapping": [
+      {
+        "figmaProperty": "variant",
+        "reactProp": "variant"
+      },
       {
         "figmaProperty": "items-per-page",
         "reactProp": null,
@@ -161,10 +166,14 @@
     ],
     "componentSets": [
       {
-        "name": "pagination-full",
-        "nodeId": "6115:12866",
-        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12866",
+        "name": "pagination",
+        "nodeId": "7890:1412",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7890-1412",
         "propertyMapping": [
+          {
+            "figmaProperty": "variant",
+            "reactProp": "variant"
+          },
           {
             "figmaProperty": "items-per-page",
             "reactProp": null,
@@ -178,40 +187,62 @@
         ]
       },
       {
-        "name": "pagination-page-stack",
-        "nodeId": "6115:12832",
-        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12832",
-        "propertyMapping": []
-      },
-      {
-        "name": "page-slot",
-        "nodeId": "6115:12644",
-        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12644",
+        "name": "pagination-pages",
+        "nodeId": "7890:1408",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7890-1408",
         "propertyMapping": [
           {
-            "figmaProperty": "type",
-            "reactProp": "type",
-            "valueMapping": {
-              "number": "number",
-              "more": "more",
-              "previous": "previous",
-              "next": "next"
-            }
-          },
-          {
-            "figmaProperty": "state",
+            "figmaProperty": "position",
             "reactProp": null,
-            "note": "Visual-only in Figma (normal/hover/focus/pressed/selected/disabled). In code: CSS pseudo-classes + selected/disabled props."
-          },
-          {
-            "figmaProperty": "text",
-            "reactProp": "children",
-            "note": "Page number text for type='number'."
+            "note": "first, middle or last page. React works it out from currentPage and totalPages."
           }
         ]
       },
       {
-        "name": "items-per-page",
+        "name": "pagination-page",
+        "nodeId": "6115:12644",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12644",
+        "propertyMapping": [
+          {
+            "figmaProperty": "text",
+            "reactProp": "children",
+            "note": "Page number."
+          },
+          {
+            "figmaProperty": "selected",
+            "reactProp": "selected"
+          },
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Design states. React uses CSS pseudo-classes and the disabled prop."
+          }
+        ]
+      },
+      {
+        "name": "pagination-arrow",
+        "nodeId": "7870:41672",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7870-41672",
+        "propertyMapping": [
+          {
+            "figmaProperty": "type",
+            "reactProp": "type"
+          },
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Design states. React uses CSS pseudo-classes and the disabled prop."
+          }
+        ]
+      },
+      {
+        "name": "pagination-more",
+        "nodeId": "6115:12649",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12649",
+        "propertyMapping": []
+      },
+      {
+        "name": "pagination-items-per-page",
         "nodeId": "6115:12733",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12733",
         "propertyMapping": [
@@ -245,19 +276,14 @@
   ],
   "knownDeviations": [
     {
-      "area": "variant",
-      "description": "React has variant bordered (a box) and borderless. Figma has one look, a line on top.",
-      "severity": "low"
-    },
-    {
       "area": "token-layer",
       "description": "L4 pagination color tokens (--dls-color-component-pagination-*) exist in tokens.json, but the CSS uses semantic surface, text, and intent tokens directly.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-30T13:25:57.379Z",
+    "generatedAt": "2026-12-30T13:48:07.938Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "5be1269ed439ac2f"
+    "sourceHash": "582ba241524244ea"
   }
 }

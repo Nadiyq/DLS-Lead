@@ -116,7 +116,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - [Card](specs/components/card.md): `Card` from `apps/storybook/src/stories/card/Card.tsx`
 - [Carousel](specs/components/carousel.md): `Carousel` from `apps/storybook/src/stories/carousel/Carousel.tsx`
 - CarouselArrow: `CarouselArrow` from `apps/storybook/src/stories/carousel/CarouselArrow.tsx`
-- CarouselDots: `CarouselDots` from `apps/storybook/src/stories/carousel/CarouselDots.tsx`
+- PaginationDots: `PaginationDots` from `apps/storybook/src/stories/pagination/PaginationDots.tsx`
 - CarouselItem: `CarouselItem` from `apps/storybook/src/stories/carousel/CarouselItem.tsx`
 - [Checkbox](specs/components/checkbox.md): `Checkbox` from `apps/storybook/src/stories/checkbox/Checkbox.tsx`
 - [CheckboxCard](specs/components/checkbox-card.md): `CheckboxCard` from `apps/storybook/src/stories/checkbox/CheckboxCard.tsx`
@@ -157,7 +157,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - [MessageComposer](specs/components/message-composer.md): `MessageComposer` from `apps/storybook/src/stories/message-composer/MessageComposer.tsx`
 - [OtpForm](specs/components/otp-form.md): `OtpForm` from `apps/storybook/src/stories/otp-form/OtpForm.tsx`
 - [OtpField](specs/components/otp-field.md): `OtpField` from `apps/storybook/src/stories/otp-field/OtpField.tsx`
-- [Pagination](specs/components/pagination.md): `Pagination` from `apps/storybook/src/stories/pagination/Pagination.tsx`; also exports `PageButton`, `ItemsPerPage`
+- [Pagination](specs/components/pagination.md): `Pagination` from `apps/storybook/src/stories/pagination/Pagination.tsx`; also exports `PaginationPage`, `PaginationArrow`, `PaginationItemsPerPage`
 - [PasswordField](specs/components/password-field.md): `PasswordField` from `apps/storybook/src/stories/password-field/PasswordField.tsx`
 - [PhoneField](specs/components/phone-field.md): `PhoneField` from `apps/storybook/src/stories/phone-field/PhoneField.tsx`
 - Pie: `Pie` from `apps/storybook/src/stories/pie/Pie.tsx`; also exports `PIE_SEGMENT_IDS`, `PIE_SEGMENTS`, `PIE_SEGMENT_PATHS`

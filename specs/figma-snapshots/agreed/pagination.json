@@ -1,0 +1,155 @@
+{
+  "agreedAt": "2026-12-30T13:49:56.733Z",
+  "figma": {
+    "7890:1412 name": "pagination",
+    "7890:1412 look": "6fe4b7c7d65a27b8",
+    "7890:1412 matrix": "2 of 2 variants",
+    "7890:1412 property \"items-per-page\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7890:1412 property \"page-stack\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7890:1412 property \"variant\"": {
+      "type": "VARIANT",
+      "options": [
+        "bordered",
+        "borderless"
+      ],
+      "default": "bordered"
+    },
+    "7890:1408 name": "pagination-pages",
+    "7890:1408 look": "bbcf81f6bc6bcd62",
+    "7890:1408 matrix": "3 of 3 variants",
+    "7890:1408 property \"position\"": {
+      "type": "VARIANT",
+      "options": [
+        "first",
+        "middle",
+        "last"
+      ],
+      "default": "first"
+    },
+    "6115:12644 name": ".pagination-page",
+    "6115:12644 look": "28ed1d15189e30b7",
+    "6115:12644 matrix": "10 of 10 variants",
+    "6115:12644 property \"text\"": {
+      "type": "TEXT",
+      "default": "1"
+    },
+    "6115:12644 property \"selected\"": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "6115:12644 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "default": "normal"
+    },
+    "7870:41672 name": ".pagination-arrow",
+    "7870:41672 look": "a61add65daa87b7c",
+    "7870:41672 matrix": "10 of 10 variants",
+    "7870:41672 property \"type\"": {
+      "type": "VARIANT",
+      "options": [
+        "previous",
+        "next"
+      ],
+      "default": "previous"
+    },
+    "7870:41672 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "default": "normal"
+    },
+    "6115:12649 name": ".pagination-more",
+    "6115:12649 look": "d496da146c4b6ed0",
+    "6115:12649 matrix": "1 of 1 variants",
+    "6115:12733 name": ".pagination-items-per-page",
+    "6115:12733 look": "7549bec597aebf96",
+    "6115:12733 matrix": "1 of 1 variants",
+    "6115:12733 property \"value\"": {
+      "type": "TEXT",
+      "default": "10"
+    },
+    "6115:12733 property \"total\"": {
+      "type": "TEXT",
+      "default": "of 500"
+    }
+  },
+  "code": {
+    "prop \"variant\"": {
+      "type": "\"bordered\" | \"borderless\"",
+      "default": "bordered",
+      "enum": [
+        "bordered",
+        "borderless"
+      ]
+    },
+    "prop \"currentPage\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"totalPages\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"totalItems\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"pageSize\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"pageSizeOptions\"": {
+      "type": "number[]",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onPageChange\"": {
+      "type": "(page: number) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"onPageSizeChange\"": {
+      "type": "(size: number) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"aria-label\"": {
+      "type": "string",
+      "default": "Pagination",
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "534a51991b88499e",
+    "styles": "e5d28b37a3df5c64"
+  }
+}

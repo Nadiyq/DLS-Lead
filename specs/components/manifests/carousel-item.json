@@ -67,7 +67,7 @@
   "relations": [
     "Carousel",
     "CarouselArrow",
-    "CarouselDots"
+    "PaginationDots"
   ],
   "knownDeviations": [],
   "_meta": {

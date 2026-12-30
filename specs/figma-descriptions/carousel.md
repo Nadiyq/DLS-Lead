@@ -13,7 +13,7 @@ Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6602
 No direct interactive states on the Carousel root. States
 are delegated to composed children:
 - CarouselArrow handles hover/focus/disabled
-- CarouselDots handles hover/focus on individual dots
+- PaginationDots handles hover/focus on individual dots
 - Track has a transform transition for slide changes
 
 - Track transition: transform 300ms ease
@@ -23,7 +23,7 @@ are delegated to composed children:
 ## Purpose
 Paginated content viewer for image galleries, card decks,
 or feature highlights. Composes CarouselArrow (prev/next
-navigation), CarouselDots (pagination indicators), and
+navigation), PaginationDots (pagination indicators), and
 CarouselItem (slide containers). Supports horizontal and
 vertical orientations with configurable visible items.
 
@@ -65,7 +65,7 @@ vertical orientations with configurable visible items.
 Notes:
 - Figma uses `vertical` boolean; code uses `orientation` string.
 - Arrows are always shown in Figma; code controls via showArrows.
-- Dots come from the CarouselDots component (not recreated).
+- Dots come from the PaginationDots component (not recreated).
 - Arrows come from the CarouselArrow component.
 - Slide items come from CarouselItem.
 
@@ -90,7 +90,7 @@ Notes:
    contains label and/or dots.
 9. Label — <span class="dls-carousel__slide-label">,
    "Slide X of Y". Optional.
-10. Dots — <CarouselDots total={N} current={i} onDotClick={goTo}>.
+10. Dots — <PaginationDots total={N} current={i} onDotClick={goTo}>.
 
 ## Props / API
 See code-only props table above.
@@ -107,7 +107,7 @@ Typography:
 - --dls-color-text-secondary (slide label)
 
 Note: carousel root has no L4 color/radius tokens of its own.
-CarouselArrow, CarouselDots, and CarouselItem each have their
+CarouselArrow, PaginationDots, and CarouselItem each have their
 own L4 radius tokens.
 
 ## States
@@ -138,7 +138,7 @@ own L4 radius tokens.
 
 ## Composition rules
 - Children must be CarouselItem elements.
-- Dots come from CarouselDots (not recreated).
+- Dots come from PaginationDots (not recreated).
 - Arrows come from CarouselArrow.
 - visibleItems controls how many slides show at once.
 - Gap between slides is 12px (--dls-spacing-3).
@@ -169,6 +169,6 @@ own L4 radius tokens.
 
 ## Cross-references
 - CarouselArrow (prev/next buttons)
-- CarouselDots (pagination dots)
+- PaginationDots (pagination dots)
 - CarouselItem (slide container)
 - specs/components/carousel.md

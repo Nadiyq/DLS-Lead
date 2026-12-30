@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-30T13:27:59.140Z",
+  "agreedAt": "2026-12-30T13:49:56.897Z",
   "figma": {
     "6601:4952 name": "pagination-dots",
     "6601:4952 look": "1672fed343ccc98e",
@@ -37,7 +37,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "93941e2da6ef5fee",
-    "styles": "0ad6188225f49e58"
+    "component code": "7a378da425d595d9",
+    "styles": "885af12c30e1bc76"
   }
 }

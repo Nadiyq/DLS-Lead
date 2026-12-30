@@ -553,7 +553,7 @@ export const radius = {
     "calendar-day": 6,
     card:           12,
     "carousel-arrow": 9999,
-    "carousel-dot":   9999,
+    "pagination-dot":   9999,
     "carousel-item":  8,
     checkbox:       4,
     checkmark:      9999,

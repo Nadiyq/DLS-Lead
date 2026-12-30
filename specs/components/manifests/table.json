@@ -136,8 +136,6 @@
     "--dls-radius-component-input",
     "--dls-radius-component-pagination",
     "--dls-state-hover-overlay",
-    "--dls-color-intent-neutral-base",
-    "--dls-color-intent-neutral-on-base",
     "--dls-color-text-disabled"
   ],
   "states": {
@@ -203,7 +201,7 @@
         "note": "Column widths are set by hand in Figma; in code they are one grid-template-columns value."
       },
       {
-        "figmaProperty": "(pagination-full instance)",
+        "figmaProperty": "(pagination instance)",
         "reactProp": "showPagination",
         "note": "Shown in every Figma example; in code it can be turned off."
       }
@@ -246,16 +244,11 @@
       "area": "token-layer",
       "description": "L4 table color tokens (row and header) exist in tokens.json, but the CSS uses semantic surface, border, and text tokens directly. Only --dls-radius-component-table is component-scoped.",
       "severity": "low"
-    },
-    {
-      "area": "legacy-css",
-      "description": "table.css still contains page-button and page-size styles (.dls-table__page*, .dls-table__pagination-left) from before Table composed Pagination. No component renders them.",
-      "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T15:41:48.095Z",
+    "generatedAt": "2026-12-30T13:48:43.934Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "1b8e81203087592d"
+    "sourceHash": "a3a6216155aaab49"
   }
 }

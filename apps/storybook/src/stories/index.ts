@@ -23,7 +23,7 @@ export * from './calendar/CalendarRange';
 export * from './card/Card';
 export * from './carousel/Carousel';
 export * from './carousel/CarouselArrow';
-export * from './carousel/CarouselDots';
+export * from './pagination/PaginationDots';
 export * from './carousel/CarouselItem';
 export * from './checkbox/Checkbox';
 export * from './checkbox/CheckboxCard';

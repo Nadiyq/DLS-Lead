@@ -2,8 +2,8 @@
   "name": "Carousel",
   "kebabName": "carousel",
   "category": "content / layout",
-  "subComponents": ["CarouselArrow", "CarouselDots", "CarouselItem"],
-  "description": "Paginated content viewer for image galleries, card decks, or feature highlights. Composes CarouselArrow, CarouselDots, and CarouselItem.",
+  "subComponents": ["CarouselArrow", "PaginationDots", "CarouselItem"],
+  "description": "Paginated content viewer for image galleries, card decks, or feature highlights. Composes CarouselArrow, PaginationDots, and CarouselItem.",
   "variants": [],
   "intents": [],
   "sizes": [],
@@ -79,7 +79,7 @@
   ],
   "states": {
     "implementation": "none",
-    "rationale": "Carousel root has no interactive states. States are delegated to composed children (CarouselArrow, CarouselDots). Track has a transform transition.",
+    "rationale": "Carousel root has no interactive states. States are delegated to composed children (CarouselArrow, PaginationDots). Track has a transform transition.",
     "available": []
   },
   "composition": {
@@ -143,7 +143,7 @@
   ],
   "relations": [
     "CarouselArrow",
-    "CarouselDots",
+    "PaginationDots",
     "CarouselItem"
   ],
   "knownDeviations": [
@@ -154,8 +154,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:23.680Z",
+    "generatedAt": "2026-12-30T13:48:07.773Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "10dfaf1fc76c0844"
+    "sourceHash": "82f37064fa2bf42f"
   }
 }

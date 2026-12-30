@@ -171,7 +171,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [Card](card.md): `Card` from `apps/storybook/src/stories/card/Card.tsx`
 - [Carousel](carousel.md): `Carousel` from `apps/storybook/src/stories/carousel/Carousel.tsx`
 - CarouselArrow: `CarouselArrow` from `apps/storybook/src/stories/carousel/CarouselArrow.tsx`
-- CarouselDots: `CarouselDots` from `apps/storybook/src/stories/carousel/CarouselDots.tsx`
+- PaginationDots: `PaginationDots` from `apps/storybook/src/stories/pagination/PaginationDots.tsx`
 - CarouselItem: `CarouselItem` from `apps/storybook/src/stories/carousel/CarouselItem.tsx`
 - [Checkbox](checkbox.md): `Checkbox` from `apps/storybook/src/stories/checkbox/Checkbox.tsx`
 - [CheckboxCard](checkbox-card.md): `CheckboxCard` from `apps/storybook/src/stories/checkbox/CheckboxCard.tsx`
@@ -212,7 +212,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [MessageComposer](message-composer.md): `MessageComposer` from `apps/storybook/src/stories/message-composer/MessageComposer.tsx`
 - [OtpForm](otp-form.md): `OtpForm` from `apps/storybook/src/stories/otp-form/OtpForm.tsx`
 - [OtpField](otp-field.md): `OtpField` from `apps/storybook/src/stories/otp-field/OtpField.tsx`
-- [Pagination](pagination.md): `Pagination` from `apps/storybook/src/stories/pagination/Pagination.tsx`; also exports `PageButton`, `ItemsPerPage`
+- [Pagination](pagination.md): `Pagination` from `apps/storybook/src/stories/pagination/Pagination.tsx`; also exports `PaginationPage`, `PaginationArrow`, `PaginationItemsPerPage`
 - [PasswordField](password-field.md): `PasswordField` from `apps/storybook/src/stories/password-field/PasswordField.tsx`
 - [PhoneField](phone-field.md): `PhoneField` from `apps/storybook/src/stories/phone-field/PhoneField.tsx`
 - Pie: `Pie` from `apps/storybook/src/stories/pie/Pie.tsx`; also exports `PIE_SEGMENT_IDS`, `PIE_SEGMENTS`, `PIE_SEGMENT_PATHS`

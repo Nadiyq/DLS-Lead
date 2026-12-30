@@ -89,7 +89,7 @@
   ],
   "relations": [
     "Carousel",
-    "CarouselDots",
+    "PaginationDots",
     "CarouselItem",
     "Button"
   ],

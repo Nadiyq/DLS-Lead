@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-30T13:25:33.071Z",
+  "capturedAt": "2026-12-30T13:47:35.109Z",
   "page": "Pagination",
   "sets": [
     {
-      "name": "pagination-full",
-      "nodeId": "6115:12866",
-      "key": "52394a1409e5a9d2e97a81391dfc28077c6efcc7",
-      "look": "74f0ddf5e73e4515",
+      "name": "pagination",
+      "nodeId": "7890:1412",
+      "key": "4270f32819abc3aca9d3c12a5f67ab720271b956",
+      "look": "6fe4b7c7d65a27b8",
       "properties": [
         {
           "name": "items-per-page",
@@ -17,21 +17,132 @@
           "name": "page-stack",
           "type": "BOOLEAN",
           "default": true
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "options": [
+            "bordered",
+            "borderless"
+          ],
+          "default": "bordered"
         }
       ],
       "matrix": {
-        "expected": 1,
-        "actual": 1,
+        "expected": 2,
+        "actual": 2,
         "missingCount": 0,
         "missing": [],
         "duplicates": []
       }
     },
     {
-      "name": "pagination-page-stack",
-      "nodeId": "6115:12832",
-      "key": "01e5dbfa2a8d51ab5e5fdb8d56b61d1ca8b74a9f",
-      "look": "9cca30ee3678caf3",
+      "name": "pagination-pages",
+      "nodeId": "7890:1408",
+      "key": "7be0719dab4802b8bb289b6a1825dd8e52d87c0c",
+      "look": "bbcf81f6bc6bcd62",
+      "properties": [
+        {
+          "name": "position",
+          "type": "VARIANT",
+          "options": [
+            "first",
+            "middle",
+            "last"
+          ],
+          "default": "first"
+        }
+      ],
+      "matrix": {
+        "expected": 3,
+        "actual": 3,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".pagination-page",
+      "nodeId": "6115:12644",
+      "key": "ab596eab939a6d9b3363a61c6fe79a3c6f43bce4",
+      "look": "28ed1d15189e30b7",
+      "properties": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "1"
+        },
+        {
+          "name": "selected",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 10,
+        "actual": 10,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".pagination-arrow",
+      "nodeId": "7870:41672",
+      "key": "7ec8f4a57ad207b4dca844e4c028cdff5f03bb4b",
+      "look": "a61add65daa87b7c",
+      "properties": [
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "previous",
+            "next"
+          ],
+          "default": "previous"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 10,
+        "actual": 10,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".pagination-more",
+      "nodeId": "6115:12649",
+      "key": "92529d1479e2ce1791f457b561bab1fe37bd750a",
+      "look": "d496da146c4b6ed0",
       "properties": [],
       "matrix": {
         "expected": 1,
@@ -42,58 +153,10 @@
       }
     },
     {
-      "name": ".page-slot",
-      "nodeId": "6115:12644",
-      "key": "ab596eab939a6d9b3363a61c6fe79a3c6f43bce4",
-      "look": "9923f3f733a704f1",
-      "properties": [
-        {
-          "name": "text",
-          "type": "TEXT",
-          "default": "1"
-        },
-        {
-          "name": "type",
-          "type": "VARIANT",
-          "options": [
-            "number",
-            "more",
-            "next",
-            "previous"
-          ],
-          "default": "number"
-        },
-        {
-          "name": "state",
-          "type": "VARIANT",
-          "options": [
-            "normal",
-            "hover",
-            "focus",
-            "pressed",
-            "selected",
-            "disabled"
-          ],
-          "default": "normal"
-        }
-      ],
-      "matrix": {
-        "expected": 24,
-        "actual": 21,
-        "missingCount": 3,
-        "missing": [
-          "type=more, state=selected",
-          "type=next, state=selected",
-          "type=previous, state=selected"
-        ],
-        "duplicates": []
-      }
-    },
-    {
-      "name": ".items-per-page",
+      "name": ".pagination-items-per-page",
       "nodeId": "6115:12733",
       "key": "1c56978b8205e9e5d1083b6c1780a2a9527ed1a3",
-      "look": "10291b90b98387ba",
+      "look": "7549bec597aebf96",
       "properties": [
         {
           "name": "value",

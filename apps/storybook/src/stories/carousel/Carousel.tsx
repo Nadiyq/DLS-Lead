@@ -1,6 +1,6 @@
 import React from 'react';
 import { CarouselArrow } from './CarouselArrow';
-import { CarouselDots } from './CarouselDots';
+import { PaginationDots } from '../pagination/PaginationDots';
 import './carousel.css';
 
 /* ---------------------------------------------------------------------------
@@ -158,7 +158,7 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
               </span>
             )}
             {showDots && (
-              <CarouselDots total={total} current={current} onDotClick={goTo} />
+              <PaginationDots total={total} current={current} onDotClick={goTo} />
             )}
           </div>
         )}

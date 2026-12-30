@@ -1,11 +1,11 @@
 import React from 'react';
-import './carousel-dots.css';
+import './pagination-dots.css';
 
 /* ---------------------------------------------------------------------------
    Types
    --------------------------------------------------------------------------- */
 
-export interface CarouselDotsProps {
+export interface PaginationDotsProps {
   /** Total number of dots */
   total: number;
   /** Index of the current/active dot (0-based) */
@@ -19,12 +19,12 @@ export interface CarouselDotsProps {
    Component
    --------------------------------------------------------------------------- */
 
-export const CarouselDots = React.forwardRef<HTMLDivElement, CarouselDotsProps>(
+export const PaginationDots = React.forwardRef<HTMLDivElement, PaginationDotsProps>(
   ({ total, current = 0, onDotClick, className }, ref) => {
     return (
       <div
         ref={ref}
-        className={['dls-carousel-dots', className].filter(Boolean).join(' ')}
+        className={['dls-pagination-dots', className].filter(Boolean).join(' ')}
         role="tablist"
         aria-label="Slide navigation"
       >
@@ -32,7 +32,7 @@ export const CarouselDots = React.forwardRef<HTMLDivElement, CarouselDotsProps>(
           <button
             key={i}
             type="button"
-            className="dls-carousel-dot"
+            className="dls-pagination-dot"
             data-current={i === current ? '' : undefined}
             role="tab"
             aria-selected={i === current}
@@ -45,4 +45,4 @@ export const CarouselDots = React.forwardRef<HTMLDivElement, CarouselDotsProps>(
   },
 );
 
-CarouselDots.displayName = 'CarouselDots';
+PaginationDots.displayName = 'PaginationDots';

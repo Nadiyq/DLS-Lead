@@ -1,17 +1,21 @@
 /* ==========================================================================
-   DLS Pagination — building blocks: PageButton, ItemsPerPage, Pagination
+   DLS Pagination — PaginationPage, PaginationArrow, PaginationItemsPerPage,
+   Pagination
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
-   PageButton — single pagination control (number, more, previous, next)
+   PaginationPage — page number, grows with its text
    --------------------------------------------------------------------------- */
 
-.dls-page-button {
+.dls-pagination-page {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: var(--dls-spacing-1-5);
   border-radius: var(--dls-radius-component-pagination);
   font-family: var(--dls-font-family);
   font-size: var(--dls-text-m-font-size);
@@ -22,53 +26,58 @@
   cursor: pointer;
 }
 
-/* Type: number / more — square 32×32 */
+/* ---------------------------------------------------------------------------
+   PaginationArrow — Previous or Next
+   --------------------------------------------------------------------------- */
 
-.dls-page-button[data-type="number"],
-.dls-page-button[data-type="more"] {
-  min-width: 32px;
-  height: 32px;
-  padding: var(--dls-spacing-1-5);
-}
-
-/* Type: previous / next — with icon + text */
-
-.dls-page-button[data-type="previous"],
-.dls-page-button[data-type="next"] {
-  height: 32px;
+.dls-pagination-arrow {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: var(--dls-spacing-2);
+  height: 32px;
   padding: var(--dls-spacing-1-5) var(--dls-spacing-2-5);
+  border-radius: var(--dls-radius-component-pagination);
+  font-family: var(--dls-font-family);
+  font-size: var(--dls-text-m-font-size);
+  line-height: var(--dls-text-m-line-height);
+  font-weight: var(--dls-font-weight-normal);
+  color: var(--dls-color-intent-neutral-text);
+  background: var(--dls-color-surface-base);
+  cursor: pointer;
 }
 
 /* ---------------------------------------------------------------------------
-   PageButton — selected state
+   PaginationPage — selected
    --------------------------------------------------------------------------- */
 
-.dls-page-button[data-selected="true"] {
+.dls-pagination-page[data-selected="true"] {
   border: 1px solid var(--dls-color-border-base);
 }
 
 /* ---------------------------------------------------------------------------
-   PageButton — interactive states
+   States
    --------------------------------------------------------------------------- */
 
-.dls-page-button:hover:not(:disabled) {
+.dls-pagination-page:hover:not(:disabled),
+.dls-pagination-arrow:hover:not(:disabled) {
   background: var(--dls-state-hover-overlay);
 }
 
-.dls-page-button:active:not(:disabled) {
+.dls-pagination-page:active:not(:disabled),
+.dls-pagination-arrow:active:not(:disabled) {
   background: var(--dls-state-pressed-overlay);
 }
 
-.dls-page-button:focus-visible {
+.dls-pagination-page:focus-visible,
+.dls-pagination-arrow:focus-visible {
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
 }
 
-/* ---------------------------------------------------------------------------
-   PageButton — disabled state
-   --------------------------------------------------------------------------- */
-
-.dls-page-button:disabled {
+.dls-pagination-page:disabled,
+.dls-pagination-arrow:disabled {
   background: var(--dls-color-surface-disabled);
   color: var(--dls-color-text-disabled);
   cursor: not-allowed;
@@ -76,10 +85,10 @@
 }
 
 /* ---------------------------------------------------------------------------
-   PageButton — icon
+   PaginationArrow — icon
    --------------------------------------------------------------------------- */
 
-.dls-page-button__icon {
+.dls-pagination-arrow__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -89,16 +98,16 @@
   color: currentColor;
 }
 
-.dls-page-button__icon svg {
+.dls-pagination-arrow__icon svg {
   width: 100%;
   height: 100%;
 }
 
 /* ---------------------------------------------------------------------------
-   ItemsPerPage — "Items per page [10 ▾] of 500"
+   PaginationItemsPerPage — "Items per page [10 ▾] of 500"
    --------------------------------------------------------------------------- */
 
-.dls-items-per-page {
+.dls-pagination-items-per-page {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
@@ -112,7 +121,7 @@
   position: relative;
 }
 
-.dls-items-per-page__trigger {
+.dls-pagination-items-per-page__trigger {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
@@ -130,36 +139,36 @@
   transition: background-color 100ms ease;
 }
 
-.dls-items-per-page__trigger:hover:not(:disabled) {
+.dls-pagination-items-per-page__trigger:hover:not(:disabled) {
   background: var(--dls-state-hover-overlay);
 }
 
-.dls-items-per-page__trigger:focus-visible {
+.dls-pagination-items-per-page__trigger:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
 }
 
-.dls-items-per-page__select-icon {
+.dls-pagination-items-per-page__select-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  color: var(--dls-color-text-secondary);
+  color: var(--dls-color-text-primary);
   transition: transform 150ms ease;
 }
 
-.dls-items-per-page__select-icon[data-open] {
+.dls-pagination-items-per-page__select-icon[data-open] {
   transform: rotate(180deg);
 }
 
-.dls-items-per-page__select-icon svg {
+.dls-pagination-items-per-page__select-icon svg {
   width: 100%;
   height: 100%;
 }
 
-.dls-items-per-page__dropdown {
+.dls-pagination-items-per-page__dropdown {
   position: absolute;
   bottom: calc(100% + var(--dls-spacing-1));
   left: 50%;
@@ -181,28 +190,26 @@
   justify-content: space-between;
   gap: var(--dls-spacing-3);
   padding: var(--dls-spacing-3) var(--dls-spacing-4);
-  border: 1px solid var(--dls-color-border-subtle);
-  border-radius: var(--dls-radius-component-pagination);
+  border-top: 1px solid var(--dls-color-border-subtle);
   font-family: var(--dls-font-family);
   container-type: inline-size;
 }
 
-/* Variant: borderless (no container chrome) */
+/* Variant: borderless (no line on top) */
 
 .dls-pagination[data-variant="borderless"] {
-  border: none;
-  padding: var(--dls-spacing-3) var(--dls-spacing-4);
-  border-radius: 0;
+  border-top: none;
 }
 
-/* Prevent "Items per page" label wrapping; hide it when too narrow */
+/* The label never wraps. It hides when the bar can't hold it next to the
+   longest row of pages: 1 ... 603 604 605 ... 1208 */
 
-.dls-items-per-page > span {
+.dls-pagination-items-per-page > span {
   white-space: nowrap;
 }
 
-@container (max-width: 600px) {
-  .dls-items-per-page {
+@container (max-width: 760px) {
+  .dls-pagination-items-per-page {
     display: none;
   }
 }
@@ -238,8 +245,8 @@
    --------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .dls-items-per-page__trigger,
-  .dls-items-per-page__select-icon {
+  .dls-pagination-items-per-page__trigger,
+  .dls-pagination-items-per-page__select-icon {
     transition: none;
   }
 }

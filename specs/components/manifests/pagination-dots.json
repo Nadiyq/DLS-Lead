@@ -1,6 +1,6 @@
 {
-  "name": "CarouselDots",
-  "kebabName": "carousel-dots",
+  "name": "PaginationDots",
+  "kebabName": "pagination-dots",
   "category": "content / navigation indicator",
   "description": "Pagination dots for Carousel. Row of clickable circular indicators with one active/current dot highlighted.",
   "variants": [],
@@ -33,7 +33,7 @@
     }
   ],
   "tokens": [
-    "--dls-radius-component-carousel-dot",
+    "--dls-radius-component-pagination-dot",
     "--dls-color-intent-neutral-base",
     "--dls-color-intent-info-base",
     "--dls-color-intent-neutral-text",
@@ -112,13 +112,13 @@
   "knownDeviations": [
     {
       "area": "token-layer",
-      "description": "No L4 color tokens in tokens.json. Uses intent tokens directly. Only --dls-radius-component-carousel-dot exists as L4.",
+      "description": "No L4 color tokens in tokens.json. Uses intent tokens directly. Only --dls-radius-component-pagination-dot exists as L4.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-22T18:39:02.874Z",
+    "generatedAt": "2026-12-30T13:48:07.857Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "bd88e6e13c8d638f"
+    "sourceHash": "21f9ade698ea73b4"
   }
 }

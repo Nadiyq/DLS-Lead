@@ -49,7 +49,7 @@ applied to every component in the system — both Figma and code side.
 | Thirty-eighth manifest (IconShape) | DONE | `specs/components/manifests/icon-shape.json` |
 | Thirty-ninth manifest (Checkmark) | DONE | `specs/components/manifests/checkmark.json` |
 | Fortieth manifest (CarouselArrow) | DONE | `specs/components/manifests/carousel-arrow.json` |
-| Forty-first manifest (CarouselDots) | DONE | `specs/components/manifests/carousel-dots.json` |
+| Forty-first manifest (PaginationDots) | DONE | `specs/components/manifests/pagination-dots.json` |
 | Forty-second manifest (CarouselItem) | DONE | `specs/components/manifests/carousel-item.json` |
 | Forty-third manifest (Carousel) | DONE | `specs/components/manifests/carousel.json` |
 | Forty-fourth manifest (Calendar) | DONE | `specs/components/manifests/calendar.json` |

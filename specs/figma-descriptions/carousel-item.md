@@ -91,5 +91,5 @@ None.
 ## Cross-references
 - Carousel (parent component)
 - CarouselArrow (navigation arrows)
-- CarouselDots (pagination dots)
+- PaginationDots (pagination dots)
 - specs/components/carousel.md

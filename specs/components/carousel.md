@@ -24,7 +24,7 @@ Use `Carousel` for paginated content — image galleries, card decks, or feature
 - Root
 - Viewport with sliding track
 - CarouselArrow (prev/next, optional)
-- CarouselDots (pagination, optional)
+- PaginationDots (pagination, optional)
 - Slide label (optional)
 - CarouselItem (individual slide)
 

@@ -22,6 +22,14 @@ migrate consuming code.
 - `SwitcherBox` is now `SwitcherCard`, and `SwitcherBoxProps` is
   `SwitcherCardProps`. The class is `dls-switcher-card`.
 - `Switcher` and `SwitcherCard`: `textOrientation` is now `textPosition`.
+- `PageButton` is now `PaginationPage` for page numbers and `PaginationArrow` for
+  `type="previous"` and `type="next"`. `type="more"` is gone. The classes are
+  `dls-pagination-page` and `dls-pagination-arrow`.
+- `ItemsPerPage` is now `PaginationItemsPerPage`, with the class
+  `dls-pagination-items-per-page`.
+- `CarouselDots` is now `PaginationDots`, with the class `dls-pagination-dots`.
+  The token `--dls-radius-component-carousel-dot` is now
+  `--dls-radius-component-pagination-dot`.
 
 ### Added
 
@@ -42,6 +50,9 @@ migrate consuming code.
 
 - `Pagination`: skipped pages are plain text instead of a disabled button, as in
   Figma. The page size button is now announced as "Items per page: 10".
+- `Pagination` `bordered` has a line on top instead of a box, as in Figma. `Table`
+  uses it. The page size hides below 760px, because the longest row of pages did
+  not fit next to it.
 - `Checkbox` draws its check at 16px, as in Figma, and has no border when it is
   checked and disabled.
 - `CheckboxCard`, `RadiobuttonCard` and `SwitcherCard` show hover, press and

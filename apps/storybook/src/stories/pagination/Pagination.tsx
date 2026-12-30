@@ -5,85 +5,83 @@ import { ListItem } from '../list-item/ListItem';
 import './pagination.css';
 
 /* ===========================================================================
-   PageButton — single pagination control
+   PaginationPage — one page number
    =========================================================================== */
 
-export type PageButtonType = 'number' | 'more' | 'previous' | 'next';
-
-export interface PageButtonProps {
-  /** Button type */
-  type?: PageButtonType;
-  /** Whether this page is currently selected */
+export interface PaginationPageProps {
+  /** Whether this is the current page */
   selected?: boolean;
   /** Disabled state */
   disabled?: boolean;
   /** Click handler */
   onClick?: React.MouseEventHandler;
-  /** Page number (for type="number") or custom label */
+  /** Page number */
   children?: React.ReactNode;
   className?: string;
 }
 
-export const PageButton = React.forwardRef<HTMLButtonElement, PageButtonProps>(
-  (
-    {
-      type = 'number',
-      selected = false,
-      disabled = false,
-      onClick,
-      children,
-      className,
-    },
-    ref,
-  ) => {
-    const renderContent = () => {
-      switch (type) {
-        case 'previous':
-          return (
-            <>
-              <span className="dls-page-button__icon"><ChevronLeftIcon /></span>
-              Previous
-            </>
-          );
-        case 'next':
-          return (
-            <>
-              Next
-              <span className="dls-page-button__icon"><ChevronRightIcon /></span>
-            </>
-          );
-        case 'more':
-          return '...';
-        case 'number':
-        default:
-          return children;
-      }
-    };
-
-    return (
-      <button
-        ref={ref}
-        type="button"
-        className={['dls-page-button', className].filter(Boolean).join(' ')}
-        data-type={type}
-        data-selected={type === 'number' && selected ? 'true' : undefined}
-        disabled={disabled}
-        onClick={onClick}
-        aria-current={type === 'number' && selected ? 'page' : undefined}
-      >
-        {renderContent()}
-      </button>
-    );
-  },
+export const PaginationPage = React.forwardRef<HTMLButtonElement, PaginationPageProps>(
+  ({ selected = false, disabled = false, onClick, children, className }, ref) => (
+    <button
+      ref={ref}
+      type="button"
+      className={['dls-pagination-page', className].filter(Boolean).join(' ')}
+      data-selected={selected ? 'true' : undefined}
+      disabled={disabled}
+      onClick={onClick}
+      aria-current={selected ? 'page' : undefined}
+    >
+      {children}
+    </button>
+  ),
 );
 
-PageButton.displayName = 'PageButton';
+PaginationPage.displayName = 'PaginationPage';
 
 /* ===========================================================================
-   ItemsPerPage — "Items per page [value ▾] of total"
+   PaginationArrow — Previous or Next
    =========================================================================== */
 
-export interface ItemsPerPageProps {
+export type PaginationArrowType = 'previous' | 'next';
+
+export interface PaginationArrowProps {
+  /** Direction */
+  type?: PaginationArrowType;
+  /** Disabled state, for the first or the last page */
+  disabled?: boolean;
+  /** Click handler */
+  onClick?: React.MouseEventHandler;
+  className?: string;
+}
+
+export const PaginationArrow = React.forwardRef<HTMLButtonElement, PaginationArrowProps>(
+  ({ type = 'previous', disabled = false, onClick, className }, ref) => (
+    <button
+      ref={ref}
+      type="button"
+      className={['dls-pagination-arrow', className].filter(Boolean).join(' ')}
+      data-type={type}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      {type === 'previous' && (
+        <span className="dls-pagination-arrow__icon"><ChevronLeftIcon /></span>
+      )}
+      {type === 'previous' ? 'Previous' : 'Next'}
+      {type === 'next' && (
+        <span className="dls-pagination-arrow__icon"><ChevronRightIcon /></span>
+      )}
+    </button>
+  ),
+);
+
+PaginationArrow.displayName = 'PaginationArrow';
+
+/* ===========================================================================
+   PaginationItemsPerPage — "Items per page [value ▾] of total"
+   =========================================================================== */
+
+export interface PaginationItemsPerPageProps {
   /** Current page size */
   value: number;
   /** Total item count */
@@ -95,7 +93,7 @@ export interface ItemsPerPageProps {
   className?: string;
 }
 
-export const ItemsPerPage = React.forwardRef<HTMLDivElement, ItemsPerPageProps>(
+export const PaginationItemsPerPage = React.forwardRef<HTMLDivElement, PaginationItemsPerPageProps>(
   ({ value, total, options = [5, 10, 20, 50, 100], onChange, className }, ref) => {
     const [open, setOpen] = React.useState(false);
     const wrapperRef = React.useRef<HTMLDivElement>(null);
@@ -134,24 +132,24 @@ export const ItemsPerPage = React.forwardRef<HTMLDivElement, ItemsPerPageProps>(
           if (typeof ref === 'function') ref(node);
           else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
         }}
-        className={['dls-items-per-page', className].filter(Boolean).join(' ')}
+        className={['dls-pagination-items-per-page', className].filter(Boolean).join(' ')}
       >
         <span>Items per page</span>
         <button
           type="button"
-          className="dls-items-per-page__trigger"
+          className="dls-pagination-items-per-page__trigger"
           onClick={() => setOpen((o) => !o)}
           aria-label={`Items per page: ${value}`}
           aria-haspopup="listbox"
           aria-expanded={open}
         >
           {value}
-          <span className="dls-items-per-page__select-icon" data-open={open || undefined}>
+          <span className="dls-pagination-items-per-page__select-icon" data-open={open || undefined}>
             <ChevronDownIcon />
           </span>
         </button>
         {open && (
-          <List className="dls-items-per-page__dropdown" role="listbox" aria-label="Items per page">
+          <List className="dls-pagination-items-per-page__dropdown" role="listbox" aria-label="Items per page">
             {options.map((opt) => (
               <ListItem
                 key={opt}
@@ -170,7 +168,7 @@ export const ItemsPerPage = React.forwardRef<HTMLDivElement, ItemsPerPageProps>(
   },
 );
 
-ItemsPerPage.displayName = 'ItemsPerPage';
+PaginationItemsPerPage.displayName = 'PaginationItemsPerPage';
 
 /* ===========================================================================
    Pagination — composed full bar
@@ -179,13 +177,13 @@ ItemsPerPage.displayName = 'ItemsPerPage';
 export type PaginationVariant = 'bordered' | 'borderless';
 
 export interface PaginationProps {
-  /** Visual variant */
+  /** `bordered` has a line on top, `borderless` has none */
   variant?: PaginationVariant;
   /** Current page (1-based) */
   currentPage: number;
   /** Total number of pages */
   totalPages: number;
-  /** Total item count (for ItemsPerPage) */
+  /** Total item count (for PaginationItemsPerPage) */
   totalItems?: number;
   /** Current page size */
   pageSize?: number;
@@ -246,7 +244,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
         aria-label={ariaLabel}
       >
         {totalItems !== undefined && pageSize !== undefined && (
-          <ItemsPerPage
+          <PaginationItemsPerPage
             value={pageSize}
             total={totalItems}
             options={pageSizeOptions}
@@ -255,7 +253,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
         )}
 
         <div className="dls-pagination__pages">
-          <PageButton
+          <PaginationArrow
             type="previous"
             disabled={currentPage <= 1}
             onClick={() => onPageChange?.(currentPage - 1)}
@@ -265,18 +263,17 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
             page === 'more' ? (
               <span key={`more-${i}`} className="dls-pagination__more" aria-hidden="true">...</span>
             ) : (
-              <PageButton
+              <PaginationPage
                 key={page}
-                type="number"
                 selected={page === currentPage}
                 onClick={() => onPageChange?.(page)}
               >
                 {page}
-              </PageButton>
+              </PaginationPage>
             ),
           )}
 
-          <PageButton
+          <PaginationArrow
             type="next"
             disabled={currentPage >= totalPages}
             onClick={() => onPageChange?.(currentPage + 1)}
