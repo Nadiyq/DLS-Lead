@@ -45,7 +45,7 @@ border color. Supports horizontal and vertical orientations.
 | className        | string, optional. |
 
 Notes:
-- Figma wraps the 1px line in a container div for layout.
+- Figma wraps the 1px line in a frame, so it can stretch.
   Code renders the line directly as the root element.
 
 ## Anatomy
@@ -104,18 +104,19 @@ No L4 component tokens exist for divider in tokens.json.
 <Divider />
 
 <!-- Vertical in toolbar -->
-<div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-  <Button>Bold</Button>
-  <Button>Italic</Button>
+<Toolbar>
+  <Button variant="ghost" iconOnly icon={<BoldIcon />} aria-label="Bold" />
   <Divider orientation="vertical" />
-  <Button>Left</Button>
-  <Button>Center</Button>
-</div>
+  <Button variant="ghost" iconOnly icon={<LinkIcon />} aria-label="Link" />
+</Toolbar>
 
-<!-- Between list items -->
-<ListItem label="Item one" />
+<!-- Between rows: none above the first or below the last -->
+<Text title="Northwind Traders" description="INV-2096" />
 <Divider />
-<ListItem label="Item two" />
+<Text title="Blue Harbor Studio" description="INV-2095" />
+
+<!-- On a filled surface -->
+<Divider variant="light" />
 
 ## Cross-references
 - Resizable (drag-handle divider)

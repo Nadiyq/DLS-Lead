@@ -41,8 +41,18 @@ Use `Divider` for visual dividers between content sections, list items, or toolb
 ## Code Example
 
 ```tsx
-<Divider orientation="horizontal" />
+<Divider />
+<Divider orientation="vertical" />
+<Divider variant="light" />
 ```
+
+## Placement
+
+- Horizontal dividers fill the width of their parent. Vertical dividers stretch to the height of their row, so the parent must be a flex row.
+- Between rows or sections, place dividers only between the items, none above the first or below the last. Use the same gap above and below the line.
+- On a filled surface, use `variant="light"`. The default line does not show there.
+- Inside a menu or dropdown, use `<ListItem type="divider" />` instead.
+- For examples with real content, see the `UseCases` story. The Figma playground has the same content.
 
 ## Cross-References
 
