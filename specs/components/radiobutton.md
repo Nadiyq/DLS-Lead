@@ -16,7 +16,7 @@ source_of_truth:
 
 ## Overview
 
-Use `Radiobutton` for mutually exclusive single-selection within a group. Supports label, description, and text orientation.
+Use `Radiobutton` for mutually exclusive single-selection within a group. Supports label, description, and text position.
 
 Do not use it for binary toggles; use `Checkbox` or `Switcher` for that.
 
@@ -38,7 +38,7 @@ Do not use it for binary toggles; use `Checkbox` or `Switcher` for that.
 - `disabled`
 - `label`
 - `description`
-- `textOrientation` — `right | left`
+- `textPosition` — `right | left`
 - `onChange`
 - `name`, `value`
 - `aria-label` or `aria-labelledby` — required when there is no visible `label`
@@ -60,5 +60,5 @@ Do not use it for binary toggles; use `Checkbox` or `Switcher` for that.
 
 ## Cross-References
 
-- [radiobutton-box.md](radiobutton-box.md)
+- [radiobutton-card.md](radiobutton-card.md)
 - [checkbox.md](checkbox.md)

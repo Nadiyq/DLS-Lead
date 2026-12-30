@@ -165,7 +165,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - PieChartLabels: `PieChartLabels` from `apps/storybook/src/stories/pie-chart-labels/PieChartLabels.tsx`; also exports `PIE_CHART_LABEL_SLOTS`, `PIE_CHART_LABEL_COLORS`, `PIE_CHART_LABEL_TONES`, `PIE_CHART_LABELS_DEFAULT_ITEMS`
 - [ProgressBar](specs/components/progress-bar.md): `ProgressBar` from `apps/storybook/src/stories/progress-bar/ProgressBar.tsx`
 - [Radiobutton](specs/components/radiobutton.md): `Radiobutton` from `apps/storybook/src/stories/radiobutton/Radiobutton.tsx`
-- [RadiobuttonBox](specs/components/radiobutton-box.md): `RadiobuttonBox` from `apps/storybook/src/stories/radiobutton/RadiobuttonBox.tsx`
+- [RadiobuttonCard](specs/components/radiobutton-card.md): `RadiobuttonCard` from `apps/storybook/src/stories/radiobutton/RadiobuttonCard.tsx`
 - [Resizable](specs/components/resizable.md): `Resizable` from `apps/storybook/src/stories/resizable/Resizable.tsx`
 - [Scroll](specs/components/scroll.md): `Scroll` from `apps/storybook/src/stories/scroll/Scroll.tsx`
 - [SearchField](specs/components/search-field.md): `SearchField` from `apps/storybook/src/stories/search-field/SearchField.tsx`

@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { RadiobuttonBox } from './RadiobuttonBox';
+import { RadiobuttonCard } from './RadiobuttonCard';
 
 const meta = {
-  title: 'Components/RadiobuttonBox',
-  component: RadiobuttonBox,
+  title: 'Components/RadiobuttonCard',
+  component: RadiobuttonCard,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
-} satisfies Meta<typeof RadiobuttonBox>;
+} satisfies Meta<typeof RadiobuttonCard>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -35,7 +35,7 @@ export const Playground: Story = {
     disabled: false,
     label: 'Label text',
     description: 'Description text',
-    textOrientation: 'right',
+    textPosition: 'right',
   },
 };
 
@@ -47,25 +47,25 @@ export const SelectionStates: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', gap: 16 }}>
-      <RadiobuttonBox label="Unselected" description="Not checked" />
-      <RadiobuttonBox checked label="Selected" description="Currently checked" />
+      <RadiobuttonCard label="Unselected" description="Not checked" />
+      <RadiobuttonCard checked label="Selected" description="Currently checked" />
     </div>
   ),
 };
 
 // ---------------------------------------------------------------------------
-// Text orientation
+// text position
 // ---------------------------------------------------------------------------
 
-export const TextOrientation: Story = {
+export const TextPosition: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Section title="Right (default)">
-        <RadiobuttonBox checked label="Label text" description="Description text" textOrientation="right" />
+        <RadiobuttonCard checked label="Label text" description="Description text" textPosition="right" />
       </Section>
       <Section title="Left">
-        <RadiobuttonBox checked label="Label text" description="Description text" textOrientation="left" />
+        <RadiobuttonCard checked label="Label text" description="Description text" textPosition="left" />
       </Section>
     </div>
   ),
@@ -79,8 +79,8 @@ export const Disabled: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', gap: 16 }}>
-      <RadiobuttonBox disabled label="Disabled unchecked" description="Cannot interact" />
-      <RadiobuttonBox checked disabled label="Disabled checked" description="Cannot interact" />
+      <RadiobuttonCard disabled label="Disabled unchecked" description="Cannot interact" />
+      <RadiobuttonCard checked disabled label="Disabled checked" description="Cannot interact" />
     </div>
   ),
 };
@@ -103,7 +103,7 @@ export const InteractiveGroup: Story = {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 280 }} role="radiogroup" aria-label="Plan">
         {options.map(opt => (
-          <RadiobuttonBox
+          <RadiobuttonCard
             key={opt.id}
             checked={selected === opt.id}
             onChange={() => setSelected(opt.id)}

@@ -1,15 +1,15 @@
 /* ==========================================================================
-   DLS Radiobutton Box — bordered toggle-box container wrapping a radiobutton
+   DLS Radiobutton Card — bordered container wrapping a radiobutton
    States: normal | hover | focus | pressed | disabled
-   Selected: true | false
-   Text orientation: right (default) | left
+   Checked: true | false
+   Text position: right (default) | left
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
    Base
    --------------------------------------------------------------------------- */
 
-.dls-radiobutton-box {
+.dls-radiobutton-card {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
@@ -24,19 +24,19 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Text orientation
+   Text position
    --------------------------------------------------------------------------- */
 
-.dls-radiobutton-box[data-text-orientation="left"] {
+.dls-radiobutton-card[data-text-position="left"] {
   flex-direction: row-reverse;
 }
 
 /* ---------------------------------------------------------------------------
-   Selected state — box appearance
+   Checked
    --------------------------------------------------------------------------- */
 
-.dls-radiobutton-box[data-selected] {
-  background: var(--dls-state-pressed-overlay);
+.dls-radiobutton-card[data-selected] {
+  background: var(--dls-color-intent-neutral-subtle);
   border-color: var(--dls-color-border-focus);
 }
 
@@ -44,11 +44,43 @@
    Hover
    --------------------------------------------------------------------------- */
 
-.dls-radiobutton-box:hover:not(:disabled):not([data-disabled]) {
+.dls-radiobutton-card:hover:not(:disabled):not([data-disabled]) {
   background: var(--dls-state-hover-overlay);
 }
 
-.dls-radiobutton-box[data-selected]:hover:not(:disabled):not([data-disabled]) {
+.dls-radiobutton-card[data-selected]:hover:not(:disabled):not([data-disabled]) {
+  background: linear-gradient(var(--dls-state-hover-overlay), var(--dls-state-hover-overlay)), var(--dls-color-intent-neutral-subtle);
+}
+
+/* The whole card is the control, so the radiobutton inside shows the same state. */
+.dls-radiobutton-card:hover:not(:disabled):not([data-disabled]) .dls-radiobutton__input:not(:checked) + .dls-radiobutton__circle-wrapper .dls-radiobutton__circle {
+  background: var(--dls-state-hover-overlay);
+  border-color: var(--dls-color-border-focus);
+}
+
+.dls-radiobutton-card:hover:not(:disabled):not([data-disabled]) .dls-radiobutton__input:checked + .dls-radiobutton__circle-wrapper .dls-radiobutton__circle {
+  background: var(--dls-state-hover-overlay);
+}
+
+/* ---------------------------------------------------------------------------
+   Pressed
+   --------------------------------------------------------------------------- */
+
+.dls-radiobutton-card:active:not(:disabled):not([data-disabled]) {
+  background: var(--dls-state-pressed-overlay);
+}
+
+.dls-radiobutton-card[data-selected]:active:not(:disabled):not([data-disabled]) {
+  background: linear-gradient(var(--dls-state-pressed-overlay), var(--dls-state-pressed-overlay)), var(--dls-color-intent-neutral-subtle);
+}
+
+/* The whole card is the control, so the radiobutton inside shows the same state. */
+.dls-radiobutton-card:active:not(:disabled):not([data-disabled]) .dls-radiobutton__input:not(:checked) + .dls-radiobutton__circle-wrapper .dls-radiobutton__circle {
+  background: var(--dls-state-pressed-overlay);
+  border-color: var(--dls-color-border-focus);
+}
+
+.dls-radiobutton-card:active:not(:disabled):not([data-disabled]) .dls-radiobutton__input:checked + .dls-radiobutton__circle-wrapper .dls-radiobutton__circle {
   background: var(--dls-state-pressed-overlay);
 }
 
@@ -56,12 +88,12 @@
    Focus
    --------------------------------------------------------------------------- */
 
-.dls-radiobutton-box:focus-within:not([data-disabled]) {
+.dls-radiobutton-card:has(.dls-radiobutton__input:focus-visible) {
   box-shadow: 0 0 0 3px var(--dls-state-focus-ring-color);
 }
 
-/* The box shows the focus ring, so the inner control does not repeat it. */
-.dls-radiobutton-box .dls-radiobutton__input:focus-visible + .dls-radiobutton__circle-wrapper .dls-radiobutton__circle {
+/* The card shows the focus ring, so the inner control does not repeat it. */
+.dls-radiobutton-card .dls-radiobutton__input:focus-visible + .dls-radiobutton__circle-wrapper .dls-radiobutton__circle {
   box-shadow: none;
 }
 
@@ -69,13 +101,13 @@
    Disabled
    --------------------------------------------------------------------------- */
 
-.dls-radiobutton-box[data-disabled] {
+.dls-radiobutton-card[data-disabled] {
   border-color: var(--dls-color-border-disabled);
   cursor: not-allowed;
   pointer-events: none;
 }
 
-.dls-radiobutton-box[data-disabled][data-selected] {
+.dls-radiobutton-card[data-disabled][data-selected] {
   background: var(--dls-color-surface-disabled);
 }
 
@@ -83,7 +115,7 @@
    Inner radiobutton — reset outer wrapper styles (radiobutton has its own)
    --------------------------------------------------------------------------- */
 
-.dls-radiobutton-box .dls-radiobutton {
+.dls-radiobutton-card .dls-radiobutton {
   cursor: inherit;
 }
 
@@ -91,29 +123,31 @@
    Text block — label + description
    --------------------------------------------------------------------------- */
 
-.dls-radiobutton-box__text {
+.dls-radiobutton-card__text {
   display: flex;
+  flex: 1;
+  min-width: 0;
   flex-direction: column;
   gap: var(--dls-spacing-1);
   user-select: none;
 }
 
-.dls-radiobutton-box__label {
+.dls-radiobutton-card__label {
   font-size: var(--dls-text-m-font-size);
   line-height: var(--dls-text-m-line-height);
   font-weight: var(--dls-font-weight-normal);
   color: var(--dls-color-text-primary);
 }
 
-.dls-radiobutton-box__description {
+.dls-radiobutton-card__description {
   font-size: var(--dls-text-s-font-size);
   line-height: var(--dls-text-s-line-height);
   font-weight: var(--dls-font-weight-normal);
   color: var(--dls-color-text-secondary);
 }
 
-.dls-radiobutton-box[data-disabled] .dls-radiobutton-box__label,
-.dls-radiobutton-box[data-disabled] .dls-radiobutton-box__description {
+.dls-radiobutton-card[data-disabled] .dls-radiobutton-card__label,
+.dls-radiobutton-card[data-disabled] .dls-radiobutton-card__description {
   color: var(--dls-color-text-disabled);
 }
 
@@ -122,7 +156,7 @@
    --------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .dls-radiobutton-box {
+  .dls-radiobutton-card {
     transition: none;
   }
 }

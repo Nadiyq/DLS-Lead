@@ -5,7 +5,7 @@ import './radiobutton.css';
    Types
    --------------------------------------------------------------------------- */
 
-export type RadiobuttonTextOrientation = 'right' | 'left';
+export type RadiobuttonTextPosition = 'right' | 'left';
 
 export interface RadiobuttonProps {
   /** Selected state */
@@ -17,7 +17,7 @@ export interface RadiobuttonProps {
   /** Description text below the label */
   description?: string;
   /** Position of the text relative to the radio */
-  textOrientation?: RadiobuttonTextOrientation;
+  textPosition?: RadiobuttonTextPosition;
   /** Called on change */
   onChange?: (checked: boolean) => void;
   className?: string;
@@ -44,7 +44,7 @@ export const Radiobutton = React.forwardRef<HTMLInputElement, RadiobuttonProps>(
       disabled = false,
       label,
       description,
-      textOrientation = 'right',
+      textPosition = 'right',
       onChange,
       className,
       name,
@@ -62,7 +62,7 @@ export const Radiobutton = React.forwardRef<HTMLInputElement, RadiobuttonProps>(
     return (
       <label
         className={['dls-radiobutton', className].filter(Boolean).join(' ')}
-        data-text-orientation={textOrientation !== 'right' ? textOrientation : undefined}
+        data-text-position={textPosition !== 'right' ? textPosition : undefined}
       >
         <input
           ref={ref}

@@ -1,6 +1,6 @@
 {
-  "name": "RadiobuttonBox",
-  "kebabName": "radiobutton-box",
+  "name": "RadiobuttonCard",
+  "kebabName": "radiobutton-card",
   "category": "form control / card",
   "description": "Card-style radio selection — a bordered box wrapping a Radiobutton with label and description. Used for visually prominent single-select options, consistent with CheckboxCard and SwitcherBox.",
   "subComponents": [],
@@ -35,11 +35,14 @@
       "description": "Description text"
     },
     {
-      "name": "textOrientation",
+      "name": "textPosition",
       "type": "\"right\" | \"left\"",
       "required": false,
       "default": "right",
-      "enum": ["right", "left"],
+      "enum": [
+        "right",
+        "left"
+      ],
       "description": "Text position relative to radiobutton"
     },
     {
@@ -69,6 +72,7 @@
   ],
   "tokens": [
     "--dls-radius-component-toggle-box",
+    "--dls-color-intent-neutral-subtle",
     "--dls-color-border-base",
     "--dls-color-border-focus",
     "--dls-color-border-disabled",
@@ -92,10 +96,11 @@
   ],
   "states": {
     "implementation": "overlay",
-    "rationale": "Container uses overlay tokens for hover. Selected container uses pressed-overlay as background with border-focus. Non-filled surface.",
+    "rationale": "Overlay tokens tint the whole card on hover and press. A checked card has the neutral subtle background with border-focus, and keeps it under the tint. The radio inside follows the card.",
     "available": [
       ":hover:not([data-disabled])",
-      ":focus-within",
+      ":active:not([data-disabled])",
+      ":has(input:focus-visible)",
       "[data-selected]",
       "[data-disabled]"
     ],
@@ -106,7 +111,9 @@
     ]
   },
   "composition": {
-    "allowedChildren": ["Radiobutton"],
+    "allowedChildren": [
+      "Radiobutton"
+    ],
     "forbiddenChildren": [],
     "maxDepth": 1,
     "minItems": 0,
@@ -114,23 +121,27 @@
   },
   "accessibility": {
     "semanticElement": "div[role=group] wrapping a native input[type=radio]",
-    "requiredAria": ["aria-labelledby (on the input)", "aria-describedby (on the input)", "aria-disabled (on the group)"],
+    "requiredAria": [
+      "aria-labelledby (on the input)",
+      "aria-describedby (on the input)",
+      "aria-disabled (on the group)"
+    ],
     "keyboard": {
       "Space": "Selects this radio option",
       "Arrow keys": "Move selection between radios that share a name",
       "Tab": "Moves focus to the next focusable element"
     },
     "respectsReducedMotion": true,
-    "focusManagement": "The native input is the only tab stop; the box shows the focus ring via :focus-within"
+    "focusManagement": "The native input is the only tab stop; the card shows the focus ring when the input matches :focus-visible"
   },
   "figma": {
     "nodeId": "6602:8983",
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6602-8983",
     "propertyMapping": [
       {
-        "figmaProperty": "selected",
+        "figmaProperty": "checked",
         "reactProp": "checked",
-        "note": "Boolean. Figma 'selected' maps to code 'checked'."
+        "note": "true or false in Figma, off by default as in code."
       },
       {
         "figmaProperty": "state",
@@ -138,8 +149,8 @@
         "note": "Figma-only visual state (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code."
       },
       {
-        "figmaProperty": "textOrientation",
-        "reactProp": "textOrientation",
+        "figmaProperty": "text-position",
+        "reactProp": "textPosition",
         "note": "Direct mapping: right, left."
       },
       {
@@ -150,10 +161,10 @@
       {
         "figmaProperty": "description",
         "reactProp": null,
-        "note": "Boolean toggle in Figma (show/hide). In code, presence of description string controls visibility."
+        "note": "Boolean toggle in Figma (show/hide). In code, presence of description string prop controls visibility."
       },
       {
-        "figmaProperty": "descriptionText",
+        "figmaProperty": "description-text",
         "reactProp": "description",
         "note": "Editable text in Figma. description string prop in code."
       }
@@ -185,8 +196,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:25.092Z",
+    "generatedAt": "2026-12-30T12:24:06.398Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "dfeecc36312189a6"
+    "sourceHash": "6e47db50a9c32959"
   }
 }

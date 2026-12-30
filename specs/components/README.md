@@ -54,7 +54,7 @@ These files document the DLS components that agents should reach for first. Stor
 | Checkbox | [checkbox.md](checkbox.md) |
 | Checkbox card | [checkbox-card.md](checkbox-card.md) |
 | Radio button | [radiobutton.md](radiobutton.md) |
-| Radio button card | [radiobutton-box.md](radiobutton-box.md) |
+| Radio button card | [radiobutton-card.md](radiobutton-card.md) |
 | Toggle switch | [switcher.md](switcher.md) |
 | Toggle switch card | [switcher-box.md](switcher-box.md) |
 | Numeric slider | [slider.md](slider.md) |
@@ -220,7 +220,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - PieChartLabels: `PieChartLabels` from `apps/storybook/src/stories/pie-chart-labels/PieChartLabels.tsx`; also exports `PIE_CHART_LABEL_SLOTS`, `PIE_CHART_LABEL_COLORS`, `PIE_CHART_LABEL_TONES`, `PIE_CHART_LABELS_DEFAULT_ITEMS`
 - [ProgressBar](progress-bar.md): `ProgressBar` from `apps/storybook/src/stories/progress-bar/ProgressBar.tsx`
 - [Radiobutton](radiobutton.md): `Radiobutton` from `apps/storybook/src/stories/radiobutton/Radiobutton.tsx`
-- [RadiobuttonBox](radiobutton-box.md): `RadiobuttonBox` from `apps/storybook/src/stories/radiobutton/RadiobuttonBox.tsx`
+- [RadiobuttonCard](radiobutton-card.md): `RadiobuttonCard` from `apps/storybook/src/stories/radiobutton/RadiobuttonCard.tsx`
 - [Resizable](resizable.md): `Resizable` from `apps/storybook/src/stories/resizable/Resizable.tsx`
 - [Scroll](scroll.md): `Scroll` from `apps/storybook/src/stories/scroll/Scroll.tsx`
 - [SearchField](search-field.md): `SearchField` from `apps/storybook/src/stories/search-field/SearchField.tsx`

@@ -35,7 +35,7 @@ applied to every component in the system — both Figma and code side.
 | Twenty-fourth manifest (Checkbox) | DONE | `specs/components/manifests/checkbox.json` |
 | Twenty-fifth manifest (CheckboxCard) | DONE | `specs/components/manifests/checkbox-card.json` |
 | Twenty-sixth manifest (Radiobutton) | DONE | `specs/components/manifests/radiobutton.json` |
-| Twenty-seventh manifest (RadiobuttonBox) | DONE | `specs/components/manifests/radiobutton-box.json` |
+| Twenty-seventh manifest (RadiobuttonCard) | DONE | `specs/components/manifests/radiobutton-card.json` |
 | Twenty-eighth manifest (Switcher) | DONE | `specs/components/manifests/switcher.json` |
 | Twenty-ninth manifest (SwitcherBox) | DONE | `specs/components/manifests/switcher-box.json` |
 | Thirtieth manifest (Spinner) | DONE | `specs/components/manifests/spinner.json` |
@@ -192,7 +192,7 @@ prevents cascading issues.
 | 11 | **Checkbox** | checkbox.md | FIXED | FIXED | No |
 | 12 | **CheckboxCard** | checkbox-card.md | No | FIXED | No |
 | 13 | **Radiobutton** | radiobutton.md | No | No | No |
-| 14 | **RadiobuttonBox** | radiobutton-box.md | No | No | No |
+| 14 | **RadiobuttonCard** | radiobutton-card.md | No | No | No |
 | 15 | **Switcher** | switcher.md | No | FIXED | No |
 | 16 | **SwitcherBox** | switcher-box.md | No | No | No |
 | 17 | **Slider** | slider.md | No | No | No |

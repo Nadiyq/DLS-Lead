@@ -72,7 +72,7 @@ export * from './pie-chart/PieChart';
 export * from './pie/Pie';
 export * from './progress-bar/ProgressBar';
 export * from './radiobutton/Radiobutton';
-export * from './radiobutton/RadiobuttonBox';
+export * from './radiobutton/RadiobuttonCard';
 export * from './resizable/Resizable';
 export * from './scroll/Scroll';
 export * from './search-field/SearchField';

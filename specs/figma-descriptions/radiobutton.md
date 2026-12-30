@@ -31,7 +31,7 @@ non-filled surface.
 
 ## Purpose
 Mutually exclusive single-selection control within a
-group. Supports label, description, and text orientation.
+group. Supports label, description, and text position.
 Uses a native radio input with a visual circle and inner
 dot indicator.
 
@@ -51,8 +51,18 @@ dot indicator.
 ### Figma component set: radiobutton (59:7022)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| selected         | checked          | Boolean. Figma "selected" → code "checked". |
-| state            | —                | Figma-only (normal/hover/focus/disable). CSS pseudo-classes + disabled prop in code. Note: Figma uses "disable" not "disabled". |
+| checked          | checked          | On or off. Off by default. |
+| state            | —                | Figma-only visual state (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code. |
+
+### Figma component set: radiobutton-label (6602:8953)
+| Figma property   | React prop       | Values / Notes |
+|------------------|------------------|----------------|
+| text-position    | textPosition     | right, left. |
+| label            | label            | Editable text. |
+| description      | —                | Boolean in Figma. In code the description shows when it is set. |
+| description-text | description      | Editable text. |
+| checked          | checked          | On or off. Off by default. |
+| state            | —                | Design states. Disabled also greys the text. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -61,23 +71,21 @@ dot indicator.
 | disabled         | boolean, default false. |
 | label            | string, optional. Label text. |
 | description      | string, optional. Description below label. |
-| textOrientation  | "right" | "left", default "right". |
+| textPosition  | "right" | "left", default "right". |
 | onChange          | (checked: boolean) => void, optional. |
 | name             | string, optional. Groups radios for mutual exclusion. |
 | value            | string, optional. Native value attribute. |
 | className        | string, optional. |
 
 Notes:
-- Figma component shows only the radio circle. Label and
-  description are code-only — in Figma, label composition
-  happens at the usage level.
-- Figma state value "disable" is "disabled" in code.
+- Figma has two sets for this component: radiobutton is the
+  control alone, radiobutton-label adds label and description.
 - Radio buttons must share the same name prop to form
   a mutually exclusive group.
 
 ## Anatomy
 1. Root — <label class="dls-radiobutton">, wrapping click
-   target. data-text-orientation="left" when reversed.
+   target. data-text-position="left" when reversed.
 2. Hidden input — <input type="radio"
    class="dls-radiobutton__input">, visually hidden but
    functionally active. Forwarded ref.
@@ -100,7 +108,7 @@ Notes:
 - disabled         boolean, default false.
 - label            string, optional.
 - description      string, optional.
-- textOrientation  "right" | "left", default "right".
+- textPosition  "right" | "left", default "right".
 - onChange          (checked: boolean) => void, optional.
 - name             string, optional.
 - value            string, optional.
@@ -137,8 +145,8 @@ Spacing/typography:
 ## States
 
 ### Figma representation (radiobutton 59:7022)
-- selected: true / false
-- state: normal / hover / focus / disable
+- checked: true / false
+- state: normal / hover / focus / pressed / disabled
 
 ### Code implementation
 - Unselected :hover:not(:disabled) — overlay hover bg,
@@ -170,17 +178,15 @@ Spacing/typography:
 - Group radio buttons in a container with role="radiogroup".
 - All radios in a group must share the same name prop.
 - For labeled forms, wrap group in FormField.
-- Use RadiobuttonBox for card-style radio selections.
-- Use textOrientation="left" for right-aligned radios.
+- Use RadiobuttonCard for card-style radio selections.
+- Use textPosition="left" for right-aligned radios.
 
 ## Known deviations
 - No L4 color tokens in tokens.json. Uses L2 semantic
   tokens directly. Only --dls-radius-component-radiobutton
   exists as L4. Severity: low.
-- Figma component (59:7022) shows only the circle. Label
-  and description are code-only props. Severity: low.
-- Figma uses "disable" (no d) for the disabled state value.
-  Code uses "disabled". Severity: low.
+- Figma has two sets for one React component: radiobutton
+  and radiobutton-label. Severity: low.
 
 ## Code example
 <div role="radiogroup">
@@ -205,12 +211,12 @@ Spacing/typography:
 <!-- Left-oriented text -->
 <Radiobutton
   label="Option"
-  textOrientation="left"
+  textPosition="left"
   checked
 />
 
 ## Cross-references
-- RadiobuttonBox (card-style radio selection)
+- RadiobuttonCard (card-style radio selection)
 - Checkbox (multi-select alternative)
 - Switcher (toggle with immediate effect)
 - FormField (label/hint wrapper)

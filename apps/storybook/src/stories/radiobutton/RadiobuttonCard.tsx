@@ -1,14 +1,14 @@
 import React from 'react';
 import { Radiobutton } from './Radiobutton';
-import './radiobutton-box.css';
+import './radiobutton-card.css';
 
 /* ---------------------------------------------------------------------------
    Types
    --------------------------------------------------------------------------- */
 
-export type RadiobuttonBoxTextOrientation = 'right' | 'left';
+export type RadiobuttonCardTextPosition = 'right' | 'left';
 
-export interface RadiobuttonBoxProps {
+export interface RadiobuttonCardProps {
   /** Selected state */
   checked?: boolean;
   /** Disabled */
@@ -18,7 +18,7 @@ export interface RadiobuttonBoxProps {
   /** Description text */
   description?: string;
   /** Text position relative to radiobutton */
-  textOrientation?: RadiobuttonBoxTextOrientation;
+  textPosition?: RadiobuttonCardTextPosition;
   /** Called on change */
   onChange?: (checked: boolean) => void;
   className?: string;
@@ -32,14 +32,14 @@ export interface RadiobuttonBoxProps {
    Component
    --------------------------------------------------------------------------- */
 
-export const RadiobuttonBox = React.forwardRef<HTMLDivElement, RadiobuttonBoxProps>(
+export const RadiobuttonCard = React.forwardRef<HTMLDivElement, RadiobuttonCardProps>(
   (
     {
       checked = false,
       disabled = false,
       label,
       description,
-      textOrientation = 'right',
+      textPosition = 'right',
       onChange,
       className,
       name,
@@ -52,7 +52,7 @@ export const RadiobuttonBox = React.forwardRef<HTMLDivElement, RadiobuttonBoxPro
     const labelId = `${textId}-label`;
     const descriptionId = `${textId}-description`;
 
-    // The native input is the control. Clicks on the rest of the box are
+    // The native input is the control. Clicks on the rest of the card are
     // forwarded to it; clicks inside its own <label> already reach it.
     const handleClick = (e: React.MouseEvent) => {
       if ((e.target as Element).closest('.dls-radiobutton')) return;
@@ -62,8 +62,8 @@ export const RadiobuttonBox = React.forwardRef<HTMLDivElement, RadiobuttonBoxPro
     return (
       <div
         ref={ref}
-        className={['dls-radiobutton-box', className].filter(Boolean).join(' ')}
-        data-text-orientation={textOrientation !== 'right' ? textOrientation : undefined}
+        className={['dls-radiobutton-card', className].filter(Boolean).join(' ')}
+        data-text-position={textPosition !== 'right' ? textPosition : undefined}
         data-selected={checked ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
         role="group"
@@ -81,9 +81,9 @@ export const RadiobuttonBox = React.forwardRef<HTMLDivElement, RadiobuttonBoxPro
           aria-describedby={description ? descriptionId : undefined}
         />
         {(label || description) && (
-          <div className="dls-radiobutton-box__text">
-            {label && <span id={labelId} className="dls-radiobutton-box__label">{label}</span>}
-            {description && <span id={descriptionId} className="dls-radiobutton-box__description">{description}</span>}
+          <div className="dls-radiobutton-card__text">
+            {label && <span id={labelId} className="dls-radiobutton-card__label">{label}</span>}
+            {description && <span id={descriptionId} className="dls-radiobutton-card__description">{description}</span>}
           </div>
         )}
       </div>
@@ -91,4 +91,4 @@ export const RadiobuttonBox = React.forwardRef<HTMLDivElement, RadiobuttonBoxPro
   },
 );
 
-RadiobuttonBox.displayName = 'RadiobuttonBox';
+RadiobuttonCard.displayName = 'RadiobuttonCard';

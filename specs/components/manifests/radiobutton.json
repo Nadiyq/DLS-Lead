@@ -2,7 +2,7 @@
   "name": "Radiobutton",
   "kebabName": "radiobutton",
   "category": "form control",
-  "description": "Mutually exclusive single-selection control within a group. Supports label, description, and text orientation. Uses a native radio input with a visual circle and inner dot.",
+  "description": "Mutually exclusive single-selection control within a group. Supports label, description, and text position. Uses a native radio input with a visual circle and inner dot.",
   "subComponents": [],
   "variants": [],
   "intents": [],
@@ -35,11 +35,14 @@
       "description": "Description text below the label"
     },
     {
-      "name": "textOrientation",
+      "name": "textPosition",
       "type": "\"right\" | \"left\"",
       "required": false,
       "default": "right",
-      "enum": ["right", "left"],
+      "enum": [
+        "right",
+        "left"
+      ],
       "description": "Position of the text relative to the radio"
     },
     {
@@ -133,7 +136,9 @@
   },
   "accessibility": {
     "semanticElement": "input[type=\"radio\"]",
-    "requiredAria": ["aria-label or aria-labelledby (when no visible label)"],
+    "requiredAria": [
+      "aria-label or aria-labelledby (when no visible label)"
+    ],
     "keyboard": {
       "Space": "Selects the focused radio button",
       "Arrow Up/Down": "Moves focus and selection within a radio group",
@@ -148,14 +153,64 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-7022",
     "propertyMapping": [
       {
-        "figmaProperty": "selected",
-        "reactProp": "checked",
-        "note": "Boolean. Figma 'selected' maps to code 'checked'."
+        "figmaProperty": "checked",
+        "reactProp": "checked"
       },
       {
         "figmaProperty": "state",
         "reactProp": null,
-        "note": "Figma-only visual state (normal/hover/focus/disable). In code, CSS pseudo-classes and disabled prop. Note: Figma uses 'disable' not 'disabled'."
+        "note": "Design states. React uses CSS pseudo-classes and the disabled prop."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "radiobutton",
+        "nodeId": "59:7022",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-7022",
+        "propertyMapping": [
+          {
+            "figmaProperty": "checked",
+            "reactProp": "checked"
+          },
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Design states. React uses CSS pseudo-classes and the disabled prop."
+          }
+        ]
+      },
+      {
+        "name": "radiobutton-label",
+        "nodeId": "6602:8953",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6602-8953",
+        "propertyMapping": [
+          {
+            "figmaProperty": "text-position",
+            "reactProp": "textPosition"
+          },
+          {
+            "figmaProperty": "label",
+            "reactProp": "label"
+          },
+          {
+            "figmaProperty": "description",
+            "reactProp": null,
+            "note": "Figma boolean. In React the description shows when it is set."
+          },
+          {
+            "figmaProperty": "description-text",
+            "reactProp": "description"
+          },
+          {
+            "figmaProperty": "checked",
+            "reactProp": "checked"
+          },
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Design states. React uses CSS pseudo-classes and the disabled prop."
+          }
+        ]
       }
     ]
   },
@@ -171,7 +226,7 @@
     "Navigation or filtering — use Tabs or Dropdown"
   ],
   "relations": [
-    "RadiobuttonBox",
+    "RadiobuttonCard",
     "Checkbox",
     "Switcher",
     "FormField"
@@ -184,18 +239,13 @@
     },
     {
       "area": "figma-label-description",
-      "description": "Figma component (59:7022) shows only the radio circle. In code, Radiobutton includes label and description text. The full form control with label is composed at usage level in Figma.",
-      "severity": "low"
-    },
-    {
-      "area": "figma-state-name",
-      "description": "Figma uses 'disable' (no d) instead of 'disabled' for the disabled state value.",
+      "description": "Figma has two sets for one React component: radiobutton is the control alone, radiobutton-label adds the label and description.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:25.001Z",
+    "generatedAt": "2026-12-30T12:24:06.341Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "88cdb771097def56"
+    "sourceHash": "95825fdf66218fc8"
   }
 }

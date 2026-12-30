@@ -1,0 +1,102 @@
+{
+  "capturedAt": "2026-12-30T12:22:38.211Z",
+  "page": "Radiobutton",
+  "sets": [
+    {
+      "name": "radiobutton",
+      "nodeId": "59:7022",
+      "key": "02902fcf033bf5363a1fb102f35f0700e3281f0a",
+      "look": "023953e62f502e68",
+      "properties": [
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "disabled",
+            "pressed"
+          ],
+          "default": "normal"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        }
+      ],
+      "matrix": {
+        "expected": 10,
+        "actual": 10,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": "radiobutton-label",
+      "nodeId": "6602:8953",
+      "key": "3295815fa2a95987945c4cbf7dbac1eb6e6018e1",
+      "look": "a246b6953989aacf",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Label text"
+        },
+        {
+          "name": "description-text",
+          "type": "TEXT",
+          "default": "Description text"
+        },
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        },
+        {
+          "name": "text-position",
+          "type": "VARIANT",
+          "options": [
+            "right",
+            "left"
+          ],
+          "default": "right"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        }
+      ],
+      "matrix": {
+        "expected": 20,
+        "actual": 20,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

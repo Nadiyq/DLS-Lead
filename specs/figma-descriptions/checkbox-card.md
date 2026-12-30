@@ -38,12 +38,12 @@ checkboxes, radiobuttons, and switchers.
 - Visually prominent checkbox selections in card layouts.
 - Settings panels with toggle options.
 - Multi-select card grids.
-- Consistent with RadiobuttonBox and SwitcherBox toggle
+- Consistent with RadiobuttonCard and SwitcherBox toggle
   patterns.
 
 ## Do NOT use for
 - Simple inline checkbox — use Checkbox.
-- Mutually exclusive card selections — use RadiobuttonBox.
+- Mutually exclusive card selections — use RadiobuttonCard.
 - Toggle with immediate effect card — use SwitcherBox.
 - Small inline toggles — use Checkbox or Switcher.
 
@@ -171,7 +171,7 @@ Spacing/typography:
 - For groups, stack CheckboxCard items vertically with
   consistent spacing.
 - Use the same toggle-box pattern (CheckboxCard,
-  RadiobuttonBox, SwitcherBox) within a single group.
+  RadiobuttonCard, SwitcherBox) within a single group.
 - Do not mix with inline Checkbox in the same group.
 
 ## Known deviations
@@ -205,7 +205,7 @@ Spacing/typography:
 
 ## Cross-references
 - Checkbox (inline checkbox without box)
-- RadiobuttonBox (mutually exclusive card selection)
+- RadiobuttonCard (mutually exclusive card selection)
 - SwitcherBox (toggle with immediate effect card)
 - FormField (label/hint wrapper)
 - specs/components/checkbox-card.md

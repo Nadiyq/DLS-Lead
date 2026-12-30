@@ -1,0 +1,66 @@
+{
+  "capturedAt": "2026-12-30T12:22:38.211Z",
+  "page": "Radiobutton",
+  "sets": [
+    {
+      "name": "radiobutton-card",
+      "nodeId": "6602:8983",
+      "key": "2b4da895519f63923ce267606cf34f1ab32e3c4a",
+      "look": "16c5f04ca14aa200",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Label"
+        },
+        {
+          "name": "description-text",
+          "type": "TEXT",
+          "default": "Description text"
+        },
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        },
+        {
+          "name": "text-position",
+          "type": "VARIANT",
+          "options": [
+            "right",
+            "left"
+          ],
+          "default": "right"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        }
+      ],
+      "matrix": {
+        "expected": 20,
+        "actual": 20,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}
