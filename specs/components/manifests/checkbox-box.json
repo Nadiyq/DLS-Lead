@@ -127,7 +127,7 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6602-6368",
     "propertyMapping": [
       {
-        "figmaProperty": "selected",
+        "figmaProperty": "selected?",
         "reactProp": "checked",
         "note": "Boolean. Figma 'selected' maps to code 'checked'."
       },
@@ -137,7 +137,7 @@
         "note": "Figma-only visual state (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code."
       },
       {
-        "figmaProperty": "textOrientation",
+        "figmaProperty": "text-orientation",
         "reactProp": "textOrientation",
         "note": "Direct mapping: right, left."
       },
@@ -152,7 +152,7 @@
         "note": "Boolean toggle in Figma (show/hide). In code, presence of description string prop controls visibility."
       },
       {
-        "figmaProperty": "descriptionText",
+        "figmaProperty": "description-text",
         "reactProp": "description",
         "note": "Editable text in Figma. description string prop in code."
       }
@@ -184,8 +184,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:23.938Z",
+    "generatedAt": "2026-12-30T09:03:55.673Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "5055dbe3dc984f90"
+    "sourceHash": "1c6576262e8df80c"
   }
 }

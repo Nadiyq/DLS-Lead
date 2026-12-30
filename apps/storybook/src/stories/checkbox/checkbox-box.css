@@ -93,6 +93,8 @@
 
 .dls-checkbox-box__text {
   display: flex;
+  flex: 1;
+  min-width: 0;
   flex-direction: column;
   gap: var(--dls-spacing-1);
   user-select: none;

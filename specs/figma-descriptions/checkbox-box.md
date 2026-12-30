@@ -52,12 +52,12 @@ checkboxes, radiobuttons, and switchers.
 ### Figma component set: checkbox-box (6602:6368)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| selected         | checked          | Boolean. Figma "selected" → code "checked". |
+| selected?        | checked          | Boolean. Figma "selected?" → code "checked". |
 | state            | —                | Figma-only (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code. |
-| textOrientation  | textOrientation  | Direct mapping: right, left. |
+| text-orientation | textOrientation  | Direct mapping: right, left. |
 | label            | label            | Editable text in Figma. String prop in code. |
 | description      | —                | Boolean toggle in Figma (show/hide). In code, presence of description string controls visibility. |
-| descriptionText  | description      | Editable text in Figma. description string prop in code. |
+| description-text | description      | Editable text in Figma. description string prop in code. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -74,16 +74,16 @@ checkboxes, radiobuttons, and switchers.
 
 Notes:
 - Figma has separate description (boolean) and
-  descriptionText (string) properties. In code, a single
+  description-text (string) properties. In code, a single
   description string prop controls both visibility and
   content.
-- Figma "selected" maps to code "checked".
+- Figma "selected?" maps to code "checked".
 - The internal Checkbox component handles the check/minus
   icon rendering.
 
 ## Anatomy
-1. Root — <div class="dls-checkbox-box" role="checkbox">,
-   interactive container with border and padding.
+1. Root — <div class="dls-checkbox-box" role="group">,
+   clickable container with border and padding.
    data-selected, data-disabled, data-text-orientation
    attributes.
 2. Checkbox — embedded <Checkbox> component (internal).
@@ -136,9 +136,9 @@ Spacing/typography:
 ## States
 
 ### Figma representation (checkbox-box 6602:6368)
-- selected: true / false
+- selected?: true / false
 - state: normal / hover / focus / pressed / disabled
-- textOrientation: right / left
+- text-orientation: right / left
 
 ### Code implementation
 - :hover:not([data-disabled]) — hover overlay bg.
@@ -153,10 +153,10 @@ Spacing/typography:
   ease. Guarded by @media (prefers-reduced-motion).
 
 ## Accessibility contract
-- Root has role="checkbox" with aria-checked and
-  aria-disabled.
-- tabIndex=0 for keyboard access (tabIndex=-1 when disabled).
-- Keyboard: Space and Enter toggle checked state.
+- Root has role="group", and aria-disabled when disabled.
+- The native input is the control and the only tab stop. It is
+  labelled by the label and described by the description.
+- Keyboard: Space toggles checked state.
 - Contains an internal Checkbox with hidden native input.
 - Focus ring appears via :focus-within on the container.
 - Disabled uses aria-disabled, pointer-events: none, and

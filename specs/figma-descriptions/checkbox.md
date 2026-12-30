@@ -56,6 +56,14 @@ and disabled states with text on either side.
 | state            | —                | Figma-only visual state (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code. |
 | checked?         | checked          | Boolean toggle. Maps directly to checked prop. |
 
+### Figma component set: checkbox-label (59:7170)
+| Figma property   | React prop       | Values / Notes |
+|------------------|------------------|----------------|
+| text-orientation | textOrientation  | right, left. |
+| label            | label            | Editable text. |
+| description      | —                | Boolean in Figma. In code the description shows when it is set. |
+| description-text | description      | Editable text. |
+
 ### Code-only props
 | React prop       | Notes |
 |------------------|-------|
@@ -72,9 +80,8 @@ and disabled states with text on either side.
 | className        | string, optional. |
 
 Notes:
-- Figma component shows only the checkbox box. Label and
-  description are code-only — in Figma, label composition
-  happens at the usage level.
+- Figma has two sets for this component: checkbox is the
+  control alone, checkbox-label adds label and description.
 - Figma type "middle" maps to indeterminate=true in code.
 - Icon / Check and Icon / Minus are lucide-react Check
   and Minus icons in code.
@@ -185,7 +192,7 @@ Typography/spacing:
 - Checkbox is self-contained. Do not nest other components.
 - For labeled forms, wrap in FormField for labels/hints.
 - For groups of checkboxes, use a <fieldset> with <legend>.
-- Use CheckboxBox for a standalone box without label/desc.
+- Use CheckboxBox for a checkbox with text in a bordered box.
 - Use textOrientation="left" for right-aligned checkboxes
   (e.g., in settings lists).
 
@@ -194,9 +201,8 @@ Typography/spacing:
   and intent tokens directly. Only
   --dls-radius-component-checkbox exists as L4.
   Severity: low.
-- Figma component (59:6942) shows only the box. Label and
-  description are code-only props. Figma composes the
-  full control at usage level. Severity: low.
+- Figma has two sets for one React component: checkbox
+  and checkbox-label. Severity: low.
 
 ## Code example
 <Checkbox

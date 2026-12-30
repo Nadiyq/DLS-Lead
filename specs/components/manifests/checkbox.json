@@ -173,6 +173,29 @@
         "reactProp": "checked",
         "note": "Boolean toggle in Figma. Maps to checked prop in code."
       }
+    ],
+    "componentSets": [
+      {
+        "name": "checkbox",
+        "nodeId": "59:6942",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-6942",
+        "propertyMapping": [
+          { "figmaProperty": "type", "reactProp": null, "note": "unselected is checked=false, selected is checked=true, middle is indeterminate=true." },
+          { "figmaProperty": "state", "reactProp": null, "note": "Design states. React uses CSS pseudo-classes and the disabled prop." },
+          { "figmaProperty": "checked?", "reactProp": "checked" }
+        ]
+      },
+      {
+        "name": "checkbox-label",
+        "nodeId": "59:7170",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-7170",
+        "propertyMapping": [
+          { "figmaProperty": "text-orientation", "reactProp": "textOrientation" },
+          { "figmaProperty": "label", "reactProp": "label" },
+          { "figmaProperty": "description", "reactProp": null, "note": "Figma boolean. In React the description shows when it is set." },
+          { "figmaProperty": "description-text", "reactProp": "description" }
+        ]
+      }
     ]
   },
   "useWhen": [
@@ -200,13 +223,13 @@
     },
     {
       "area": "figma-label-description",
-      "description": "Figma component set (59:6942) shows only the checkbox box without label/description. In code, Checkbox includes label and description text. The full form control with label is composed at the usage level in Figma.",
+      "description": "Figma has two sets for one React component: checkbox is the control alone, checkbox-label adds the label and description.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:23.848Z",
+    "generatedAt": "2026-12-30T09:03:55.601Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "7be0b5b52e31b281"
+    "sourceHash": "c526cf492095101f"
   }
 }
