@@ -41,9 +41,13 @@ navigate to that slide.
 ## Figma → Code mapping
 
 ### Figma component: pagination-dots (6601:4952)
-This is a single Figma component (not a component set).
-Layout is static in Figma — dot count and active dot are
-fixed. In code, controlled dynamically.
+A row of five `.pagination-dot`. No properties of its own: set
+`current` on a dot and hide the dots you do not need.
+
+### Figma component set: .pagination-dot (7771:7914)
+| Figma property | React prop | Values / Notes |
+|----------------|------------|----------------|
+| current        | —          | off / on, set on one dot. In React, `current` is the index of the dot. |
 
 ### Code-only props
 | React prop       | Notes |

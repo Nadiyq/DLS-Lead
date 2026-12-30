@@ -1,0 +1,44 @@
+{
+  "capturedAt": "2026-12-30T13:25:33.071Z",
+  "page": "Pagination",
+  "sets": [
+    {
+      "name": "pagination-dots",
+      "nodeId": "6601:4952",
+      "key": "d1af54a7e51b6a814d770904c4ac3c3e6ad7e6b5",
+      "look": "1672fed343ccc98e",
+      "properties": [],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".pagination-dot",
+      "nodeId": "7771:7914",
+      "key": "06153fde70aece1db9bad094a383b9cad95c5a0f",
+      "look": "c0fab05e176f0309",
+      "properties": [
+        {
+          "name": "current",
+          "type": "VARIANT",
+          "options": [
+            "off",
+            "on"
+          ],
+          "default": "off"
+        }
+      ],
+      "matrix": {
+        "expected": 2,
+        "actual": 2,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

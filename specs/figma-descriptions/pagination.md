@@ -5,7 +5,7 @@ React: <Pagination>, <PageButton>, <ItemsPerPage>
 Spec: specs/components/pagination.md
 TSX: apps/storybook/src/stories/pagination/Pagination.tsx
 Storybook: https://storybook.dlslead.com/?path=/docs/components-pagination--docs
-Figma page button: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12644
+Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12866 (pagination-full)
 
 --------------------------------------------
 ## State implementation contract
@@ -42,7 +42,22 @@ picker), and Pagination (full composed bar).
 
 ## Figma → Code mapping
 
-### Figma component set: page (6115:12644)
+### Figma component: pagination-full (6115:12866)
+| Figma property | React prop | Values / Notes |
+|----------------|------------|----------------|
+| items-per-page | —          | Boolean. In React the page size shows when totalItems and pageSize are set. |
+| page-stack     | —          | Boolean. React always shows the pages. |
+
+### Figma component: pagination-page-stack (6115:12832)
+No properties of its own. The pages row of Pagination.
+
+### Figma component: .items-per-page (6115:12733)
+| Figma property | React prop | Values / Notes |
+|----------------|------------|----------------|
+| value          | value      | Items on one page. |
+| total          | total      | Figma holds the whole phrase, "of 500". |
+
+### Figma component set: .page-slot (6115:12644)
 | Figma property | React prop       | Values / Notes |
 |----------------|------------------|----------------|
 | type           | type             | "number" / "more" / "previous" / "next". |
@@ -82,9 +97,8 @@ picker), and Pagination (full composed bar).
 | className        | string, optional. |
 
 Notes:
-- Figma "page" component set covers PageButton only.
-  Pagination bar and ItemsPerPage are code-only composed
-  components.
+- pagination-full is Pagination, .page-slot is PageButton,
+  .items-per-page is ItemsPerPage.
 - Figma state "selected" maps to selected=true + 
   aria-current="page" in code.
 - Icons: lucide-react ChevronLeft, ChevronRight, ChevronDown.
@@ -109,7 +123,8 @@ Notes:
    data-variant.
 2. ItemsPerPage — optional, when totalItems + pageSize present.
 3. Pages row — <div class="dls-pagination__pages">, flex row
-   of PageButton instances.
+   of PageButton instances. Skipped pages are
+   <span class="dls-pagination__more">.
 
 ## Props / API
 See code-only props tables above.
@@ -151,7 +166,7 @@ Shadow:
 
 ## States
 
-### Figma representation (page 6115:12644)
+### Figma representation (.page-slot 6115:12644)
 - type: number / more / previous / next
 - state: normal / hover / focus / pressed / selected / disabled
 
@@ -173,9 +188,10 @@ Shadow:
 - Pagination root is <nav aria-label="Pagination">.
 - Previous/next buttons use visible text labels.
 - Icons have no aria-label (text provides name).
-- More button ("...") is disabled (non-interactive ellipsis).
-- ItemsPerPage trigger has aria-haspopup="listbox" and
-  aria-expanded.
+- Skipped pages ("...") are plain text, hidden from screen
+  readers, because they can't be clicked.
+- ItemsPerPage trigger has aria-haspopup="listbox",
+  aria-expanded and the name "Items per page: {value}".
 - Keyboard: standard button Tab/Enter/Space. Dropdown
   closes on Escape + outside click.
 - Focus-visible ring on all interactive elements.
@@ -192,9 +208,8 @@ Shadow:
   container query.
 
 ## Known deviations
-- Figma "page" component set only covers PageButton.
-  ItemsPerPage and Pagination bar are code-only compositions.
-  Severity: low.
+- React has variant bordered (a box) and borderless. Figma has
+  one look, a line on top. Severity: low.
 
 ## Code example
 <Pagination

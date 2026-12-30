@@ -40,6 +40,8 @@ migrate consuming code.
 
 ### Changed
 
+- `Pagination`: skipped pages are plain text instead of a disabled button, as in
+  Figma. The page size button is now announced as "Items per page: 10".
 - `Checkbox` draws its check at 16px, as in Figma, and has no border when it is
   checked and disabled.
 - `CheckboxCard`, `RadiobuttonCard` and `SwitcherCard` show hover, press and

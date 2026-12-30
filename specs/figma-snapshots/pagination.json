@@ -1,0 +1,118 @@
+{
+  "capturedAt": "2026-12-30T13:25:33.071Z",
+  "page": "Pagination",
+  "sets": [
+    {
+      "name": "pagination-full",
+      "nodeId": "6115:12866",
+      "key": "52394a1409e5a9d2e97a81391dfc28077c6efcc7",
+      "look": "74f0ddf5e73e4515",
+      "properties": [
+        {
+          "name": "items-per-page",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "page-stack",
+          "type": "BOOLEAN",
+          "default": true
+        }
+      ],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": "pagination-page-stack",
+      "nodeId": "6115:12832",
+      "key": "01e5dbfa2a8d51ab5e5fdb8d56b61d1ca8b74a9f",
+      "look": "9cca30ee3678caf3",
+      "properties": [],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".page-slot",
+      "nodeId": "6115:12644",
+      "key": "ab596eab939a6d9b3363a61c6fe79a3c6f43bce4",
+      "look": "9923f3f733a704f1",
+      "properties": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "1"
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "number",
+            "more",
+            "next",
+            "previous"
+          ],
+          "default": "number"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "selected",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 24,
+        "actual": 21,
+        "missingCount": 3,
+        "missing": [
+          "type=more, state=selected",
+          "type=next, state=selected",
+          "type=previous, state=selected"
+        ],
+        "duplicates": []
+      }
+    },
+    {
+      "name": ".items-per-page",
+      "nodeId": "6115:12733",
+      "key": "1c56978b8205e9e5d1083b6c1780a2a9527ed1a3",
+      "look": "10291b90b98387ba",
+      "properties": [
+        {
+          "name": "value",
+          "type": "TEXT",
+          "default": "10"
+        },
+        {
+          "name": "total",
+          "type": "TEXT",
+          "default": "of 500"
+        }
+      ],
+      "matrix": {
+        "expected": 1,
+        "actual": 1,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

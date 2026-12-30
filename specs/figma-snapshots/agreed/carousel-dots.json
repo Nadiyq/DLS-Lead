@@ -1,0 +1,43 @@
+{
+  "agreedAt": "2026-12-30T13:27:59.140Z",
+  "figma": {
+    "6601:4952 name": "pagination-dots",
+    "6601:4952 look": "1672fed343ccc98e",
+    "6601:4952 matrix": "1 of 1 variants",
+    "7771:7914 name": ".pagination-dot",
+    "7771:7914 look": "c0fab05e176f0309",
+    "7771:7914 matrix": "2 of 2 variants",
+    "7771:7914 property \"current\"": {
+      "type": "VARIANT",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off"
+    }
+  },
+  "code": {
+    "prop \"total\"": {
+      "type": "number",
+      "default": null,
+      "enum": null
+    },
+    "prop \"current\"": {
+      "type": "number",
+      "default": 0,
+      "enum": null
+    },
+    "prop \"onDotClick\"": {
+      "type": "(index: number) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "93941e2da6ef5fee",
+    "styles": "0ad6188225f49e58"
+  }
+}

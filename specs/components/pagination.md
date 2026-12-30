@@ -24,7 +24,8 @@ Use `Pagination` for navigating paged data. Includes page buttons with smart ell
 
 - Root (`<nav>`)
 - ItemsPerPage selector (optional)
-- Page buttons: number, ellipsis (more), previous, next
+- Page buttons: number, previous, next
+- Skipped pages: an ellipsis as plain text, because it cannot be clicked
 - Selected page indicator
 
 ## Tokens Used

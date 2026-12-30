@@ -2,9 +2,15 @@
   "name": "Pagination",
   "kebabName": "pagination",
   "category": "navigation",
-  "subComponents": ["PageButton", "ItemsPerPage"],
+  "subComponents": [
+    "PageButton",
+    "ItemsPerPage"
+  ],
   "description": "Paged data navigation with page number buttons, smart ellipsis, prev/next arrows, and optional items-per-page selector.",
-  "variants": ["bordered", "borderless"],
+  "variants": [
+    "bordered",
+    "borderless"
+  ],
   "intents": [],
   "sizes": [],
   "props": [
@@ -13,7 +19,10 @@
       "type": "\"bordered\" | \"borderless\"",
       "required": false,
       "default": "bordered",
-      "enum": ["bordered", "borderless"],
+      "enum": [
+        "bordered",
+        "borderless"
+      ],
       "description": "Visual variant"
     },
     {
@@ -114,7 +123,10 @@
     ]
   },
   "composition": {
-    "allowedChildren": ["PageButton", "ItemsPerPage"],
+    "allowedChildren": [
+      "PageButton",
+      "ItemsPerPage"
+    ],
     "forbiddenChildren": [],
     "minItems": 1
   },
@@ -133,28 +145,86 @@
     "focusManagement": "natural tab order"
   },
   "figma": {
-    "nodeId": "6115-12644",
-    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12644",
+    "nodeId": "6115:12866",
+    "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12866",
     "propertyMapping": [
       {
-        "figmaProperty": "type",
-        "reactProp": "type",
-        "valueMapping": {
-          "number": "number",
-          "more": "more",
-          "previous": "previous",
-          "next": "next"
-        }
-      },
-      {
-        "figmaProperty": "state",
+        "figmaProperty": "items-per-page",
         "reactProp": null,
-        "note": "Visual-only in Figma (normal/hover/focus/pressed/selected/disabled). In code: CSS pseudo-classes + selected/disabled props."
+        "note": "Figma boolean. In React the page size shows when totalItems and pageSize are set."
       },
       {
-        "figmaProperty": "text",
-        "reactProp": "children",
-        "note": "Page number text for type='number'."
+        "figmaProperty": "page-stack",
+        "reactProp": null,
+        "note": "Figma boolean. React always shows the pages."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "pagination-full",
+        "nodeId": "6115:12866",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12866",
+        "propertyMapping": [
+          {
+            "figmaProperty": "items-per-page",
+            "reactProp": null,
+            "note": "Figma boolean. In React the page size shows when totalItems and pageSize are set."
+          },
+          {
+            "figmaProperty": "page-stack",
+            "reactProp": null,
+            "note": "Figma boolean. React always shows the pages."
+          }
+        ]
+      },
+      {
+        "name": "pagination-page-stack",
+        "nodeId": "6115:12832",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12832",
+        "propertyMapping": []
+      },
+      {
+        "name": "page-slot",
+        "nodeId": "6115:12644",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12644",
+        "propertyMapping": [
+          {
+            "figmaProperty": "type",
+            "reactProp": "type",
+            "valueMapping": {
+              "number": "number",
+              "more": "more",
+              "previous": "previous",
+              "next": "next"
+            }
+          },
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Visual-only in Figma (normal/hover/focus/pressed/selected/disabled). In code: CSS pseudo-classes + selected/disabled props."
+          },
+          {
+            "figmaProperty": "text",
+            "reactProp": "children",
+            "note": "Page number text for type='number'."
+          }
+        ]
+      },
+      {
+        "name": "items-per-page",
+        "nodeId": "6115:12733",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6115-12733",
+        "propertyMapping": [
+          {
+            "figmaProperty": "value",
+            "reactProp": "value"
+          },
+          {
+            "figmaProperty": "total",
+            "reactProp": "total",
+            "note": "Figma holds the whole phrase, \"of 500\". React gets the number."
+          }
+        ]
       }
     ]
   },
@@ -175,8 +245,8 @@
   ],
   "knownDeviations": [
     {
-      "area": "figma-coverage",
-      "description": "Figma 'page' component set only covers PageButton. ItemsPerPage and Pagination bar are code-only compositions.",
+      "area": "variant",
+      "description": "React has variant bordered (a box) and borderless. Figma has one look, a line on top.",
       "severity": "low"
     },
     {
@@ -186,8 +256,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:24.834Z",
+    "generatedAt": "2026-12-30T13:25:57.379Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "40574bf4f4891ccf"
+    "sourceHash": "5be1269ed439ac2f"
   }
 }

@@ -70,9 +70,29 @@
     "focusManagement": "natural tab order"
   },
   "figma": {
-    "nodeId": "6601-4952",
+    "nodeId": "6601:4952",
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6601-4952",
-    "propertyMapping": []
+    "propertyMapping": [],
+    "componentSets": [
+      {
+        "name": "pagination-dots",
+        "nodeId": "6601:4952",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6601-4952",
+        "propertyMapping": []
+      },
+      {
+        "name": "pagination-dot",
+        "nodeId": "7771:7914",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7771-7914",
+        "propertyMapping": [
+          {
+            "figmaProperty": "current",
+            "reactProp": null,
+            "note": "Set on one dot in Figma. In React, current is the index of the dot."
+          }
+        ]
+      }
+    ]
   },
   "useWhen": [
     "Carousel slide indicators",

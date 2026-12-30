@@ -141,6 +141,7 @@ export const ItemsPerPage = React.forwardRef<HTMLDivElement, ItemsPerPageProps>(
           type="button"
           className="dls-items-per-page__trigger"
           onClick={() => setOpen((o) => !o)}
+          aria-label={`Items per page: ${value}`}
           aria-haspopup="listbox"
           aria-expanded={open}
         >
@@ -262,7 +263,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
 
           {pages.map((page, i) =>
             page === 'more' ? (
-              <PageButton key={`more-${i}`} type="more" disabled />
+              <span key={`more-${i}`} className="dls-pagination__more" aria-hidden="true">...</span>
             ) : (
               <PageButton
                 key={page}
