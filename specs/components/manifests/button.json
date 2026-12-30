@@ -156,7 +156,9 @@
     "--dls-text-m-font-size",
     "--dls-text-m-line-height",
     "--dls-text-s-font-size",
-    "--dls-text-s-line-height"
+    "--dls-text-s-line-height",
+    "--dls-text-link-m-light-font-weight",
+    "--dls-text-link-s-light-font-weight"
   ],
   "states": {
     "implementation": "hybrid",
@@ -424,8 +426,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-29T14:43:49.038Z",
+    "generatedAt": "2026-12-30T09:19:26.514Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "1d8705fe3effe3d7"
+    "sourceHash": "b5abaed5b8847d5b"
   }
 }

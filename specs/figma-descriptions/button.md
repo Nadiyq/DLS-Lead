@@ -124,6 +124,7 @@ is only a tooling-compatible representation.
 - filled -> background and border shift with OKLCH L-delta tokens.
 - soft -> background shifts with OKLCH L-delta tokens.
 - outline / dotted / ghost / link -> overlay tokens.
+- link -> underlined in every state, `link/light` text style.
 - focus-visible -> box-shadow ring with focus-ring color.
 - disabled -> disabled semantic colors and native disabled attribute.
 

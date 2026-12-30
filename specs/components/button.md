@@ -38,6 +38,8 @@ Do not use it for passive status, tags, or filter summaries.
 - Use `variant="link"` for inline text-style actions that should read
   like links while still triggering a button action. Link buttons must
   keep a visible text label; the Figma `icon-button` set has no `link` variant.
+- Link buttons are underlined in every state and use the `link/light` text
+  style, weight 400. All other variants use the `button` text style.
 - Filled and outline buttons may sit together as a primary/secondary
   pair, such as `Do something` + `Cancel`.
 - Do not use two filled buttons or two outline buttons for a

@@ -1,8 +1,8 @@
 {
-  "agreedAt": "2026-12-23T14:23:12.518Z",
+  "agreedAt": "2026-12-30T09:19:26.646Z",
   "figma": {
     "46:1829 name": "button",
-    "46:1829 look": "d69a6345c69148f9",
+    "46:1829 look": "e3d3ec8d3f34bde1",
     "46:1829 matrix": "360 of 360 variants",
     "46:1829 property \"icon-right\"": {
       "type": "BOOLEAN",
@@ -10,7 +10,7 @@
     },
     "46:1829 property \"icon-left\"": {
       "type": "BOOLEAN",
-      "default": true
+      "default": false
     },
     "46:1829 property \"text\"": {
       "type": "TEXT",
@@ -23,6 +23,18 @@
     "46:1829 property \"change-icon-left\"": {
       "type": "INSTANCE_SWAP",
       "preferredCount": 1468
+    },
+    "46:1829 property \"intent\"": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
     },
     "46:1829 property \"variant\"": {
       "type": "VARIANT",
@@ -44,18 +56,6 @@
       ],
       "default": "m"
     },
-    "46:1829 property \"intent\"": {
-      "type": "VARIANT",
-      "options": [
-        "neutral",
-        "primary",
-        "info",
-        "success",
-        "warning",
-        "danger"
-      ],
-      "default": "neutral"
-    },
     "46:1829 property \"state\"": {
       "type": "VARIANT",
       "options": [
@@ -73,6 +73,18 @@
     "6459:2813 property \"change-icon\"": {
       "type": "INSTANCE_SWAP",
       "preferredCount": 1468
+    },
+    "6459:2813 property \"intent\"": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
     },
     "6459:2813 property \"variant\"": {
       "type": "VARIANT",
@@ -92,18 +104,6 @@
         "s"
       ],
       "default": "m"
-    },
-    "6459:2813 property \"intent\"": {
-      "type": "VARIANT",
-      "options": [
-        "neutral",
-        "primary",
-        "info",
-        "success",
-        "warning",
-        "danger"
-      ],
-      "default": "neutral"
     },
     "6459:2813 property \"state\"": {
       "type": "VARIANT",
@@ -181,6 +181,6 @@
       "enum": null
     },
     "component code": "a880c1e60a549b72",
-    "styles": "940bc5aa53ef6d41"
+    "styles": "164c8ca998b66f60"
   }
 }

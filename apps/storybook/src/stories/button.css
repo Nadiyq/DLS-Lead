@@ -235,13 +235,18 @@
   background: transparent;
   color: var(--_text);
   border-color: transparent;
+  text-decoration: underline;
+}
+.dls-button[data-variant="link"][data-size="m"] {
+  font-weight: var(--dls-text-link-m-light-font-weight);
+}
+.dls-button[data-variant="link"][data-size="s"] {
+  font-weight: var(--dls-text-link-s-light-font-weight);
 }
 .dls-button[data-variant="link"]:hover:not(:disabled) {
-  text-decoration: underline;
   background: var(--dls-state-hover-overlay);
 }
 .dls-button[data-variant="link"]:active:not(:disabled) {
-  text-decoration: underline;
   background: var(--dls-state-pressed-overlay);
 }
 
