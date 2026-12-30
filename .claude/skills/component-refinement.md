@@ -76,7 +76,7 @@ Names:
 - A slot is off by default, because an empty slot leaves blank space.
 - Something that opens and closes has `open` with `off` and `on`, not `active`.
 - Options are lowercase: `m`, `s`, `on`, `off`.
-- Direction is `orientation` with `horizontal` and `vertical`, in every component. No `horizontal?` or `vertical` true/false.
+- Direction is `orientation` with `horizontal` and `vertical` in the components where that was agreed, such as `button-group` and `actions`. In `carousel` it is the toggle `vertical` with `true` and `false`, which maps to `orientation` in React. Don't turn an existing toggle into a dropdown.
 - The side the text is on is `text-position` with `right` and `left`, not `text-orientation`.
 - A control that is on or off has `checked`, off by default, not `selected`. The same control in a bordered box ends in `-card`: `checkbox-card`, `radiobutton-card`, `switcher-card`. The whole card shows hover, press and focus, with one focus ring, and the control inside is not exposed.
 - The button family (`button`, `icon-button`, `button-group`) starts on `filled`.

@@ -115,11 +115,11 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6602-3071",
     "propertyMapping": [
       {
-        "figmaProperty": "orientation",
+        "figmaProperty": "vertical",
         "reactProp": "orientation",
         "valueMapping": {
-          "horizontal": "horizontal",
-          "vertical": "vertical"
+          "false": "horizontal",
+          "true": "vertical"
         }
       },
       {

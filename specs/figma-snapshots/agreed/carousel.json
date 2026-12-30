@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-30T14:39:10.942Z",
+  "agreedAt": "2026-12-30T14:40:59.942Z",
   "figma": {
     "6602:3071 name": "carousel",
     "6602:3071 look": "942beadc8ab68478",
@@ -21,13 +21,13 @@
       "preferredCount": 1,
       "described": true
     },
-    "6602:3071 property \"orientation\"": {
+    "6602:3071 property \"vertical\"": {
       "type": "VARIANT",
       "options": [
-        "horizontal",
-        "vertical"
+        "false",
+        "true"
       ],
-      "default": "horizontal"
+      "default": "false"
     }
   },
   "code": {

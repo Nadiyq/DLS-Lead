@@ -30,13 +30,13 @@
           "described": true
         },
         {
-          "name": "orientation",
+          "name": "vertical",
           "type": "VARIANT",
           "options": [
-            "horizontal",
-            "vertical"
+            "false",
+            "true"
           ],
-          "default": "horizontal"
+          "default": "false"
         }
       ],
       "matrix": {

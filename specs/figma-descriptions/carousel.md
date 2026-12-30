@@ -43,7 +43,7 @@ vertical orientations with configurable visible items.
 ### Figma component set: carousel (6602:3071)
 | Figma property    | React prop       | Values / Notes |
 |-------------------|------------------|----------------|
-| orientation       | orientation      | "horizontal" (default), "vertical". |
+| vertical          | orientation      | Toggle. false → "horizontal" (default), true → "vertical". |
 | pagination-dots   | showDots         | boolean. Default true. |
 | pagination-text   | showLabel        | boolean. Default false. |
 | Text              | —                | Figma-only. In code, label auto-generates from current/total. |
@@ -114,7 +114,7 @@ own L4 radius tokens.
 ## States
 
 ### Figma representation (carousel 6602:3071)
-- orientation: horizontal / vertical
+- vertical: false / true
 - pagination-dots: true / false
 - pagination-text: true / false
 - No interactive states on the composed view.
