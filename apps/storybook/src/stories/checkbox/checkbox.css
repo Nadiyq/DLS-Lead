@@ -1,6 +1,6 @@
 /* ==========================================================================
    DLS Checkbox
-   Types: selected | middle (indeterminate) | unselected
+   Props: checked, indeterminate, disabled
    States: normal | hover | focus | pressed | disabled
    ========================================================================== */
 
@@ -88,7 +88,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Indeterminate (middle)
+   Indeterminate
    --------------------------------------------------------------------------- */
 
 .dls-checkbox__input:indeterminate + .dls-checkbox__box-wrapper .dls-checkbox__box {

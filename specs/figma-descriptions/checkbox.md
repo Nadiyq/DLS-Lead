@@ -52,17 +52,20 @@ and disabled states with text on either side.
 ### Figma component set: checkbox (59:6942)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| type             | —                | "unselected" → checked=false, "selected" → checked=true, "middle" → indeterminate=true. |
+| checked          | checked          | On or off. Off by default. |
+| indeterminate    | indeterminate    | On or off. Shows the dash whether checked is on or off. |
 | state            | —                | Figma-only visual state (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code. |
-| checked?         | checked          | Boolean toggle. Maps directly to checked prop. |
 
 ### Figma component set: checkbox-label (59:7170)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| text-position | textPosition  | right, left. |
+| text-position    | textPosition     | right, left. |
 | label            | label            | Editable text. |
 | description      | —                | Boolean in Figma. In code the description shows when it is set. |
 | description-text | description      | Editable text. |
+| checked          | checked          | On or off. Off by default. |
+| indeterminate    | indeterminate    | On or off. Shows the dash whether checked is on or off. |
+| state            | —                | Design states. Disabled also greys the text. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -72,7 +75,7 @@ and disabled states with text on either side.
 | disabled         | boolean, default false. |
 | label            | string, optional. Label text. |
 | description      | string, optional. Description below label. |
-| textPosition  | "right" | "left", default "right". |
+| textPosition     | "right" | "left", default "right". |
 | onChange          | (checked: boolean) => void, optional. |
 | name             | string, optional. Native name attribute. |
 | value            | string, optional. Native value attribute. |
@@ -82,7 +85,8 @@ and disabled states with text on either side.
 Notes:
 - Figma has two sets for this component: checkbox is the
   control alone, checkbox-label adds label and description.
-- Figma type "middle" maps to indeterminate=true in code.
+- When indeterminate is on, checked does not change the look,
+  as in browsers.
 - Icon / Check and Icon / Minus are lucide-react Check
   and Minus icons in code.
 
@@ -157,9 +161,9 @@ Typography/spacing:
 ## States
 
 ### Figma representation (checkbox 59:6942)
-- type: unselected / selected / middle
+- checked: true / false
+- indeterminate: true / false
 - state: normal / hover / focus / pressed / disabled
-- checked?: true / false
 
 ### Code implementation
 - Unchecked :hover:not(:disabled) — overlay hover bg,

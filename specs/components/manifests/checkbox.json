@@ -158,21 +158,9 @@
     "nodeId": "59:6942",
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-6942",
     "propertyMapping": [
-      {
-        "figmaProperty": "type",
-        "reactProp": null,
-        "note": "Figma 'unselected'/'selected'/'middle' maps to code checked=false, checked=true, and indeterminate=true respectively."
-      },
-      {
-        "figmaProperty": "state",
-        "reactProp": null,
-        "note": "Figma-only visual state (normal/hover/focus/pressed/disabled). In code, managed by CSS pseudo-classes and the disabled prop."
-      },
-      {
-        "figmaProperty": "checked?",
-        "reactProp": "checked",
-        "note": "Boolean toggle in Figma. Maps to checked prop in code."
-      }
+      { "figmaProperty": "checked", "reactProp": "checked" },
+      { "figmaProperty": "indeterminate", "reactProp": "indeterminate", "note": "Shows the dash whether checked is on or off, as in browsers." },
+      { "figmaProperty": "state", "reactProp": null, "note": "Design states. React uses CSS pseudo-classes and the disabled prop." }
     ],
     "componentSets": [
       {
@@ -180,9 +168,9 @@
         "nodeId": "59:6942",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-6942",
         "propertyMapping": [
-          { "figmaProperty": "type", "reactProp": null, "note": "unselected is checked=false, selected is checked=true, middle is indeterminate=true." },
-          { "figmaProperty": "state", "reactProp": null, "note": "Design states. React uses CSS pseudo-classes and the disabled prop." },
-          { "figmaProperty": "checked?", "reactProp": "checked" }
+          { "figmaProperty": "checked", "reactProp": "checked" },
+          { "figmaProperty": "indeterminate", "reactProp": "indeterminate", "note": "Shows the dash whether checked is on or off, as in browsers." },
+          { "figmaProperty": "state", "reactProp": null, "note": "Design states. React uses CSS pseudo-classes and the disabled prop." }
         ]
       },
       {
@@ -193,7 +181,10 @@
           { "figmaProperty": "text-position", "reactProp": "textPosition" },
           { "figmaProperty": "label", "reactProp": "label" },
           { "figmaProperty": "description", "reactProp": null, "note": "Figma boolean. In React the description shows when it is set." },
-          { "figmaProperty": "description-text", "reactProp": "description" }
+          { "figmaProperty": "description-text", "reactProp": "description" },
+          { "figmaProperty": "checked", "reactProp": "checked" },
+          { "figmaProperty": "indeterminate", "reactProp": "indeterminate", "note": "Shows the dash whether checked is on or off, as in browsers." },
+          { "figmaProperty": "state", "reactProp": null, "note": "Design states. React uses CSS pseudo-classes and the disabled prop." }
         ]
       }
     ]
@@ -228,8 +219,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-30T09:18:43.813Z",
+    "generatedAt": "2026-12-30T09:31:24.004Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "9fe02c1ac5662801"
+    "sourceHash": "07707c7e9c3b547f"
   }
 }

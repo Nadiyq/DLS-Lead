@@ -1,0 +1,120 @@
+{
+  "capturedAt": "2026-12-30T09:31:09.938Z",
+  "page": "Checkbox",
+  "sets": [
+    {
+      "name": "checkbox",
+      "nodeId": "59:6942",
+      "key": "5d334d0e68291c700a30dfa31e8a1965701ca0fa",
+      "look": "20b0a9ef177f7ffb",
+      "properties": [
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "indeterminate",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 20,
+        "actual": 20,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": "checkbox-label",
+      "nodeId": "59:7170",
+      "key": "80086451e0708d17aaad7bea31c0cecc43f54087",
+      "look": "05b4a16e3d5327cc",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Label text"
+        },
+        {
+          "name": "description-text",
+          "type": "TEXT",
+          "default": "Description text"
+        },
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "text-position",
+          "type": "VARIANT",
+          "options": [
+            "right",
+            "left"
+          ],
+          "default": "right"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "indeterminate",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        }
+      ],
+      "matrix": {
+        "expected": 40,
+        "actual": 40,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}
