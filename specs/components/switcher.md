@@ -16,7 +16,7 @@ source_of_truth:
 
 ## Overview
 
-Use `Switcher` for on/off toggles. Renders as a native checkbox with `role="switch"`. Supports label, description, and text orientation.
+Use `Switcher` for on/off toggles. Renders as a native checkbox with `role="switch"`. Supports label, description, and text position.
 
 Do not use it for multi-option selection; use `Checkbox` or `Radiobutton` for that.
 
@@ -29,7 +29,8 @@ Do not use it for multi-option selection; use `Checkbox` or `Radiobutton` for th
 
 ## Tokens Used
 
-- `--dls-color-component-switcher-*`
+- `--dls-color-intent-neutral-subtle` (unchecked track)
+- `--dls-color-intent-neutral-base` (checked track)
 - `--dls-radius-component-switcher`
 - `--dls-state-focus-ring-color`
 
@@ -39,7 +40,7 @@ Do not use it for multi-option selection; use `Checkbox` or `Radiobutton` for th
 - `disabled`
 - `label`
 - `description`
-- `textOrientation` — `right | left`
+- `textPosition` — `right | left`
 - `onChange`
 - `name`, `value`
 - `aria-label` or `aria-labelledby` — required when there is no visible `label`
@@ -50,7 +51,7 @@ Do not use it for multi-option selection; use `Checkbox` or `Radiobutton` for th
 - unchecked
 - checked
 - disabled
-- hover
+- hover and pressed
 - focus-visible
 
 ## Code Example
@@ -61,5 +62,5 @@ Do not use it for multi-option selection; use `Checkbox` or `Radiobutton` for th
 
 ## Cross-References
 
-- [switcher-box.md](switcher-box.md)
+- [switcher-card.md](switcher-card.md)
 - [checkbox.md](checkbox.md)

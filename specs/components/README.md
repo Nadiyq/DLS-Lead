@@ -56,7 +56,7 @@ These files document the DLS components that agents should reach for first. Stor
 | Radio button | [radiobutton.md](radiobutton.md) |
 | Radio button card | [radiobutton-card.md](radiobutton-card.md) |
 | Toggle switch | [switcher.md](switcher.md) |
-| Toggle switch card | [switcher-box.md](switcher-box.md) |
+| Toggle switch card | [switcher-card.md](switcher-card.md) |
 | Numeric slider | [slider.md](slider.md) |
 | Form field wrapper | [form-field.md](form-field.md) |
 
@@ -236,7 +236,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - [Submenu](submenu.md): `Submenu` from `apps/storybook/src/stories/submenu/Submenu.tsx`
 - SummaryItem: `SummaryItem` from `apps/storybook/src/stories/summary-item/SummaryItem.tsx`
 - [Switcher](switcher.md): `Switcher` from `apps/storybook/src/stories/switcher/Switcher.tsx`
-- [SwitcherBox](switcher-box.md): `SwitcherBox` from `apps/storybook/src/stories/switcher/SwitcherBox.tsx`
+- [SwitcherCard](switcher-card.md): `SwitcherCard` from `apps/storybook/src/stories/switcher/SwitcherCard.tsx`
 - [Table](table.md): `Table` from `apps/storybook/src/stories/table/Table.tsx`
 - [TableCell](table-cell.md): `TableCell` from `apps/storybook/src/stories/table-cell/TableCell.tsx`
 - [TableColumn](table-column.md): `TableColumn` from `apps/storybook/src/stories/table-column/TableColumn.tsx`

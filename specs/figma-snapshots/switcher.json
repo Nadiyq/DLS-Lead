@@ -1,0 +1,102 @@
+{
+  "capturedAt": "2026-12-30T12:45:43.675Z",
+  "page": "Switcher",
+  "sets": [
+    {
+      "name": "switcher",
+      "nodeId": "59:7103",
+      "key": "38163f8bf182ee606d4af3f09bad684ff41ab1b2",
+      "look": "466148e7854c21a3",
+      "properties": [
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        }
+      ],
+      "matrix": {
+        "expected": 10,
+        "actual": 10,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    },
+    {
+      "name": "switcher-label",
+      "nodeId": "6602:8782",
+      "key": "6dfaae65c25050b7d0c22df2cb39cf9aca3f2e92",
+      "look": "8f84cd76ffc364fc",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Label text"
+        },
+        {
+          "name": "description-text",
+          "type": "TEXT",
+          "default": "Description text"
+        },
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        },
+        {
+          "name": "text-position",
+          "type": "VARIANT",
+          "options": [
+            "right",
+            "left"
+          ],
+          "default": "right"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        }
+      ],
+      "matrix": {
+        "expected": 20,
+        "actual": 20,
+        "missingCount": 0,
+        "missing": [],
+        "duplicates": []
+      }
+    }
+  ]
+}

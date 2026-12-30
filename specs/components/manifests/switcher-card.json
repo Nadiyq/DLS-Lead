@@ -1,8 +1,8 @@
 {
-  "name": "SwitcherBox",
-  "kebabName": "switcher-box",
+  "name": "SwitcherCard",
+  "kebabName": "switcher-card",
   "category": "form control / card",
-  "description": "Card-style toggle container wrapping a Switcher with label and description. Used for visually prominent toggle controls.",
+  "description": "Card-style toggle — a bordered card wrapping a Switcher with label and description. Used for visually prominent settings, consistent with CheckboxCard and RadiobuttonCard.",
   "variants": [],
   "intents": [],
   "sizes": [],
@@ -34,11 +34,14 @@
       "description": "Description text"
     },
     {
-      "name": "textOrientation",
+      "name": "textPosition",
       "type": "\"right\" | \"left\"",
       "required": false,
       "default": "right",
-      "enum": ["right", "left"],
+      "enum": [
+        "right",
+        "left"
+      ],
       "description": "Text position relative to switcher"
     },
     {
@@ -67,6 +70,8 @@
   ],
   "tokens": [
     "--dls-radius-component-toggle-box",
+    "--dls-color-intent-neutral-base",
+    "--dls-color-intent-neutral-subtle",
     "--dls-color-border-base",
     "--dls-color-border-focus",
     "--dls-color-border-disabled",
@@ -86,14 +91,17 @@
     "--dls-text-m-line-height",
     "--dls-text-s-font-size",
     "--dls-text-s-line-height",
-    "--dls-font-weight-normal"
+    "--dls-font-weight-normal",
+    "--dls-state-l-delta-hover",
+    "--dls-state-l-delta-pressed"
   ],
   "states": {
     "implementation": "overlay",
-    "rationale": "Box is a transparent surface (border-only unselected, light overlay when selected). Overlay tokens for all state changes.",
+    "rationale": "Overlay tokens tint the whole card on hover and press. A checked card has the neutral subtle background with border-focus, and keeps it under the tint. The switcher inside follows the card.",
     "available": [
-      ":hover:not(:disabled):not([data-disabled])",
-      ":focus-within:not([data-disabled])",
+      ":hover:not([data-disabled])",
+      ":active:not([data-disabled])",
+      ":has(input:focus-visible)",
       "[data-selected]",
       "[data-disabled]"
     ],
@@ -104,57 +112,59 @@
     ]
   },
   "composition": {
-    "allowedChildren": ["Switcher"],
+    "allowedChildren": [
+      "Switcher"
+    ],
     "forbiddenChildren": [],
     "maxDepth": 1
   },
   "accessibility": {
     "semanticElement": "div[role=group] wrapping a native input[type=checkbox role=switch]",
-    "requiredAria": ["aria-labelledby (on the input)", "aria-describedby (on the input)", "aria-disabled (on the group)"],
+    "requiredAria": [
+      "aria-labelledby (on the input)",
+      "aria-describedby (on the input)",
+      "aria-disabled (on the group)"
+    ],
     "keyboard": {
       "Space": "Toggle checked state",
-      "Tab": "Move focus to/from switcher box"
+      "Tab": "Move focus to/from switcher card"
     },
     "respectsReducedMotion": true,
-    "focusManagement": "The native input is the only tab stop; the box shows the focus ring via :focus-within"
+    "focusManagement": "The native input is the only tab stop; the card shows the focus ring when the input matches :focus-visible"
   },
   "figma": {
-    "nodeId": "6602-8812",
+    "nodeId": "6602:8812",
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6602-8812",
     "propertyMapping": [
       {
-        "figmaProperty": "selected",
+        "figmaProperty": "checked",
         "reactProp": "checked",
-        "valueMapping": {
-          "true": "true",
-          "false": "false"
-        }
+        "note": "true or false in Figma, off by default as in code."
       },
       {
         "figmaProperty": "state",
         "reactProp": null,
-        "note": "Visual-only in Figma. In code, states come from CSS pseudo-classes and the disabled prop."
+        "note": "Figma-only visual state (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code."
       },
       {
-        "figmaProperty": "textOrientation",
-        "reactProp": "textOrientation",
-        "valueMapping": {
-          "right": "right",
-          "left": "left"
-        }
+        "figmaProperty": "text-position",
+        "reactProp": "textPosition",
+        "note": "Direct mapping: right, left."
+      },
+      {
+        "figmaProperty": "label",
+        "reactProp": "label",
+        "note": "Editable text in Figma. String prop in code."
       },
       {
         "figmaProperty": "description",
         "reactProp": null,
-        "note": "Boolean toggle in Figma. In code, description presence is controlled by passing or omitting the description string prop."
+        "note": "Boolean toggle in Figma (show/hide). In code, presence of description string prop controls visibility."
       },
       {
-        "figmaProperty": "descriptionText",
-        "reactProp": "description"
-      },
-      {
-        "figmaProperty": "label",
-        "reactProp": "label"
+        "figmaProperty": "description-text",
+        "reactProp": "description",
+        "note": "Editable text in Figma. description string prop in code."
       }
     ]
   },
@@ -182,8 +192,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:25.522Z",
+    "generatedAt": "2026-12-30T12:46:43.158Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "139d5093167e06c0"
+    "sourceHash": "33b303f89af42360"
   }
 }

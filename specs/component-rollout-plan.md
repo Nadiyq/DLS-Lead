@@ -37,7 +37,7 @@ applied to every component in the system — both Figma and code side.
 | Twenty-sixth manifest (Radiobutton) | DONE | `specs/components/manifests/radiobutton.json` |
 | Twenty-seventh manifest (RadiobuttonCard) | DONE | `specs/components/manifests/radiobutton-card.json` |
 | Twenty-eighth manifest (Switcher) | DONE | `specs/components/manifests/switcher.json` |
-| Twenty-ninth manifest (SwitcherBox) | DONE | `specs/components/manifests/switcher-box.json` |
+| Twenty-ninth manifest (SwitcherCard) | DONE | `specs/components/manifests/switcher-card.json` |
 | Thirtieth manifest (Spinner) | DONE | `specs/components/manifests/spinner.json` |
 | Thirty-first manifest (Skeleton) | DONE | `specs/components/manifests/skeleton.json` |
 | Thirty-second manifest (Divider) | DONE | `specs/components/manifests/divider.json` |
@@ -194,7 +194,7 @@ prevents cascading issues.
 | 13 | **Radiobutton** | radiobutton.md | No | No | No |
 | 14 | **RadiobuttonCard** | radiobutton-card.md | No | No | No |
 | 15 | **Switcher** | switcher.md | No | FIXED | No |
-| 16 | **SwitcherBox** | switcher-box.md | No | No | No |
+| 16 | **SwitcherCard** | switcher-card.md | No | No | No |
 | 17 | **Slider** | slider.md | No | No | No |
 | 18 | **Checkmark** | checkmark.md | FIXED | No | No |
 

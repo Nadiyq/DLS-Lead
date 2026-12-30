@@ -181,7 +181,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - [Submenu](specs/components/submenu.md): `Submenu` from `apps/storybook/src/stories/submenu/Submenu.tsx`
 - SummaryItem: `SummaryItem` from `apps/storybook/src/stories/summary-item/SummaryItem.tsx`
 - [Switcher](specs/components/switcher.md): `Switcher` from `apps/storybook/src/stories/switcher/Switcher.tsx`
-- [SwitcherBox](specs/components/switcher-box.md): `SwitcherBox` from `apps/storybook/src/stories/switcher/SwitcherBox.tsx`
+- [SwitcherCard](specs/components/switcher-card.md): `SwitcherCard` from `apps/storybook/src/stories/switcher/SwitcherCard.tsx`
 - [Table](specs/components/table.md): `Table` from `apps/storybook/src/stories/table/Table.tsx`
 - [TableCell](specs/components/table-cell.md): `TableCell` from `apps/storybook/src/stories/table-cell/TableCell.tsx`
 - [TableColumn](specs/components/table-column.md): `TableColumn` from `apps/storybook/src/stories/table-column/TableColumn.tsx`

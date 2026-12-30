@@ -59,4 +59,4 @@ Use `CheckboxCard` for card-style checkbox selections — a bordered box wrappin
 
 - [checkbox.md](checkbox.md)
 - [radiobutton-card.md](radiobutton-card.md)
-- [switcher-box.md](switcher-box.md)
+- [switcher-card.md](switcher-card.md)

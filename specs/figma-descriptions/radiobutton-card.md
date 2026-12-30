@@ -38,13 +38,13 @@ checkboxes, radiobuttons, and switchers.
 - Visually prominent single-select options in card layouts.
 - Plan or tier selection cards.
 - Settings panels with exclusive toggle options.
-- Consistent with CheckboxCard and SwitcherBox toggle
+- Consistent with CheckboxCard and SwitcherCard toggle
   patterns.
 
 ## Do NOT use for
 - Simple inline radio — use Radiobutton.
 - Multiple selections in card layout — use CheckboxCard.
-- Toggle with immediate effect card — use SwitcherBox.
+- Toggle with immediate effect card — use SwitcherCard.
 - Small inline toggles — use Radiobutton.
 
 ## Figma → Code mapping
@@ -169,7 +169,7 @@ Spacing/typography:
   role="radiogroup".
 - All items in a group must share the same name prop.
 - Use the same toggle-box pattern (CheckboxCard,
-  RadiobuttonCard, SwitcherBox) within a single group.
+  RadiobuttonCard, SwitcherCard) within a single group.
 - Do not mix with inline Radiobutton in the same group.
 
 ## Known deviations
@@ -208,6 +208,6 @@ Spacing/typography:
 ## Cross-references
 - Radiobutton (inline radio without box)
 - CheckboxCard (multi-select card)
-- SwitcherBox (toggle with immediate effect card)
+- SwitcherCard (toggle with immediate effect card)
 - FormField (label/hint wrapper)
 - specs/components/radiobutton-card.md

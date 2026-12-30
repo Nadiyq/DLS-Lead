@@ -1,0 +1,136 @@
+{
+  "agreedAt": "2026-12-30T12:48:33.617Z",
+  "figma": {
+    "59:7103 name": "switcher",
+    "59:7103 look": "466148e7854c21a3",
+    "59:7103 matrix": "10 of 10 variants",
+    "59:7103 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "default": "normal"
+    },
+    "59:7103 property \"checked\"": {
+      "type": "VARIANT",
+      "options": [
+        "true",
+        "false"
+      ],
+      "default": "false"
+    },
+    "6602:8782 name": "switcher-label",
+    "6602:8782 look": "8f84cd76ffc364fc",
+    "6602:8782 matrix": "20 of 20 variants",
+    "6602:8782 property \"label\"": {
+      "type": "TEXT",
+      "default": "Label text"
+    },
+    "6602:8782 property \"description-text\"": {
+      "type": "TEXT",
+      "default": "Description text"
+    },
+    "6602:8782 property \"description\"": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "6602:8782 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "default": "normal"
+    },
+    "6602:8782 property \"text-position\"": {
+      "type": "VARIANT",
+      "options": [
+        "right",
+        "left"
+      ],
+      "default": "right"
+    },
+    "6602:8782 property \"checked\"": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    }
+  },
+  "code": {
+    "prop \"checked\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"disabled\"": {
+      "type": "boolean",
+      "default": false,
+      "enum": null
+    },
+    "prop \"label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"description\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"textPosition\"": {
+      "type": "\"right\" | \"left\"",
+      "default": "right",
+      "enum": [
+        "right",
+        "left"
+      ]
+    },
+    "prop \"onChange\"": {
+      "type": "(checked: boolean) => void",
+      "default": null,
+      "enum": null
+    },
+    "prop \"aria-label\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"aria-labelledby\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"aria-describedby\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"className\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"name\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "prop \"value\"": {
+      "type": "string",
+      "default": null,
+      "enum": null
+    },
+    "component code": "59396e67492f7455",
+    "styles": "6f151f876367b59b"
+  }
+}

@@ -83,7 +83,7 @@ const SettingsPanel = ({ activeTab }: { activeTab: TabKey }) => {
             <Switcher
               checked={twoStepEnabled}
               label="Required"
-              textOrientation="left"
+              textPosition="left"
               onChange={setTwoStepEnabled}
             />
           </div>
@@ -96,7 +96,7 @@ const SettingsPanel = ({ activeTab }: { activeTab: TabKey }) => {
             <Switcher
               checked={approvalEnabled}
               label="Manual"
-              textOrientation="left"
+              textPosition="left"
               onChange={setApprovalEnabled}
             />
           </div>
@@ -141,7 +141,7 @@ const SettingsPanel = ({ activeTab }: { activeTab: TabKey }) => {
             <Switcher
               checked={digestEnabled}
               label="On"
-              textOrientation="left"
+              textPosition="left"
               onChange={setDigestEnabled}
             />
           </div>

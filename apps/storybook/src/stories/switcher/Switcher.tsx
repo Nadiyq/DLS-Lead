@@ -5,7 +5,7 @@ import './switcher.css';
    Types
    --------------------------------------------------------------------------- */
 
-export type SwitcherTextOrientation = 'right' | 'left';
+export type SwitcherTextPosition = 'right' | 'left';
 
 export interface SwitcherProps {
   /** Checked (on) state */
@@ -17,7 +17,7 @@ export interface SwitcherProps {
   /** Description text below the label */
   description?: string;
   /** Position of the text relative to the switcher */
-  textOrientation?: SwitcherTextOrientation;
+  textPosition?: SwitcherTextPosition;
   /** Called on change */
   onChange?: (checked: boolean) => void;
   className?: string;
@@ -44,7 +44,7 @@ export const Switcher = React.forwardRef<HTMLInputElement, SwitcherProps>(
       disabled = false,
       label,
       description,
-      textOrientation = 'right',
+      textPosition = 'right',
       onChange,
       className,
       name,
@@ -62,7 +62,7 @@ export const Switcher = React.forwardRef<HTMLInputElement, SwitcherProps>(
     return (
       <label
         className={['dls-switcher', className].filter(Boolean).join(' ')}
-        data-text-orientation={textOrientation !== 'right' ? textOrientation : undefined}
+        data-text-position={textPosition !== 'right' ? textPosition : undefined}
       >
         <input
           ref={ref}

@@ -19,6 +19,9 @@ migrate consuming code.
 - `RadiobuttonBox` is now `RadiobuttonCard`, and `RadiobuttonBoxProps` is
   `RadiobuttonCardProps`. The class is `dls-radiobutton-card`.
 - `Radiobutton` and `RadiobuttonCard`: `textOrientation` is now `textPosition`.
+- `SwitcherBox` is now `SwitcherCard`, and `SwitcherBoxProps` is
+  `SwitcherCardProps`. The class is `dls-switcher-card`.
+- `Switcher` and `SwitcherCard`: `textOrientation` is now `textPosition`.
 
 ### Added
 
@@ -39,8 +42,10 @@ migrate consuming code.
 
 - `Checkbox` draws its check at 16px, as in Figma, and has no border when it is
   checked and disabled.
-- `CheckboxCard` and `RadiobuttonCard` show hover, press and keyboard focus on the
-  whole card.
+- `CheckboxCard`, `RadiobuttonCard` and `SwitcherCard` show hover, press and
+  keyboard focus on the whole card.
+- `Switcher` keeps the same space around its knob on both sides, and an
+  unchecked track keeps its background under the hover and press tint.
 - `Breadcrumbs` items of type `dropdown` and `more` announce a menu and accept
   `open`. A path that does not fit wraps between items.
 - `build-manifest.mjs` validates sub-components and the full manifest schema, and

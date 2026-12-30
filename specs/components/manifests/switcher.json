@@ -2,7 +2,7 @@
   "name": "Switcher",
   "kebabName": "switcher",
   "category": "form control",
-  "description": "On/off toggle control rendered as a native checkbox with role=\"switch\". Supports label, description, and text orientation.",
+  "description": "On/off toggle control rendered as a native checkbox with role=\"switch\". Supports label, description, and text position.",
   "variants": [],
   "intents": [],
   "sizes": [],
@@ -34,11 +34,14 @@
       "description": "Description text below the label"
     },
     {
-      "name": "textOrientation",
+      "name": "textPosition",
       "type": "\"right\" | \"left\"",
       "required": false,
       "default": "right",
-      "enum": ["right", "left"],
+      "enum": [
+        "right",
+        "left"
+      ],
       "description": "Position of the text relative to the switcher"
     },
     {
@@ -111,7 +114,7 @@
   ],
   "states": {
     "implementation": "hybrid",
-    "rationale": "Unchecked track uses overlay tokens (subtle bg). Checked track uses OKLCH L-shift on neutral-base fill.",
+    "rationale": "Unchecked track keeps its neutral-subtle fill with the overlay token on top. Checked track uses OKLCH L-shift on neutral-base fill.",
     "available": [
       ":hover:not(:disabled)",
       ":active:not(:disabled)",
@@ -143,21 +146,68 @@
     "focusManagement": "natural tab order"
   },
   "figma": {
-    "nodeId": "59-7103",
+    "nodeId": "59:7103",
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-7103",
     "propertyMapping": [
       {
-        "figmaProperty": "selected",
-        "reactProp": "checked",
-        "valueMapping": {
-          "true": "true",
-          "false": "false"
-        }
+        "figmaProperty": "checked",
+        "reactProp": "checked"
       },
       {
         "figmaProperty": "state",
         "reactProp": null,
-        "note": "Visual-only in Figma. In code, states come from CSS pseudo-classes (:hover, :focus-visible, :active) and the disabled prop."
+        "note": "Design states. React uses CSS pseudo-classes and the disabled prop."
+      }
+    ],
+    "componentSets": [
+      {
+        "name": "switcher",
+        "nodeId": "59:7103",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-7103",
+        "propertyMapping": [
+          {
+            "figmaProperty": "checked",
+            "reactProp": "checked"
+          },
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Design states. React uses CSS pseudo-classes and the disabled prop."
+          }
+        ]
+      },
+      {
+        "name": "switcher-label",
+        "nodeId": "6602:8782",
+        "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6602-8782",
+        "propertyMapping": [
+          {
+            "figmaProperty": "text-position",
+            "reactProp": "textPosition"
+          },
+          {
+            "figmaProperty": "label",
+            "reactProp": "label"
+          },
+          {
+            "figmaProperty": "description",
+            "reactProp": null,
+            "note": "Figma boolean. In React the description shows when it is set."
+          },
+          {
+            "figmaProperty": "description-text",
+            "reactProp": "description"
+          },
+          {
+            "figmaProperty": "checked",
+            "reactProp": "checked"
+          },
+          {
+            "figmaProperty": "state",
+            "reactProp": null,
+            "note": "Design states. React uses CSS pseudo-classes and the disabled prop."
+          }
+        ]
       }
     ]
   },
@@ -172,7 +222,7 @@
     "Form submission toggles that only apply on save — prefer Checkbox"
   ],
   "relations": [
-    "SwitcherBox",
+    "SwitcherCard",
     "Checkbox",
     "Radiobutton",
     "FormField"
@@ -184,14 +234,14 @@
       "severity": "low"
     },
     {
-      "area": "figma-coverage",
-      "description": "Figma component (59:7103) shows only the track + toggle. Label and description are code-only props composed at usage level.",
+      "area": "figma-label-description",
+      "description": "Figma has two sets for one React component: switcher is the control alone, switcher-label adds the label and description.",
       "severity": "low"
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-23T08:27:25.443Z",
+    "generatedAt": "2026-12-30T12:46:43.050Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "96a2de24c657159a"
+    "sourceHash": "a4b1c5227fefe297"
   }
 }

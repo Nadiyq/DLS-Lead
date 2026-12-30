@@ -1,7 +1,7 @@
 /* ==========================================================================
    DLS Switcher
    States: normal | hover | focus | pressed | disabled
-   Selected: true | false
+   Checked: true | false
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -50,7 +50,7 @@
   flex-shrink: 0;
   width: 32px;
   height: 18px;
-  padding: 2px;
+  padding: 1px;
   border-radius: var(--dls-radius-component-switcher);
   background: var(--dls-color-intent-neutral-subtle);
   border: 1px solid var(--dls-color-border-base);
@@ -70,7 +70,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Selected (checked) — toggle moves right, track fills
+   Checked — toggle moves right, track fills
    --------------------------------------------------------------------------- */
 
 .dls-switcher__input:checked + .dls-switcher__track-wrapper .dls-switcher__track {
@@ -84,15 +84,15 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Hover — unselected
+   Hover — unchecked
    --------------------------------------------------------------------------- */
 
 .dls-switcher__input:not(:checked):hover:not(:disabled) + .dls-switcher__track-wrapper .dls-switcher__track,
 .dls-switcher:hover:not(:disabled) .dls-switcher__input:not(:checked):not(:disabled) + .dls-switcher__track-wrapper .dls-switcher__track {
-  background: var(--dls-state-hover-overlay);
+  background: linear-gradient(var(--dls-state-hover-overlay), var(--dls-state-hover-overlay)), var(--dls-color-intent-neutral-subtle);
 }
 
-/* Hover — selected */
+/* Hover — checked */
 
 .dls-switcher__input:checked:hover:not(:disabled) + .dls-switcher__track-wrapper .dls-switcher__track,
 .dls-switcher:hover:not(:disabled) .dls-switcher__input:checked:not(:disabled) + .dls-switcher__track-wrapper .dls-switcher__track {
@@ -100,15 +100,15 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Pressed — unselected
+   Pressed — unchecked
    --------------------------------------------------------------------------- */
 
 .dls-switcher__input:not(:checked):not(:disabled):active + .dls-switcher__track-wrapper .dls-switcher__track,
 .dls-switcher:active .dls-switcher__input:not(:checked):not(:disabled) + .dls-switcher__track-wrapper .dls-switcher__track {
-  background: var(--dls-state-pressed-overlay);
+  background: linear-gradient(var(--dls-state-pressed-overlay), var(--dls-state-pressed-overlay)), var(--dls-color-intent-neutral-subtle);
 }
 
-/* Pressed — selected */
+/* Pressed — checked */
 
 .dls-switcher__input:checked:not(:disabled):active + .dls-switcher__track-wrapper .dls-switcher__track,
 .dls-switcher:active .dls-switcher__input:checked:not(:disabled) + .dls-switcher__track-wrapper .dls-switcher__track {
@@ -136,17 +136,17 @@
   background: var(--dls-color-text-disabled);
 }
 
-/* Disabled selected — toggle still on right */
+/* Disabled checked — toggle still on right */
 
 .dls-switcher__input:checked:disabled + .dls-switcher__track-wrapper .dls-switcher__toggle {
   transform: translateX(14px);
 }
 
 /* ---------------------------------------------------------------------------
-   Text orientation — label before switcher
+   Text position — label before switcher
    --------------------------------------------------------------------------- */
 
-.dls-switcher[data-text-orientation="left"] {
+.dls-switcher[data-text-position="left"] {
   flex-direction: row-reverse;
 }
 
@@ -167,6 +167,8 @@
 
 .dls-switcher__text {
   display: flex;
+  flex: 1;
+  min-width: 0;
   flex-direction: column;
   gap: var(--dls-spacing-1);
   user-select: none;

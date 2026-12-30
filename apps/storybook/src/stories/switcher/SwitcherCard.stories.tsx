@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { SwitcherBox } from './SwitcherBox';
+import { SwitcherCard } from './SwitcherCard';
 
 const meta = {
-  title: 'Components/SwitcherBox',
-  component: SwitcherBox,
+  title: 'Components/SwitcherCard',
+  component: SwitcherCard,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
-} satisfies Meta<typeof SwitcherBox>;
+} satisfies Meta<typeof SwitcherCard>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -35,7 +35,7 @@ export const Playground: Story = {
     disabled: false,
     label: 'Label text',
     description: 'Description text',
-    textOrientation: 'right',
+    textPosition: 'right',
   },
 };
 
@@ -47,25 +47,25 @@ export const SelectionStates: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', gap: 16 }}>
-      <SwitcherBox label="Off" description="Not active" />
-      <SwitcherBox checked label="On" description="Currently active" />
+      <SwitcherCard label="Off" description="Not active" />
+      <SwitcherCard checked label="On" description="Currently active" />
     </div>
   ),
 };
 
 // ---------------------------------------------------------------------------
-// Text orientation
+// Text position
 // ---------------------------------------------------------------------------
 
-export const TextOrientation: Story = {
+export const TextPosition: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Section title="Right (default)">
-        <SwitcherBox checked label="Label text" description="Description text" textOrientation="right" />
+        <SwitcherCard checked label="Label text" description="Description text" textPosition="right" />
       </Section>
       <Section title="Left">
-        <SwitcherBox checked label="Label text" description="Description text" textOrientation="left" />
+        <SwitcherCard checked label="Label text" description="Description text" textPosition="left" />
       </Section>
     </div>
   ),
@@ -79,8 +79,8 @@ export const Disabled: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', gap: 16 }}>
-      <SwitcherBox disabled label="Disabled off" description="Cannot interact" />
-      <SwitcherBox checked disabled label="Disabled on" description="Cannot interact" />
+      <SwitcherCard disabled label="Disabled off" description="Cannot interact" />
+      <SwitcherCard checked disabled label="Disabled on" description="Cannot interact" />
     </div>
   ),
 };
@@ -104,19 +104,19 @@ export const InteractiveGroup: Story = {
 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 280 }}>
-        <SwitcherBox
+        <SwitcherCard
           checked={settings.email}
           onChange={() => toggle('email')}
           label="Email notifications"
           description="Receive updates via email"
         />
-        <SwitcherBox
+        <SwitcherCard
           checked={settings.push}
           onChange={() => toggle('push')}
           label="Push notifications"
           description="Get real-time alerts on your device"
         />
-        <SwitcherBox
+        <SwitcherCard
           checked={settings.sms}
           onChange={() => toggle('sms')}
           label="SMS alerts"

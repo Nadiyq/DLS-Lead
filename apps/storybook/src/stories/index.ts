@@ -88,7 +88,7 @@ export * from './spinner/Spinner';
 export * from './submenu/Submenu';
 export * from './summary-item/SummaryItem';
 export * from './switcher/Switcher';
-export * from './switcher/SwitcherBox';
+export * from './switcher/SwitcherCard';
 export * from './table-cell/TableCell';
 export * from './table-column/TableColumn';
 export * from './table-header-cell/TableHeaderCell';

@@ -2,7 +2,7 @@
   "name": "CheckboxCard",
   "kebabName": "checkbox-card",
   "category": "form control / card",
-  "description": "Card-style checkbox selection — a bordered box wrapping a Checkbox with label and description. Used for visually prominent toggle selections, consistent with RadiobuttonCard and SwitcherBox.",
+  "description": "Card-style checkbox selection — a bordered box wrapping a Checkbox with label and description. Used for visually prominent toggle selections, consistent with RadiobuttonCard and SwitcherCard.",
   "subComponents": [],
   "variants": [],
   "intents": [],
@@ -167,18 +167,18 @@
     "Visually prominent checkbox selections in card layouts",
     "Settings panels with toggle options",
     "Multi-select card grids",
-    "Consistent with RadiobuttonCard and SwitcherBox toggle patterns"
+    "Consistent with RadiobuttonCard and SwitcherCard toggle patterns"
   ],
   "doNotUseFor": [
     "Simple inline checkbox — use Checkbox",
     "Mutually exclusive card selections — use RadiobuttonCard",
-    "Toggle with immediate effect card — use SwitcherBox",
+    "Toggle with immediate effect card — use SwitcherCard",
     "Small inline toggles — use Checkbox or Switcher"
   ],
   "relations": [
     "Checkbox",
     "RadiobuttonCard",
-    "SwitcherBox",
+    "SwitcherCard",
     "FormField"
   ],
   "knownDeviations": [

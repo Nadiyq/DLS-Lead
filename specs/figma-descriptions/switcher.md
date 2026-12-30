@@ -10,12 +10,15 @@ Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-7
 --------------------------------------------
 ## State implementation contract
 
-Hybrid state model. Unchecked track uses overlay tokens
-for hover/pressed (transparent surface over subtle bg).
-Checked track uses OKLCH L-shift on neutral-base fill.
+Hybrid state model. Unchecked track keeps its subtle bg
+with the overlay token on top. Checked track uses OKLCH
+L-shift on neutral-base fill.
 
-- Unchecked hover: bg → `--dls-state-hover-overlay`
-- Unchecked pressed: bg → `--dls-state-pressed-overlay`
+- Unchecked: bg → `--dls-color-intent-neutral-subtle`,
+  border → `--dls-color-border-base`
+- Unchecked hover: `--dls-state-hover-overlay` on top of bg
+- Unchecked pressed: `--dls-state-pressed-overlay` on top
+  of bg
 - Checked hover: bg → OKLCH shift
   (l + `--dls-state-l-delta-hover`) on
   `--dls-color-intent-neutral-base`
@@ -32,7 +35,7 @@ Checked track uses OKLCH L-shift on neutral-base fill.
 ## Purpose
 On/off toggle control rendered as a native checkbox with
 role="switch". Supports label, description, and text
-orientation. The toggle slides right when checked and
+position. The toggle slides right when checked and
 the track fills with the neutral base color.
 
 ## Use when
@@ -49,10 +52,20 @@ the track fills with the neutral base color.
 ## Figma → Code mapping
 
 ### Figma component set: switcher (59:7103)
-| Figma property | React prop       | Values / Notes |
-|----------------|------------------|----------------|
-| selected       | checked          | true → checked=true, false → checked=false. |
-| state          | —                | Figma-only visual state (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code. |
+| Figma property   | React prop       | Values / Notes |
+|------------------|------------------|----------------|
+| checked          | checked          | On or off. Off by default. |
+| state            | —                | Figma-only visual state (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code. |
+
+### Figma component set: switcher-label (6602:8782)
+| Figma property   | React prop       | Values / Notes |
+|------------------|------------------|----------------|
+| text-position    | textPosition     | right, left. |
+| label            | label            | Editable text. |
+| description      | —                | Boolean in Figma. In code the description shows when it is set. |
+| description-text | description      | Editable text. |
+| checked          | checked          | On or off. Off by default. |
+| state            | —                | Design states. Disabled also greys the text. |
 
 ### Code-only props
 | React prop       | Notes |
@@ -61,23 +74,22 @@ the track fills with the neutral base color.
 | disabled         | boolean, default false. |
 | label            | string, optional. Label text. |
 | description      | string, optional. Description below label. |
-| textOrientation  | "right" | "left", default "right". |
+| textPosition  | "right" | "left", default "right". |
 | onChange          | (checked: boolean) => void, optional. |
 | name             | string, optional. Native name attribute. |
 | value            | string, optional. Native value attribute. |
 | className        | string, optional. |
 
 Notes:
-- Figma component shows only the switch track + toggle.
-  Label and description are code-only — in Figma, label
-  composition happens at the usage level.
+- Figma has two sets for this component: switcher is the
+  control alone, switcher-label adds label and description.
 - `state` in Figma is visual only. In code, states come
   from native pseudo-classes — never a prop, never
   .is-* classes.
 
 ## Anatomy
 1. Root — <label class="dls-switcher">, wrapping click
-   target. data-text-orientation="left" when reversed.
+   target. data-text-position="left" when reversed.
 2. Hidden input — <input type="checkbox" role="switch"
    class="dls-switcher__input">, visually hidden but
    functionally active. Forwarded ref.
@@ -100,7 +112,7 @@ Notes:
 - disabled         boolean, default false.
 - label            string, optional.
 - description      string, optional.
-- textOrientation  "right" | "left", default "right".
+- textPosition  "right" | "left", default "right".
 - onChange          (checked: boolean) => void, optional.
 - name             string, optional.
 - value            string, optional.
@@ -142,12 +154,12 @@ Typography/spacing:
 ## States
 
 ### Figma representation (switcher 59:7103)
-- selected: true / false
+- checked: true / false
 - state: normal / hover / focus / pressed / disabled
 
 ### Code implementation
-- Unchecked :hover:not(:disabled) — overlay hover bg.
-- Unchecked :active:not(:disabled) — overlay pressed bg.
+- Unchecked :hover:not(:disabled) — hover overlay on bg.
+- Unchecked :active:not(:disabled) — pressed overlay on bg.
 - Checked :hover:not(:disabled) — OKLCH L-shift hover on
   neutral-base.
 - Checked :active:not(:disabled) — OKLCH L-shift pressed
@@ -176,8 +188,8 @@ Typography/spacing:
 - Switcher is self-contained. Do not nest other components.
 - For labeled forms, wrap in FormField for labels/hints.
 - For groups of switchers, use a <fieldset> with <legend>.
-- Use SwitcherBox for a standalone switch without label/desc.
-- Use textOrientation="left" for left-aligned labels
+- Use SwitcherCard for a setting that needs more weight.
+- Use textPosition="left" for left-aligned labels
   (e.g., in settings lists).
 
 ## Known deviations
@@ -185,9 +197,8 @@ Typography/spacing:
   and intent tokens directly. Only
   --dls-radius-component-switcher exists as L4.
   Severity: low.
-- Figma component (59:7103) shows only the track + toggle.
-  Label and description are code-only props. Figma composes
-  the full control at usage level. Severity: low.
+- Figma has two sets for one React component: switcher
+  and switcher-label. Severity: low.
 
 ## Code example
 <Switcher
@@ -210,13 +221,13 @@ Typography/spacing:
 <!-- Left-oriented text -->
 <Switcher
   label="Enable feature"
-  textOrientation="left"
+  textPosition="left"
   checked={enabled}
   onChange={setEnabled}
 />
 
 ## Cross-references
-- SwitcherBox (standalone visual switch)
+- SwitcherCard (switch in a bordered card)
 - Checkbox (binary selection, deferred submit)
 - Radiobutton (mutually exclusive choices)
 - FormField (label/hint wrapper)

@@ -59,4 +59,4 @@ Use `RadiobuttonCard` for card-style radio selections — a bordered box wrappin
 
 - [radiobutton.md](radiobutton.md)
 - [checkbox-card.md](checkbox-card.md)
-- [switcher-box.md](switcher-box.md)
+- [switcher-card.md](switcher-card.md)

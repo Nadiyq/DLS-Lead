@@ -1,14 +1,14 @@
 import React from 'react';
 import { Switcher } from './Switcher';
-import './switcher-box.css';
+import './switcher-card.css';
 
 /* ---------------------------------------------------------------------------
    Types
    --------------------------------------------------------------------------- */
 
-export type SwitcherBoxTextOrientation = 'right' | 'left';
+export type SwitcherCardTextPosition = 'right' | 'left';
 
-export interface SwitcherBoxProps {
+export interface SwitcherCardProps {
   /** Checked (on) state */
   checked?: boolean;
   /** Disabled */
@@ -18,7 +18,7 @@ export interface SwitcherBoxProps {
   /** Description text */
   description?: string;
   /** Text position relative to switcher */
-  textOrientation?: SwitcherBoxTextOrientation;
+  textPosition?: SwitcherCardTextPosition;
   /** Called on change */
   onChange?: (checked: boolean) => void;
   className?: string;
@@ -32,14 +32,14 @@ export interface SwitcherBoxProps {
    Component
    --------------------------------------------------------------------------- */
 
-export const SwitcherBox = React.forwardRef<HTMLDivElement, SwitcherBoxProps>(
+export const SwitcherCard = React.forwardRef<HTMLDivElement, SwitcherCardProps>(
   (
     {
       checked = false,
       disabled = false,
       label,
       description,
-      textOrientation = 'right',
+      textPosition = 'right',
       onChange,
       className,
       name,
@@ -52,7 +52,7 @@ export const SwitcherBox = React.forwardRef<HTMLDivElement, SwitcherBoxProps>(
     const labelId = `${textId}-label`;
     const descriptionId = `${textId}-description`;
 
-    // The native input is the control. Clicks on the rest of the box are
+    // The native input is the control. Clicks on the rest of the card are
     // forwarded to it; clicks inside its own <label> already reach it.
     const handleClick = (e: React.MouseEvent) => {
       if ((e.target as Element).closest('.dls-switcher')) return;
@@ -62,8 +62,8 @@ export const SwitcherBox = React.forwardRef<HTMLDivElement, SwitcherBoxProps>(
     return (
       <div
         ref={ref}
-        className={['dls-switcher-box', className].filter(Boolean).join(' ')}
-        data-text-orientation={textOrientation !== 'right' ? textOrientation : undefined}
+        className={['dls-switcher-card', className].filter(Boolean).join(' ')}
+        data-text-position={textPosition !== 'right' ? textPosition : undefined}
         data-selected={checked ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
         role="group"
@@ -81,9 +81,9 @@ export const SwitcherBox = React.forwardRef<HTMLDivElement, SwitcherBoxProps>(
           aria-describedby={description ? descriptionId : undefined}
         />
         {(label || description) && (
-          <div className="dls-switcher-box__text">
-            {label && <span id={labelId} className="dls-switcher-box__label">{label}</span>}
-            {description && <span id={descriptionId} className="dls-switcher-box__description">{description}</span>}
+          <div className="dls-switcher-card__text">
+            {label && <span id={labelId} className="dls-switcher-card__label">{label}</span>}
+            {description && <span id={descriptionId} className="dls-switcher-card__description">{description}</span>}
           </div>
         )}
       </div>
@@ -91,4 +91,4 @@ export const SwitcherBox = React.forwardRef<HTMLDivElement, SwitcherBoxProps>(
   },
 );
 
-SwitcherBox.displayName = 'SwitcherBox';
+SwitcherCard.displayName = 'SwitcherCard';
