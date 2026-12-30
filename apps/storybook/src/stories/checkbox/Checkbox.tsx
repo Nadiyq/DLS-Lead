@@ -6,7 +6,7 @@ import './checkbox.css';
    Types
    --------------------------------------------------------------------------- */
 
-export type CheckboxTextOrientation = 'right' | 'left';
+export type CheckboxTextPosition = 'right' | 'left';
 
 export interface CheckboxProps {
   /** Checked state */
@@ -20,7 +20,7 @@ export interface CheckboxProps {
   /** Description text below the label */
   description?: string;
   /** Position of the text relative to the checkbox */
-  textOrientation?: CheckboxTextOrientation;
+  textPosition?: CheckboxTextPosition;
   /** Called on change */
   onChange?: (checked: boolean) => void;
   className?: string;
@@ -48,7 +48,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       disabled = false,
       label,
       description,
-      textOrientation = 'right',
+      textPosition = 'right',
       onChange,
       className,
       name,
@@ -76,7 +76,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     return (
       <label
         className={['dls-checkbox', className].filter(Boolean).join(' ')}
-        data-text-orientation={textOrientation !== 'right' ? textOrientation : undefined}
+        data-text-position={textPosition !== 'right' ? textPosition : undefined}
       >
         <input
           ref={inputRef}

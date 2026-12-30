@@ -38,12 +38,12 @@ checkboxes, radiobuttons, and switchers.
 - Visually prominent single-select options in card layouts.
 - Plan or tier selection cards.
 - Settings panels with exclusive toggle options.
-- Consistent with CheckboxBox and SwitcherBox toggle
+- Consistent with CheckboxCard and SwitcherBox toggle
   patterns.
 
 ## Do NOT use for
 - Simple inline radio — use Radiobutton.
-- Multiple selections in card layout — use CheckboxBox.
+- Multiple selections in card layout — use CheckboxCard.
 - Toggle with immediate effect card — use SwitcherBox.
 - Small inline toggles — use Radiobutton.
 
@@ -171,7 +171,7 @@ Spacing/typography:
 - Group RadiobuttonBox items in a container with
   role="radiogroup".
 - All items in a group must share the same name prop.
-- Use the same toggle-box pattern (CheckboxBox,
+- Use the same toggle-box pattern (CheckboxCard,
   RadiobuttonBox, SwitcherBox) within a single group.
 - Do not mix with inline Radiobutton in the same group.
 
@@ -210,7 +210,7 @@ Spacing/typography:
 
 ## Cross-references
 - Radiobutton (inline radio without box)
-- CheckboxBox (multi-select card)
+- CheckboxCard (multi-select card)
 - SwitcherBox (toggle with immediate effect card)
 - FormField (label/hint wrapper)
 - specs/components/radiobutton-box.md

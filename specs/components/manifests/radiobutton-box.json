@@ -2,7 +2,7 @@
   "name": "RadiobuttonBox",
   "kebabName": "radiobutton-box",
   "category": "form control / card",
-  "description": "Card-style radio selection — a bordered box wrapping a Radiobutton with label and description. Used for visually prominent single-select options, consistent with CheckboxBox and SwitcherBox.",
+  "description": "Card-style radio selection — a bordered box wrapping a Radiobutton with label and description. Used for visually prominent single-select options, consistent with CheckboxCard and SwitcherBox.",
   "subComponents": [],
   "variants": [],
   "intents": [],
@@ -163,17 +163,17 @@
     "Visually prominent single-select options in card layouts",
     "Plan or tier selection cards",
     "Settings panels with exclusive toggle options",
-    "Consistent with CheckboxBox and SwitcherBox toggle patterns"
+    "Consistent with CheckboxCard and SwitcherBox toggle patterns"
   ],
   "doNotUseFor": [
     "Simple inline radio — use Radiobutton",
-    "Multiple selections in card layout — use CheckboxBox",
+    "Multiple selections in card layout — use CheckboxCard",
     "Toggle with immediate effect card — use SwitcherBox",
     "Small inline toggles — use Radiobutton"
   ],
   "relations": [
     "Radiobutton",
-    "CheckboxBox",
+    "CheckboxCard",
     "SwitcherBox",
     "FormField"
   ],

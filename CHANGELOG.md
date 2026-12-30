@@ -13,6 +13,9 @@ migrate consuming code.
 ### Breaking
 
 - `Breadcrumbs` no longer exports `Slash`. Import the icon from `lucide-react`.
+- `CheckboxBox` is now `CheckboxCard`, and `CheckboxBoxProps` is
+  `CheckboxCardProps`. The class is `dls-checkbox-card`.
+- `Checkbox` and `CheckboxCard`: `textOrientation` is now `textPosition`.
 
 ### Added
 
@@ -31,6 +34,9 @@ migrate consuming code.
 
 ### Changed
 
+- `Checkbox` draws its check at 16px, as in Figma, and has no border when it is
+  checked and disabled.
+- `CheckboxCard` shows hover, press and keyboard focus on the whole card.
 - `Breadcrumbs` items of type `dropdown` and `more` announce a menu and accept
   `open`. A path that does not fit wraps between items.
 - `build-manifest.mjs` validates sub-components and the full manifest schema, and

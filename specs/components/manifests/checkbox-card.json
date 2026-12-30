@@ -1,6 +1,6 @@
 {
-  "name": "CheckboxBox",
-  "kebabName": "checkbox-box",
+  "name": "CheckboxCard",
+  "kebabName": "checkbox-card",
   "category": "form control / card",
   "description": "Card-style checkbox selection — a bordered box wrapping a Checkbox with label and description. Used for visually prominent toggle selections, consistent with RadiobuttonBox and SwitcherBox.",
   "subComponents": [],
@@ -35,7 +35,7 @@
       "description": "Description text"
     },
     {
-      "name": "textOrientation",
+      "name": "textPosition",
       "type": "\"right\" | \"left\"",
       "required": false,
       "default": "right",
@@ -69,6 +69,8 @@
   ],
   "tokens": [
     "--dls-radius-component-toggle-box",
+    "--dls-color-intent-neutral-subtle",
+    "--dls-color-intent-neutral-base",
     "--dls-color-border-base",
     "--dls-color-border-focus",
     "--dls-color-border-disabled",
@@ -78,6 +80,8 @@
     "--dls-color-text-disabled",
     "--dls-state-hover-overlay",
     "--dls-state-pressed-overlay",
+    "--dls-state-l-delta-hover",
+    "--dls-state-l-delta-pressed",
     "--dls-state-focus-ring-color",
     "--dls-spacing-1",
     "--dls-spacing-2",
@@ -92,10 +96,11 @@
   ],
   "states": {
     "implementation": "overlay",
-    "rationale": "Container uses overlay tokens for hover. Selected container uses pressed-overlay as background with border-focus. Non-filled surface.",
+    "rationale": "Overlay tokens tint the whole card on hover and press. A checked card has the neutral subtle background with border-focus, and keeps it under the tint. The checkbox inside follows the card.",
     "available": [
       ":hover:not([data-disabled])",
-      ":focus-within",
+      ":active:not([data-disabled])",
+      ":has(input:focus-visible)",
       "[data-selected]",
       "[data-disabled]"
     ],
@@ -120,16 +125,16 @@
       "Tab": "Moves focus to the next focusable element"
     },
     "respectsReducedMotion": true,
-    "focusManagement": "The native input is the only tab stop; the box shows the focus ring via :focus-within"
+    "focusManagement": "The native input is the only tab stop; the card shows the focus ring when the input matches :focus-visible"
   },
   "figma": {
     "nodeId": "6602:6368",
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6602-6368",
     "propertyMapping": [
       {
-        "figmaProperty": "selected?",
+        "figmaProperty": "checked",
         "reactProp": "checked",
-        "note": "Boolean. Figma 'selected' maps to code 'checked'."
+        "note": "true or false in Figma, off by default as in code."
       },
       {
         "figmaProperty": "state",
@@ -137,8 +142,8 @@
         "note": "Figma-only visual state (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code."
       },
       {
-        "figmaProperty": "text-orientation",
-        "reactProp": "textOrientation",
+        "figmaProperty": "text-position",
+        "reactProp": "textPosition",
         "note": "Direct mapping: right, left."
       },
       {
@@ -184,8 +189,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-30T09:03:55.673Z",
+    "generatedAt": "2026-12-30T09:18:43.907Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "1c6576262e8df80c"
+    "sourceHash": "1f59f8156069ce8e"
   }
 }

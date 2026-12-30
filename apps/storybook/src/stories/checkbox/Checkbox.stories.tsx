@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { Checkbox } from './Checkbox';
 import type { CheckboxProps } from './Checkbox';
-import { CheckboxBox } from './CheckboxBox';
-import type { CheckboxBoxProps } from './CheckboxBox';
+import { CheckboxCard } from './CheckboxCard';
+import type { CheckboxCardProps } from './CheckboxCard';
 import { Badge } from '../Badge';
 import { Button } from '../Button';
 import { Text } from '../text/Text';
@@ -42,7 +42,7 @@ export const Playground: Story = {
     disabled: false,
     label: 'Accept terms',
     description: 'You agree to our terms of service',
-    textOrientation: 'right',
+    textPosition: 'right',
   },
 };
 
@@ -98,18 +98,18 @@ export const WithDescription: Story = {
 };
 
 // ---------------------------------------------------------------------------
-// Text orientation
+// Text position
 // ---------------------------------------------------------------------------
 
-export const TextOrientation: Story = {
+export const TextPosition: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Section title="Right (default)">
-        <Checkbox checked label="Label text" description="Description text" textOrientation="right" />
+        <Checkbox checked label="Label text" description="Description text" textPosition="right" />
       </Section>
       <Section title="Left">
-        <Checkbox checked label="Label text" description="Description text" textOrientation="left" />
+        <Checkbox checked label="Label text" description="Description text" textPosition="left" />
       </Section>
     </div>
   ),
@@ -186,9 +186,9 @@ const LiveCheckbox = ({ checked = false, ...props }: CheckboxProps) => {
   return <Checkbox {...props} checked={on} onChange={setOn} />;
 };
 
-const LiveCheckboxBox = ({ checked = false, ...props }: CheckboxBoxProps) => {
+const LiveCheckboxCard = ({ checked = false, ...props }: CheckboxCardProps) => {
   const [on, setOn] = React.useState(checked);
-  return <CheckboxBox {...props} checked={on} onChange={setOn} />;
+  return <CheckboxCard {...props} checked={on} onChange={setOn} />;
 };
 
 const UseCase = ({ title, description, children }: { title: string; description: string; children: React.ReactNode }) => (
@@ -303,9 +303,9 @@ export const UseCases: Story = {
           />
         </UseCase>
 
-        <UseCase title="Agree before continuing" description="The box gives the step more weight than plain text.">
+        <UseCase title="Agree before continuing" description="The card gives the step more weight than plain text.">
           <div style={{ ...stack(4), alignItems: 'flex-start' }}>
-            <LiveCheckboxBox
+            <LiveCheckboxCard
               checked
               label="I agree to the terms and conditions"
               description="You confirm that you have read and accepted the Terms of Service and Privacy Policy."
@@ -328,24 +328,24 @@ export const UseCases: Story = {
 
         <UseCase title="Not available" description="Say why it is locked, so nobody has to guess.">
           <div style={stack(2)}>
-            <CheckboxBox disabled label="Single sign-on" description="Available on the Business plan" />
-            <CheckboxBox checked disabled label="Audit log" description="Always on for your plan" />
+            <CheckboxCard disabled label="Single sign-on" description="Available on the Business plan" />
+            <CheckboxCard checked disabled label="Audit log" description="Always on for your plan" />
           </div>
         </UseCase>
 
-        <UseCase title="A few options that matter" description="Boxes for two to four options with a description each.">
+        <UseCase title="A few options that matter" description="Cards for two to four options with a description each.">
           <div style={stack(2)}>
-            <LiveCheckboxBox checked label="Contacts" description="Names, emails and phone numbers" />
-            <LiveCheckboxBox checked label="Invoices" description="The last 24 months" />
-            <LiveCheckboxBox label="Projects" description="With their tasks and files" />
+            <LiveCheckboxCard checked label="Contacts" description="Names, emails and phone numbers" />
+            <LiveCheckboxCard checked label="Invoices" description="The last 24 months" />
+            <LiveCheckboxCard label="Projects" description="With their tasks and files" />
           </div>
         </UseCase>
 
         <UseCase title="Text on the left" description="For settings, so all the controls share the right edge.">
           <div style={stack(4)}>
-            <LiveCheckbox checked textOrientation="left" label="Weekly summary" description="Every Monday morning" />
-            <LiveCheckbox checked textOrientation="left" label="Mentions" description="When someone writes your name" />
-            <LiveCheckbox textOrientation="left" label="Invoice reminders" description="Three days before the due date" />
+            <LiveCheckbox checked textPosition="left" label="Weekly summary" description="Every Monday morning" />
+            <LiveCheckbox checked textPosition="left" label="Mentions" description="When someone writes your name" />
+            <LiveCheckbox textPosition="left" label="Invoice reminders" description="Three days before the due date" />
           </div>
         </UseCase>
       </div>

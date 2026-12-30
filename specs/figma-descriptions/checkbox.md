@@ -59,7 +59,7 @@ and disabled states with text on either side.
 ### Figma component set: checkbox-label (59:7170)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| text-orientation | textOrientation  | right, left. |
+| text-position | textPosition  | right, left. |
 | label            | label            | Editable text. |
 | description      | —                | Boolean in Figma. In code the description shows when it is set. |
 | description-text | description      | Editable text. |
@@ -72,7 +72,7 @@ and disabled states with text on either side.
 | disabled         | boolean, default false. |
 | label            | string, optional. Label text. |
 | description      | string, optional. Description below label. |
-| textOrientation  | "right" | "left", default "right". |
+| textPosition  | "right" | "left", default "right". |
 | onChange          | (checked: boolean) => void, optional. |
 | name             | string, optional. Native name attribute. |
 | value            | string, optional. Native value attribute. |
@@ -88,7 +88,7 @@ Notes:
 
 ## Anatomy
 1. Root — <label class="dls-checkbox">, wrapping click
-   target. data-text-orientation="left" when reversed.
+   target. data-text-position="left" when reversed.
 2. Hidden input — <input type="checkbox"
    class="dls-checkbox__input">, visually hidden but
    functionally active. Forwarded ref.
@@ -114,7 +114,7 @@ Notes:
 - disabled         boolean, default false.
 - label            string, optional.
 - description      string, optional.
-- textOrientation  "right" | "left", default "right".
+- textPosition  "right" | "left", default "right".
 - onChange          (checked: boolean) => void, optional.
 - name             string, optional.
 - value            string, optional.
@@ -192,8 +192,8 @@ Typography/spacing:
 - Checkbox is self-contained. Do not nest other components.
 - For labeled forms, wrap in FormField for labels/hints.
 - For groups of checkboxes, use a <fieldset> with <legend>.
-- Use CheckboxBox for a checkbox with text in a bordered box.
-- Use textOrientation="left" for right-aligned checkboxes
+- Use CheckboxCard for a checkbox with text in a bordered box.
+- Use textPosition="left" for right-aligned checkboxes
   (e.g., in settings lists).
 
 ## Known deviations
@@ -226,13 +226,13 @@ Typography/spacing:
 <!-- Left-oriented text -->
 <Checkbox
   label="Enable feature"
-  textOrientation="left"
+  textPosition="left"
   checked={enabled}
   onChange={setEnabled}
 />
 
 ## Cross-references
-- CheckboxBox (standalone visual box)
+- CheckboxCard (checkbox with text in a bordered box)
 - Radiobutton (mutually exclusive choices)
 - Switcher (toggle with immediate effect)
 - FormField (label/hint wrapper)

@@ -57,4 +57,4 @@ Use `SwitcherBox` for card-style toggle selections — a bordered box wrapping a
 
 - [switcher.md](switcher.md)
 - [radiobutton-box.md](radiobutton-box.md)
-- [checkbox-box.md](checkbox-box.md)
+- [checkbox-card.md](checkbox-card.md)

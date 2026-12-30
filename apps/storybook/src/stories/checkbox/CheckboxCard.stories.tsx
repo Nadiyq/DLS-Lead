@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { CheckboxBox } from './CheckboxBox';
+import { CheckboxCard } from './CheckboxCard';
 
 const meta = {
-  title: 'Components/CheckboxBox',
-  component: CheckboxBox,
+  title: 'Components/CheckboxCard',
+  component: CheckboxCard,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
-} satisfies Meta<typeof CheckboxBox>;
+} satisfies Meta<typeof CheckboxCard>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -35,7 +35,7 @@ export const Playground: Story = {
     disabled: false,
     label: 'Label text',
     description: 'Description text',
-    textOrientation: 'right',
+    textPosition: 'right',
   },
 };
 
@@ -47,25 +47,25 @@ export const SelectionStates: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', gap: 16 }}>
-      <CheckboxBox label="Unselected" description="Not checked" />
-      <CheckboxBox checked label="Selected" description="Currently checked" />
+      <CheckboxCard label="Unselected" description="Not checked" />
+      <CheckboxCard checked label="Selected" description="Currently checked" />
     </div>
   ),
 };
 
 // ---------------------------------------------------------------------------
-// Text orientation
+// Text position
 // ---------------------------------------------------------------------------
 
-export const TextOrientation: Story = {
+export const TextPosition: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Section title="Right (default)">
-        <CheckboxBox checked label="Label text" description="Description text" textOrientation="right" />
+        <CheckboxCard checked label="Label text" description="Description text" textPosition="right" />
       </Section>
       <Section title="Left">
-        <CheckboxBox checked label="Label text" description="Description text" textOrientation="left" />
+        <CheckboxCard checked label="Label text" description="Description text" textPosition="left" />
       </Section>
     </div>
   ),
@@ -79,8 +79,8 @@ export const Disabled: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', gap: 16 }}>
-      <CheckboxBox disabled label="Disabled unchecked" description="Cannot interact" />
-      <CheckboxBox checked disabled label="Disabled checked" description="Cannot interact" />
+      <CheckboxCard disabled label="Disabled unchecked" description="Cannot interact" />
+      <CheckboxCard checked disabled label="Disabled checked" description="Cannot interact" />
     </div>
   ),
 };
@@ -104,19 +104,19 @@ export const InteractiveGroup: Story = {
 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 280 }}>
-        <CheckboxBox
+        <CheckboxCard
           checked={selected.email}
           onChange={() => toggle('email')}
           label="Email notifications"
           description="Receive updates via email"
         />
-        <CheckboxBox
+        <CheckboxCard
           checked={selected.push}
           onChange={() => toggle('push')}
           label="Push notifications"
           description="Get real-time alerts on your device"
         />
-        <CheckboxBox
+        <CheckboxCard
           checked={selected.sms}
           onChange={() => toggle('sms')}
           label="SMS alerts"

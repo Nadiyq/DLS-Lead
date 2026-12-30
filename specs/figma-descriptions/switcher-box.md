@@ -32,7 +32,7 @@ Card-style toggle container wrapping a Switcher with label
 and description. Used to make a toggle control more visually
 prominent or for better visual consistency with surrounding
 elements like buttons and filters. Same box pattern is shared
-across CheckboxBox, RadiobuttonBox, and SwitcherBox.
+across CheckboxCard, RadiobuttonBox, and SwitcherBox.
 
 ## Use when
 - Toggle needs visual prominence in a card layout.
@@ -41,7 +41,7 @@ across CheckboxBox, RadiobuttonBox, and SwitcherBox.
 
 ## Do NOT use for
 - Inline toggles without card treatment — use Switcher.
-- Multi-select cards — use CheckboxBox.
+- Multi-select cards — use CheckboxCard.
 - Mutually exclusive card selection — use RadiobuttonBox.
 
 ## Figma → Code mapping
@@ -107,7 +107,7 @@ Notes:
 ## Tokens used
 L4 component token:
 - --dls-radius-component-toggle-box (shared with
-  CheckboxBox and RadiobuttonBox)
+  CheckboxCard and RadiobuttonBox)
 
 L2 semantic tokens:
 - --dls-color-border-base (unselected border)
@@ -169,7 +169,7 @@ Typography/spacing:
   <legend>.
 - Use Switcher when card treatment is not needed.
 - Shared box pattern: same --dls-radius-component-toggle-box
-  token is used by CheckboxBox and RadiobuttonBox.
+  token is used by CheckboxCard and RadiobuttonBox.
 
 ## Known deviations
 - No L4 color tokens in tokens.json. Uses L2 semantic
@@ -203,7 +203,7 @@ Typography/spacing:
 
 ## Cross-references
 - Switcher (inline toggle without card)
-- CheckboxBox (multi-select card)
+- CheckboxCard (multi-select card)
 - RadiobuttonBox (exclusive-select card)
 - FormField (label/hint wrapper)
 - specs/components/switcher-box.md

@@ -165,19 +165,19 @@
   ],
   "doNotUseFor": [
     "Inline toggles without card treatment — use Switcher",
-    "Multi-select cards — use CheckboxBox",
+    "Multi-select cards — use CheckboxCard",
     "Mutually exclusive card selection — use RadiobuttonBox"
   ],
   "relations": [
     "Switcher",
-    "CheckboxBox",
+    "CheckboxCard",
     "RadiobuttonBox",
     "FormField"
   ],
   "knownDeviations": [
     {
       "area": "token-layer",
-      "description": "No L4 color tokens in tokens.json. Uses L2 semantic and L3 state tokens directly. Only --dls-radius-component-toggle-box exists as L4 (shared with CheckboxBox and RadiobuttonBox).",
+      "description": "No L4 color tokens in tokens.json. Uses L2 semantic and L3 state tokens directly. Only --dls-radius-component-toggle-box exists as L4 (shared with CheckboxCard and RadiobuttonBox).",
       "severity": "low"
     }
   ],

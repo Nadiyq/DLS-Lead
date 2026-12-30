@@ -33,7 +33,7 @@ applied to every component in the system — both Figma and code side.
 | Twenty-second manifest (Avatar) | DONE | `specs/components/manifests/avatar.json` |
 | Twenty-third manifest (AvatarStack) | DONE | `specs/components/manifests/avatar-stack.json` |
 | Twenty-fourth manifest (Checkbox) | DONE | `specs/components/manifests/checkbox.json` |
-| Twenty-fifth manifest (CheckboxBox) | DONE | `specs/components/manifests/checkbox-box.json` |
+| Twenty-fifth manifest (CheckboxCard) | DONE | `specs/components/manifests/checkbox-card.json` |
 | Twenty-sixth manifest (Radiobutton) | DONE | `specs/components/manifests/radiobutton.json` |
 | Twenty-seventh manifest (RadiobuttonBox) | DONE | `specs/components/manifests/radiobutton-box.json` |
 | Twenty-eighth manifest (Switcher) | DONE | `specs/components/manifests/switcher.json` |
@@ -190,7 +190,7 @@ prevents cascading issues.
 | # | Component | Spec | Inline SVG | Missing reduced-motion | L4 color tokens in JSON |
 |---|-----------|------|------------|------------------------|-------------------------|
 | 11 | **Checkbox** | checkbox.md | FIXED | FIXED | No |
-| 12 | **CheckboxBox** | checkbox-box.md | No | FIXED | No |
+| 12 | **CheckboxCard** | checkbox-card.md | No | FIXED | No |
 | 13 | **Radiobutton** | radiobutton.md | No | No | No |
 | 14 | **RadiobuttonBox** | radiobutton-box.md | No | No | No |
 | 15 | **Switcher** | switcher.md | No | FIXED | No |

@@ -56,5 +56,5 @@ Use `RadiobuttonBox` for card-style radio selections — a bordered box wrapping
 ## Cross-References
 
 - [radiobutton.md](radiobutton.md)
-- [checkbox-box.md](checkbox-box.md)
+- [checkbox-card.md](checkbox-card.md)
 - [switcher-box.md](switcher-box.md)

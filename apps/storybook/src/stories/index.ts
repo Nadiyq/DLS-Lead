@@ -26,7 +26,7 @@ export * from './carousel/CarouselArrow';
 export * from './carousel/CarouselDots';
 export * from './carousel/CarouselItem';
 export * from './checkbox/Checkbox';
-export * from './checkbox/CheckboxBox';
+export * from './checkbox/CheckboxCard';
 export * from './checkmark/Checkmark';
 export * from './chip-field/ChipField';
 export * from './chip/Chip';

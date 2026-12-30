@@ -1,14 +1,14 @@
 import React from 'react';
 import { Checkbox } from './Checkbox';
-import './checkbox-box.css';
+import './checkbox-card.css';
 
 /* ---------------------------------------------------------------------------
    Types
    --------------------------------------------------------------------------- */
 
-export type CheckboxBoxTextOrientation = 'right' | 'left';
+export type CheckboxCardTextPosition = 'right' | 'left';
 
-export interface CheckboxBoxProps {
+export interface CheckboxCardProps {
   /** Checked state */
   checked?: boolean;
   /** Disabled */
@@ -18,7 +18,7 @@ export interface CheckboxBoxProps {
   /** Description text */
   description?: string;
   /** Text position relative to checkbox */
-  textOrientation?: CheckboxBoxTextOrientation;
+  textPosition?: CheckboxCardTextPosition;
   /** Called on change */
   onChange?: (checked: boolean) => void;
   className?: string;
@@ -32,14 +32,14 @@ export interface CheckboxBoxProps {
    Component
    --------------------------------------------------------------------------- */
 
-export const CheckboxBox = React.forwardRef<HTMLDivElement, CheckboxBoxProps>(
+export const CheckboxCard = React.forwardRef<HTMLDivElement, CheckboxCardProps>(
   (
     {
       checked = false,
       disabled = false,
       label,
       description,
-      textOrientation = 'right',
+      textPosition = 'right',
       onChange,
       className,
       name,
@@ -62,8 +62,8 @@ export const CheckboxBox = React.forwardRef<HTMLDivElement, CheckboxBoxProps>(
     return (
       <div
         ref={ref}
-        className={['dls-checkbox-box', className].filter(Boolean).join(' ')}
-        data-text-orientation={textOrientation !== 'right' ? textOrientation : undefined}
+        className={['dls-checkbox-card', className].filter(Boolean).join(' ')}
+        data-text-position={textPosition !== 'right' ? textPosition : undefined}
         data-selected={checked ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
         role="group"
@@ -81,9 +81,9 @@ export const CheckboxBox = React.forwardRef<HTMLDivElement, CheckboxBoxProps>(
           aria-describedby={description ? descriptionId : undefined}
         />
         {(label || description) && (
-          <div className="dls-checkbox-box__text">
-            {label && <span id={labelId} className="dls-checkbox-box__label">{label}</span>}
-            {description && <span id={descriptionId} className="dls-checkbox-box__description">{description}</span>}
+          <div className="dls-checkbox-card__text">
+            {label && <span id={labelId} className="dls-checkbox-card__label">{label}</span>}
+            {description && <span id={descriptionId} className="dls-checkbox-card__description">{description}</span>}
           </div>
         )}
       </div>
@@ -91,4 +91,4 @@ export const CheckboxBox = React.forwardRef<HTMLDivElement, CheckboxBoxProps>(
   },
 );
 
-CheckboxBox.displayName = 'CheckboxBox';
+CheckboxCard.displayName = 'CheckboxCard';

@@ -76,6 +76,8 @@ Names:
 - Something that opens and closes has `open` with `off` and `on`, not `active`.
 - Options are lowercase: `m`, `s`, `on`, `off`.
 - Direction is `orientation` with `horizontal` and `vertical`, in every component. No `horizontal?` or `vertical` true/false.
+- The side the text is on is `text-position` with `right` and `left`, not `text-orientation`.
+- A control that is on or off has `checked`, off by default, not `selected`. The same control in a bordered box ends in `-card`: `checkbox-card`. The whole card shows hover, press and focus, with one focus ring, and the control inside is not exposed.
 - The button family (`button`, `icon-button`, `button-group`) starts on `filled`.
 - The default option is the same as the default in code.
 

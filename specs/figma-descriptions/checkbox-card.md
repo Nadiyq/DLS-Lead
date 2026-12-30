@@ -1,29 +1,29 @@
-# CheckboxBox
+# CheckboxCard
 
 Category: form control / card
-React: <CheckboxBox>
-Spec: specs/components/checkbox-box.md
-TSX: apps/storybook/src/stories/checkbox/CheckboxBox.tsx
-Storybook: https://storybook.dlslead.com/?path=/docs/components-checkboxbox--docs
+React: <CheckboxCard>
+Spec: specs/components/checkbox-card.md
+TSX: apps/storybook/src/stories/checkbox/CheckboxCard.tsx
+Storybook: https://storybook.dlslead.com/?path=/docs/components-checkboxcard--docs
 Figma: https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=6602-6368
 
 --------------------------------------------
 ## State implementation contract
 
-Container uses overlay tokens for hover and selected
-background. Non-filled surface.
+Overlay tokens tint the whole card. A checked card keeps
+its own color under the tint. The checkbox inside shows
+the same hover and press state as the card.
 
-- Unselected: border → `--dls-color-border-base`
-- Selected: bg → `--dls-state-pressed-overlay`,
+- Unchecked: border → `--dls-color-border-base`
+- Checked: bg → `--dls-color-intent-neutral-subtle`,
   border → `--dls-color-border-focus`
-- Hover: bg → `--dls-state-hover-overlay`
-- Selected hover: bg → `--dls-state-pressed-overlay`
-  (unchanged)
-- Focus-within: ring → `--dls-state-focus-ring-color`
-  (0 0 0 3px box-shadow)
+- Hover: `--dls-state-hover-overlay` on top of the bg
+- Pressed: `--dls-state-pressed-overlay` on top of the bg
+- Focus-visible: ring → `--dls-state-focus-ring-color`
+  (0 0 0 3px box-shadow), on the card only
 - Disabled: border → `--dls-color-border-disabled`,
   pointer-events none
-- Disabled + selected: bg → `--dls-color-surface-disabled`
+- Disabled + checked: bg → `--dls-color-surface-disabled`
 --------------------------------------------
 
 ## Purpose
@@ -49,12 +49,12 @@ checkboxes, radiobuttons, and switchers.
 
 ## Figma → Code mapping
 
-### Figma component set: checkbox-box (6602:6368)
+### Figma component set: checkbox-card (6602:6368)
 | Figma property   | React prop       | Values / Notes |
 |------------------|------------------|----------------|
-| selected?        | checked          | Boolean. Figma "selected?" → code "checked". |
+| checked        | checked          | On or off. Off by default, as in code. |
 | state            | —                | Figma-only (normal/hover/focus/pressed/disabled). CSS pseudo-classes + disabled prop in code. |
-| text-orientation | textOrientation  | Direct mapping: right, left. |
+| text-position | textPosition  | Direct mapping: right, left. |
 | label            | label            | Editable text in Figma. String prop in code. |
 | description      | —                | Boolean toggle in Figma (show/hide). In code, presence of description string controls visibility. |
 | description-text | description      | Editable text in Figma. description string prop in code. |
@@ -66,7 +66,7 @@ checkboxes, radiobuttons, and switchers.
 | disabled         | boolean, default false. |
 | label            | string, optional. |
 | description      | string, optional. |
-| textOrientation  | "right" | "left", default "right". |
+| textPosition  | "right" | "left", default "right". |
 | onChange          | (checked: boolean) => void, optional. |
 | name             | string, optional. |
 | value            | string, optional. |
@@ -77,22 +77,21 @@ Notes:
   description-text (string) properties. In code, a single
   description string prop controls both visibility and
   content.
-- Figma "selected?" maps to code "checked".
 - The internal Checkbox component handles the check/minus
   icon rendering.
 
 ## Anatomy
-1. Root — <div class="dls-checkbox-box" role="group">,
+1. Root — <div class="dls-checkbox-card" role="group">,
    clickable container with border and padding.
-   data-selected, data-disabled, data-text-orientation
+   data-selected, data-disabled, data-text-position
    attributes.
 2. Checkbox — embedded <Checkbox> component (internal).
    Handles the visual box and check/minus icon.
-3. Text block — <div class="dls-checkbox-box__text">,
+3. Text block — <div class="dls-checkbox-card__text">,
    contains label and description.
-4. Label — <span class="dls-checkbox-box__label">,
+4. Label — <span class="dls-checkbox-card__label">,
    medium text, primary color.
-5. Description — <span class="dls-checkbox-box__description">,
+5. Description — <span class="dls-checkbox-card__description">,
    small text, secondary color.
 
 ## Props / API
@@ -100,7 +99,7 @@ Notes:
 - disabled         boolean, default false.
 - label            string, optional.
 - description      string, optional.
-- textOrientation  "right" | "left", default "right".
+- textPosition  "right" | "left", default "right".
 - onChange          (checked: boolean) => void, optional.
 - name             string, optional.
 - value            string, optional.
@@ -112,17 +111,21 @@ L4 component token (shared):
 - --dls-radius-component-toggle-box
 
 L2 semantic tokens:
-- --dls-color-border-base (unselected border)
-- --dls-color-border-focus (selected border)
+- --dls-color-intent-neutral-subtle (checked bg)
+- --dls-color-intent-neutral-base (checkbox inside)
+- --dls-color-border-base (unchecked border)
+- --dls-color-border-focus (checked border)
 - --dls-color-border-disabled (disabled border)
-- --dls-color-surface-disabled (disabled + selected bg)
+- --dls-color-surface-disabled (disabled + checked bg)
 - --dls-color-text-primary (label)
 - --dls-color-text-secondary (description)
 - --dls-color-text-disabled (disabled text)
 
 L3 state tokens:
 - --dls-state-hover-overlay (hover bg)
-- --dls-state-pressed-overlay (selected bg)
+- --dls-state-pressed-overlay (pressed bg)
+- --dls-state-l-delta-hover, --dls-state-l-delta-pressed
+  (checkbox inside, when checked)
 - --dls-state-focus-ring-color (focus ring)
 
 Spacing/typography:
@@ -135,18 +138,17 @@ Spacing/typography:
 
 ## States
 
-### Figma representation (checkbox-box 6602:6368)
-- selected?: true / false
+### Figma representation (checkbox-card 6602:6368)
+- checked: true / false
 - state: normal / hover / focus / pressed / disabled
-- text-orientation: right / left
+- text-position: right / left
 
 ### Code implementation
-- :hover:not([data-disabled]) — hover overlay bg.
-- [data-selected]:hover:not([data-disabled]) — pressed
-  overlay bg (unchanged from selected base).
-- :focus-within:not([data-disabled]) — box-shadow focus
-  ring (0 0 0 3px).
-- [data-selected] — pressed overlay bg + focus border.
+- :hover:not([data-disabled]) — hover overlay on the card.
+- :active:not([data-disabled]) — pressed overlay on the card.
+- :has(input:focus-visible) — box-shadow focus ring
+  (0 0 0 3px) on the card.
+- [data-selected] — neutral subtle bg + focus border.
 - [data-disabled] — disabled border, no pointer events.
 - [data-disabled][data-selected] — disabled surface bg.
 - Transition: background 150ms ease, border-color 150ms
@@ -158,17 +160,17 @@ Spacing/typography:
   labelled by the label and described by the description.
 - Keyboard: Space toggles checked state.
 - Contains an internal Checkbox with hidden native input.
-- Focus ring appears via :focus-within on the container.
+- Focus ring appears on the card for keyboard focus only.
 - Disabled uses aria-disabled, pointer-events: none, and
   cursor: not-allowed.
 - Respects prefers-reduced-motion.
 
 ## Composition rules
-- CheckboxBox wraps an internal Checkbox component.
+- CheckboxCard wraps an internal Checkbox component.
   Do not nest additional components.
-- For groups, stack CheckboxBox items vertically with
+- For groups, stack CheckboxCard items vertically with
   consistent spacing.
-- Use the same toggle-box pattern (CheckboxBox,
+- Use the same toggle-box pattern (CheckboxCard,
   RadiobuttonBox, SwitcherBox) within a single group.
 - Do not mix with inline Checkbox in the same group.
 
@@ -178,7 +180,7 @@ Spacing/typography:
   shared across all toggle box variants. Severity: low.
 
 ## Code example
-<CheckboxBox
+<CheckboxCard
   label="Email notifications"
   description="Receive updates via email"
   checked={emailAlerts}
@@ -186,16 +188,16 @@ Spacing/typography:
 />
 
 <!-- Left-oriented text -->
-<CheckboxBox
+<CheckboxCard
   label="Enable feature"
   description="Turn on this option"
-  textOrientation="left"
+  textPosition="left"
   checked={enabled}
   onChange={setEnabled}
 />
 
 <!-- Disabled -->
-<CheckboxBox
+<CheckboxCard
   label="Premium feature"
   description="Upgrade to unlock"
   disabled
@@ -206,4 +208,4 @@ Spacing/typography:
 - RadiobuttonBox (mutually exclusive card selection)
 - SwitcherBox (toggle with immediate effect card)
 - FormField (label/hint wrapper)
-- specs/components/checkbox-box.md
+- specs/components/checkbox-card.md

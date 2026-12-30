@@ -19,7 +19,7 @@ source_of_truth:
 
 ## Overview
 
-Use `Checkbox` for binary or indeterminate selections. Supports label, description, and text orientation.
+Use `Checkbox` for binary or indeterminate selections. Supports label, description, and text position.
 
 Do not use it for mutually exclusive choices; use `Radiobutton` for that.
 
@@ -43,7 +43,7 @@ Do not use it for mutually exclusive choices; use `Radiobutton` for that.
 - `disabled`
 - `label`
 - `description`
-- `textOrientation` — `right | left`
+- `textPosition` — `right | left`
 - `onChange`
 - `name`, `value`
 - `aria-label` or `aria-labelledby` — required when the checkbox has no visible `label`

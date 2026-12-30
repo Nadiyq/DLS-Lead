@@ -119,7 +119,7 @@ Every public export, re-exported from `apps/storybook/src/stories/index.ts`. Spe
 - CarouselDots: `CarouselDots` from `apps/storybook/src/stories/carousel/CarouselDots.tsx`
 - CarouselItem: `CarouselItem` from `apps/storybook/src/stories/carousel/CarouselItem.tsx`
 - [Checkbox](specs/components/checkbox.md): `Checkbox` from `apps/storybook/src/stories/checkbox/Checkbox.tsx`
-- [CheckboxBox](specs/components/checkbox-box.md): `CheckboxBox` from `apps/storybook/src/stories/checkbox/CheckboxBox.tsx`
+- [CheckboxCard](specs/components/checkbox-card.md): `CheckboxCard` from `apps/storybook/src/stories/checkbox/CheckboxCard.tsx`
 - [Checkmark](specs/components/checkmark.md): `Checkmark` from `apps/storybook/src/stories/checkmark/Checkmark.tsx`
 - [Chip](specs/components/chip.md): `Chip` from `apps/storybook/src/stories/chip/Chip.tsx`
 - [ChipField](specs/components/chip-field.md): `ChipField` from `apps/storybook/src/stories/chip-field/ChipField.tsx`

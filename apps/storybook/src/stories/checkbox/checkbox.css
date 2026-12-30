@@ -61,8 +61,8 @@
 
 /* Icons — use opacity for smooth transitions */
 .dls-checkbox__box svg {
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
   opacity: 0;
   transition: opacity 150ms ease;
   position: absolute;
@@ -161,11 +161,17 @@
   color: var(--dls-color-text-disabled);
 }
 
+/* Checked and indeterminate have no visible border, also when disabled */
+.dls-checkbox__input:checked:disabled + .dls-checkbox__box-wrapper .dls-checkbox__box,
+.dls-checkbox__input:indeterminate:disabled + .dls-checkbox__box-wrapper .dls-checkbox__box {
+  border-color: var(--dls-color-surface-disabled);
+}
+
 /* ---------------------------------------------------------------------------
-   Text orientation — label before checkbox
+   Text position — label before checkbox
    --------------------------------------------------------------------------- */
 
-.dls-checkbox[data-text-orientation="left"] {
+.dls-checkbox[data-text-position="left"] {
   flex-direction: row-reverse;
 }
 

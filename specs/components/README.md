@@ -52,7 +52,7 @@ These files document the DLS components that agents should reach for first. Stor
 | Preset period + calendar | [calendar-periods.md](calendar-periods.md) |
 | OTP / verification code | [otp-field.md](otp-field.md) |
 | Checkbox | [checkbox.md](checkbox.md) |
-| Checkbox card | [checkbox-box.md](checkbox-box.md) |
+| Checkbox card | [checkbox-card.md](checkbox-card.md) |
 | Radio button | [radiobutton.md](radiobutton.md) |
 | Radio button card | [radiobutton-box.md](radiobutton-box.md) |
 | Toggle switch | [switcher.md](switcher.md) |
@@ -174,7 +174,7 @@ Generated from the public barrel `apps/storybook/src/stories/index.ts`. Every ex
 - CarouselDots: `CarouselDots` from `apps/storybook/src/stories/carousel/CarouselDots.tsx`
 - CarouselItem: `CarouselItem` from `apps/storybook/src/stories/carousel/CarouselItem.tsx`
 - [Checkbox](checkbox.md): `Checkbox` from `apps/storybook/src/stories/checkbox/Checkbox.tsx`
-- [CheckboxBox](checkbox-box.md): `CheckboxBox` from `apps/storybook/src/stories/checkbox/CheckboxBox.tsx`
+- [CheckboxCard](checkbox-card.md): `CheckboxCard` from `apps/storybook/src/stories/checkbox/CheckboxCard.tsx`
 - [Checkmark](checkmark.md): `Checkmark` from `apps/storybook/src/stories/checkmark/Checkmark.tsx`
 - [Chip](chip.md): `Chip` from `apps/storybook/src/stories/chip/Chip.tsx`
 - [ChipField](chip-field.md): `ChipField` from `apps/storybook/src/stories/chip-field/ChipField.tsx`

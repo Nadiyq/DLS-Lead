@@ -42,7 +42,7 @@
       "description": "Description text below the label"
     },
     {
-      "name": "textOrientation",
+      "name": "textPosition",
       "type": "\"right\" | \"left\"",
       "required": false,
       "default": "right",
@@ -190,7 +190,7 @@
         "nodeId": "59:7170",
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=59-7170",
         "propertyMapping": [
-          { "figmaProperty": "text-orientation", "reactProp": "textOrientation" },
+          { "figmaProperty": "text-position", "reactProp": "textPosition" },
           { "figmaProperty": "label", "reactProp": "label" },
           { "figmaProperty": "description", "reactProp": null, "note": "Figma boolean. In React the description shows when it is set." },
           { "figmaProperty": "description-text", "reactProp": "description" }
@@ -210,7 +210,7 @@
     "Single on/off with visual toggle — use Switcher"
   ],
   "relations": [
-    "CheckboxBox",
+    "CheckboxCard",
     "Radiobutton",
     "Switcher",
     "FormField"
@@ -228,8 +228,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-30T09:03:55.601Z",
+    "generatedAt": "2026-12-30T09:18:43.813Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "c526cf492095101f"
+    "sourceHash": "9fe02c1ac5662801"
   }
 }
