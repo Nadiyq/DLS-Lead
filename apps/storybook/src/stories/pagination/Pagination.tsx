@@ -174,11 +174,13 @@ PaginationItemsPerPage.displayName = 'PaginationItemsPerPage';
    Pagination — composed full bar
    =========================================================================== */
 
-export type PaginationVariant = 'bordered' | 'borderless';
-
 export interface PaginationProps {
-  /** `bordered` has a line on top, `borderless` has none */
-  variant?: PaginationVariant;
+  /** A line on top */
+  bordered?: boolean;
+  /** Space on the left and right. Turn it off where the content around has none, such as inside a card. */
+  padding?: boolean;
+  /** Page numbers between Previous and Next. They also hide when the bar is too narrow for them. */
+  showPages?: boolean;
   /** Current page (1-based) */
   currentPage: number;
   /** Total number of pages */
@@ -221,7 +223,9 @@ function getPageNumbers(current: number, total: number): (number | 'more')[] {
 export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
   (
     {
-      variant = 'bordered',
+      bordered = true,
+      padding = true,
+      showPages = true,
       currentPage,
       totalPages,
       totalItems,
@@ -234,13 +238,14 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
     },
     ref,
   ) => {
-    const pages = getPageNumbers(currentPage, totalPages);
+    const pages = showPages ? getPageNumbers(currentPage, totalPages) : [];
 
     return (
       <nav
         ref={ref}
         className={['dls-pagination', className].filter(Boolean).join(' ')}
-        data-variant={variant}
+        data-bordered={bordered}
+        data-padding={padding}
         aria-label={ariaLabel}
       >
         {totalItems !== undefined && pageSize !== undefined && (

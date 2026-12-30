@@ -46,14 +46,16 @@ and PaginationItemsPerPage (page size).
 ### Figma component set: pagination (7890:1412)
 | Figma property | React prop | Values / Notes |
 |----------------|------------|----------------|
-| variant        | variant    | "bordered" has a line on top, "borderless" has none. |
+| bordered       | bordered   | Boolean, default true. A line on top. |
+| padding        | padding    | Boolean, default true. Off inside a card, so the bar lines up with the content around it. |
 | items-per-page | —          | Boolean. In React the page size shows when totalItems and pageSize are set. |
-| page-stack     | —          | Boolean. React always shows the pages. |
+| page-stack     | —          | Boolean. React always shows Previous and Next. |
 
 ### Figma component set: pagination-pages (7890:1408)
 | Figma property | React prop | Values / Notes |
 |----------------|------------|----------------|
-| position       | —          | "first" / "middle" / "last" page. React works it out from currentPage and totalPages. |
+| position       | —          | "first" / "middle" / "last" page. React works it out from currentPage and totalPages. "next-previous" is showPages={false}, and what a phone shows. |
+| previous, next, page-1 to page-7 | — | Booleans, Figma only. React works out which pages to show. |
 
 Only the page numbers show their settings in the right panel.
 
@@ -99,7 +101,9 @@ The skipped pages. No properties and no states.
 ### Code props — Pagination (composed)
 | React prop       | Notes |
 |------------------|-------|
-| variant          | "bordered" | "borderless", default "bordered". |
+| bordered         | boolean, default true. A line on top. |
+| padding          | boolean, default true. Space on the left and right. |
+| showPages        | boolean, default true. Page numbers between Previous and Next. |
 | currentPage      | number, required (1-based). |
 | totalPages       | number, required. |
 | totalItems       | number, optional. Enables PaginationItemsPerPage. |
@@ -141,7 +145,7 @@ data-selected.
 
 ### Pagination
 1. Root — <nav class="dls-pagination" aria-label="Pagination">.
-   data-variant.
+   data-bordered, data-padding.
 2. PaginationItemsPerPage — optional, when totalItems + pageSize present.
 3. Pages row — <div class="dls-pagination__pages">, flex row
    of PaginationArrow and PaginationPage. Skipped pages are
@@ -223,10 +227,13 @@ Shadow:
 - Use PaginationPage standalone only in custom pagination layouts.
 - PaginationItemsPerPage appears automatically when totalItems and
   pageSize are provided.
-- Bordered has a line on top; borderless has none.
+- Set padding={false} inside a card or a section with its own
+  padding, so the bar lines up with the content around it.
+  Keep it on inside Table, where the cells have padding too.
 - PaginationItemsPerPage dropdown uses List + ListItem.
-- At narrow widths (<760px), PaginationItemsPerPage auto-hides via
-  container query.
+- Container queries on the space inside the bar: below 760px the
+  page size hides, below 504px the page numbers hide too and
+  Previous and Next stay.
 
 ## Known deviations
 - L4 pagination color tokens exist in tokens.json, the CSS uses
@@ -234,7 +241,6 @@ Shadow:
 
 ## Code example
 <Pagination
-  variant="bordered"
   currentPage={3}
   totalPages={10}
   totalItems={100}
@@ -243,9 +249,10 @@ Shadow:
   onPageSizeChange={setPageSize}
 />
 
-<!-- Borderless -->
+<!-- Inside a card, without the line -->
 <Pagination
-  variant="borderless"
+  bordered={false}
+  padding={false}
   currentPage={1}
   totalPages={5}
   onPageChange={setPage}

@@ -22,7 +22,7 @@ type Story = StoryObj<typeof meta>;
    --------------------------------------------------------------------------- */
 
 export const Playground: Story = {
-  args: { variant: 'bordered', totalItems: 96, pageSize: 10 },
+  args: { bordered: true, padding: true, showPages: true, totalItems: 96, pageSize: 10 },
 };
 
 /* ---------------------------------------------------------------------------
@@ -115,9 +115,9 @@ export const FullPagination: Story = {
             />
           </Section>
 
-          <Section layout="flat" size="s" title="Borderless variant">
-            <Pagination aria-label="Pagination: borderless variant"
-              variant="borderless"
+          <Section layout="flat" size="s" title="Without the line on top">
+            <Pagination aria-label="Pagination: without the line on top"
+              bordered={false}
               currentPage={page}
               totalPages={totalPages}
               totalItems={totalItems}
@@ -127,6 +127,30 @@ export const FullPagination: Story = {
                 setPageSize(size);
                 setPage(1);
               }}
+            />
+          </Section>
+
+          <Section layout="flat" size="s" title="Without padding — lines up with the content around it">
+            <Pagination aria-label="Pagination: without padding"
+              padding={false}
+              currentPage={page}
+              totalPages={totalPages}
+              totalItems={totalItems}
+              pageSize={pageSize}
+              onPageChange={setPage}
+              onPageSizeChange={(size) => {
+                setPageSize(size);
+                setPage(1);
+              }}
+            />
+          </Section>
+
+          <Section layout="flat" size="s" title="Previous and Next only">
+            <Pagination aria-label="Pagination: previous and next only"
+              showPages={false}
+              currentPage={page}
+              totalPages={totalPages}
+              onPageChange={setPage}
             />
           </Section>
 
@@ -242,14 +266,17 @@ interface PagesProps {
   perPage?: number;
   /** For examples without a page size */
   totalPages?: number;
+  bordered?: boolean;
 }
 
-const Pages = ({ name, start = 1, totalItems, perPage = 10, totalPages = 1 }: PagesProps) => {
+const Pages = ({ name, start = 1, totalItems, perPage = 10, totalPages = 1, bordered }: PagesProps) => {
   const [page, setPage] = useState(start);
   const [size, setSize] = useState(perPage);
   return (
     <Pagination
       aria-label={name}
+      bordered={bordered}
+      padding={false}
       currentPage={page}
       totalPages={totalItems ? Math.ceil(totalItems / size) : totalPages}
       totalItems={totalItems}
@@ -291,13 +318,19 @@ export const UseCases: Story = {
         </UseCase>
       </div>
 
-      <div style={gridOf(420)}>
+      <div style={gridOf(520)}>
         <UseCase title="Pages only" description="In a narrow place, leave the page size out.">
-          <Pages name="Help articles" totalPages={10} />
+          <Pages name="Help articles" totalPages={10} bordered={false} />
         </UseCase>
 
         <UseCase title="A few pages" description="Up to seven pages show every number.">
-          <Pages name="Templates" totalPages={4} start={2} />
+          <Pages name="Templates" totalPages={4} start={2} bordered={false} />
+        </UseCase>
+
+        <UseCase title="On a phone" description="Previous and Next are enough.">
+          <div style={{ maxWidth: 320 }}>
+            <Pages name="Notifications" totalPages={10} start={10} bordered={false} />
+          </div>
         </UseCase>
 
         <UseCase title="Slides" description="Dots when the steps have no numbers, such as a product tour.">

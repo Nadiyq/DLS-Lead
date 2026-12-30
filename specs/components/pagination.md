@@ -13,7 +13,6 @@ source_of_truth:
 ## Metadata
 
 - Category: navigation
-- Variants: `bordered | borderless`
 - Arrow types: `previous | next`
 
 ## Overview
@@ -39,7 +38,9 @@ Use `Pagination` for navigating paged data. It shows the page numbers with skipp
 ## Props / API
 
 Pagination:
-- `variant` — `bordered | borderless` (default: `bordered`, a line on top)
+- `bordered` — a line on top (default: `true`)
+- `padding` — space on the left and right (default: `true`). Turn it off inside a card or a section that has its own padding, so the bar lines up with the content around it
+- `showPages` — page numbers between Previous and Next (default: `true`)
 - `currentPage`, `totalPages`
 - `totalItems`, `pageSize`, `pageSizeOptions`
 - `onPageChange`, `onPageSizeChange`
@@ -62,12 +63,15 @@ PaginationItemsPerPage:
 - selected page
 - disabled: Previous on the first page, Next on the last page
 
-The page size hides when the bar is narrower than 760px.
+When the space inside the bar is narrower than 760px, the page size hides. Below 504px, for example on a phone, the page numbers hide too, and Previous and Next stay.
 
 ## Code Example
 
 ```tsx
 <Pagination currentPage={1} totalPages={10} totalItems={96} pageSize={10} onPageChange={setPage} />
+
+// Inside a card with its own padding
+<Pagination padding={false} currentPage={1} totalPages={10} onPageChange={setPage} />
 ```
 
 ## Cross-References

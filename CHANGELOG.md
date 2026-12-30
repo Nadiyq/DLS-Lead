@@ -27,6 +27,8 @@ migrate consuming code.
   `dls-pagination-page` and `dls-pagination-arrow`.
 - `ItemsPerPage` is now `PaginationItemsPerPage`, with the class
   `dls-pagination-items-per-page`.
+- `Pagination`: `variant="bordered"` and `variant="borderless"` are now `bordered`
+  and `bordered={false}`. The attribute is `data-bordered`.
 - `CarouselDots` is now `PaginationDots`, with the class `dls-pagination-dots`.
   The token `--dls-radius-component-carousel-dot` is now
   `--dls-radius-component-pagination-dot`.
@@ -35,6 +37,8 @@ migrate consuming code.
 
 - Public API barrel `apps/storybook/src/stories/index.ts` that re-exports every
   component module.
+- `Pagination`: `padding={false}` lines the bar up with the content around it, and
+  `showPages={false}` leaves only Previous and Next.
 - Component index in `llms.txt` and `specs/components/README.md` listing every
   public export with its source file and spec.
 - Manifest for `Table`, and `tokens.json` entries for the seven Accordion Item
@@ -50,6 +54,8 @@ migrate consuming code.
 
 - `Pagination`: skipped pages are plain text instead of a disabled button, as in
   Figma. The page size button is now announced as "Items per page: 10".
+- `Pagination` shows only Previous and Next when it is too narrow for the page
+  numbers, for example on a phone.
 - `Pagination` `bordered` has a line on top instead of a box, as in Figma. `Table`
   uses it. The page size hides below 760px, because the longest row of pages did
   not fit next to it.

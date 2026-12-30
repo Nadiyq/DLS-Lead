@@ -8,23 +8,30 @@
     "PaginationItemsPerPage"
   ],
   "description": "Paged data navigation with page number buttons, smart ellipsis, prev/next arrows, and optional items-per-page selector.",
-  "variants": [
-    "bordered",
-    "borderless"
-  ],
+  "variants": [],
   "intents": [],
   "sizes": [],
   "props": [
     {
-      "name": "variant",
-      "type": "\"bordered\" | \"borderless\"",
+      "name": "bordered",
+      "type": "boolean",
       "required": false,
-      "default": "bordered",
-      "enum": [
-        "bordered",
-        "borderless"
-      ],
-      "description": "bordered has a line on top, borderless has none"
+      "default": true,
+      "description": "A line on top"
+    },
+    {
+      "name": "padding",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Space on the left and right. Turn it off where the content around has none, such as inside a card."
+    },
+    {
+      "name": "showPages",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Page numbers between Previous and Next. They also hide when the bar is too narrow for them."
     },
     {
       "name": "currentPage",
@@ -150,8 +157,12 @@
     "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7890-1412",
     "propertyMapping": [
       {
-        "figmaProperty": "variant",
-        "reactProp": "variant"
+        "figmaProperty": "bordered",
+        "reactProp": "bordered"
+      },
+      {
+        "figmaProperty": "padding",
+        "reactProp": "padding"
       },
       {
         "figmaProperty": "items-per-page",
@@ -161,7 +172,7 @@
       {
         "figmaProperty": "page-stack",
         "reactProp": null,
-        "note": "Figma boolean. React always shows the pages."
+        "note": "Figma boolean. React always shows Previous and Next."
       }
     ],
     "componentSets": [
@@ -171,8 +182,12 @@
         "componentSetUrl": "https://www.figma.com/design/oKckNLXwLm5fYEmdXaynYB/DLS-Lead?node-id=7890-1412",
         "propertyMapping": [
           {
-            "figmaProperty": "variant",
-            "reactProp": "variant"
+            "figmaProperty": "bordered",
+            "reactProp": "bordered"
+          },
+          {
+            "figmaProperty": "padding",
+            "reactProp": "padding"
           },
           {
             "figmaProperty": "items-per-page",
@@ -182,7 +197,7 @@
           {
             "figmaProperty": "page-stack",
             "reactProp": null,
-            "note": "Figma boolean. React always shows the pages."
+            "note": "Figma boolean. React always shows Previous and Next."
           }
         ]
       },
@@ -194,7 +209,52 @@
           {
             "figmaProperty": "position",
             "reactProp": null,
-            "note": "first, middle or last page. React works it out from currentPage and totalPages."
+            "note": "first, middle or last page. React works it out from currentPage and totalPages. next-previous is showPages={false}."
+          },
+          {
+            "figmaProperty": "previous",
+            "reactProp": null,
+            "note": "Figma boolean. React works out which pages to show."
+          },
+          {
+            "figmaProperty": "next",
+            "reactProp": null,
+            "note": "Figma boolean. React works out which pages to show."
+          },
+          {
+            "figmaProperty": "page-1",
+            "reactProp": null,
+            "note": "Figma boolean. React works out which pages to show."
+          },
+          {
+            "figmaProperty": "page-2",
+            "reactProp": null,
+            "note": "Figma boolean. React works out which pages to show."
+          },
+          {
+            "figmaProperty": "page-3",
+            "reactProp": null,
+            "note": "Figma boolean. React works out which pages to show."
+          },
+          {
+            "figmaProperty": "page-4",
+            "reactProp": null,
+            "note": "Figma boolean. React works out which pages to show."
+          },
+          {
+            "figmaProperty": "page-5",
+            "reactProp": null,
+            "note": "Figma boolean. React works out which pages to show."
+          },
+          {
+            "figmaProperty": "page-6",
+            "reactProp": null,
+            "note": "Figma boolean. React works out which pages to show."
+          },
+          {
+            "figmaProperty": "page-7",
+            "reactProp": null,
+            "note": "Figma boolean. React works out which pages to show."
           }
         ]
       },
@@ -282,8 +342,8 @@
     }
   ],
   "_meta": {
-    "generatedAt": "2026-12-30T13:48:07.938Z",
+    "generatedAt": "2026-12-30T14:10:43.175Z",
     "generator": "claude-code-manual@1.0.0",
-    "sourceHash": "582ba241524244ea"
+    "sourceHash": "23c97ac32fee4f83"
   }
 }

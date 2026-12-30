@@ -65,7 +65,8 @@ Figma always lists variant properties above the others, so the order is:
 
 Names:
 
-- kebab-case, with no `?`, capitals or spaces: `with-padding`, not `padding?`.
+- kebab-case, with no `?`, capitals or spaces: `padding`, not `padding?` or `paddings`.
+- Something that is there or not is an on/off toggle named after it, with the options `true` and `false`: `bordered`, not `variant` with `bordered` and `borderless`. A dropdown with two options is only for two things that each need a name, such as `horizontal` and `vertical`.
 - Same word as the React prop where there is one: `variant`, not `type`, when the prop is `variant`.
 - The look of a surface is `variant`, with the words that `button` and `badge` use: `filled`, `outline`, `soft`, `ghost`. Not `regular`, `muted` or `default`.
 - A toggle is named after the part: `icon-left`. The property that swaps an icon is `change-icon-left`, or `change-icon` when there is only one. No `-content` for icons, because nothing but an icon goes there.

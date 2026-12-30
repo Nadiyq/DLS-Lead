@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-30T13:47:35.109Z",
+  "capturedAt": "2026-12-30T14:10:29.472Z",
   "page": "Pagination",
   "sets": [
     {
       "name": "pagination",
       "nodeId": "7890:1412",
       "key": "4270f32819abc3aca9d3c12a5f67ab720271b956",
-      "look": "6fe4b7c7d65a27b8",
+      "look": "12bd78c774b5043c",
       "properties": [
         {
           "name": "items-per-page",
@@ -19,18 +19,27 @@
           "default": true
         },
         {
-          "name": "variant",
+          "name": "bordered",
           "type": "VARIANT",
           "options": [
-            "bordered",
-            "borderless"
+            "true",
+            "false"
           ],
-          "default": "bordered"
+          "default": "true"
+        },
+        {
+          "name": "padding",
+          "type": "VARIANT",
+          "options": [
+            "true",
+            "false"
+          ],
+          "default": "true"
         }
       ],
       "matrix": {
-        "expected": 2,
-        "actual": 2,
+        "expected": 4,
+        "actual": 4,
         "missingCount": 0,
         "missing": [],
         "duplicates": []
@@ -40,22 +49,68 @@
       "name": "pagination-pages",
       "nodeId": "7890:1408",
       "key": "7be0719dab4802b8bb289b6a1825dd8e52d87c0c",
-      "look": "bbcf81f6bc6bcd62",
+      "look": "b6419385e2cd429a",
       "properties": [
+        {
+          "name": "previous",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "next",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "page-1",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "page-2",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "page-3",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "page-4",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "page-5",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "page-6",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "page-7",
+          "type": "BOOLEAN",
+          "default": true
+        },
         {
           "name": "position",
           "type": "VARIANT",
           "options": [
             "first",
             "middle",
-            "last"
+            "last",
+            "next-previous"
           ],
           "default": "first"
         }
       ],
       "matrix": {
-        "expected": 3,
-        "actual": 3,
+        "expected": 4,
+        "actual": 4,
         "missingCount": 0,
         "missing": [],
         "duplicates": []

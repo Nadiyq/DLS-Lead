@@ -189,16 +189,21 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--dls-spacing-3);
-  padding: var(--dls-spacing-3) var(--dls-spacing-4);
-  border-top: 1px solid var(--dls-color-border-subtle);
+  padding: var(--dls-spacing-3) 0;
   font-family: var(--dls-font-family);
   container-type: inline-size;
 }
 
-/* Variant: borderless (no line on top) */
+/* Line on top */
 
-.dls-pagination[data-variant="borderless"] {
-  border-top: none;
+.dls-pagination[data-bordered="true"] {
+  border-top: 1px solid var(--dls-color-border-subtle);
+}
+
+/* Space on the left and right. Without it the bar lines up with the content around it. */
+
+.dls-pagination[data-padding="true"] {
+  padding-inline: var(--dls-spacing-4);
 }
 
 /* The label never wraps. It hides when the bar can't hold it next to the
@@ -210,6 +215,15 @@
 
 @container (max-width: 760px) {
   .dls-pagination-items-per-page {
+    display: none;
+  }
+}
+
+/* The same row on its own needs 503px. Below that, Previous and Next stay. */
+
+@container (max-width: 503px) {
+  .dls-pagination__pages > .dls-pagination-page,
+  .dls-pagination__pages > .dls-pagination__more {
     display: none;
   }
 }

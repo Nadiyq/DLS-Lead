@@ -1,9 +1,9 @@
 {
-  "agreedAt": "2026-12-30T13:49:56.733Z",
+  "agreedAt": "2026-12-30T14:11:59.298Z",
   "figma": {
     "7890:1412 name": "pagination",
-    "7890:1412 look": "6fe4b7c7d65a27b8",
-    "7890:1412 matrix": "2 of 2 variants",
+    "7890:1412 look": "12bd78c774b5043c",
+    "7890:1412 matrix": "4 of 4 variants",
     "7890:1412 property \"items-per-page\"": {
       "type": "BOOLEAN",
       "default": true
@@ -12,23 +12,68 @@
       "type": "BOOLEAN",
       "default": true
     },
-    "7890:1412 property \"variant\"": {
+    "7890:1412 property \"bordered\"": {
       "type": "VARIANT",
       "options": [
-        "bordered",
-        "borderless"
+        "true",
+        "false"
       ],
-      "default": "bordered"
+      "default": "true"
+    },
+    "7890:1412 property \"padding\"": {
+      "type": "VARIANT",
+      "options": [
+        "true",
+        "false"
+      ],
+      "default": "true"
     },
     "7890:1408 name": "pagination-pages",
-    "7890:1408 look": "bbcf81f6bc6bcd62",
-    "7890:1408 matrix": "3 of 3 variants",
+    "7890:1408 look": "b6419385e2cd429a",
+    "7890:1408 matrix": "4 of 4 variants",
+    "7890:1408 property \"previous\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7890:1408 property \"next\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7890:1408 property \"page-1\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7890:1408 property \"page-2\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7890:1408 property \"page-3\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7890:1408 property \"page-4\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7890:1408 property \"page-5\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7890:1408 property \"page-6\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "7890:1408 property \"page-7\"": {
+      "type": "BOOLEAN",
+      "default": true
+    },
     "7890:1408 property \"position\"": {
       "type": "VARIANT",
       "options": [
         "first",
         "middle",
-        "last"
+        "last",
+        "next-previous"
       ],
       "default": "first"
     },
@@ -96,13 +141,20 @@
     }
   },
   "code": {
-    "prop \"variant\"": {
-      "type": "\"bordered\" | \"borderless\"",
-      "default": "bordered",
-      "enum": [
-        "bordered",
-        "borderless"
-      ]
+    "prop \"bordered\"": {
+      "type": "boolean",
+      "default": true,
+      "enum": null
+    },
+    "prop \"padding\"": {
+      "type": "boolean",
+      "default": true,
+      "enum": null
+    },
+    "prop \"showPages\"": {
+      "type": "boolean",
+      "default": true,
+      "enum": null
     },
     "prop \"currentPage\"": {
       "type": "number",
@@ -149,7 +201,7 @@
       "default": null,
       "enum": null
     },
-    "component code": "534a51991b88499e",
-    "styles": "e5d28b37a3df5c64"
+    "component code": "cd2209511efcae89",
+    "styles": "bd65478ccadcc9bf"
   }
 }
