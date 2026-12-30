@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-30T15:03:20.679Z",
+  "capturedAt": "2026-12-30T15:12:48.446Z",
   "page": "Carousel",
   "sets": [
     {
@@ -52,9 +52,9 @@
           "name": "position",
           "type": "VARIANT",
           "options": [
+            "first",
             "middle",
-            "last",
-            "first"
+            "last"
           ],
           "default": "first"
         }

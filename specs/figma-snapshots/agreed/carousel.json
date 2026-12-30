@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-30T15:05:06.897Z",
+  "agreedAt": "2026-12-30T15:13:01.190Z",
   "figma": {
     "6602:3071 name": "carousel",
     "6602:3071 look": "2d19ede00624685f",
@@ -40,9 +40,9 @@
     "6602:3071 property \"position\"": {
       "type": "VARIANT",
       "options": [
+        "first",
         "middle",
-        "last",
-        "first"
+        "last"
       ],
       "default": "first"
     }
