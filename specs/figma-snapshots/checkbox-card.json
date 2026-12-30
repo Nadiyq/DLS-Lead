@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-30T09:31:09.938Z",
+  "capturedAt": "2026-12-30T12:40:46.561Z",
   "page": "Checkbox",
   "sets": [
     {
       "name": "checkbox-card",
       "nodeId": "6602:6368",
       "key": "3ec6e30a277ebf54e956f0ad8c6c6b2e1d634c62",
-      "look": "c34d5bebce44de1f",
+      "look": "790ca96d173f9377",
       "properties": [
         {
           "name": "label",
@@ -21,7 +21,19 @@
         {
           "name": "description",
           "type": "BOOLEAN",
-          "default": true
+          "default": false
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
         },
         {
           "name": "text-position",
@@ -40,18 +52,6 @@
             "false"
           ],
           "default": "false"
-        },
-        {
-          "name": "state",
-          "type": "VARIANT",
-          "options": [
-            "normal",
-            "hover",
-            "focus",
-            "pressed",
-            "disabled"
-          ],
-          "default": "normal"
         }
       ],
       "matrix": {

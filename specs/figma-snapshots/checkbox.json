@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-30T09:31:09.938Z",
+  "capturedAt": "2026-12-30T12:40:46.561Z",
   "page": "Checkbox",
   "sets": [
     {
@@ -8,24 +8,6 @@
       "key": "5d334d0e68291c700a30dfa31e8a1965701ca0fa",
       "look": "20b0a9ef177f7ffb",
       "properties": [
-        {
-          "name": "checked",
-          "type": "VARIANT",
-          "options": [
-            "true",
-            "false"
-          ],
-          "default": "false"
-        },
-        {
-          "name": "indeterminate",
-          "type": "VARIANT",
-          "options": [
-            "false",
-            "true"
-          ],
-          "default": "false"
-        },
         {
           "name": "state",
           "type": "VARIANT",
@@ -37,6 +19,24 @@
             "disabled"
           ],
           "default": "normal"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "indeterminate",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
         }
       ],
       "matrix": {
@@ -69,6 +69,18 @@
           "default": false
         },
         {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "normal",
+            "hover",
+            "focus",
+            "pressed",
+            "disabled"
+          ],
+          "default": "normal"
+        },
+        {
           "name": "text-position",
           "type": "VARIANT",
           "options": [
@@ -94,18 +106,6 @@
             "true"
           ],
           "default": "false"
-        },
-        {
-          "name": "state",
-          "type": "VARIANT",
-          "options": [
-            "normal",
-            "hover",
-            "focus",
-            "pressed",
-            "disabled"
-          ],
-          "default": "normal"
         }
       ],
       "matrix": {

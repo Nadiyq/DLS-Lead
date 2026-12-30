@@ -1,25 +1,9 @@
 {
-  "agreedAt": "2026-12-30T09:31:24.160Z",
+  "agreedAt": "2026-12-30T12:41:25.617Z",
   "figma": {
     "59:6942 name": "checkbox",
     "59:6942 look": "20b0a9ef177f7ffb",
     "59:6942 matrix": "20 of 20 variants",
-    "59:6942 property \"checked\"": {
-      "type": "VARIANT",
-      "options": [
-        "true",
-        "false"
-      ],
-      "default": "false"
-    },
-    "59:6942 property \"indeterminate\"": {
-      "type": "VARIANT",
-      "options": [
-        "false",
-        "true"
-      ],
-      "default": "false"
-    },
     "59:6942 property \"state\"": {
       "type": "VARIANT",
       "options": [
@@ -30,6 +14,22 @@
         "disabled"
       ],
       "default": "normal"
+    },
+    "59:6942 property \"checked\"": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "59:6942 property \"indeterminate\"": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
     },
     "59:7170 name": "checkbox-label",
     "59:7170 look": "05b4a16e3d5327cc",
@@ -45,6 +45,17 @@
     "59:7170 property \"description\"": {
       "type": "BOOLEAN",
       "default": false
+    },
+    "59:7170 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "default": "normal"
     },
     "59:7170 property \"text-position\"": {
       "type": "VARIANT",
@@ -69,17 +80,6 @@
         "true"
       ],
       "default": "false"
-    },
-    "59:7170 property \"state\"": {
-      "type": "VARIANT",
-      "options": [
-        "normal",
-        "hover",
-        "focus",
-        "pressed",
-        "disabled"
-      ],
-      "default": "normal"
     }
   },
   "code": {

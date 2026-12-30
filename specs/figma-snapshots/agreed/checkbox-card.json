@@ -1,8 +1,8 @@
 {
-  "agreedAt": "2026-12-30T09:31:24.379Z",
+  "agreedAt": "2026-12-30T12:41:25.723Z",
   "figma": {
     "6602:6368 name": "checkbox-card",
-    "6602:6368 look": "c34d5bebce44de1f",
+    "6602:6368 look": "790ca96d173f9377",
     "6602:6368 matrix": "20 of 20 variants",
     "6602:6368 property \"label\"": {
       "type": "TEXT",
@@ -14,7 +14,18 @@
     },
     "6602:6368 property \"description\"": {
       "type": "BOOLEAN",
-      "default": true
+      "default": false
+    },
+    "6602:6368 property \"state\"": {
+      "type": "VARIANT",
+      "options": [
+        "normal",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "default": "normal"
     },
     "6602:6368 property \"text-position\"": {
       "type": "VARIANT",
@@ -31,17 +42,6 @@
         "false"
       ],
       "default": "false"
-    },
-    "6602:6368 property \"state\"": {
-      "type": "VARIANT",
-      "options": [
-        "normal",
-        "hover",
-        "focus",
-        "pressed",
-        "disabled"
-      ],
-      "default": "normal"
     }
   },
   "code": {
