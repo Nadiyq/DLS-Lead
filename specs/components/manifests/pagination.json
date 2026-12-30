@@ -209,7 +209,7 @@
           {
             "figmaProperty": "position",
             "reactProp": null,
-            "note": "first, middle or last page. React works it out from currentPage and totalPages. next-previous is showPages={false}."
+            "note": "first, middle or last page. React works it out from currentPage and totalPages. arrows-only is showPages={false}."
           },
           {
             "figmaProperty": "previous",

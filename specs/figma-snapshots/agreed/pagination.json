@@ -1,5 +1,5 @@
 {
-  "agreedAt": "2026-12-30T14:11:59.298Z",
+  "agreedAt": "2026-12-30T14:17:43.292Z",
   "figma": {
     "7890:1412 name": "pagination",
     "7890:1412 look": "12bd78c774b5043c",
@@ -73,7 +73,7 @@
         "first",
         "middle",
         "last",
-        "next-previous"
+        "arrows-only"
       ],
       "default": "first"
     },

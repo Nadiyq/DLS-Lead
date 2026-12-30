@@ -54,7 +54,7 @@ and PaginationItemsPerPage (page size).
 ### Figma component set: pagination-pages (7890:1408)
 | Figma property | React prop | Values / Notes |
 |----------------|------------|----------------|
-| position       | —          | "first" / "middle" / "last" page. React works it out from currentPage and totalPages. "next-previous" is showPages={false}, and what a phone shows. |
+| position       | —          | "first" / "middle" / "last" page. React works it out from currentPage and totalPages. "arrows-only" is showPages={false}, and what a phone shows. |
 | previous, next, page-1 to page-7 | — | Booleans, Figma only. React works out which pages to show. |
 
 Only the page numbers show their settings in the right panel.

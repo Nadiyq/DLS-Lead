@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-30T14:10:29.472Z",
+  "capturedAt": "2026-12-30T14:18:00.000Z",
   "page": "Pagination",
   "sets": [
     {
@@ -103,7 +103,7 @@
             "first",
             "middle",
             "last",
-            "next-previous"
+            "arrows-only"
           ],
           "default": "first"
         }
